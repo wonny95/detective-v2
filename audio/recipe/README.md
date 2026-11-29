@@ -1,4 +1,4 @@
-﻿# 시크릿 레시피 상자 사건 녹음 (audio/recipe/)
+# 시크릿 레시피 상자 사건 녹음 (audio/recipe/)
 
 Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. 수지 **Skye**(`1fb253b8-928b-4d29-a349-f242a71eaddf`), 탐정 **Grady**(`e2a2d2e6-9ed2-59cd-82af-feaa27f8a678`). 11줄 새로(약 2크레딧) + 복사 1. 대본은 `design/case-recipe-box.md`, 들어 보는 페이지 `design/recipe-voice.html`.
 
