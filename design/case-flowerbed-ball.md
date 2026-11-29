@@ -1,4 +1,4 @@
-# 누가 화단을 망쳤을까? — 재채기 범인 판
+﻿# 누가 화단을 망쳤을까? — 재채기 범인 판
 
 **2026-11-19 · L1-06 과거 행동 긍정·부정 · 개발 인계 · 2차 수정(사용자와 합의) · 개발 전.** [장면별 미리보기](case-flowerbed-ball.html) · [Codex 간략판 백업](backups/flowerbed-20261118-101926/case-flowerbed-ball.md).
 
@@ -58,9 +58,9 @@
 
 #### pablo:t1 · 화단에 들어갔는지
 - **질문** · Did you go into the flowerbed? / 화단에 들어갔니?
-- **대답** · No, I didn't. I played with my tennis ball. / 아니, 안 들어갔어. 난 테니스공으로 놀았어.
-- 노트 · No, I [didn't]. I [played] with my [tennis] ball.
-- 보기 · didn't / played / tennis / did / plays / soccer / beach
+- **대답** · No, I didn't. I played ball with my puppy. / 아니, 안 들어갔어. 내 강아지랑 공놀이했어. (2026-11-30 사용자 결정. 전: I played with my tennis ball.)
+- 노트 · No, I [didn't]. I [played] ball with my [puppy].
+- 보기 · didn't / played / puppy / did / plays / kitten / brother
 - 조건 · 파블로 인사 뒤. 파블로는 작은 테니스공을 들고 있다.
 
 ### 장면 5 · 거스

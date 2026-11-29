@@ -3,7 +3,7 @@
 Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. 목소리(사용자 결정): 페니 **Elena**(preset `ca83ca7f-c186-493d-bd69-0d765fa861b2`), 수지 **Skye**(`1fb253b8-928b-4d29-a349-f242a71eaddf`), 탐정 **Grady**(`e2a2d2e6-9ed2-59cd-82af-feaa27f8a678`). 43줄 새로(약 8.5크레딧) + 복사 1.
 
 - `detective-penny-t0.mp3`: "How can I help you?" — 화단 사건 `audio/flowerbed/detective-ollie-n0.mp3` 복사.
-- 감정이 있는 2줄은 higgsfield.ai/audio 웹에서(Claude in Chrome, 2026-11-27, 0.75크레딧, `show_generations`로 emotion 확인): `penny-back.mp3` "Oh, Detective! My class is over." emotion happy(job `8a5fbf80-4bad-4776-abc8-e83535afe0a8`), `suzy-sorry.mp3` 사과 emotion sad(job `3948a2dd-9ab6-4f04-913d-dfffda838030`).
+- 감정이 있는 2줄은 higgsfield.ai/audio 웹에서(Claude in Chrome, 2026-11-27, 0.75크레딧, `show_generations`로 emotion 확인): `penny-back.mp3` "Oh, Detective! My class is over." emotion happy(job `8a5fbf80-4bad-4776-abc8-e83535afe0a8`), `suzy-sorry.mp3` 사과 emotion sad(job `3948a2dd-9ab6-4f04-913d-dfffda838030`; 2026-11-30 짧게 줄여 "Oh no! You're right. I'm sorry!"를 MCP에서 emotion sad로 다시 녹음, job `dc35ac37-2ee9-4393-b533-39dadb074b37`).
 - 개수마다 바뀌는 줄은 `-1`·`-2`·`-3`(모자라는 꽃 개수, `VAL_SHORT`).
 
 | 파일 | job |
@@ -31,6 +31,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `detective-suzy-act-slip.mp3` | `4427e4d2-30b6-4303-838a-b78fbd047669` |
 | `detective-think-ask-suzy.mp3` | `7624efa1-2765-4b13-a2d9-cba93adb0a26` |
 | `detective-think-tell-suzy.mp3` | `6e617ab9-16e8-4a79-8f8d-5f1b54f94df1` |
+| `detective-think-packed.mp3` | `9acf6149-7386-44de-98ca-53e6c63b58e0` (포장을 마친 뒤 "Suzy doesn't know the order is wrong. Let's tell her.", 2026-11-30; 같은 날 처음 녹음한 "There are too many pink hearts…" `0b4e3628`을 바꿈. `think-ask-suzy`·`think-tell-suzy`는 이제 안 씀) |
 | `detective-think-classroom.mp3` | `e591ba18-fd4e-488a-a7c6-328dbfd68bee` |
 | `detective-slip-again.mp3` | `445f9129-a2ac-4084-a585-4d59dc49e37a` |
 | `detective-pack-same.mp3` | `510e9727-3f2b-4307-ab8e-73ca26deaa03` |

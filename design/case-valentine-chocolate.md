@@ -1,4 +1,4 @@
-﻿# 초콜릿이 몇 개 틀렸을까? — 발렌타인 주문 확인
+﻿# 달콤한 실수 — 발렌타인 주문 확인
 
 **2026-11-26 · Case 05(Case 04 뒤) · L1-04 수량 표현 · 쉬운 사건 · Claude Code가 사용자와 기획(Codex 거치지 않음, 사용자 결정) · 개발 쪽 파일 · 사용자 검토 중 · 개발 전.** 보기 쉬운 판: [case-valentine-chocolate.html](case-valentine-chocolate.html) · 학습 지도: [learning-plan-app.html](learning-plan-app.html)
 
@@ -110,7 +110,7 @@
   - 탐정은 비교하거나 결론을 말하지 않는다. 화면에 보이는 그대로다.
   - 어느 상자에도 넣을 초콜릿이 없으면 포장이 끝난다. 0.6초 뒤 단서 카드·소지품 알림(아래).
 - **소지품:** 남은 분홍 하트 3개(`pink-hearts-3`)를 챙긴다. 포장 결과가 `포장한 상자` 단서 카드로 남는다(다 찬 상자 5 · 꽃이 빈 상자 3 · 남은 분홍 하트 3).
-- **탐정 생각** · s1을 아직 안 들었으면 Let's ask Suzy about the order. / 수지에게 주문을 물어보자. 이미 들었으면 Let's tell Suzy. / 수지에게 알리자. (갈 곳만 알려 줌)
+- **탐정 생각** · 포장을 마치면 Suzy doesn't know the order is wrong. Let's tell her. / 수지는 주문이 틀린 걸 몰라. 알려 주자. (2026-11-30 사용자 결정. 전: s1 전 Let's ask Suzy about the order., s1 뒤 Let's tell Suzy.)
 
 ### 장면 3 · 초콜릿 가게, 수지
 
@@ -138,9 +138,11 @@ s1을 기록하고 포장을 마쳤으면, 수지 앞에 탐정의 선택 대사
 
 - 노트와 `포장한 상자` 카드(꽃이 빈 상자 3 · 남은 분홍 하트 3)를 열어 보며 채운다.
 - **틀리면:** 쪽지가 흔들리고 탐정이 본 것만 다시 말한다. "Let's look at the gift boxes again." / 선물 상자를 다시 보자. 정답은 알려 주지 않는다.
-- **맞으면** 수지 — Oh no! You're right. There are too many pink hearts and not enough flowers. The pink heart tray and the flower tray were next to each other. I'm sorry! / 이런! 맞아. 분홍 하트는 너무 많고 꽃은 모자라. 분홍 하트 쟁반과 꽃 쟁반이 나란히 있었어. 미안해!
+- **맞으면** 수지 — Oh no! You're right. I'm sorry! / 이런! 네 말이 맞아. 미안해! (2026-11-30 사용자 결정으로 줄임. 전: …There are too many pink hearts and not enough flowers. The pink heart tray and the flower tray were next to each other. I'm sorry!)
 
 #### suzy:s2 · 남은 꽃 초콜릿 (쪽지 뒤 받아쓰기, 메인 표현)
+
+> **2026-11-30 사용자 결정: 이 질문은 뺐다.** 잘못을 이미 알아낸 뒤라 쪽지를 맞히면 수지가 사과하고 바로 꽃 초콜릿을 건넨다("Here are … flower chocolates."). 아래는 예전 기획으로 남겨 둔다.
 - **질문** · Do you have any flower chocolates? / 꽃 초콜릿 있어?
 - **대답** · Yes, I have some! There are a few in the kitchen. But I don't have any square chocolates today. / 응, 좀 있어! 주방에 몇 개 있어. 그런데 오늘 네모 초콜릿은 하나도 없어.
 - **노트** · Yes, I have {{some}}! There are {{a few}} in the kitchen. / But I don't have {{any}} square chocolates today.

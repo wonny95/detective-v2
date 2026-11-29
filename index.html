@@ -1442,7 +1442,6 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .cf.cf-game.locked .cf-in{display:block}
 .cf-ic{display:grid;place-items:center;width:100%;aspect-ratio:1.42;background:#EEF2DF}
 .cf-ic img{display:block;height:64px;width:auto}
-.cf-ic .cf-match{transform:scale(1.55)}
 .cf-gnote{position:absolute;left:0;right:0;bottom:5%;font:400 12.5px/1.25 var(--f-display);color:#5d6b37;word-break:keep-all}
 .cf-gnote.acorn{display:inline-block;right:auto;padding:3px 8px;border-radius:999px;background:var(--berry);color:#fff;font-size:13px;line-height:1}
 /* a folder opened: it comes to the middle, its cover turns over and the paper inside grows to the whole screen */
@@ -1500,11 +1499,11 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .cf-sheet .cf-start{width:100%;margin:0}
 .cf-sheet .cf-back{position:absolute;left:14px;top:10px;z-index:4;margin:0}
 @media(prefers-reduced-motion:reduce){.cf.drop,.cf.shake,.cf-game.shake,.cf.unlock,.cf-st.thud,.case-stars.pop img,.cf-game.jig .cf-ic > *{animation:none}.cf,.cf-game,.cf-pic{transition:none}}
-.cf-match{position:relative;width:56px;height:42px;border-radius:4px;background:#D69C62 url(assets/ui/corkboard-cork.webp) 0 0/80px repeat;border:2px solid #8A5A2B}
-.cf-match i{position:absolute;width:15px;height:10px;background:#FFFDF6;box-shadow:0 1px 1px rgba(0,0,0,.25)}
-.cf-match i:first-child{left:4px;top:4px}
-.cf-match i:last-child{right:4px;bottom:4px}
-.cf-match b{position:absolute;left:12px;top:15px;width:22px;height:2px;background:#B8323A;transform:rotate(28deg)}
+/* the word matching card's picture (user request 2026-11-30: the old tiny board with two blank notes looked bare): the
+   game itself small, the cork board filling the photo, English notes left and meanings right with red pins, two threads
+   tied across */
+.cf-ic:has(.cf-match){background:#D69C62}
+.cf-match{display:block;width:100%;height:100%}
 /* a solved case: faded photo and a red rubber stamp over it (user pick) */
 .polaroid.solved .pol-photo{filter:sepia(.55) saturate(.7) brightness(.97)}
 .case-stamp{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-14deg);padding:2px 14px 3px;border:3px solid #B8323A;border-radius:8px;
@@ -1667,9 +1666,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 /* the word's button and meaning ride on the lock's brass body, above the letter window (they leave with the lock) */
 .sg-plate{position:absolute;left:12%;right:12%;top:47.5%;height:14%;display:flex;align-items:center;justify-content:center;gap:8px}
 .sg-plate .sg-play{width:44px!important;height:44px!important;margin:0;flex-shrink:0}
-/* the spelling lock in a case (the recipe box, openCaseLock): no sound and no count, the memo on the plate */
+/* the spelling lock in a case (the recipe box, openCaseLock): no sound, no count and nothing on the plate */
 #safeGame.in-case .sg-play,#safeGame.in-case .sg-track,#safeGame.in-case .sg-prog{display:none!important}
-#safeGame.in-case .sg-plate .sg-meaning{max-width:92%;letter-spacing:.06em}
+#safeGame.in-case .sg-plate{display:none}   /* no memo on the lock (user 2026-11-30) */
 .sg-plate .sg-meaning{margin:0;font-size:clamp(15px,5.4cqw,20px);max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* no title (the dialog keeps its name): the count sits left on a paper chip, over the chest */
 .sg-scene .sg-top{justify-content:space-between}
@@ -1892,6 +1891,7 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
   box-shadow:0 3px 0 rgba(74,54,40,.25);font-family:var(--f-display);font-size:14px;white-space:nowrap;animation:dv-in .4s calc(var(--i) * .18s) both}
 .discovery .dv img{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover}
 .discovery .dv.place{min-height:36px;padding-left:12px}
+.discovery .dv.item img{object-fit:contain;padding:2px;box-sizing:border-box}   /* a thing kept: whole in its round */
 .discovery .dv .new{flex:none;font-size:10px;letter-spacing:.06em;background:var(--berry);color:#fff;border-radius:6px;padding:1px 5px}
 .discovery .dv b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
 .discovery .dv .rest{flex:none;margin-left:-8px;font-family:var(--f-body);font-size:13px}
@@ -2980,14 +2980,25 @@ const KITE_CASE = {
    Ollie hears what happened. One place, the garden (assets/places/flowerbed/, scripts/cut-flowerbed.py; Ollie and Gus
    one Higgsfield sheet, Pablo Panda: scripts/cut-pablo.py, a new character instead of the kite case's Toby, user decision 2026-11-23). Recorded (2026-11-23): the detective, Ollie, Gus and Pablo. */
 const FLOWERBED_CASE = {
+  noMap:true,   // the garden and the yard joined by arrows (side), no map (user decision 2026-11-30)
   start:'ollie',
   noBoard:true,   // no deduction board, no questioning (user 2026-11-23: as simple as cases 1-3): the flower is the solving
   // recorded 2026-11-23 (Higgsfield MiniMax, no emotion): the detective Grady, Ollie Emmett (her voice in the picnic case),
   // Gus Dylan, Pablo Juno
   people:{
     ollie: { id:'ollie', name:'Ollie Otter', ko:'수달 올리', job:'의뢰인', place:'flowerbed', witness:true, required:true, pitch:.95, voice:1, bg:'#E3EBD9', openingQuestion:'n0',
-      audio:Object.fromEntries(['hello', 'n0', 'n1', 'ending'].map(key => [key, `audio/flowerbed/ollie-${key}.mp3`])),
+      audio:Object.fromEntries(['hello', 'n0', 'n1', 'ending', 'who', 'wrong', 'again'].map(key => [key, `audio/flowerbed/ollie-${key}.mp3`])),
       hello:[ { key:'hello', en:"Oh, hi! It's me, Ollie.", ko:'어, 안녕! 나야, 올리.' } ],
+      // once Gus has sneezed at the flower, the player comes back and taps Ollie: she asks who it was and the detective names
+      // one of the two (user decision 2026-11-30, the twins case's pick); a wrong name sends the player back to the yard first
+      pick:{ when:['!gus-sneezed'], back:'yard', ask:{ key:'who', en:'Who ruined my flowerbed?', ko:'누가 내 화단을 망쳤어?' },
+        again:{ key:'again', en:'Please look again.', ko:'다시 한번 살펴봐 줘.' } },
+      actions:[
+        { id:'gus', when:['!pick-open'], guess:'right', en:'It was Gus.', ko:'거스였어.', ending:true, lines:[
+          { det:true, key:'because', en:'Gus sneezed at the flower. You heard a sneeze by your flowers.', ko:'거스가 꽃 냄새에 재채기를 했어. 네가 꽃 옆에서 재채기 소리를 들었잖아.' } ] },
+        { id:'pablo', when:['!pick-open'], guess:'wrong', en:'It was Pablo.', ko:'파블로였어.', lines:[
+          { key:'wrong', en:"Hmm, I don't think so. Please look again.", ko:'흠, 아닌 것 같아. 다시 살펴봐 줘.' } ] }
+      ],
       questions:[
         { id:'n0', en:'How can I help you?', ko:'무엇을 도와줄까?' },
         { id:'n1', en:'Did you see anyone?', ko:'누구 봤니?' }
@@ -3009,9 +3020,10 @@ const FLOWERBED_CASE = {
       audio:Object.fromEntries(['hello', 't1', 'flower'].map(key => [key, `audio/flowerbed/pablo-${key}.mp3`])),
       hello:[ { key:'hello', en:"Hi, detective! I'm Pablo.", ko:'안녕, 탐정님! 난 파블로야.' } ],
       questions:[ { id:'t1', en:'Did you go into the flowerbed?', ko:'화단에 들어갔니?' } ],
-      answers:{ t1:"No, I didn't. I played with my tennis ball." },
-      notes:{ t1:["- No, I {{a|didn't}}.", "- I {{b|played}} with my {{c|tennis}} ball."] },
-      bank:{ t1:['plays','played','soccer','did','tennis',"didn't",'beach'] },
+      // with his puppy, as the yard shows (user decision 2026-11-30; it was "I played with my tennis ball.")
+      answers:{ t1:"No, I didn't. I played ball with my puppy." },
+      notes:{ t1:["- No, I {{a|didn't}}.", "- I {{b|played}} ball with my {{c|puppy}}."] },
+      bank:{ t1:['plays','played','kitten','did','puppy',"didn't",'brother'] },
       // the flower held up to his nose (user sketch 2026-11-23): he only smells it
       actions:[ { id:'flower', button:'꽃 내밀기', when:['@flower', 'pablo:t1', 'gus:g1'], offer:'flower', en:'Here, smell this flower.', ko:'자, 이 꽃 냄새 좀 맡아 봐.',
         answer:'Mmm, it smells nice!', answerKo:'음, 좋은 냄새야!' } ]
@@ -3021,19 +3033,19 @@ const FLOWERBED_CASE = {
       // Higgsfield MiniMax Dylan (user choice 2026-11-23), no emotion; the sneeze too
       // the sneeze: a sound effect the user picked (2026-11-23, Pixabay "achoo", dragon-studio); gus-sneeze-b.mp3 is the other
       // one they offered (a real sneeze)
-      audio:{ ...Object.fromEntries(['hello', 'g1', 'g2', 'apology'].map(key => [key, `audio/flowerbed/gus-${key}.mp3`])), flower:'audio/flowerbed/gus-sneeze-a.mp3' },
+      audio:{ ...Object.fromEntries(['hello', 'g1', 'g2', 'apology', 'allergy'].map(key => [key, `audio/flowerbed/gus-${key}.mp3`])), flower:'audio/flowerbed/gus-sneeze-a.mp3' },
       hello:[ { key:'hello', en:"Oh… hi. I'm Gus.", ko:'어… 안녕. 난 거스야.' } ],
       questions:[ { id:'g1', en:'Did you go into the flowerbed?', ko:'화단에 들어갔니?' } ],
       // he blames the puppy he saw in the flowerbed (user request 2026-11-23: not Pablo)
       answers:{ g1:"No, I didn't! I saw the puppy walking in the flowerbed!" },
       notes:{ g1:["- No, I {{a|didn't}}!", "- I {{b|saw}} the {{c|puppy}} walking in the flowerbed!"] },
       bank:{ g1:['did','saw','puppy','see',"didn't",'kitten'] },
-      // the flower held up to his nose once he has blamed the puppy (g1): he sneezes, as Ollie heard by her flowers, and owns up;
-      // then Ollie hears it (ending: the hand-over round, user decision 2026-11-23: sneeze -> owning up, no questioning)
+      // the flower held up to his nose once he has blamed the puppy (g1): he sneezes, as Ollie heard by her flowers, and only
+      // says he has a pollen allergy (user decision 2026-11-30: no owning up here); the player then names him to Ollie (her pick)
       actions:[
-        { id:'flower', button:'꽃 내밀기', when:['@flower', 'pablo:t1', 'gus:g1'], offer:'flower', en:'Here, smell this flower.', ko:'자, 이 꽃 냄새 좀 맡아 봐.', ending:true,
+        { id:'flower', button:'꽃 내밀기', when:['@flower', 'pablo:t1', 'gus:g1'], offer:'flower', en:'Here, smell this flower.', ko:'자, 이 꽃 냄새 좀 맡아 봐.', flag:'gus-sneezed',
           lines:[ { key:'flower', react:'sneeze', mood:'sneeze', en:'Ah… ah… ACHOO!', ko:'에… 에… 에취!' },
-            { key:'g2', mood:'sorry', en:"…Okay. I went into the flowerbed for my ball. I stepped on the flowers. I'm sorry.", ko:'…알았어. 공을 가지러 화단에 들어갔어. 꽃을 밟았어. 미안해.' } ] }
+            { key:'allergy', en:'Sorry! I have a pollen allergy.', ko:'미안! 나 꽃가루 알레르기가 있어.' } ] }
       ]
     }
   },
@@ -3046,13 +3058,15 @@ const FLOWERBED_CASE = {
   },
   answersKo:{
     ollie:{ n0:'누가 내 화단을 망쳤어. 내 꽃들 좀 봐!', n1:'아니, 못 봤어. 그런데 내 꽃 옆에서 재채기 소리를 들었어! 옆집에서 거스랑 파블로가 공놀이를 했어.' },
-    pablo:{ t1:'아니, 안 들어갔어. 난 테니스공으로 놀았어.' },
+    pablo:{ t1:'아니, 안 들어갔어. 내 강아지랑 공놀이했어.' },
     gus:{ g1:'아니, 안 들어갔어! 강아지가 화단에서 돌아다니는 걸 봤어!' }
   },
   // the garden (design 장면 2): the mark photographed (the evidence for Gus), the broken flowers and the watering can
   // only looked at
   places:[
-    { id:'flowerbed', x:54, y:85, label:'Garden', artWidth:1376, artHeight:768,
+    // the garden and the yard side by side, no map (user decision 2026-11-30): an arrow at the screen's edge goes next
+    // door once the yard is known (side; noMap)
+    { id:'flowerbed', x:54, y:85, label:'Garden', artWidth:1376, artHeight:768, side:{ to:'yard', dir:1 },
       clues:[
         { label:'Round mark', prop:true, audio:'audio/flowerbed/detective-clue-mark.mp3', en:"There's a big round mark in the soil.", ko:'흙에 크고 둥근 자국이 있어.' },   // looked at (no questioning, no photo)
         { label:'Broken flowers', prop:true, audio:'audio/flowerbed/detective-clue-flowers.mp3', en:'These flowers are broken. There is yellow pollen on them.', ko:'꽃들이 꺾여 있어. 노란 꽃가루가 묻어 있네.' },
@@ -3070,7 +3084,7 @@ const FLOWERBED_CASE = {
       ] },
     // the neighbours' yard (user request 2026-11-23: the suspects playing ball somewhere else; scripts/cut-flowerbed-yard.py):
     // Gus and Pablo play there (their playing pictures, gus:work / pablo:work), Pablo with a puppy; opened by Ollie's n1
-    { id:'yard', x:65, y:81, label:'Yard', artWidth:1376, artHeight:768, clues:[], spots:[] }
+    { id:'yard', x:65, y:81, label:'Yard', artWidth:1376, artHeight:768, side:{ to:'flowerbed', dir:-1 }, clues:[], spots:[] }
   ],
   thoughts:[
     { when:['ollie:n0', 'ollie:n1'], line:{ key:'think-flowerbed', en:"Let's look at the flowerbed.", ko:'화단을 살펴보자.' } }
@@ -3088,9 +3102,10 @@ const FLOWERBED_CASE = {
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
     // design 장면 6: Ollie hears it; Gus says sorry and they plant new flowers together
+    // named by the player at Ollie's (her pick, 2026-11-30): Gus owns up there, says sorry, and they plant new flowers
     handoff:[
       { to:'ollie',
-        open:{ det:true, key:'report', en:'Gus went in for his ball. He stepped on your flowers.', ko:'거스가 공을 가지러 들어갔대. 네 꽃을 밟았대.' },
+        open:{ who:'gus', key:'g2', mood:'sorry', en:"…Okay. I went into the flowerbed for my ball. I stepped on the flowers. I'm sorry.", ko:'…알았어. 공을 가지러 화단에 들어갔어. 꽃을 밟았어. 미안해.' },
         lines:[
           { who:'gus', key:'apology', en:"I'm sorry, Ollie. I can help you plant new flowers.", ko:'미안해, 올리. 새 꽃 심는 걸 도와줄게.' },
           { key:'ending', en:"Thanks for finding out! Okay, Gus. Let's plant them together.", ko:'알아봐 줘서 고마워! 좋아, 거스. 같이 심자.' }
@@ -3099,7 +3114,7 @@ const FLOWERBED_CASE = {
   }
 };
 
-/* Case 05 초콜릿이 몇 개 틀렸을까? (?case=valentine, design/case-valentine-chocolate.md, planned with the user in Claude
+/* Case 05 달콤한 실수 (?case=valentine, design/case-valentine-chocolate.md, planned with the user in Claude
    Code 2026-11-26/27: the easy case after the flowerbed, the quantity words too many / not enough / enough / a lot of /
    a few / some / any). Ms. Penny (hedgehog teacher) ordered eight of each chocolate for her eight students; Suzy's shop
    put three pink hearts where three flowers should be. The player hears the order, packs the gift boxes in the
@@ -3167,44 +3182,39 @@ const VALENTINE_CASE = {
         lines:[ { key:'back', mood:'glad', en:'Oh, Detective! My class is over.', ko:'아, 탐정! 수업 끝났어.' } ] } ]
     },
     suzy: { id:'suzy', name:'Suzy', ko:'다람쥐 수지', job:'초콜릿 가게', place:'chocshop', witness:true, required:true, pitch:1.25, voice:2, bg:'#F7E1D7', openingQuestion:'s1',
-      audio:Object.fromEntries(['hello', 's1', 's2', 'sorry', `here-flowers-${VAL_SHORT}`].map(key => [key, `audio/valentine/suzy-${key}.mp3`])),
+      audio:Object.fromEntries(['hello', 's1', 'sorry', `here-flowers-${VAL_SHORT}`].map(key => [key, `audio/valentine/suzy-${key}.mp3`])),
       hello:[ { key:'hello', en:"Hello, Detective! Happy Valentine's Day!", ko:'안녕, 탐정! 발렌타인데이 축하해!' } ],
       questions:[
-        { id:'s1', en:"Was Ms. Penny's order right?", ko:'페니 선생님의 주문은 맞았어?' },
-        { id:'s2', en:'Do you have any flower chocolates?', ko:'꽃 초콜릿 있어?' }
+        { id:'s1', en:"Was Ms. Penny's order right?", ko:'페니 선생님의 주문은 맞았어?' }
       ],
-      needs:{ s2:['!slip-ok'] },   // asked once the order slip is right (design 점검 2)
+      // s2 "Do you have any flower chocolates?" is gone (user 2026-11-30: the mistake is found, so Suzy hands the flowers
+      // over right after her apology, the slip action's after)
       answers:{
-        s1:"Yes, it was. Let me see my note… Eight of each. That's thirty-two chocolates. I made a lot of pink heart chocolates this morning!",
-        s2:"Yes, I have some! There are a few in the kitchen. But I don't have any square chocolates today."
+        s1:"Yes, it was. Let me see my note… Eight of each. That's thirty-two chocolates. I made a lot of pink heart chocolates this morning!"
       },
       notes:{
-        s1:['- Yes, it was.', "- {{a|Eight}} of each. That's {{b|thirty-two}} chocolates.", '- I made {{c|a lot of}} pink heart chocolates this morning.'],
-        s2:['- Yes, I have {{d|some}}!', '- There are {{e|a few}} in the kitchen.', "- But I don't have {{f|any}} square chocolates today."]
+        s1:['- Yes, it was.', "- {{a|Eight}} of each. That's {{b|thirty-two}} chocolates.", '- I made {{c|a lot of}} pink heart chocolates this morning.']
       },
-      bank:{ s1:['Eight','Eighteen','thirty-two','twenty-three','a lot of','a few'], s2:['some','any','a few','a lot','many','much'] },
-      // s2 written down: the three pink hearts for three flowers (design 장면 4, the swap)
-      after:{ s2:{ lines:[ { key:`here-flowers-${VAL_SHORT}`, en:`Here ${VAL_SHORT === 1 ? 'is' : 'are'} ${VAL_FLOWERS}.`, ko:`여기 꽃 초콜릿 ${VAL_N.ko} 개야.` } ],
-        give:'flowers-3', takeAway:'pink-hearts-3', unflag:'penny-out' } },
+      bank:{ s1:['Eight','Eighteen','thirty-two','twenty-three','a lot of','a few'] },
       // the order slip (design 장면 4): once the boxes are packed and her s1 written down
       actions:[ { id:'slip', en:"Ms. Penny's box is not right.", ko:'페니 선생님의 상자가 맞지 않아.', when:['!packed', 'suzy:s1'], flag:'slip-ok', slip:true,
         lines:[],
-        right:[ { key:'sorry', mood:'sorry', en:"Oh no! You're right. There are too many pink hearts and not enough flowers. The pink heart tray and the flower tray were next to each other. I'm sorry!",
-          ko:'이런! 맞아. 분홍 하트는 너무 많고 꽃은 모자라. 분홍 하트 쟁반과 꽃 쟁반이 나란히 있었어. 미안해!' } ] } ]
+        right:[ { key:'sorry', mood:'sorry', en:"Oh no! You're right. I'm sorry!", ko:'이런! 네 말이 맞아. 미안해!' } ],   // shortened (user 2026-11-30)
+        // then at once the pink hearts for the flowers (design 장면 4, the swap; it was after s2 until 2026-11-30)
+        after:{ lines:[ { key:`here-flowers-${VAL_SHORT}`, en:`Here ${VAL_SHORT === 1 ? 'is' : 'are'} ${VAL_FLOWERS}.`, ko:`여기 꽃 초콜릿 ${VAL_N.ko} 개야.` } ],
+          give:'flowers-3', takeAway:'pink-hearts-3', unflag:'penny-out' } } ]
     }
   },
   phrases:[],
   grammarLines:{
     'penny:t1':[['quantity','Each student']],
     'penny:t2':[['quantity','Some shapes']],
-    'suzy:s1':[['quantity','a lot of']],
-    'suzy:s2':[['quantity','some'], ['quantity','a few'], ['quantity','any']]
+    'suzy:s1':[['quantity','a lot of']]
   },
   answersKo:{
     penny:{ t0:'학생들에게 줄 초콜릿을 주문했어. 그런데 상자가 뭔가 이상해.', t1:'학생이 여덟 명이야. 학생마다 분홍 하트 하나, 갈색 하트 하나, 꽃 하나, 네모 하나씩 받아.',
       t2:'잘 모르겠어. 모양이 좀 이상해 보여. 네모는 다 넣었는데, 나머지는 포장할 시간이 없었어.', t3:'수지의 초콜릿 가게에서. 발렌타인데이 초콜릿을 만들거든.' },
-    suzy:{ s1:'응, 맞았어. 메모를 볼게… 종류마다 여덟. 모두 서른두 개야. 오늘 아침에 분홍 하트 초콜릿을 많이 만들었거든!',
-      s2:'응, 좀 있어! 주방에 몇 개 있어. 그런데 오늘 네모 초콜릿은 하나도 없어.' }
+    suzy:{ s1:'응, 맞았어. 메모를 볼게… 종류마다 여덟. 모두 서른두 개야. 오늘 아침에 분홍 하트 초콜릿을 많이 만들었거든!' }
   },
   places:[
     // the classroom (design 장면 1·2): the things only looked at, and the chocolate box on the desk (desk-boxes, ART.classroom)
@@ -3238,9 +3248,13 @@ const VALENTINE_CASE = {
     { id:'pack', inspect:true, fixed:true, back:'classroom', label:'Classroom', artWidth:1376, artHeight:768, packing:true, clues:[], spots:[] }
   ],
   thoughts:[
-    { when:['!packed'], unless:['suzy:s1'], line:{ key:'think-ask-suzy', en:"Let's ask Suzy about the order.", ko:'수지에게 주문을 물어보자.' } },
-    { when:['!packed', 'suzy:s1'], unless:['!slip-ok'], line:{ key:'think-tell-suzy', en:"Let's tell Suzy.", ko:'수지에게 알리자.' } },
-    { when:['@flowers-3'], line:{ key:'think-classroom', en:"Let's go back to the classroom.", ko:'교실로 돌아가자.' } }
+    // these two are off (user 2026-11-30): the packing line below says whom to tell
+    { off:true, when:['!packed'], unless:['suzy:s1'], line:{ key:'think-ask-suzy', en:"Let's ask Suzy about the order.", ko:'수지에게 주문을 물어보자.' } },
+    { off:true, when:['!packed', 'suzy:s1'], unless:['!slip-ok'], line:{ key:'think-tell-suzy', en:"Let's tell Suzy.", ko:'수지에게 알리자.' } },
+    { when:['@flowers-3'], line:{ key:'think-classroom', en:"Let's go back to the classroom.", ko:'교실로 돌아가자.' } },
+    // the packing over: Suzy does not know her order is wrong, go and tell her (user request 2026-11-30; first: said before
+    // anything else due with it; kept last in the list so older saves' S.thought numbers stay right)
+    { when:['!packed'], unless:['!slip-ok'], first:true, line:{ key:'think-packed', en:"Suzy doesn't know the order is wrong. Let's tell her.", ko:'수지는 주문이 틀린 걸 몰라. 알려 주자.' } }
   ],
   needed:[],
   // Ms. Penny beside the desk (in front of it she would hide the box), Suzy on the tiles beside her counter
@@ -3314,34 +3328,40 @@ const RECIPE_CASE = {
   noBoard:true,   // no deduction board: the lock is the solving
   people:{
     suzy: { id:'suzy', name:'Suzy', ko:'다람쥐 수지', job:'의뢰인', place:'kitchen', witness:true, required:true, pitch:1.25, voice:2, bg:'#F7E1D7', openingQuestion:'r0',
-      audio:Object.fromEntries(['hello', 'r0', 'r1', 'r2', 'shelf', 'end1', 'end2'].map(key => [key, `audio/recipe/suzy-${key}.mp3`])),
+      audio:Object.fromEntries(['hello', 'r0', 'r1', 'r2', 'end1', 'end2'].map(key => [key, `audio/recipe/suzy-${key}.mp3`])),
       hello:[ { key:'hello', en:'Hi, Detective! Please help me.', ko:'안녕, 탐정! 나 좀 도와줘.' } ],
       questions:[
         { id:'r0', en:'How can I help you?', ko:'무엇을 도와줄까?' },
         { id:'r1', en:'What kind of lock is it?', ko:'어떤 자물쇠야?' },
-        { id:'r2', en:'Where is your grandma?', ko:'할머니는 어디 계셔?' }
+        // the note is in Grandma's recipe book, and where the book is (user decision 2026-11-30: no note on the worktable,
+        // Suzy does not hand it over)
+        { id:'r2', en:'Is there a clue for the lock?', ko:'자물쇠를 풀 단서는 없어?' }
       ],
       answers:{
-        r0:"Grandma's recipe box is locked.",
+        r0:"Grandma's recipe box is locked. Can you open it for me?",   // the request added (user 2026-11-30)
         r1:"It's a word lock. The word has five letters.",
-        r2:"She passed away last year. She left this note for me."
+        r2:'Grandma left a note in her recipe book. The book is on the shelf.'
       },
       notes:{
         r0:["- Grandma's {{a|recipe}} box is {{b|locked}}."],
         r1:["- It's a {{c|word}} lock.", '- The word has {{d|five}} letters.'],
-        r2:['- She passed away last {{e|year}}.', '- She left this {{f|note}} for me.']
+        r2:['- Grandma left a {{e|note}} in her recipe book.', '- The book is on the {{f|shelf}}.']
       },
-      bank:{ r0:['recipe', 'picture', 'locked', 'open'], r1:['word', 'number', 'four', 'five'], r2:['year', 'week', 'note', 'picture'] }
+      // eight choices a question (user 2026-11-30: four were too few)
+      bank:{ r0:['recipe', 'picture', 'cookie', 'birthday', 'locked', 'open', 'lost', 'broken'], r1:['word', 'number', 'color', 'secret', 'four', 'five', 'six', 'nine'],
+        r2:['note', 'letter', 'card', 'picture', 'shelf', 'table', 'floor', 'chair'] }
     }
   },
   phrases:[],
   grammarLines:{},
   answersKo:{
-    suzy:{ r0:'할머니의 레시피 상자가 잠겼어.', r1:'단어 자물쇠야. 단어는 다섯 글자야.', r2:'작년에 돌아가셨어. 나한테 이 쪽지를 남기셨어.' }
+    suzy:{ r0:'할머니의 레시피 상자가 잠겼어. 열어 줄래?', r1:'단어 자물쇠야. 단어는 다섯 글자야.', r2:'할머니가 레시피북에 쪽지를 끼워 두셨어. 책은 선반에 있어.' }
   },
   places:[
-    // the kitchen (design 장면 1): the box on the worktable once r0 is written down, Grandma's note beside it once r2 is,
-    // the recipe book on the shelf once the note has been read (ART.kitchen draws each then)
+    // the kitchen (design 장면 1): the box on the worktable once r0 is written down, the recipe book on the shelf once r2
+    // is (Suzy says the note is in it and the book is on the shelf; ART.kitchen draws each then). Grandma's note is no
+    // longer on the worktable (user decision 2026-11-30): its clue stays in the list (the spots count by index) with no
+    // spot; it is tucked behind the open book (recipeArt), tapped there
     { id:'kitchen', x:76, y:76, label:'Kitchen', artWidth:1376, artHeight:1056,
       clues:[
         { label:'Recipe box', lock:true },
@@ -3356,20 +3376,22 @@ const RECIPE_CASE = {
       ],
       spots:[
         { clue:0, x:74, y:51, w:13.5, h:14, when:['suzy:r0'] },
-        { clue:1, x:80, y:64.5, w:9.5, h:7.5, when:['suzy:r2'] },
-        { clue:2, x:35, y:3, w:10, h:22, when:['!note-seen'] },
+        { clue:2, x:35, y:3, w:10, h:22, when:['suzy:r2'] },
         { clue:3, x:62.5, y:25, w:11.5, h:49 },
         { clue:4, x:0, y:55, w:23, h:21 },
         { clue:5, x:0, y:28, w:10.5, h:25 },
         { clue:6, x:86.5, y:0, w:13.5, h:47 }
       ] },
-    // Grandma's note, big (design 장면 2): no voice, read by the player; once read the recipe book is on the shelf (flag)
-    // and, closed, Suzy says where it is (closeSay)
+    // Grandma's note, big (design 장면 2), read by the player: tucked behind the open recipe book (recipeArt), tapped there
+    // (user decision 2026-11-30). The first time the detective says what it is (enter); closed, it goes into 소지품
+    // (takeOnClose, picked there it opens again) and back in the book the detective says to find the pages (thenSay)
     { id:'recipenote', inspect:true, back:'kitchen', label:'Kitchen', artWidth:1376, artHeight:768, flag:'note-seen', sound:'audio/christmas/paper-unfold.mp3',
-      closeSay:{ who:'suzy', key:'shelf', en:"Grandma's recipe book? It's on the shelf.", ko:'할머니 레시피북? 선반에 있어.' }, clues:[], spots:[] },
+      enter:{ key:'think-note', en:"It's a note from Grandma! Let's read it.", ko:'할머니의 쪽지야! 읽어 보자.' },
+      takeOnClose:'grandma-note', thenSay:{ key:'think-book', en:"Let's find the pages.", ko:'그 쪽들을 찾아보자.' },
+      clues:[], spots:[] },   // (Suzy's "It's on the shelf." after it is gone: she says where the book is in r2, 2026-11-30)
     // the recipe book open (design 장면 3, recipeArt): one page at a time, ‹ › and the tabs, the first letters into the memo
     { id:'recipebook', inspect:true, fixed:true, back:'kitchen', label:'Kitchen', artWidth:1376, artHeight:768, recipeBook:true,
-      enter:{ key:'think-book', en:"Let's find the pages.", ko:'그 쪽들을 찾아보자.' }, clues:[], spots:[] },
+      clues:[], spots:[] },   // "Let's find the pages." comes once the note is read (the note's thenSay, 2026-11-30)
     // the box opened (design 장면 5): the secret recipe and Grandma's second note; closed, the ending (closeEnd)
     { id:'recipeopen', inspect:true, back:'kitchen', label:'Kitchen', artWidth:1376, artHeight:768, closeEnd:true, sound:'audio/christmas/paper-unfold.mp3', clues:[], spots:[] }
   ],
@@ -3377,7 +3399,9 @@ const RECIPE_CASE = {
   needed:[],
   // Suzy on the tiles in the middle of the kitchen (the worktable on her left in the picture)
   positions:{ suzy:{ x:44, floor:97, height:38 } },
-  items:{},
+  // Grandma's note, once read (the note's takeOnClose): picked in 소지품, it opens big again
+  items:{ 'grandma-note':{ label:"Grandma's note", en:"Grandma's note.", ko:'할머니의 쪽지.',
+    img:'assets/places/recipe/note.webp', w:342, h:518, crop:[-174, 0, 690, 518], use:{ anywhere:true, inspect:'recipenote', label:'읽기' } } },
   // the word lock on the box (design 장면 4): each wheel the right letter, the letter of the -ty page heard wrong for it,
   // and one more
   lock:{ word:'LEMON', dials:[['L', 'B', 'R'], ['E', 'T', 'S'], ['M', 'C', 'G'], ['O', 'P', 'H'], ['N', 'A', 'J']] },
@@ -5850,8 +5874,9 @@ const PLACES = PACK ? PACK.places : [
       { clue:2, x:67.4, y:75.5, w:11.6, h:16.5, photo:{x:930,y:560,w:180,h:135} }
     ]}
 ];
-// the places on the map (a close look is not one); one alone means no map (ONE_PLACE)
-const ONE_PLACE = PLACES.filter(pl => !pl.inspect).length === 1;
+// the places on the map (a close look is not one); one alone means no map (ONE_PLACE), as does a case whose places are
+// joined by arrows at the screen's edge instead (PACK.noMap: the flowerbed case's garden and yard, user decision 2026-11-30)
+const ONE_PLACE = PLACES.filter(pl => !pl.inspect).length === 1 || !!PACK?.noMap;
 // A dialogue-only setting: it has no map pin, unlock condition, hotspots or collectible evidence.
 const INTERVIEW_ROOM = { id:'interview', label:'조사실', artWidth:1536, artHeight:1536, spots:[], clues:[] };
 const placeOf = id => id === INTERVIEW_ROOM.id ? INTERVIEW_ROOM : PLACES.find(p => p.id === id);
@@ -6247,7 +6272,7 @@ function showDiscovery(items){
   discoveryT = setTimeout(() => popDiscovery(box, items), DISCOVERY_DELAY);
 }
 function popDiscovery(box, items){
-  box.innerHTML = items.map((it, i) => `<div class="dv${it.img ? '' : ' place'}" style="--i:${i}">${it.img ? `<img src="${it.img}" alt="">` : ''}<span class="new">NEW</span><b>${esc(it.name)}</b><span class="rest">${esc(it.rest)}</span></div>`).join('');
+  box.innerHTML = items.map((it, i) => `<div class="dv${it.img ? '' : ' place'}${it.item ? ' item' : ''}" style="--i:${i}">${it.img ? `<img src="${it.img}" alt="">` : ''}<span class="new">NEW</span><b>${esc(it.name)}</b><span class="rest">${esc(it.rest)}</span></div>`).join('');
   box.classList.remove('out'); box.hidden = false;
   // one low marimba as the first ribbon pops in, however many there are
   const chime = $('#discoveryChime'); chime.currentTime = 0; chime.play().catch(() => {});
@@ -7504,6 +7529,8 @@ function slipCheck(){
     if(a.flag && !S.flags.has(a.flag)){ S.flags.add(a.flag); saveGame(); }
     setMood(who, null);
     if(greetingId === who) setGreeting(null);
+    // what follows the right slip at once (the Valentine case: Suzy hands the flowers over)
+    if(a.after && S.cur === who && !S.investigate){ beats.push({ id:who, ...a.after, thenThought:true }); return playBeats(); }
     if(S.cur === who && !S.investigate){ renderAsk(); checkThoughts(); if(thoughts.length) playThought(); }
   });
 }
@@ -7950,7 +7977,7 @@ $('#backTab').onclick = () => {
     // opened from 소지품 on the map or in a conversation (ITEMS[].use.anywhere): back there
     if(to === '#map') return openSheet('map');
     // not looked into yet (lookWhen): back to the place, so it does not open again at once; talking to them opens it
-    if(to === '#talk') return lookDue(S.cur) ? leaveTalk() : talkTo(S.cur);
+    if(to === '#talk'){ if(lookDue(S.cur)) return leaveTalk(); talkTo(S.cur); return lookClosed(was, to); }
     to ? enterPlace(to) : talkTo(S.cur); return lookClosed(was, to); }
   if(ONE_PLACE) return $('#leaveCase').hidden = false;   // no map to go back to: ask to leave the case
   openSheet('map');
@@ -8036,7 +8063,7 @@ function placeLines(lines, onDone, n = 0){
 function checkThoughts(){
   (PACK?.thoughts || []).forEach((t, n) => {
     if((S.thought ||= []).includes(n) || t.off || !t.when.every(cond) || (t.unless || []).some(cond) || t.missing?.every(cond)) return;
-    S.thought.push(n); thoughts.push(t);
+    S.thought.push(n); if(t.first) thoughts.unshift(t); else thoughts.push(t);
   });
 }
 // PEOPLE[].after, once the notebook with the checked question is put away: lines in turn (playLines), then a thing handed
@@ -8073,7 +8100,7 @@ function playBeats(){
         setTimeout(() => { inspectDue = false; if(S.cur === beat.id && !S.investigate && !ending) openInspect(beat.look, '#talk'); }, 1300);
       }
     }
-    setTimeout(revealDiscoveries, shown);
+    setTimeout(() => { revealDiscoveries(); if(beat.thenThought && !beats.length && !ending){ checkThoughts(); if(thoughts.length) playThought(); } }, shown);
   };
   if(S.investigate || S.cur !== beat.id) return end();
   cut = linesCut(beat.lines.reduce((t, line) => t + line.en.length * 95 + 2500, 0), end);
@@ -8197,19 +8224,15 @@ function photoNotice(photo, name){
   })).catch(() => {});
 }
 // a thing got: a memo box with its picture and name slides in from the left under the top, then out again; the bag bounces
+// a thing put into 소지품: the same cream ribbon as new people and places (user request 2026-11-30, popDiscovery), its
+// picture in the round and "…을/를 소지품에 넣었어요"; in the notices' turn (after a photo's), the satchel bouncing
 function itemNotice(item, bumpBag){
   noticeChain = noticeChain.then(() => new Promise(done => {
-    const st = noticeStage(), el = document.createElement('div');
-    el.className = 'clue-memo'; el.setAttribute('role', 'status');
-    el.innerHTML = `<img src="${item.bag || item.img}" alt=""><div class="t"><span class="clue-new">NEW</span><b>${esc(item.label || '')}</b><span class="said">소지품에 넣었어요.</span></div>`;
-    Object.assign(el.style, { left:`${st.left + 14}px`, width:`${st.width - 28}px`, top:`${st.top + 66}px` });
-    document.body.append(el);
+    const name = item.label || '';
+    popDiscovery($('#discovery'), [{ img:item.bag || item.img, name, rest:`${objectJosa(name)} 소지품에 넣었어요`, item:true }]);
     const tab = $('#itemsTab'), icon = tab?.querySelector('.hn-ic') || tab;
     if(bumpBag && icon) setTimeout(() => { icon.classList.remove('bag-bump'); void icon.offsetWidth; icon.classList.add('bag-bump'); }, 700);
-    const end = () => { el.remove(); done(); };
-    if(calmNotice()) return setTimeout(end, 3000);
-    el.animate([{ opacity:0, transform:'translateX(-110%)' }, { opacity:1, transform:'translateX(10px)', offset:.08 }, { transform:'none', offset:.11 },
-      { transform:'none', opacity:1, offset:.92 }, { opacity:0, transform:'translateX(-110%)' }], { duration:3800, easing:'ease-out' }).finished.then(end);
+    setTimeout(done, 4600);
   })).catch(() => {});
 }
 // the thing just put into 소지품 flies from the middle of the scene into the satchel in the bottom menu, which then bounces
@@ -8366,7 +8389,7 @@ function revealDiscoveries(){
   const places = [...new Set(pendingPins)], people = [...new Set(pendingPeople)];
   pendingPins = []; pendingPeople = [];
   freshPins = new Set([...places, ...people.map(id => spk(id).place)]);
-  renderPlaces();
+  renderPlaces(); sideArrows();
   // a new person standing in the place on screen: the view turns to them, in the middle (entering the place: at once,
   // under its zoom-out; already there: a smooth pan)
   const here = S.investigate && people.find(id => spk(id).place === S.place && !isAway(id));
@@ -10053,8 +10076,9 @@ const PK = {
   big:{ x:506, y:388, w:366, h:339 },         // bigbox-open.webp 720x666
   inner:{ x:540, y:420, w:298, h:268 },       // where the chocolates lie in it
   choc:44, lift:52, up:30,                    // a chocolate in the big box, held, how far above the finger it is held
-  // the gift box's molds (gift-open.webp, scripts/cut-valentine-props.py): centres as shares of the box, the cell's width
-  molds:[[.262, .262], [.735, .262], [.262, .735], [.735, .735]], cell:.473,
+  // the gift box's molds (gift-open.webp 320x312), centres as shares of the box's width, and a chocolate's width in one
+  // (re-measured from the mold rims 2026-11-30, user: the chocolates sat off their molds; the script's numbers were off)
+  molds:[[.294, .292], [.702, .292], [.296, .68], [.702, .68]], cell:.375,
   pics:{ ph:'choc-pink-heart', bh:'choc-brown-heart', fl:'choc-flower', sq:'choc-square' },
   same:{ audio:'audio/valentine/detective-pack-same.mp3', en:'Ms. Penny said one pink heart and one brown heart.', ko:'페니 선생님이 분홍 하트 하나, 갈색 하트 하나라고 했어.' }
 };
@@ -10081,7 +10105,7 @@ const boxFull = m => m.every(Boolean);
 const packSlot = (m, k) => k === 'fl' ? (m[2] ? -1 : 2) : m.includes(k) ? -1 : !m[0] ? 0 : !m[1] ? 1 : -1;
 let packOver = -1, packWarned = false;
 function packArt(){
-  const P = packState(), cs = PK.cell * PK.box * .86;
+  const P = packState(), cs = PK.cell * PK.box;
   const bg = `<defs><filter id="packBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>` +
     `<filter id="packShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2E1B10" flood-opacity=".45"/></filter></defs>` +
     `<image href="${PKV}classroom.webp" y="-180" width="1376" height="1056" filter="url(#packBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>`;
@@ -10195,17 +10219,41 @@ const RB_HAND = `font-family="'Ink Free','Segoe Print','Comic Sans MS',cursive" 
 const rbLines = (lines, x, y, gap, size) => lines.map((t, i) => `<text x="${x}" y="${y + i * gap}" font-size="${size}" ${RB_HAND}>${esc(t)}</text>`).join('');
 // Grandma's note (장면 2): her words, the pages as words (nineteen, not 19: the -teen / -ty read apart)
 function recipeNoteArt(){
-  return rbLook(`<image href="${RB}note.webp" x="508" y="120" width="360" height="479"/>` +
+  // look-keep: a tap on the note itself does not close it, only one off it (user request 2026-11-30)
+  return rbLook(`<g class="look-keep"><image href="${RB}note.webp" x="508" y="120" width="360" height="479"/>` +
     rbLines(['Dear Suzy,', 'The password is', 'in my recipe book.', 'Look at the', 'big letters.', 'Pages nineteen,', 'sixteen, thirteen,', 'eighteen and', 'fourteen.'], 538, 206, 38, 25) +
-    `<text x="772" y="568" text-anchor="end" font-size="25" ${RB_HAND}>Love, Grandma</text>`);
+    `<text x="772" y="568" text-anchor="end" font-size="25" ${RB_HAND}>Love, Grandma</text></g>`);
 }
-// the box opened (장면 5): the secret recipe card and Grandma's second note
+// the box opened (장면 5): the secret recipe as a page torn out of Grandma's recipe book (user request 2026-11-30: the
+// recipe card looked like a postcard): the book picture's right page (book-open.webp, x 417-803, y 54-558) with a ragged
+// edge where it came off the binding, written as the book's pages are (the decorated first letter, the taped photo, her
+// hand), a little turned; Grandma's second note on it at the bottom
+const RB_LEMON = [['2 cups flour', '3 eggs', '1 cup sugar', '2 lemons'], ['Mix it all.', 'Add the lemon juice.', 'Bake 35 min.']];
 function recipeOpenArt(){
-  return rbLook(`<image href="${RB}recipe-card.webp" x="508" y="126" width="360" height="278"/>` +
-    `<text x="688" y="262" text-anchor="middle" font-size="29" font-weight="700" font-family="Georgia,serif" fill="#8A3A52">Secret Lemon Cake</text>` +
-    `<image href="${RB}food/lemon-cake.webp" x="612" y="276" width="152" height="100"/>` +
-    `<image href="${RB}note.webp" x="568" y="414" width="240" height="320"/>` +
-    rbLines(['You did it, Suzy!', 'Now it is your recipe.'], 586, 490, 34, 22) + `<text x="760" y="578" text-anchor="end" font-size="25" ${RB_HAND}>Love, Grandma</text>`);
+  const s = .76, tx = 548, ty = 96;
+  // the page alone: its ragged left edge, and short of the book's cover edge and tabs on the right and top
+  let rag = ''; for(let y = 72, i = 0; y <= 548; y += 14, i++) rag += ` ${i % 2 ? 429 : 419 + (i % 3) * 2},${y}`;
+  const pts = `${rag.trim()} 429,548 772,548 772,72`;
+  const hand = (t, x, y, more = '') => `<text x="${x}" y="${y}" font-size="19" ${more}${RB_HAND}>${esc(t)}</text>`;
+  const [need, steps] = RB_LEMON;
+  const page = `<defs><clipPath id="rbTorn"><polygon points="${pts}"/></clipPath></defs>` +
+    `<g transform="translate(${tx} ${ty}) rotate(-3 ${(803 - 417) * s / 2} 250) scale(${s}) translate(-417 -54)">` +
+    `<polygon points="${pts}" transform="translate(6 8)" fill="#2E1B10" opacity=".28"/>` +
+    `<image href="${RB}book-open.webp" width="824" height="611" clip-path="url(#rbTorn)"/>` +
+    // the first letter and the rest of the name, as on the book's pages
+    `<rect x="470" y="84" width="52" height="52" rx="11" fill="#FCE4EC" stroke="#C2557A" stroke-width="3"/>` +
+    `<rect x="475" y="89" width="42" height="42" rx="8" fill="none" stroke="#E89AB4" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+    `<text x="496" y="124" text-anchor="middle" font-size="38" font-weight="700" font-family="Georgia,serif" fill="#B23C68">L</text>` +
+    `<text x="530" y="121" font-size="28" font-family="Georgia,serif" fill="#4A3426">emon cake</text>` +
+    `<g transform="rotate(-3 610 205)"><rect x="530" y="152" width="160" height="112" fill="#fff" stroke="#E6D8C4"/>` +
+    `<image href="${RB}food/lemon-cake.webp" x="538" y="158" width="144" height="100" preserveAspectRatio="xMidYMid meet"/>` +
+    `<rect x="584" y="144" width="52" height="16" fill="#F7C9D6" opacity=".85"/></g>` +
+    hand('You need:', 452, 300, 'font-weight="700" ') + need.map((t, i) => hand(`· ${t}`, 456, 326 + i * 25)).join('') +
+    hand('Steps:', 452, 438, 'font-weight="700" ') + steps.map((t, i) => hand(`${i + 1}. ${t}`, 456, 464 + i * 25)).join('') +
+    `<text x="762" y="122" text-anchor="end" font-size="17" fill="#C2557A" font-family="'Ink Free','Segoe Print',cursive">secret! ♥</text></g>`;
+  const note = `<image href="${RB}note.webp" x="612" y="470" width="190" height="253"/>` +
+    rbLines(['You did it, Suzy!', 'Now it is your recipe.'], 626, 530, 27, 17.5) + `<text x="766" y="600" text-anchor="end" font-size="20" ${RB_HAND}>Love, Grandma</text>`;
+  return rbLook(`<g class="look-keep">${page}${note}</g>`);   // a tap on the page or the note does not close it
 }
 /* The recipe book open (장면 3): one page at a time (the phone's width), the tabs 10 · 30 · 40 · 60 · 80 · 90 above it
    (10: pages 10-19), ‹ › and the memo's five slots under it. A page's decorated first letter tapped goes into the next
@@ -10218,6 +10266,7 @@ const RB_TAB_AT = [[76, 130, 12, 58], [442, 494, 16, 60], [507, 572, 0, 48], [57
 const RB_TABS = [10, 30, 40, 60, 80, 90];
 const rbState = () => (S.rb ||= { at:0, memo:[] });
 function recipeArt(){
+  try { rbFlipLoad(); } catch(e){}
   const st = rbState(), [n, cap, rest, food] = RB_PAGES[st.at], K = RBK, on = n < 20 ? 10 : n;
   // one recipe across the open book (user request 2026-11-27: use the book picture): the left page its name, its
   // picture taped on and the page number, the right page Grandma's handwritten recipe (시안 B). Places are in the
@@ -10244,7 +10293,9 @@ function recipeArt(){
   const recipe = hand('You need:', R, Y(140), 'font-weight="700" ') + need.map((t, i) => hand(`· ${t}`, R + 3, Y(180 + i * 38))).join('') +
     hand('Steps:', R, Y(362), 'font-weight="700" ') + steps.map((t, i) => hand(`${i + 1}. ${t}`, R + 3, Y(402 + i * 38))).join('') +
     `<text x="${X(772)}" y="${Y(532)}" text-anchor="end" font-size="12.5" fill="#C2557A" font-family="'Ink Free','Segoe Print',cursive">yum! ♥</text>`;
-  const note = `<g class="rb-note"><image href="${RB}note.webp" x="${X(722)}" y="${Y(76)}" width="29" height="39" transform="rotate(6 ${X(722) + 14} ${Y(76) + 20})"/></g>`;
+  // Grandma's note tucked behind the book, sticking out of its top edge over the left page, until it has been read and kept (user decision
+  // 2026-11-30: the little note on the right page's corner is gone)
+  const note = S.items.includes('grandma-note') ? '' : `<g class="rb-note"><image href="${RB}note.webp" x="${X(120)}" y="${Y(-70)}" width="${140 * k}" height="${212 * k}" transform="rotate(-8 ${X(190)} ${Y(36)})"/></g>`;
   // ‹ › and the memo
   const slotsX = 688 - (5 * K.slot + 4 * K.slotGap) / 2;
   const slots = [0, 1, 2, 3, 4].map(i => { const x = slotsX + i * (K.slot + K.slotGap), ch = st.memo[i];
@@ -10253,9 +10304,35 @@ function recipeArt(){
   const arrow = (cls, cx, d, off) => `<g class="${cls}${off ? ' off' : ''}"><circle cx="${cx}" cy="${K.rowY + K.slot / 2}" r="21" fill="#FFF8EA" stroke="#6B4A3A" stroke-width="2.5" opacity="${off ? .45 : 1}"/>` +
     `<path d="${d}" fill="none" stroke="#6B4A3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="${off ? .45 : 1}"/></g>`;
   const cy = K.rowY + K.slot / 2;
-  return rbLook(page + tabs + pic + title + recipe + num + note + slots +
+  return rbLook(note + page + tabs + pic + title + recipe + num + slots +
     arrow('rb-prev', slotsX - 31, `M${slotsX - 27} ${cy - 9}l-9 9 9 9`, st.at === 0) +
     arrow('rb-next', slotsX + 5 * K.slot + 4 * K.slotGap + 31, `M${slotsX + 5 * K.slot + 4 * K.slotGap + 27} ${cy - 9}l9 9-9 9`, st.at === RB_PAGES.length - 1));
+}
+// a page turned in the recipe book (user request 2026-11-30): Mirelo's page flip (audio/recipe/README.md), only its first
+// 0.4 s (the rest is a faint rustle) and made louder, so through Web Audio; until it has loaded (or without Web Audio) the
+// old click
+let rbFlip = null;
+// loaded as the book opens (recipeArt), so the first turn already has it
+function rbFlipLoad(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!rbFlip){
+    const f = rbFlip = { ctx:new AC(), buf:null };
+    fetch('audio/recipe/page-turn-higgsfield-original.mp3').then(r => r.arrayBuffer()).then(b => f.ctx.decodeAudioData(b)).then(b => { f.buf = b; }).catch(() => {});
+  }
+  return rbFlip;
+}
+function rbPageSound(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return playSfx('#closeClick');
+    const f = rbFlipLoad();
+    if(f.ctx.state === 'suspended') f.ctx.resume();
+    if(!f.buf) return playSfx('#closeClick');
+    const src = f.ctx.createBufferSource(), gain = f.ctx.createGain(), t = f.ctx.currentTime;
+    src.buffer = f.buf; gain.gain.setValueAtTime(3.2, t); gain.gain.setValueAtTime(3.2, t + .25); gain.gain.linearRampToValueAtTime(0, t + .4);
+    src.connect(gain).connect(f.ctx.destination); src.start(t, 0, .42);
+  } catch(e){ playSfx('#closeClick'); }
 }
 function rbRedraw(pop){
   const art = $('#art'); art.dataset.scene = ''; renderScene();
@@ -10273,9 +10350,9 @@ $('#art').addEventListener('click', e => {
   if(t.matches('.rb-prev, .rb-next')){
     const to = Math.min(RB_PAGES.length - 1, Math.max(0, st.at + (t.matches('.rb-next') ? 1 : -1)));
     if(to === st.at) return;
-    st.at = to; playSfx('#closeClick'); saveGame(); return rbRedraw();
+    st.at = to; rbPageSound(); saveGame(); return rbRedraw();
   }
-  if(t.matches('.rb-tab')){ st.at = RB_PAGES.findIndex(p => p[0] === +t.dataset.tab); playSfx('#closeClick'); saveGame(); return rbRedraw(); }
+  if(t.matches('.rb-tab')){ const to = RB_PAGES.findIndex(p => p[0] === +t.dataset.tab); if(to !== st.at) rbPageSound(); st.at = to; saveGame(); return rbRedraw(); }
   if(t.matches('.rb-cap')){
     if(st.memo.length >= 5){ playSfx('#retryBuzz'); return rbRedraw('.rb-slot[data-slot="4"]'); }
     st.memo.push(t.dataset.cap); playSfx('#wordPlace'); saveGame();
@@ -10288,6 +10365,7 @@ function openCaseLock(){
   sg = { inCase:true, words:[PACK.lock.word], at:0, lock:false, first:false };
   $('#sgDone').hidden = true; $('#sgReward').innerHTML = '';
   $('#safeGame').classList.add('in-case'); $('#safeGame').hidden = false;
+  sgChest('assets/places/recipe/lockbox-closed.webp', 'assets/places/recipe/lockbox-staple.webp');
   sgLoad();
 }
 // opened: the box's inside (its close look); closed, the ending (lookClosed)
@@ -10298,10 +10376,17 @@ function caseLockOpened(){
 // what happens as a close look is closed: the ending after the opened box (closeEnd); a person's line once, back in the
 // place (closeSay: Suzy says where the recipe book is, after the note)
 function lookClosed(pl, to){
+  // a thing kept as its close look is closed (Grandma's note into 소지품), then the detective's line where it went back
+  if(pl.takeOnClose && !S.items.includes(pl.takeOnClose)){
+    S.items.push(pl.takeOnClose); saveGame();
+    setTimeout(() => { renderScene(); gotItem(pl.takeOnClose); if(pl.thenSay && placeObj()?.inspect) setTimeout(() => placeLines([pl.thenSay]), 900); }, 300);
+  }
   if(pl.closeEnd && S.flags.has('box-open') && !ending) return setTimeout(() => { if(!ending) startHandoff(); }, 400);
   const say = pl.closeSay;
-  if(!say || to !== pl.back || S.flags.has(`said:${pl.id}`)) return;
+  if(!say || (to !== pl.back && to !== '#talk') || S.flags.has(`said:${pl.id}`)) return;
   S.flags.add(`said:${pl.id}`); saveGame();
+  // closed back into a conversation with the one who says it (the recipe note Suzy handed over): said there
+  if(to === '#talk') return setTimeout(() => { if(S.cur === say.who && !S.investigate && !ending) playLines(say.who, [say], () => renderAsk()); }, 500);
   setTimeout(() => {
     if(!S.investigate || S.place !== pl.back) return;
     const el = $(`#art [data-talk="${say.who}"]`) || $('#art .spot');
@@ -10468,16 +10553,15 @@ const ART = {
   // the desk part of the same room drawn with the boxes on it, until the chocolates are handed), Suzy's shop, and the
   // packing close look (packArt)
   classroom: () => `<image href="assets/places/valentine/classroom.webp" width="1376" height="1056"/>` +
-    (S.flags.has('handed') ? '' : '<image href="assets/places/valentine/desk-boxes.webp" x="453" y="499" width="468" height="192"/>'),
+    (S.flags.has('handed') ? '' : '<image href="assets/places/valentine/desk-boxes.webp" x="453" y="483" width="468" height="208"/>'),
   chocshop: () => `<image href="assets/places/valentine/shop.webp" width="1376" height="1056"/>`,
   pack: () => packArt(),
   // the recipe box case (scripts/cut-recipe-places.py): the kitchen, the box on the worktable once Suzy has said it is
-  // locked, Grandma's note once she has said there is one, the recipe book on the shelf once the note is read (each the
+  // locked, the recipe book on the shelf once the note is read (each the
   // same kitchen drawn with it, scene-*.webp); the note, the book and the opened box as close looks
   kitchen: () => `<image href="${RB}kitchen.webp" width="1376" height="1056"/>` +
     (cond('suzy:r0') ? `<image href="${RB}scene-box.webp" x="1010" y="534" width="199" height="169"/>` : '') +
-    (cond('suzy:r2') ? `<image href="${RB}scene-note.webp" x="1094" y="672" width="142" height="89"/>` : '') +
-    (S.flags.has('note-seen') ? `<image href="${RB}scene-book.webp" x="480" y="31" width="138" height="246"/>` : ''),
+    (cond('suzy:r2') ? `<image href="${RB}scene-book.webp" x="480" y="31" width="138" height="246"/>` : ''),
   recipenote: () => recipeNoteArt(),
   recipebook: () => recipeArt(),
   recipeopen: () => recipeOpenArt(),
@@ -10745,7 +10829,27 @@ function changeRoom(by){
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     $('#art').animate([{ transform:`translateX(${by * 80}px)`, opacity:.2 }, { transform:'none', opacity:1 }], { duration:260, easing:'ease-out' });
 }
-document.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', () => changeRoom(+b.dataset.room)));
+document.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', () => {
+  const side = placeObj()?.side;
+  if(side && !placeObj().rooms){ if(document.querySelector('.art-stage .think-place')) return; cancelCapture(); stopVoice(); return goSide(side); }
+  changeRoom(+b.dataset.room);
+}));
+// the place next door (side): the arrow on its side of the screen once that place is known, glowing while it is new
+function sideArrows(){
+  const pl = placeObj(), side = !pl?.rooms && pl?.side;
+  document.querySelectorAll('[data-room]').forEach(b => {
+    if(pl?.rooms) return;
+    const on = !!side && S.investigate && S.known.has(side.to) && +b.dataset.room === side.dir;
+    b.hidden = !on;
+    if(on){ b.setAttribute('aria-label', `${placeOf(side.to).label}로 가기`); b.classList.toggle('hinted', !S.flags.has(`went:${side.to}`)); }
+  });
+}
+function goSide(side){
+  S.flags.add(`went:${side.to}`);
+  enterPlace(side.to);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    $('#art').animate([{ transform:`translateX(${side.dir * 80}px)`, opacity:.2 }, { transform:'none', opacity:1 }], { duration:260, easing:'ease-out' });
+}
 function renderScene(placeId = S.place){
   const pl = placeOf(placeId), art = $('#art');
   snowFor(pl);
@@ -11122,6 +11226,8 @@ $('#art').addEventListener('click', e => {
   else if(thing) tapFx(x, y, 'miss', 'Nothing here.');
   // in a close look, a tap on nothing closes it as 〈 does (user request 2026-11-16); not over the scale, where the
   // boxes and pans are tapped again and again (a drag is no tap, above; a photo being taken covers the art)
+  // the paper itself (look-keep: Grandma's notes, the torn recipe page) keeps the close look open; off it, it closes
+  else if(S.investigate && placeObj().inspect && e.target.closest('.look-keep')) return;
   else if(S.investigate && placeObj().inspect && !placeObj().balance && !placeObj().search && !e.target.closest('button, a')) $('#backTab').click();
   else tapFx(x, y, 'miss', 'Nothing here.');
 });
@@ -11181,6 +11287,7 @@ function enterPlace(id, fromConversation = false){
   if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) S.flags.delete('pick-again');
   if(S.place !== id) roomAt = 0;
   document.querySelectorAll('[data-room]').forEach(b => b.hidden = !placeOf(id).rooms);
+  setTimeout(sideArrows);   // the place next door, once S.place is this one
   if(S.place !== id) document.querySelectorAll('.art-stage .think-place').forEach(t => { t.remove(); stopVoice(); });
   if(drawerBrowse) closeDrawer();
   $('#accuseFoot').hidden = true;   // updateAccuse() once the place is in (never over a close look)
@@ -11977,10 +12084,10 @@ const CASES = [
   { id:'flowerbed', no:'Case 04', title:'누가 화단을 망쳤을까?', en:'Who Stepped on the Flowers?', art:'flowerbed', cover:{ src:'assets/places/flowerbed/garden.webp', alt:'둥근 자국이 난 화단' }, playable:true,
     focus:'과거 의문문·부정 듣기', keys:['did-q'],
     photo:{ who:'gus', img:'assets/characters/gus-higgsfield.webp', cx:50, w:56, b:-30 },
-    summary:'올리의 화단 꽃이 밟혀 있었다. 화단 흙에는 크고 둥근 공 자국이 있었고, 올리는 꽃 옆에서 재채기 소리를 들었다. 토비는 작은 테니스공으로 놀았고, 거스는 큰 축구공을 들고 있었다. 잔디 위에서 주운 꽃을 코에 대자 토비는 냄새만 맡았고 거스는 재채기를 했다. 거스는 공을 가지러 화단에 들어갔다가 꽃을 밟았다고 인정하고, 올리와 함께 새 꽃을 심기로 했다.' },
+    summary:'올리의 화단 꽃이 밟혀 있었다. 화단 흙에는 크고 둥근 공 자국이 있었고, 올리는 꽃 옆에서 재채기 소리를 들었다. 파블로는 강아지와 작은 테니스공으로 공놀이했고, 거스는 큰 축구공을 들고 있었다. 잔디 위에서 주운 꽃을 코에 대자 파블로는 냄새만 맡았고 거스는 재채기를 했다. 거스는 공을 가지러 화단에 들어갔다가 꽃을 밟았다고 인정하고, 올리와 함께 새 꽃을 심기로 했다.' },
   // the Valentine chocolates (design/case-valentine-chocolate.md, planned in Claude Code 2026-11-26/27): Case 05, right
   // after the flowerbed (user decision), the cases after it one number on
-  { id:'valentine-chocolate', no:'Case 05', title:'초콜릿이 몇 개 틀렸을까?', en:'The Wrong Chocolates', art:'classroom', cover:{ src:'assets/places/valentine/cover.webp', alt:'교실 책상 위 초콜릿 상자와 선물 상자' }, playable:true,
+  { id:'valentine-chocolate', no:'Case 05', title:'달콤한 실수', en:'A Sweet Mistake', art:'classroom', cover:{ src:'assets/places/valentine/cover.webp', alt:'교실 책상 위 초콜릿 상자와 선물 상자' }, playable:true,
     focus:'수량 표현 듣기', keys:['quantity'],
     photo:{ img:'assets/places/valentine/review-boxes.webp', pos:'50% 50%' },
     summary:`페니 선생님이 학생 여덟 명에게 줄 초콜릿을 종류마다 여덟 개씩 주문했다. 선물 상자에 하나씩 포장해 보니 꽃이 빈 상자 ${VAL_N.ko} 개와 분홍 하트 ${VAL_N.ko} 개가 남았다. 수지의 가게에서 분홍 하트 쟁반과 꽃 쟁반이 나란히 있어 꽃 자리에 분홍 하트가 들어간 것이었다. 분홍 하트는 너무 많고 꽃은 모자랐다고 알리고, 주방에 남은 꽃 초콜릿과 바꿔 모든 상자를 채웠다.` },
@@ -12126,7 +12233,7 @@ function renderCaseList(){
     if((i + 1) % SAFE_EVERY || i === CASES.length - 1 || !c.playable) return '';
     const match = ((i + 1) / SAFE_EVERY) % 2 === 0, name = match ? '단어 짝맞추기' : '철자 쓰기';
     const open = ALL_CASES_OPEN || solved.includes(c.id), done = (match ? matchesDone() : spellsDone()).includes(c.id);
-    const ic = match ? '<span class="cf-match" aria-hidden="true"><i></i><b></b><i></i></span>'
+    const ic = match ? MATCH_THUMB
       : '<span class="cf-spell" aria-hidden="true"><i>a</i><i>b</i><i>c</i></span>';
     const note = open ? (done ? '완료 · 다시 하면 도토리 1개' : '도토리 5개') : `${c.no}${'2459'.includes(c.no.slice(-1)) ? '를' : '을'} 해결하면 열려요`;
     const foot = !open ? `<span class="cf-gnote">${note}</span>` : done ? '<span class="cf-gnote">완료</span>' : `<span class="cf-gnote acorn">${note}</span>`;
@@ -12145,6 +12252,21 @@ function renderCaseList(){
   });
   if(fresh.length) stampFresh(fresh);
 }
+// the word matching card's picture: three English notes, three meanings (grey bars for the words), the first left
+// and the second right tied with thread, the third left and the first right
+const MATCH_THUMB = (() => {
+  const rows = [14, 40, 66], left = [26, 18, 22], right = [24, 14, 19];   // the words as grey bars (user request: no text), their widths
+  const note = (x, y, w, r, bar) => `<g transform="rotate(${r} ${x + w / 2} ${y + 10})"><rect x="${x + .6}" y="${y + 1.2}" width="${w}" height="20" rx="1.5" fill="rgba(60,35,10,.22)"/><rect x="${x}" y="${y}" width="${w}" height="20" rx="1.5" fill="#FFFDF6"/><rect x="${x + (w - bar) / 2}" y="${y + 7.5}" width="${bar}" height="5" rx="2.5" fill="#BDB2A2"/></g>`;
+  const pin = (x, y) => `<circle cx="${x + .5}" cy="${y + 1}" r="4" fill="rgba(60,20,10,.3)"/><circle cx="${x}" cy="${y}" r="4" fill="#D7383E"/><circle cx="${x - 1.3}" cy="${y - 1.3}" r="1.3" fill="#FFB3A8"/>`;
+  const thread = (y1, y2) => `<path d="M58 ${y1 + 10} Q71 ${(y1 + y2) / 2 + 16} 84 ${y2 + 10}" fill="none" stroke="#B8323A" stroke-width="1.7" stroke-linecap="round"/>`;
+  return `<svg class="cf-match" viewBox="0 0 142 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="cfCork" patternUnits="userSpaceOnUse" width="70" height="70"><image href="assets/ui/corkboard-cork.webp" width="70" height="70"/></pattern></defs>
+    <rect width="142" height="100" fill="url(#cfCork)"/><rect x="2" y="2" width="138" height="96" rx="3" fill="none" stroke="#8A5A2B" stroke-width="4"/>
+    ${rows.map((y, i) => note(12, y, 46, [-2, 1.5, -1][i], left[i])).join('')}
+    ${rows.map((y, i) => note(84, y, 46, [1.5, -1.5, 2][i], right[i])).join('')}
+    ${thread(rows[0], rows[1])}${thread(rows[2], rows[0])}
+    ${rows.map(y => pin(58, y + 10) + pin(84, y + 10)).join('')}</svg>`;
+})();
 const caseGoing = id => id === CASE_ID ? caseStarted : !!localStorage.getItem(caseSaveKey(id));
 const casePicture = c => c.cover
   ? `<img src="${c.cover.src}" alt="${esc(c.cover.alt)}"${c.cover.bg || c.cover.fit ? ` style="${c.cover.bg ? `background:${c.cover.bg};` : ''}${c.cover.fit ? `object-fit:${c.cover.fit};padding:5px 0` : ''}"` : ''}>`
@@ -12419,7 +12541,14 @@ function openSafeGame(caseId){
   sg = { caseId, words, at:0, lock:false, first:!!caseId && !safesOpened().includes(caseId) };
   $('#sgDone').hidden = true; $('#sgReward').innerHTML = '';
   $('#safeGame').hidden = false;
+  sgChest('assets/ui/chest-closed.webp', 'assets/ui/chest-staple.webp');
   sgLoad();
+}
+// what the lock hangs on: the minigames' treasure chest, or in the recipe case Grandma's recipe box
+// (scripts/cut-recipe-lockbox.py: its staple sits where the chest's does, so the placement is the same)
+function sgChest(closed, staple){
+  $('#sgLockArt img.sg-chest:not(.open):not(.ring)').src = closed;
+  $('#sgLockArt img.sg-chest.ring').src = staple;
 }
 function sgLoad(){
   const w = sg.words[sg.at];
@@ -13605,7 +13734,9 @@ const PREVIEW_RUN = {
   home:() => {},
   station:() => { previewCase(); enterPlace('station', true); },
   tell:() => { previewCase(); [0, 1].forEach(i => S.found.station.add(i)); S.found.van.add(0); S.found.workshop.add(0); checkThoughts(); thoughts.length = 0; enterPlace('outside', true); },
-  key:() => startCase(false),
+  // the key as the player sees it now: in the case's folder on the case cards (user report 2026-11-30: the old key page
+  // over the cards came up)
+  key:() => { saveOff = true; location.href = `${location.pathname}?folder=${CASE_ID}#cases`; },
   tutorial:() => { localStorage.removeItem(TUT_KEY); startCase(true); },
   talk:() => startCase(true),
   map:previewCase,
@@ -13732,6 +13863,12 @@ if(PACK){
   // meeting and naming come first (user request)
   openCaseList(location.hash === '#cases' ? 'cases' : 'home');
   if(!detectiveName()) meetDetective(null);
+  // ?folder=<case id>: that case's folder opened on the case cards, its key in it (the test tools' 이번 사건의 열쇠)
+  const folderId = new URLSearchParams(location.search).get('folder');
+  if(folderId && detectiveName()) setTimeout(() => {
+    $('[data-home="cases"]')?.click();
+    setTimeout(() => { const card = $(`#caseCards .cf[data-case="${folderId}"]`); if(card) openFolder(card); }, 300);
+  }, 400);
 }
 // a preview: its part, without the test tools' notes
 if(PREVIEW){ PREVIEW_PARTS.find(([id]) => id === PREVIEW)?.[2](); $('#toast').hidden = true; }

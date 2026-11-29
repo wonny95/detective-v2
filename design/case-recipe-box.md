@@ -1,4 +1,4 @@
-# 시크릿 레시피 상자의 비밀번호는? — 할머니의 레시피북
+﻿# 시크릿 레시피 상자의 비밀번호는? — 할머니의 레시피북
 
 **2026-11-27 · Case 06(발렌타인 바로 뒤, 사용자 결정) · 숫자 -teen / -ty(13–19 / 30–90) · 난이도 하(가장 쉬움) · Claude Code가 사용자와 기획(Codex 거치지 않음) · 개발 쪽 파일 · **게임에 들어감(2026-11-27, `?case=recipe`, `RECIPE_CASE`)**.** 보기 쉬운 판: [case-recipe-box.html](case-recipe-box.html)
 
@@ -64,7 +64,7 @@
 
 #### suzy:r0 · 잠긴 상자 (탐정의 첫 선택지)
 - **질문** · How can I help you? / 무엇을 도와줄까?
-- **대답** · Grandma's recipe box is locked. / 할머니의 레시피 상자가 잠겼어.
+- **대답** · Grandma's recipe box is locked. Can you open it for me? / 할머니의 레시피 상자가 잠겼어. 열어 줄래? (2026-11-30 부탁을 더함, 빈칸은 첫 문장만)
 - **노트** · Grandma's {{recipe}} box is {{locked}}.
 - 보기: recipe · picture · locked · open
 - **해금** · 조리대 위 레시피 상자(누르면 자물쇠 화면. 언제든 돌려 볼 수 있음).
@@ -75,7 +75,14 @@
 - **노트** · It's a {{word}} lock. / The word has {{five}} letters.
 - 보기: word · number · four · five
 
-#### suzy:r2 · 할머니
+#### suzy:r2 · 자물쇠 단서 (2026-11-30 사용자 결정으로 바꿈)
+- **질문** · Is there a clue for the lock? / 자물쇠를 풀 단서는 없어?
+- **대답** · Grandma left a note in her recipe book. The book is on the shelf. / 할머니가 레시피북에 쪽지를 끼워 두셨어. 책은 선반에 있어.
+- **노트** · Grandma left a {{note}} in her recipe book. / The book is on the {{shelf}}.
+- 보기: note · letter · card · picture · shelf · table · floor · chair
+- 적으면 선반에 레시피북이 보임 → 펼친 책 뒤에 쪽지가 끼워져 위로 삐져나와 있음 → 누르면 크게 뜨고 처음 한 번 탐정 독백 "It's a note from Grandma! Let's read it." / 할머니의 쪽지야! 읽어 보자. → 닫으면 소지품에 들어가고 "Let's find the pages." 주방 조리대 위 쪽지, 쪽지를 건네는 장면, 책 쪽 귀퉁이 쪽지는 없음.
+
+#### (예전) suzy:r2 · 할머니 — 2026-11-30 오전에 뺌
 - **질문** · Where is your grandma? / 할머니는 어디 계셔?
 - **대답** · She passed away last year. She left this note for me. / 작년에 돌아가셨어. 나한테 이 쪽지를 남기셨어.
 - **노트** · She passed away last {{year}}. / She left this {{note}} for me.

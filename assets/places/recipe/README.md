@@ -1,4 +1,4 @@
-# 시크릿 레시피 상자 사건 장소 그림 (설계서 `design/case-recipe-box.md` "그림·녹음")
+﻿# 시크릿 레시피 상자 사건 장소 그림 (설계서 `design/case-recipe-box.md` "그림·녹음")
 
 | 파일 | 출처 | 메모 |
 |---|---|---|
@@ -7,6 +7,8 @@
 | `props-sheet-higgsfield-original.png` | Claude 제작, Higgsfield Nano Banana 2.1 16:9 2K(2752×1536), job `d033c844-4513-49b8-9faf-801c8ce85eab`, 2크레딧, 2026-11-27 | 소품 시트(사용자 승인). 참조: 주방 job `9b399ebd`, 철자 자물쇠 job `3854cbc4`(화풍만). 마젠타 바탕에 7개: 1줄 닫힌 레시피 상자(크림·분홍, 뚜껑에 꽃·도토리, 황동 모서리, 앞에 빈 고리) · 열린 상자(크림 안감, 비어 있음, 뚜껑이 둥근 모양이라 닫힌 것과 조금 다름) · 탁자 위 접힌 쪽지 / 2줄 레시피 상자 옆에 세울 레시피북(분홍 표지, 책등 글자 없음, 책갈피 끈) · 펼친 레시피북(빈 두 쪽, 위에 빈 탭 6개) / 3줄 레시피 카드(분홍 물결 테두리, 레몬 그림) · 할머니 쪽지(위가 찢긴 줄 종이, 오른쪽 아래 하트). 글자 없음 |
 | `box-open`·`book-open`·`recipe-card`·`note.webp` | 위 시트를 `scripts/cut-recipe-props.py`로 자름(0크레딧) | 확대 화면용만. 마젠타를 빼고 테두리의 분홍 기운을 줄임. 열린 상자 715×644, 펼친 책 824×611(빈 탭 6개 = 10·30·40·60·80·90), 레시피 카드 612×472, 쪽지 342×518. 미리보기 `design/recipe-preview/props-cut.jpg`. 시트의 닫힌 상자·탁자 쪽지·선반 책은 주방 각도와 안 맞아 쓰지 않음(사용자 의견) |
 | `kitchen-props-higgsfield-original.png` | Claude 제작, Higgsfield Nano Banana 2.1 3:4 2K, job `d851a157-e7e7-45e6-bae6-c74edf2fa993`, 2크레딧, 2026-11-27 | 같은 주방을 다시 그리며 조리대 왼쪽에 닫힌 레시피 상자(앞 고리, 자물쇠 없음)와 접힌 쪽지, 선반 빈자리에 기댄 분홍 레시피북(책갈피 끈 둘)을 그려 넣음. 참조: 주방 job `9b399ebd`, 소품 시트 job `d033c844` |
-| `scene-box`(199×169, 띠의 1010,534)·`scene-note`(142×89, 1094,672)·`scene-book.webp`(138×246, 480,31) | 위 두 주방 그림을 `scripts/cut-recipe-places.py`로 비교해 자름(0크레딧) | 바뀐 픽셀의 볼록 껍질을 가장자리 흐린 마스크로. 해금되면 코드가 주방 띠의 그 자리에 얹음. 미리보기 `design/recipe-preview/kitchen-props.jpg` |
+| `scene-box`(199×169, 띠의 1010,534; 2026-11-30 상자 아래로 비치던 쪽지 모서리를 뺌)·`scene-note`(142×89, 1094,672)·`scene-book.webp`(138×246, 480,31) | 위 두 주방 그림을 `scripts/cut-recipe-places.py`로 비교해 자름(0크레딧) | 바뀐 픽셀의 볼록 껍질을 가장자리 흐린 마스크로. 해금되면 코드가 주방 띠의 그 자리에 얹음. 미리보기 `design/recipe-preview/kitchen-props.jpg` |
 | `food-sheet-higgsfield-original.png` | Claude 제작, Higgsfield Nano Banana 2.1 16:9 2K(2752×1536), job `db7eaaf0-5a03-48fa-8f0e-3780b4d89a94`, 2크레딧, 2026-11-27 | 음식 시트(사용자 승인). 참조: 소품 시트 `d033c844`, 주방 `9b399ebd`(화풍만). 마젠타 바탕, 크림 접시 위 음식에 흰 스티커 테두리. 4×4를 부탁했는데 5열로 그려 머핀·층 케이크·애플파이가 한 번 더 있고(쓰지 않음) 막대사탕이 3–4줄에 걸침. 글자 없음 |
 | `food/<이름>.webp` 16개 | 위 시트를 `scripts/cut-recipe-food.py`로 자름(0크레딧) | rice-cake, jam-roll, scones, muffins, nut-cookies, gingerbread, egg-tart, honey-cake, oatmeal-bread, lollipops, cookies, apple-pie, toffee, pancakes, brownies(레시피북 15쪽) + lemon-cake(상자 속 레시피 카드). 긴 변 약 350–550. 미리보기 `design/recipe-preview/food-cut.jpg`(펼친 책 18·19쪽 예시, 글꼴은 시험값) |
+
+2026-11-30: 상자 속 레시피는 `recipe-card.webp` 대신 `book-open.webp`의 오른쪽 쪽을 들쭉날쭉한 왼쪽 가장자리로 잘라 코드로 그림(`recipeOpenArt`, 레시피북에서 뜯어낸 쪽, 사용자 요청: 카드가 엽서 같음). `recipe-card.webp`는 이제 안 씀.

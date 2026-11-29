@@ -40,6 +40,7 @@ PATCHES = {   # in the 1792 originals
 a = Image.open(P + 'kitchen-higgsfield-original.png').convert('RGB')
 b = Image.open(P + 'kitchen-props-higgsfield-original.png').convert('RGB')
 a, b = (im.resize((1376, round(im.height * k)), Image.LANCZOS) for im in (a, b))
+hulls = {}   # each piece's filled outline, in the band's pixels (the box takes the note's away: see below)
 for name, box in PATCHES.items():
     x0, y0, x1, y1 = (round(v * k) for v in box)
     # the cream box and note are close in colour to the wall and the light wood, so a low threshold; the objects are
@@ -57,6 +58,23 @@ for name, box in PATCHES.items():
         hull += part[:-1]
     d = Image.new('L', d.size); ImageDraw.Draw(d).polygon(hull, fill=255)
     d = d.filter(ImageFilter.MaxFilter(5))
+    hulls[name] = (x0, y0, d)
+    # the box's corner reaches over the note in the props picture: without the note (user 2026-11-30, it is no longer on
+    # the worktable) its top showed faintly under the box, so the note's outline (grown a little) comes off the box
+    if name == 'scene-box':
+        nx0, ny0, nx1, ny1 = (round(v * k) for v in PATCHES['scene-note'])
+        nd = ImageChops.difference(a.crop((nx0, ny0, nx1, ny1)), b.crop((nx0, ny0, nx1, ny1))).convert('L').point(lambda v: 255 if v > 30 else 0).filter(ImageFilter.MinFilter(3))
+        npts = sorted((x, y) for y in range(0, nd.height, 2) for x in range(0, nd.width, 2) if nd.getpixel((x, y)))
+        nh = []
+        for seq in (npts, npts[::-1]):
+            part = []
+            for q in seq:
+                while len(part) >= 2 and cross(part[-2], part[-1], q) <= 0: part.pop()
+                part.append(q)
+            nh += part[:-1]
+        cut = Image.new('L', d.size); ImageDraw.Draw(cut).polygon([(x + nx0 - x0, y + ny0 - y0) for x, y in nh], fill=255)
+        cut = cut.filter(ImageFilter.MaxFilter(9))
+        d = ImageChops.subtract(d, cut)
     edge = Image.new('L', d.size); ImageDraw.Draw(edge).rectangle((5, 5, d.width - 6, d.height - 6), fill=255)
     mask = ImageChops.multiply(d, edge).filter(ImageFilter.GaussianBlur(4))
     patch = b.crop((x0, y0, x1, y1)).convert('RGBA'); patch.putalpha(mask)
