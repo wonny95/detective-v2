@@ -10900,11 +10900,16 @@ function snowTick(now){
 // The ending plays in the first (Evan's)
 let roomAt = 0;
 const roomOn = () => ending ? 0 : roomAt;
+// only the arrow toward another room (user request 2026-11-30: both at once looked odd): ‹ from the second room on, › up to the last
+function roomArrows(pl = placeObj()){
+  const n = pl?.rooms;
+  document.querySelectorAll('[data-room]').forEach(b => { if(n) b.hidden = +b.dataset.room < 0 ? roomOn() <= 0 : roomOn() >= n - 1; });
+}
 function changeRoom(by){
   const pl = placeObj(), n = pl?.rooms; if(!n || document.querySelector('.art-stage .think-place')) return;
   cancelCapture(); stopVoice();
-  roomAt = (roomAt + by + n) % n;
-  renderScene();
+  roomAt = Math.max(0, Math.min(n - 1, roomAt + by));
+  roomArrows(pl); renderScene();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     $('#art').animate([{ transform:`translateX(${by * 80}px)`, opacity:.2 }, { transform:'none', opacity:1 }], { duration:260, easing:'ease-out' });
 }
@@ -11371,6 +11376,7 @@ function enterPlace(id, fromConversation = false){
   if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) S.flags.delete('pick-again');
   if(S.place !== id) roomAt = 0;
   document.querySelectorAll('[data-room]').forEach(b => b.hidden = !placeOf(id).rooms);
+  roomArrows(placeOf(id));
   setTimeout(sideArrows);   // the place next door, once S.place is this one
   if(S.place !== id) document.querySelectorAll('.art-stage .think-place').forEach(t => { t.remove(); stopVoice(); });
   if(drawerBrowse) closeDrawer();
@@ -11489,7 +11495,7 @@ function findHintTarget(){
   if(spots.length){ const el = spots.find(onScreen) || spots[0]; return { el, key:`${pl.id}-${el.dataset.clue}` }; }
   if(pl.spots.some(s => !s.talk && (s.folded || s.open) && spotOn(s) && refs.has(`${pl.id}-${s.clue}`))) return { el:$('#foldBtn'), key:`fold-${pl.id}` };
   // in another room of this place (rooms): the arrow
-  if(pl.rooms && pl.spots.some(s => s.room !== undefined && s.room !== roomOn() && spotOn(s) && refs.has(`${pl.id}-${s.clue}`))) return { el:$('.room-arrow.right'), key:`room-${pl.id}` };
+  if(pl.rooms && pl.spots.some(s => s.room !== undefined && s.room !== roomOn() && spotOn(s) && refs.has(`${pl.id}-${s.clue}`))) return { el:$(roomOn() < pl.rooms - 1 ? '.room-arrow.right' : '.room-arrow.left'), key:`room-${pl.id}` };
   const npc = [...$('#art').querySelectorAll('.scene-npc')].find(b => per(b.dataset.talk).phase !== 'done' && availableQuestions(spk(b.dataset.talk)).length);
   return npc ? { el:npc, key:`talk-${npc.dataset.talk}` } : null;
 }
