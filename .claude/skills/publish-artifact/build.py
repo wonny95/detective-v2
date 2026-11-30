@@ -113,7 +113,8 @@ addEventListener('hashchange', show);
 const log = (...a) => { lines.push(`${((performance.now() - t0) / 1000).toFixed(1)}s ${a.join(' ')}`); if(lines.length > 25) lines.shift(); show(); };
 // a pack's recordings become blob: URLs (the game seeks in them and plays one sentence with #t=start,end)
 const realFetch = window.fetch.bind(window);
-const load = n => loading[n] ||= (log('pack', n, 'loading'), realFetch(`audio-pack/${n}.mp3`)
+// bg: the background download at low priority, so the pictures on screen get the connection first
+const load = (n, bg) => loading[n] ||= (log('pack', n, bg ? 'loading (background)' : 'loading'), realFetch(`audio-pack/${n}.mp3`, bg ? { priority:'low' } : undefined)
   .then(r => { if(!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
   .then(b => { for(const k in INDEX){ const [p, at, len, type] = INDEX[k];
       if(p === n) urls[k] = URL.createObjectURL(new Blob([b.slice(at, at + len)], { type })); }
@@ -153,8 +154,12 @@ for(const ev of ['error', 'ended']) document.addEventListener(ev, e => e.target 
   log(ev, String(e.target.src).split('/').pop(), e.target.error?.code ?? ''), true);
 // load every pack once the page is up, one at a time, so a sound starts right on the tap that asks for it (a browser
 // may refuse a sound that starts seconds after the tap, while its pack was still downloading)
+// Before each one it waits for the pictures being shown (<img>s still loading, at most 4s), so a new screen's pictures
+// are not slowed down by 6MB of sound
+const idle = () => Promise.all([...document.images].filter(i => !i.complete).map(i => new Promise(r => {
+  i.addEventListener('load', r, { once:true }); i.addEventListener('error', r, { once:true }); setTimeout(r, 4000); })));
 addEventListener('load', () => setTimeout(() => [...new Set(Object.values(INDEX).map(e => e[0]))]
-  .reduce((p, n) => p.then(() => load(n).catch(() => {})), Promise.resolve()), 1500));
+  .reduce((p, n) => p.then(idle).then(() => load(n, true).catch(() => {})), Promise.resolve()), 1500));
 })();</script>
 """ % json.dumps(index, separators=(',', ':'))
 html = html.replace('<script>', shim + '<script>', 1)
@@ -184,7 +189,30 @@ Element.prototype.setAttribute = function(n, v){ return sa.call(this, n, /^(src|
 })();</script>
 ''' % json.dumps(inline, separators=(',', ':'))
 html = html.replace('<script>', img_shim + '<script>', 1)
-total = len(html.encode('utf-8')) + sum(os.path.getsize(v) for v in files.values())
+
+# Speed (2026-11-30): the host sends every file with max-age=0, and the game asks for a place's pictures only when it
+# opens that place, so each new screen waited for its pictures. Now:
+# - the office background (the first screen) is preloaded at high priority
+# - once the page is up, every picture is fetched in the background, three at a time at low priority, and kept in the
+#   page (new Image()), so later screens show at once; it waits for the <img>s being shown, like the sound packs
+FIRST = 'assets/places/detective-office-wide.jpg'
+if FIRST in files:
+    html = html.replace('<link rel="preload"', f'<link rel="preload" href="{FIRST}" as="image" fetchpriority="high">\n<link rel="preload"', 1)
+order = lambda r: (0 if r.startswith('assets/ui/') else 1 if r.startswith('assets/characters/') else 2, r)
+pics = sorted([r for r in files if r.startswith('assets/') and r.endswith(('.webp', '.jpg', '.jpeg', '.png'))], key=order)
+warm = '''<script>(() => {
+const L = %s, keep = [];
+let i = 0;
+const idle = () => Promise.all([...document.images].filter(m => !m.complete && !keep.includes(m)).map(m => new Promise(r => {
+  m.addEventListener('load', r, { once:true }); m.addEventListener('error', r, { once:true }); setTimeout(r, 4000); })));
+const next = () => { if(i >= L.length) return; const src = L[i++];
+  idle().then(() => { const m = new Image(); m.fetchPriority = 'low'; m.decoding = 'async';
+    m.onload = m.onerror = next; keep.push(m); m.src = src; }); };
+addEventListener('load', () => setTimeout(() => { next(); next(); next(); }, 800));
+})();</script>
+''' % json.dumps(pics, separators=(',', ':'))
+html = html.replace('<script>', warm + '<script>', 1)
+total =len(html.encode('utf-8')) + sum(os.path.getsize(v) for v in files.values())
 if len(files) > 511 or total > 256 * 1024 * 1024:
     sys.exit(f'too much for one artifact: {len(files)} files, {total} bytes')
 # split into publishes of at most 255 files / 60MB each (later publishes to the same url add to the files already there)
