@@ -8403,7 +8403,9 @@ const placeIdOf = id => S.visit[id]?.place || spk(id).place;
 const positionOf = id => S.visit[id] || NPC_POSITIONS[id];
 // a visit with from: not there until that flag is up (the lighting: the others come round Ella as the camera pulls back)
 const isAway = id => !!S.visit[id]?.from && !S.flags.has(S.visit[id].from) || ((S.visit[id] ? S.visit[id].gone : spk(id).gone) || []).some(cond);
-const peopleAt = placeId => S.met.filter(id => placeIdOf(id) === placeId && !isAway(id));
+// one who only joins the ending (joins: Evan owning up, drawn into the interview room's picture) is not there before or
+// after it: else his empty sprite's name tag sat under the room's own name, in both rooms (user report 2026-11-30)
+const peopleAt = placeId => S.met.filter(id => placeIdOf(id) === placeId && !isAway(id) && (ending || !spk(id).joins));
 // Hearing a line or finding a clue can reveal places and people ({ places:[…], people:[…], names:[…] }).
 // A newly known person brings their place onto the map; one only named (names) waits for their place to open.
 function unlock(u){
