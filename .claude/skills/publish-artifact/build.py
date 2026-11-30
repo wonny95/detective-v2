@@ -42,7 +42,8 @@ refs.update(re.findall(r'(?:assets|audio)/[\w./-]+?' + EXT, code))
 # variable fits any name. Higgsfield originals sit beside the pictures in the same folders but the page never shows them.
 def choice(expr):
     words = re.findall(r"[?:]\s*'([\w./-]*)'", expr) if '?' in expr else re.findall(r"^\s*'([\w./-]*)'\s*$", expr)
-    variable = not words or ('?' in expr and re.search(r"[?:]\s*[A-Za-z_$][\w$.]*\s*(?=:|$)", expr))
+    # a branch that is not a quoted word (`? FACE_FILES[id] || id :`, `: id`) can give any name
+    variable = not words or ('?' in expr and re.search(r"[?:]\s*(?!['\s])", expr))
     return '(?:' + '|'.join([re.escape(w) for w in words] + ([r'[\w.-]*'] if variable else [])) + ')'
 for lit in re.findall(r'`([^`]*)`', code):
     for t in re.findall(r'((?:assets|audio)/(?:[\w./-]|\$\{[^}]*\})*?' + EXT + ')', lit):
@@ -138,6 +139,10 @@ M.play = function(){
   Promise.resolve(p).then(() => log('playing', name), e => log('play FAILED', name, e?.name, e?.message));
   return p;
 };
+// new Audio(path) sets the source without the setter above (the lock and match sounds): it goes through it here
+const RealAudio = window.Audio;
+window.Audio = function Audio(v){ const a = new RealAudio(); if(v !== undefined) a.src = v; return a; };
+window.Audio.prototype = RealAudio.prototype;
 // the game also fetches a recording to play one sentence of it
 window.fetch = function(input, init){
   const [path] = parse(typeof input === 'string' ? input : input?.url ?? ''), n = INDEX[path]?.[0];
@@ -154,6 +159,31 @@ addEventListener('load', () => setTimeout(() => [...new Set(Object.values(INDEX)
 """ % json.dumps(index, separators=(',', ':'))
 html = html.replace('<script>', shim + '<script>', 1)
 
+# The page passed 511 files (2026-11-30: 591), so:
+# - a .png beside a .webp of the same name goes only when the code names that .png itself (a folder taken whole, such as
+#   `const XM = 'assets/places/christmas/'`, brought both, and the game shows the .webp)
+# - the talking-mouth pictures (118 small files, about 0.4MB) go inside the page as data: URIs. Their paths are built at
+#   run time (`mouths/${file}-${state}.webp` into innerHTML, `new Image().src`), so a small script swaps any such path
+#   for its data: URI as it is written into the page (innerHTML, outerHTML, insertAdjacentHTML, img.src, setAttribute)
+import base64
+for ref in [r for r in files if r.endswith('.png') and r[:-4] + '.webp' in files and r not in code]:
+    total -= os.path.getsize(files.pop(ref))
+INLINE = 'assets/characters/mouths/'
+inline = {r: 'data:image/webp;base64,' + base64.b64encode(open(files[r], 'rb').read()).decode() for r in files if r.startswith(INLINE) and r.endswith('.webp')}
+for r in inline: del files[r]
+img_shim = '''<script>(() => {
+const IMG = %s, RE = /assets\/characters\/mouths\/[\w.-]+?\.webp/g;
+const fix = v => typeof v === 'string' && v.includes('assets/characters/mouths/') ? v.replace(RE, m => IMG[m] || m) : v;
+const wrap = (proto, prop) => { const d = Object.getOwnPropertyDescriptor(proto, prop);
+  Object.defineProperty(proto, prop, { ...d, set(v){ d.set.call(this, fix(v)); } }); };
+wrap(Element.prototype, 'innerHTML'); wrap(Element.prototype, 'outerHTML'); wrap(HTMLImageElement.prototype, 'src');
+const iah = Element.prototype.insertAdjacentHTML;
+Element.prototype.insertAdjacentHTML = function(pos, h){ return iah.call(this, pos, fix(h)); };
+const sa = Element.prototype.setAttribute;
+Element.prototype.setAttribute = function(n, v){ return sa.call(this, n, /^(src|href|xlink:href|style)$/.test(n) ? fix(v) : v); };
+})();</script>
+''' % json.dumps(inline, separators=(',', ':'))
+html = html.replace('<script>', img_shim + '<script>', 1)
 total = len(html.encode('utf-8')) + sum(os.path.getsize(v) for v in files.values())
 if len(files) > 511 or total > 256 * 1024 * 1024:
     sys.exit(f'too much for one artifact: {len(files)} files, {total} bytes')

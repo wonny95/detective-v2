@@ -720,6 +720,7 @@ node server.js --design       # UI 시안: http://localhost:5179/, design/*.html
   - 공유 범위 "링크가 있는 사람"은 Artifact 도구로 바꿀 수 없어 사용자가 공유 메뉴에서 직접 바꾼다.
   - 배포 기록(새 날짜가 위). 배포본은 저장소와 자동 동기화되지 않는다. 최신 기준은 로컬 소스와 이 문서다.
     - `detective-v2_261118` (사용자가 정한 제목) — https://claude.ai/artifact/HPxmnBkN4utAwii3Xf4Wj3 — 기준: 2026-11-19 커밋 f78e775(연 확대 화면 치울 물건 알림, 버전 11; 그 전 2335241 그림 WebP·꿀 가게 몽타주 그림 개선·우산 살펴보기·토비 b1, 버전 10), 테스트 버튼 포함, 파일 462개(그림 WebP, 녹음을 묶음 10개로, 약 94MB; 옛 PNG는 null로 지움), 공유: 링크가 있는 사람
+    - `영어듣기 추리 게임 앱_261130` — https://claude.ai/artifact/AcScgs1ef5aC6hX6nNhqYT — 기준 커밋 `3d5dc88`, 테스트 버튼 포함, 파일 486개(녹음 1322개를 묶음 13개로, 입 그림 118개는 페이지 안 data URI, png·webp 쌍은 webp만), 약 107MB, 세 번에 나눠 올림. 공유는 사용자가 직접
     - `영어듣기 추리 게임 앱_261117` — https://claude.ai/artifact/Dfri7wy455nF3seGPHLqte — 기준 커밋 `e2d9af8`, 테스트 버튼 포함, 파일 338개(녹음 921개 전부를 `audio-pack/<n>.mp3` 묶음 9개로, 약 129MB, 나눠 올림; 2026-11-18 빠졌던 얼굴 아이콘·크리스마스 그림과 녹음 242개를 채움), 공유: 링크가 있는 사람. 소리 점검은 링크 끝에 `#audiodebug`
     - `영어듣기 추리 게임 앱_261020` — https://claude.ai/artifact/3RHp96YQ4ZadjNoTjhYuui — 기준 커밋 `2d80e36`, 테스트 버튼 포함, 파일 150개(약 32MB), 공유: 링크가 있는 사람
     - `영어듣기 추리 게임 앱_261016` — https://claude.ai/artifact/CwgyEH4tqLa4kNJaxHyRi6
