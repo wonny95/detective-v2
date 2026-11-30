@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 페이지 시안 3개 + 듣고 맞히기</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Paperlogy Display";src:url("../assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400}
+:root{--ink:#4A3628;--ink-soft:#7D6A58;--honey:#F2CF73;--dash:#DCC9A6;
+  --f-d:"Paperlogy Display","Paperlogy",system-ui,sans-serif;--f-b:"Paperlogy",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#B5BDA4;font-family:var(--f-b);color:var(--ink)}
+button{font:inherit;color:inherit}
+header.top{padding:52px 28px 4px}
+header.top h1{margin:0 0 6px;font-family:var(--f-d);font-weight:400;font-size:22px}
+header.top p{margin:0 0 4px;font-size:14px;line-height:1.6;color:#3E3A2E;max-width:1150px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 28px 40px;align-items:flex-start}
+.opt{width:360px}
+.opt h2{margin:0 0 4px;font-family:var(--f-d);font-weight:400;font-size:18px}
+.opt .why{margin:0 0 10px;font-size:13px;line-height:1.5;min-height:78px;color:#3E3A2E}
+/* the page: as 마이 now is (S1) — the case list's cream, paper cards, honey highlighter, one size of switch */
+.phone{width:360px;height:760px;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(40,40,20,.25);background:#F3E7CF}
+.scroll{position:absolute;inset:0 0 64px;overflow-y:auto;padding:22px 16px 28px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#F3E7CF;border-top:2px solid #6b5544;display:flex;justify-content:space-around;align-items:center;font-size:11px}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink-soft)}
+.nav span.on{color:var(--ink);font-weight:700}
+.nav i{width:26px;height:22px;border-radius:8px;background:#E5D2AA}
+.nav .on i{background:var(--honey)}
+h3.pg{margin:0 0 12px;font-weight:700;font-size:31px;line-height:1}
+.card{position:relative;margin:0 0 16px;padding:8px 8px 6px;border:12px solid transparent;border-image:url(../assets/ui/casekey/card.webp) 20 fill / 12px stretch;filter:drop-shadow(1px 3px 3px rgba(90,60,30,.16))}
+.card.tape::before{content:"";position:absolute;left:-14px;top:-22px;width:58px;height:19px;background:url(../assets/ui/casekey/tape.webp) center/100% 100% no-repeat;transform:rotate(-8deg);opacity:.9}
+.card.tape.r::before{left:auto;right:-14px;transform:rotate(7deg)}
+.card h4,.sec{display:inline-block;margin:0 0 10px;padding:0 4px;font-family:var(--f-d);font-weight:400;font-size:15px;
+  background:linear-gradient(transparent 55%,rgba(242,207,115,.75) 55%,rgba(242,207,115,.75) 92%,transparent 92%)}
+.sec{margin:6px 4px 10px}
+.sec small,.card h4 small{font-family:var(--f-b);font-size:12px;color:var(--ink-soft);margin-left:3px}
+.soft{font-size:12px;color:var(--ink-soft)}
+/* switch: equal parts in a sunken groove, the chosen one a raised honey chip (as on 마이) */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:15px;background:#EADBBB;box-shadow:inset 0 1px 2px rgba(90,60,30,.18);margin:0 0 18px}
+.seg button{height:30px;border:0;border-radius:12px;background:none;font-size:13px;color:var(--ink-soft);cursor:pointer}
+.seg button.on{background:linear-gradient(#F6D985,#EBBE55);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(120,80,20,.3)}
+.seg.sm{margin:0}
+.seg.sm button{height:26px;font-size:12px;padding:0 10px}
+/* a honey action button and a quiet one */
+.go{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 14px;border:0;border-radius:17px;background:linear-gradient(#F6D985,#EBBE55);box-shadow:0 2px 0 #C99A3A;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.ghost{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:0;border-radius:14px;background:#EFE2C6;font-size:12px;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.play{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#EFE2C6;display:grid;place-items:center;cursor:pointer}
+.play svg{width:14px;height:14px}
+.play.big{width:96px;height:96px;background:linear-gradient(#F6D985,#EBBE55);box-shadow:0 4px 0 #C99A3A,0 8px 14px rgba(120,80,20,.25)}
+.play.big svg{width:38px;height:38px}
+/* the 'today' strip (S4) */
+.today{display:flex;align-items:center;gap:12px}
+.today .n{font-family:var(--f-d);font-size:30px;line-height:1}
+.today .t{flex:1;font-size:13px;line-height:1.35}
+.today .t small{display:block;color:var(--ink-soft);font-size:11px}
+/* list rows inside a card */
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1.5px dashed var(--dash)}
+.li:last-child{border-bottom:0}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx span{font-size:12px;color:var(--ink-soft)}
+.li .cnt{font-family:var(--f-d);font-size:13px;color:var(--ink-soft)}
+.thumb{flex:none;width:46px;height:46px;padding:3px 3px 7px;background:url(../assets/ui/polaroid-card.webp) 0 0/100% 100%;transform:rotate(-3deg);filter:drop-shadow(1px 2px 1px rgba(40,25,10,.3))}
+.thumb i{display:block;width:100%;height:100%;background:center/cover no-repeat}
+.face{flex:none;width:34px;height:34px;border-radius:50%;background:#FCEFC7 center/86% no-repeat}
+.wline{margin:6px 0 0;font-size:13px;line-height:1.45}
+.wline mark{background:rgba(242,207,115,.6);border-radius:3px;padding:0 2px;color:var(--ink)}
+.hid{color:var(--ink-soft);letter-spacing:.1em}
+/* a word row */
+.word{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1.5px dashed var(--dash)}
+.word:last-child{border-bottom:0}
+.word b{font-size:18px}
+.word .ko{margin-left:6px;font-size:12px;color:var(--ink-soft)}
+.word .play{margin-left:auto}
+.keep{flex:none;width:18px;height:22px;background:#E8B54A;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+/* B: two practice notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.note{--note:url(../assets/ui/casekey/note-yellow.webp);position:relative;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;
+  padding:12px 8px 8px 6px;border:11px solid transparent;border-width:11px 18px 11px 11px;border-image:var(--note) 22 36 22 22 fill / 11px 18px 11px 11px stretch;background:none;filter:drop-shadow(1px 3px 3px rgba(70,50,30,.18))}
+.note:nth-child(2){--note:url(../assets/ui/casekey/note-blue.webp)}
+.note::before{content:"";position:absolute;left:50%;top:-19px;width:48px;height:16px;margin-left:-24px;background:url(../assets/ui/casekey/tape.webp) center/100% 100% no-repeat;opacity:.92;transform:rotate(-4deg)}
+.note b{font-family:var(--f-d);font-weight:400;font-size:30px;line-height:1}
+.note span{font-size:13px;font-weight:700;line-height:1.3}
+.note small{font-size:11px;color:var(--ink-soft);font-weight:400}
+/* C: case drawers */
+.drawer .head{display:flex;align-items:center;gap:10px}
+.drawer .chips{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.chip{font-size:11px;padding:2px 8px;border-radius:10px;background:#EFE2C6;color:var(--ink-soft)}
+.chip.hot{background:rgba(242,207,115,.8);color:var(--ink);font-weight:700}
+.drawer .body{margin-top:10px;padding-top:4px;border-top:1.5px dashed var(--dash)}
+.caret{margin-left:auto;font-size:14px;color:var(--ink-soft);transition:transform .2s}
+.drawer.open .caret{transform:rotate(90deg)}
+.drawer:not(.open) .body{display:none}
+.bar{display:flex;align-items:center;gap:10px}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qtop .x{width:30px;height:30px;border:0;border-radius:50%;background:#EFE2C6;cursor:pointer}
+.prog{flex:1;height:10px;border-radius:6px;background:#EADBBB;box-shadow:inset 0 1px 2px rgba(90,60,30,.18);overflow:hidden}
+.prog i{display:block;height:100%;width:30%;border-radius:6px;background:linear-gradient(#F6D985,#EBBE55)}
+.qtop .k{font-family:var(--f-d);font-size:13px;color:var(--ink-soft)}
+.stagec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 4px}
+.stagec .ask{font-family:var(--f-d);font-size:17px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.choice{height:64px;border:10px solid transparent;border-image:url(../assets/ui/casekey/card.webp) 20 fill / 10px stretch;background:none;font-size:17px;font-weight:700;cursor:pointer;filter:drop-shadow(1px 3px 2px rgba(90,60,30,.16));transition:transform .1s}
+.choice:active{transform:translateY(2px)}
+.choice.right{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px rgba(235,190,85,.9));background:rgba(242,207,115,.55);border-radius:14px}
+.choice.wrong{opacity:.45;text-decoration:line-through}
+.after{margin-top:14px;display:none}
+.after.on{display:block}
+.after .ok{font-family:var(--f-d);font-size:16px;margin-bottom:6px}
+.after .src{font-size:11px;color:var(--ink-soft);margin-top:4px}
+.after .go{width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>학습 페이지 · 시안 3개 + 듣고 맞히기 화면</h1>
+  <p>모두 마이와 같은 모양(S1): 사건 목록의 크림 바탕, 손그림 종이 카드, 꿀색 형광펜 소제목, 같은 크기 스위치. 굵은 잉크 테두리는 뺐어요.
+  S2: 다시 들을 문장을 지금 열린 사건만이 아니라 해결한 모든 사건에서 모아요. S3: 모은 단어로 듣고 맞히기. S4: 할 일(다시 들을 문장)이 맨 위.</p>
+  <p>가짜 기록: 해결 4건, 다시 들을 문장 5개(사라진 연 2, 주인 없는 우산 1, 화단 2), 모은 단어 23, 문법 6. ▶는 실제 음성이 나와요. 오른쪽 끝 듣고 맞히기 화면은 보기를 눌러 볼 수 있어요.</p>
+</header>
+<div class="row" id="row"></div>
+<script>
+const PLAY = `<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#4A3628"/></svg>`;
+const audio = new Audio();
+const say = src => { audio.src = src; audio.play().catch(() => {}); };
+const P = src => `<button class="play" type="button" data-src="${src}" aria-label="듣기">${PLAY}</button>`;
+const nav = `<div class="nav"><span><i></i>홈</span><span><i></i>사건</span><span class="on"><i></i>학습</span><span><i></i>마이</span></div>`;
+const phone = inner => `<div class="phone"><div class="scroll">${inner}</div>${nav}</div>`;
+const I = n => `../assets/ui/icons-v2/${n}.webp`;
+const CASES = [
+  ['Case 01', '사라진 연', '../assets/places/kite/kite-cover.jpg', 2, 5, 1],
+  ['Case 02', '주인 없는 우산', '../assets/places/umbrella/ella-cover.webp', 1, 6, 2],
+  ['Case 04', '누가 화단을 망쳤을까?', '../assets/places/flowerbed/garden.webp', 2, 7, 2],
+  ['Case 05', '달콤한 실수', '../assets/places/valentine/cover.webp', 0, 5, 1]
+];
+// missed lines: [face, who, question, line, audio, case]
+const MISSED = [
+  ['toby', 'Toby', 'What color is it?', 'It is <mark>red</mark> and <mark>yellow</mark>.', '../audio/kite/toby-b2.mp3', 'Case 01'],
+  ['ella', 'Ella', 'Who came here?', 'Three friends came here. They said they <mark>lost</mark> their umbrellas.', '../audio/umbrella/ella-e1.mp3', 'Case 02']
+];
+const missedRow = ([face, who, q, line, src, no], hide = true) => `<div class="li" style="align-items:flex-start"><span class="face" style="background-image:url(${I(face)})"></span>
+  <span class="tx"><b style="font-size:14px">${who} <span style="font-weight:400">· ${no}</span></b><span>Q. ${q}</span>
+  <p class="wline">${hide ? '<span class="hid">● ● ● ● ●</span> <button class="ghost" type="button" data-reveal style="height:22px">문장 보기</button>' : line}</p></span>${P(src)}</div>`;
+const LINES = Object.fromEntries(MISSED.map(m => [m[5], m[3]]));
+const WORDS = [['red', '빨간색', '../audio/words/red.wav'], ['yellow', '노란색', '../audio/words/yellow.wav'], ['blue', '파란색', '../audio/words/blue.wav'], ['blueberry pies', '블루베리 파이', '../audio/words/blueberry-pies.wav']];
+const wordRows = WORDS.map(([w, ko, src]) => `<div class="word"><span class="keep"></span><b>${w}</b><span class="ko">${ko}</span>${P(src)}</div>`).join('');
+const today = (btn = '이어 듣기 ›') => `<div class="card tape"><div class="today"><span class="n">5</span><span class="t"><b>오늘 다시 들을 문장</b><small>처음 확인에서 틀린 문장, 사건 3개</small></span><button class="go" type="button">${btn}</button></div></div>`;
+
+// A: tabs kept (복습 first), the review tab gathers every case's missed lines
+const A = phone(`<h3 class="pg">학습</h3>
+  <div class="seg"><button class="on">복습</button><button>단어 <small>23</small></button><button>문법 <small>6</small></button></div>
+  ${today()}
+  <h4 class="sec">다시 들을 문장 <small>5</small></h4>
+  <div class="card">${MISSED.map(m => missedRow(m)).join('')}<div class="li"><span class="tx"><span>누가 화단을 망쳤을까? · 2문장 더</span></span><span class="caret">›</span></div></div>
+  <h4 class="sec">해결한 사건 <small>4</small></h4>
+  <div class="card">${CASES.map(([no, t, img]) => `<div class="li"><span class="thumb"><i style="background-image:url(${img})"></i></span><span class="tx"><span>${no}</span><b>${t}</b></span><button class="ghost" type="button">복습 보기 ›</button></div>`).join('')}</div>`);
+
+// B: practice first, the collections as rows below
+const B = phone(`<h3 class="pg">학습</h3>
+  <h4 class="sec">오늘의 연습</h4>
+  <div class="notes">
+    <button class="note" type="button"><b>5</b><span>틀린 문장<br>다시 듣기<br><small>사건 3개에서</small></span></button>
+    <button class="note" type="button" data-quiz><b>23</b><span>단어<br>듣고 맞히기<br><small>10문제씩</small></span></button>
+  </div>
+  <h4 class="sec">모아 둔 것</h4>
+  <div class="card">
+    <div class="li"><span class="tx"><b>단어</b><span>red · yellow · blueberry pies …</span></span><span class="cnt">23</span><span class="caret">›</span></div>
+    <div class="li"><span class="tx"><b>문법</b><span>my / mine · There is / There are …</span></span><span class="cnt">6</span><span class="caret">›</span></div>
+    <div class="li"><span class="tx"><b>사건 복습</b><span>해결한 사건의 요약과 단서</span></span><span class="cnt">4</span><span class="caret">›</span></div>
+  </div>
+  <h4 class="sec">최근 모은 단어</h4>
+  <div class="card">${wordRows}</div>`);
+
+// C: by case — each solved case a drawer with what to hear again, its words and grammar
+const C = phone(`<h3 class="pg">학습</h3>
+  ${today('듣기 ›')}
+  <div class="card tape r"><div class="bar"><span style="flex:1;font-size:13px"><b>모은 단어 23개</b><br><span class="soft">소리 듣고 뜻 고르기</span></span><button class="go" type="button" data-quiz>듣고 맞히기 ▶</button></div></div>
+  <div class="seg"><button class="on">사건별</button><button>단어 전체</button><button>문법 전체</button></div>
+  ${CASES.map(([no, t, img, miss, w, g], i) => `<div class="card drawer ${i === 0 ? 'open' : ''}"><div class="head"><span class="thumb"><i style="background-image:url(${img})"></i></span>
+    <span class="tx" style="flex:1;min-width:0"><span class="soft">${no}</span><b style="display:block">${t}</b>
+    <span class="chips">${miss ? `<span class="chip hot">다시 들을 문장 ${miss}</span>` : ''}<span class="chip">단어 ${w}</span><span class="chip">문법 ${g}</span></span></span><span class="caret">›</span></div>
+    <div class="body">${i === 0 ? missedRow(MISSED[0]) + `<div class="word"><span class="keep"></span><b>red</b><span class="ko">빨간색</span>${P('../audio/words/red.wav')}</div><div class="li"><span class="tx"><span>단어 4개 · 문법 1개 더 · 사건 복습 보기</span></span><span class="caret">›</span></div>` : ''}</div></div>`).join('')}`);
+
+// S3: the listen-and-pick screen (any of A–C opens it)
+const Q_MEAN = { ask:'들은 단어의 뜻은?', choices:['초록색', '노란색', '파란색', '빨간색'], right:'노란색' };
+const Q_SPELL = { ask:'들은 단어를 골라요', choices:['yellow', 'mellow', 'fellow', 'yell'], right:'yellow' };
+const quizBody = q => `<div class="stagec"><button class="play big" type="button" data-src="../audio/words/yellow.wav" aria-label="듣기">${PLAY}</button>
+    <div class="seg sm" style="width:150px"><button class="on">보통</button><button>천천히</button></div>
+    <div class="ask">${q.ask}</div></div>
+  <div class="choices">${q.choices.map(c => `<button class="choice" type="button" data-pick="${c}" data-right="${q.right}">${c}</button>`).join('')}</div>
+  <div class="after"><div class="ok">맞았어요! <b>yellow</b> · 노란색</div>
+    <div class="card" style="margin:0"><p class="wline" style="margin:0">It is red and <mark>yellow</mark>.</p><div class="src">Case 01 사라진 연 · 토비</div>
+    <div style="margin-top:6px">${P('../audio/kite/toby-b2.mp3')}</div></div>
+    <button class="go" type="button">다음 ›</button></div>`;
+const Q = phone(`<div class="qtop"><button class="x" type="button">✕</button><span class="prog"><i></i></span><span class="k">3 / 10</span></div>
+  <div class="seg" id="qmode"><button class="on" data-m="mean">뜻 고르기</button><button data-m="spell">철자 고르기</button></div>
+  <div id="qbody">${quizBody(Q_MEAN)}</div>`);
+
+const OPTS = [
+  ['A · 탭 유지, 복습 먼저', '탭을 복습 / 단어 / 문법 순으로(같은 크기 스위치). 맨 위 "오늘 다시 들을 문장 5"에서 바로 이어 듣기. 다시 들을 문장은 모든 사건에서 모으고, 문장은 들은 뒤 "문장 보기"로 열어요. 듣고 맞히기는 단어 탭 맨 위.', A],
+  ['B · 연습 먼저', '탭 없이 위에 연습 쪽지 둘(틀린 문장 다시 듣기 / 단어 듣고 맞히기), 아래에 모아 둔 것(단어·문법·사건 복습) 목록. 가장 짧고 할 일이 바로 보여요. 목록은 한 번 더 들어가야 보여요.', B],
+  ['C · 사건별 서랍', '해결한 사건마다 서랍 하나: 다시 들을 문장·단어·문법 개수가 칩으로 보이고, 누르면 펼쳐져요. "단어 전체 / 문법 전체"로 지금처럼 모아 볼 수도 있어요. 사건과 공부가 이어져 보이지만 가장 길어요.', C],
+  ['S3 · 듣고 맞히기 (A·B·C 공통)', '모은 단어 소리를 듣고 뜻(또는 철자)을 4개 중에서 골라요. 맞히면 그 단어가 나온 사건 문장과 음성을 함께 보여 줘요. 10문제씩. 보기를 눌러 보세요(정답: 노란색).', Q]
+];
+document.getElementById('row').innerHTML = OPTS.map(([h, w, html]) => `<div class="opt"><h2>${h}</h2><p class="why">${w}</p>${html}</div>`).join('');
+document.addEventListener('click', e => {
+  const play = e.target.closest('[data-src]'); if(play) say(play.dataset.src);
+  const rev = e.target.closest('[data-reveal]');
+  if(rev){ const row = rev.closest('.li'); const no = row.querySelector('.tx b span').textContent.replace('· ', '').trim(); rev.closest('.wline').innerHTML = LINES[no]; }
+  const dr = e.target.closest('.drawer .head'); if(dr) dr.parentElement.classList.toggle('open');
+  const pick = e.target.closest('[data-pick]');
+  if(pick){
+    const box = pick.closest('#qbody'); if(box.querySelector('.right')) return;
+    if(pick.dataset.pick === pick.dataset.right){ pick.classList.add('right'); box.querySelector('.after').classList.add('on'); }
+    else pick.classList.add('wrong');
+  }
+  const m = e.target.closest('#qmode button');
+  if(m){ m.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === m)); document.getElementById('qbody').innerHTML = quizBody(m.dataset.m === 'mean' ? Q_MEAN : Q_SPELL); }
+});
+</script>
+</body>
+</html>

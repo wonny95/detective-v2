@@ -1092,6 +1092,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .app.map-open .acorn-hint,.app.ending .acorn-hint,.app.deducing .acorn-hint{display:none}
 .app.ending .top-back{display:none}
 .app.ending.questioning .top-back{display:grid}
+/* while something waits to be handed over (or the next place to go), 〈 leaves the ending: a player without the right
+   thing yet (Toby's kite not found) can go back and look (user report 2026-11-30) */
+.app.ending.can-leave .top-back{display:grid}
 .tab[aria-expanded="true"]{background:var(--honey)}
 
 /* Paper buttons: flat hand-drawn button art (assets/ui/buttons/*-flat.webp, no raised edge).
@@ -1359,6 +1362,11 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .pin.bld .pin-label{margin-top:-4px;border:2px solid var(--ink);background:var(--paper);border-radius:var(--r-wobble);padding:3px 10px;white-space:nowrap;box-shadow:2px 2px 0 rgba(74,54,40,.25)}
 .pin.bld.badge .pin-label{margin-top:10px}
 .pin.bld .pin-people{margin-top:3px}
+/* the name and the faces under the building as before, but drawn over its foot (user request 2026-11-30: 겹쳐도 된다,
+   the name close to the building); the detective nearer to it too */
+.pin.bld .pin-label{margin-top:-9%;position:relative;z-index:1}
+.pin.bld.badge .pin-label{margin-top:-2px}
+.pin.bld .pin-people{position:relative;z-index:1}
 .pin.bld.here .pin-art img{animation:pin-glow 1.5s ease-in-out infinite}
 .pin.bld.badge.here .pin-art{box-shadow:0 0 0 4px var(--honey),0 5px 0 rgba(40,60,25,.25)}
 @keyframes pin-glow{50%{filter:drop-shadow(0 0 9px #fff) drop-shadow(0 6px 0 rgba(40,60,25,.28))}}
@@ -1370,9 +1378,9 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 @keyframes bld-pulse{50%{transform:scale(1.14)}}
 /* where the detective is: the detective stands by the building (user request) */
 .pin.bld .pin-art{position:relative}
-.pin-det{position:absolute;right:-14%;bottom:-6%;width:34%;max-width:64px;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite;pointer-events:none}
+.pin-det{position:absolute;right:-4%;bottom:4%;width:34%;max-width:64px;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite;pointer-events:none}
 .pin.bld .pin-art img.pin-det{width:34%;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite}
-.pin.bld.badge .pin-art img.pin-det{right:-30%;bottom:-14%;width:60%}
+.pin.bld.badge .pin-art img.pin-det{right:-18%;bottom:-4%;width:60%}
 @keyframes pin-det-hop{50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.pin.bld.here .pin-art img,.pin.bld.fresh .pin-art,.pin-det{animation:none!important}.pin.bld.fresh .pin-art{transform:scale(1.08)}}
 .pin-people{display:flex;gap:2px}
@@ -1754,29 +1762,34 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 /* the hanging lock rattles on its staple */
 .sg-lockbody.sg-shake{animation:sg-rattle .45s}
 @keyframes sg-rattle{20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}}
-.sg-done{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(251,244,230,.95)}
+/* a finished word game (user pick 2026-11-30, design/minigame-done-options.html A, as a pop-up): the board dims and a
+   paper card says it is done, drops the acorns into the jar, and offers 사건판으로 (the honey chip) and 한 번 더 */
+.sg-done{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(60,40,20,.38);animation:fade-in .25s ease-out}
 .sg-done[hidden]{display:none}
-.sg-done img{width:150px;transform:rotate(-8deg)}
-.sg-done b{font-family:var(--f-display);font-size:22px}
-.sg-done > div:last-child{display:flex;gap:8px;justify-content:center}
-.sg-done .pill{white-space:nowrap}
+.sgd-card{width:min(100%,290px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 8px;border:14px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 14px stretch;
+  filter:drop-shadow(1px 6px 8px rgba(40,25,10,.3));animation:sgd-in .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sgd-in{from{transform:translateY(16px) scale(.94);opacity:0}}
+.sgd-card > b{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:4px}
+.sgd-go{align-self:stretch;margin-top:10px;display:flex;align-items:center;justify-content:center;height:46px;padding:0 6px 3px;border:solid transparent;border-width:0 23px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 23px stretch;background:none;font:700 17px/1 var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sgd-go:active{transform:translateY(2px)}
+.sgd-again{border:0;background:none;padding:8px;font:400 14px/1 var(--f-body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sg-done,.sgd-card{animation:none}}
 /* 도토리 저금통 (user decision 2026-11-23, scripts/cut-acorn-jar.py): a finished word game drops its acorns into the jar */
 .acorn-bank{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-family:var(--f-display);font-size:15px;color:var(--ink);
   background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;padding:0 10px 0 2px;height:30px}
 .acorn-bank img{width:22px;height:22px;object-fit:contain;margin:0 2px 0 4px}
-.ab-reward{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:120px}
+.ab-reward{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px}
 .ab-reward[hidden]{display:none}
-.ab-jar{width:86px;height:auto;filter:drop-shadow(2px 4px 3px rgba(50,30,15,.3))}
-.ab-count{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:14px;font-family:var(--f-display)}
-.ab-count .plus{font-size:24px;color:#8A5A2B}
-.ab-count .total{font-size:14px;color:var(--ink-soft)}
-.ab-drop{position:absolute;width:26px;left:calc(50% - 61px);top:-40px;animation:ab-drop .6s ease-in forwards;opacity:0}
-@keyframes ab-drop{0%{opacity:0;transform:translateY(-10px) rotate(-20deg)}20%{opacity:1}100%{opacity:1;transform:translateY(95px) rotate(25deg)}}
+.ab-jar{width:100px;height:auto;filter:drop-shadow(2px 4px 3px rgba(50,30,15,.3))}
+.ab-count{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.ab-count .plus{font-family:var(--f-display);font-size:30px;line-height:1.05;color:#8A5A2B}
+.ab-count .total{font-size:13px;color:var(--ink-soft)}
+.ab-drop{position:absolute;width:24px;left:calc(50% - 12px);top:-34px;animation:ab-drop .6s ease-in forwards;opacity:0}
+@keyframes ab-drop{0%{opacity:0;transform:translateY(-10px) rotate(-20deg)}20%{opacity:1}100%{opacity:1;transform:translateY(80px) rotate(25deg)}}
 /* a lock opened in a first round: an acorn pops out of it */
 .sg-lockart img.sg-acorn{position:absolute;z-index:3;left:50%;top:40%;width:34px;margin-left:-17px;pointer-events:none;animation:sg-acorn .9s ease-out forwards}
 @keyframes sg-acorn{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}60%{transform:translateY(-120px) scale(1.1) rotate(-15deg)}100%{transform:translateY(-150px) scale(.9) rotate(10deg);opacity:0}}
 .listen .hint .bank{position:absolute;right:-6px;bottom:-6px;width:18px;height:24px;object-fit:contain}
-.sg-done div{display:flex;gap:10px}
 .board-string{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;animation:fade-in .4s ease-out .55s both}
 @keyframes fade-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.polaroid,.board-string{animation:none}}
@@ -1813,6 +1826,10 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .home-sec{margin:4px 0 0;font-family:var(--f-display);font-weight:400;font-size:16px}
 .home-sec small{font-size:13px;color:var(--ink-soft)}
 .home-empty{margin:20px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
+/* an empty 학습 page says how it fills (user request 2026-11-30, UX check U8) */
+.home-empty small{display:block;margin-top:8px;font-size:13px;line-height:1.6}
+.home-empty .keep-ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin:0 1px}
+.home-empty .keep-ic svg{width:100%;height:100%;fill:none;stroke:#4A3628;stroke-width:2.2;stroke-linejoin:round}
 .wcard{display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:#FFFDF7;border:2px solid var(--ink);border-radius:12px 16px 14px 18px/16px 12px 18px 14px;padding:10px 12px}
 .wtop{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
 .wtop .replay-q{margin-left:auto;flex:none}
@@ -1827,14 +1844,131 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .wbtns{display:flex;gap:6px}
 .rv-case{flex-direction:row;align-items:center;gap:10px}
 .rv-case > span{flex:1;min-width:0}
-.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{display:flex;flex-direction:column;gap:2px;background:#FFFDF7;border:2px solid var(--ink);border-radius:12px 16px 14px 18px/16px 12px 18px 14px;padding:10px 12px}
-.stat b{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.1}
-.stat span{font-size:12px;color:var(--ink-soft)}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11px;color:var(--ink-soft)}
-.week i{display:block;width:26px;height:26px;margin:0 auto 3px;border-radius:50%;border:2px dashed var(--line);box-sizing:border-box}
-.week .on i{background:var(--honey);border:2px solid var(--ink)}
-.week .today{color:var(--ink);font-weight:700}
+/* 학습 (user pick 2026-11-30: 시안 B "연습 먼저" with 오늘의 연습 1 "종이 카드 둘", design/study-page-options.html,
+   design/study-practice-options.html): 마이's cream page and paper cards, no icons. The hub shows two practices (lines
+   missed at a first check, from every solved case; a listen-and-pick word quiz) and what was kept (단어 / 문법 / 사건
+   복습); each opens as a page of its own with a back arrow. */
+#home-study{background:#F3E7CF;gap:0}
+#home-study .cases-head{margin-bottom:12px}
+.st-sec{align-self:flex-start;display:inline-block;margin:4px 4px 12px;padding:0 4px;font-family:var(--f-display);font-weight:400;font-size:15px;
+  background:linear-gradient(transparent 55%,rgba(242,207,115,.75) 55%,rgba(242,207,115,.75) 92%,transparent 92%)}
+.st-sec small{font-family:var(--f-body);font-size:12px;color:var(--ink-soft);margin-left:3px}
+.st-card{position:relative;margin:0 0 18px;padding:8px 8px 6px;border:12px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 12px stretch;filter:drop-shadow(1px 3px 3px rgba(90,60,30,.16))}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.st-two .st-card{margin:0;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;text-align:left;font:inherit;color:var(--ink);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-two .st-card b{font-size:15px;line-height:1.3}
+.st-two .st-card .n{font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
+.st-two .st-card[disabled]{cursor:default}
+.st-two .st-card[disabled] .st-chip{filter:grayscale(.8);opacity:.5}
+/* the parts sheet's honey chip as a button (assets/ui/me/chip.webp) */
+.st-chip{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;height:32px;padding:0 4px 2px;border:solid transparent;border-width:0 16px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 16px stretch;background:none;font:700 13px/1 var(--f-body);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-two .st-card .st-chip{margin-top:auto;align-self:stretch}
+button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:translateY(2px)}
+.st-li{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;border:0;border-bottom:1.5px dashed #DCC9A6;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-card > .st-li:last-child,.st-card > .st-word:last-child{border-bottom:0}
+.st-li .tx{flex:1;min-width:0}
+.st-li .tx b{display:block;font-size:15px}
+.st-li .tx span{display:block;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-li .cnt{font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
+.st-li .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-thumb{flex:none;width:48px;height:48px;padding:3px 3px 7px;background:url(assets/ui/polaroid-card.webp) 0 0/100% 100%;transform:rotate(-3deg);filter:drop-shadow(1px 2px 1px rgba(40,25,10,.3))}
+.st-thumb > svg,.st-thumb > img{display:block;width:100%;height:100%;object-fit:cover;box-sizing:border-box}
+.st-ghost{flex:none;padding:6px 12px;border-radius:15px;background:#EADBBB;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.st-word{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1.5px dashed #DCC9A6}
+.st-word b{font-family:var(--f-hand);font-weight:700;font-size:18px}
+.st-word span{font-size:12px;color:var(--ink-soft)}
+.st-word .replay-q{margin-left:auto}
+/* a page under the hub: back arrow + title */
+.st-head{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.st-head h1{margin:0;font-family:var(--f-hand);font-weight:700;font-size:24px;line-height:1.1}
+.st-head .k{margin-left:auto;font-family:var(--f-display);font-size:14px;color:var(--ink-soft)}
+.st-back{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#EADBBB;font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+/* the kept lists inside a page: the word cards on paper, without the ink outline */
+#home-study .wcard{margin:0 0 12px;border:12px solid transparent;border-radius:0;border-image:url(assets/ui/casekey/card.webp) 20 fill / 12px stretch;background:none;padding:2px 4px;filter:drop-shadow(1px 2px 2px rgba(90,60,30,.14))}
+#home-study .home-sec{margin:6px 0 10px}
+#home-study .st-card .wcard{margin:0;border:0;border-image:none;filter:none;padding:10px 2px;border-bottom:1.5px dashed #DCC9A6}
+#home-study .st-card .wcard:last-child{border-bottom:0}
+/* 단어 듣고 맞히기: hear a kept word, pick its meaning from four */
+.qz-play{display:flex;flex-direction:column;align-items:center;gap:12px;margin:14px 0 6px}
+.qz-big{width:92px;height:92px;border:2px solid #6b4a2b;border-radius:50%;background:linear-gradient(#F6D985,#E9B94F);box-shadow:0 4px 0 #C99A3A,0 8px 14px rgba(120,80,20,.2);display:grid;place-items:center;cursor:pointer}
+.qz-big svg{width:34px;height:34px;margin-left:5px}
+.qz-big:active{transform:translateY(3px);box-shadow:0 1px 0 #C99A3A}
+.qz-ask{margin:4px 0 12px;text-align:center;font-family:var(--f-display);font-size:17px}
+.qz-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qz-choice{min-height:62px;padding:2px 4px;border:10px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 10px stretch;background:none;font:700 16px/1.25 var(--f-body);color:var(--ink);cursor:pointer;filter:drop-shadow(1px 3px 2px rgba(90,60,30,.16));-webkit-tap-highlight-color:transparent}
+.qz-choice.right{border-width:10px 16px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 16px stretch}
+.qz-choice.wrong,.qz-choice:disabled:not(.right){opacity:.45}
+.qz-choice.wrong{text-decoration:line-through}
+/* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
+#home-study .wbtns .pill.sm{border:0;box-shadow:none;border-radius:14px;padding:5px 12px;background:#EADBBB;font-family:var(--f-body);font-size:12px;color:var(--ink-soft)}
+#home-study .wbtns .pill.sm[aria-pressed="true"]{background:linear-gradient(#F6D985,#EBBE55);color:var(--ink);font-weight:700}
+.qz-after{margin-top:16px}
+.qz-after .ok{margin:0 0 8px;font-family:var(--f-display);font-size:16px}
+.qz-after .st-chip{width:100%;margin-top:12px}
+.qz-end{text-align:center;padding:30px 0 10px}
+.qz-end b{display:block;font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1.1}
+.qz-end p{margin:6px 0 22px;color:var(--ink-soft)}
+.qz-end .st-chip{min-width:150px;margin:0 4px 10px}
+/* 마이 (user pick 2026-11-30: 시안 D "차분하게", design/my-page-options.html): the case list's kraft-cream page, the ID card
+   lying straight with a rename pencil after the name, then three paper cards (the case key's hand-drawn card, one strip of
+   tape) for the rank badges, this week and the record, and the settings. Headings wear a honey highlighter; honey is the
+   only accent. */
+#home-me{background:#F3E7CF;gap:0}
+#home-me .cases-head{margin-bottom:10px}
+.id-card.me-id{margin:2px auto 22px;animation:none;transform:none;width:min(100%,330px)}
+.me-name{position:absolute;left:47.5%;top:37.1%;max-width:44%;transform:translateY(-100%);padding-bottom:2px;display:flex;align-items:center;gap:4px;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink);white-space:nowrap}
+.me-name > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.me-edit{flex:none;width:28px;height:28px;padding:3px;border:0;border-radius:50%;background:rgba(242,207,115,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-edit img{display:block;width:100%;height:100%}
+.me-edit:active{transform:scale(.92)}
+.me-card{position:relative;margin:0 0 22px;padding:8px 8px 6px;border:12px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 12px stretch;filter:drop-shadow(1px 3px 3px rgba(90,60,30,.16))}
+.me-card::before{content:"";position:absolute;left:-14px;top:-22px;width:58px;height:19px;background:url(assets/ui/casekey/tape.webp) center/100% 100% no-repeat;transform:rotate(-8deg);opacity:.9;pointer-events:none}
+.me-card.r::before{left:auto;right:-14px;transform:rotate(7deg)}
+.me-card h2{display:inline-block;margin:0 0 10px;padding:0 4px;font-family:var(--f-display);font-weight:400;font-size:15px;color:var(--ink);
+  background:linear-gradient(transparent 55%,rgba(242,207,115,.75) 55%,rgba(242,207,115,.75) 92%,transparent 92%)}
+.me-ranks{display:flex;justify-content:space-between;align-items:flex-end;margin:2px 6px 0}
+.me-ranks span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-soft)}
+.me-ranks img{width:42px;filter:drop-shadow(0 2px 1px rgba(70,50,30,.2))}
+.me-ranks .no{opacity:.35;filter:grayscale(.8)}
+.me-ranks .now{color:var(--ink);font-weight:700}
+.me-ranks .now img{width:54px}
+/* the next rank in a box: the hand-drawn groove of the parts sheet (user request 2026-11-30) */
+.me-next{display:table;margin:12px auto 2px;padding:7px 12px 6px;border:solid transparent;border-width:0 14px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 14px stretch;font-size:13px;color:var(--ink)}
+.me-streak{display:flex;align-items:baseline;gap:6px}
+.me-streak b{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1}
+.me-streak span{font-size:13px}
+.me-streak small{margin-left:auto;font-size:12px;color:var(--ink-soft);text-align:right}
+/* minutes a day this week: one honey series, today a darker step, a day not played a faint pencil dash */
+.me-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:0 15px;height:112px;padding:0 4px;align-items:end;margin-top:14px;position:relative}
+.me-chart::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-5px;height:7px;background:url(assets/ui/me/baseline.webp) 0 0/100% 100% no-repeat}
+.me-chart .bar{position:relative;height:100%;display:flex;align-items:flex-end;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the bars, the groove, the fill, the chosen switch half, the label and the baseline are one Higgsfield sheet
+   (assets/ui/me-parts-higgsfield-original.png, scripts/cut-me-parts.py), stretched by their straight middles */
+.me-chart .bar i{display:block;box-sizing:border-box;width:100%;min-height:18px;border:solid transparent;border-width:12px 0 3px;border-image:url(assets/ui/me/bar.webp) 37 0 6 fill / 12px 0 3px stretch}
+.me-chart .bar.today i{border-image-source:url(assets/ui/me/bar-today.webp)}
+.me-chart .bar.zero i{min-height:0;height:4px!important;border:0;border-top:2px dashed #CDB894;border-image:none}
+.me-chart .tip{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:2px;padding:0 3px 2px;border:solid transparent;border-width:6px 7px 10px;border-image:url(assets/ui/me/tip.webp) 20 22 34 fill / 6px 7px 10px stretch;color:#FFF8EC;font-size:11px;line-height:1.2;white-space:nowrap;pointer-events:none;visibility:hidden}
+.me-chart .bar.show .tip{visibility:visible}
+.me-days{display:grid;grid-template-columns:repeat(7,1fr);gap:0 15px;padding:0 4px;margin-top:6px;text-align:center;font-size:11px;color:var(--ink-soft)}
+.me-days .today{color:var(--ink);font-weight:700}
+.me-nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.me-nums div + div{border-left:1.5px dashed #DCC9A6}
+.me-nums b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1}
+.me-nums span{font-size:11px;color:var(--ink-soft)}
+.me-acc{margin-top:14px;padding-top:12px;border-top:1.5px dashed #DCC9A6}
+.me-acc .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.me-acc .top b{font-family:var(--f-display);font-weight:400;font-size:20px}
+.me-track{position:relative;height:18px;margin-top:8px}
+.me-track::before{content:"";position:absolute;inset:0;border:solid transparent;border-width:0 9px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 9px stretch}
+.me-track i{position:absolute;left:3px;top:3px;bottom:3px;box-sizing:border-box;min-width:12px;border:solid transparent;border-width:0 6px;border-image:url(assets/ui/me/fill.webp) 0 43 fill / 0 6px stretch}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1.5px dashed #DCC9A6;font-size:14px}
+.set-row:last-of-type{border-bottom:0}
+/* one size of switch: two equal halves in a sunken paper groove, the chosen half a raised honey chip */
+.me-sw{position:relative;display:grid;grid-template-columns:repeat(2,58px);padding:5px 5px 4px}
+.me-sw::before{content:"";position:absolute;inset:0;border:solid transparent;border-width:0 18px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 18px stretch}
+.me-sw button{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;height:27px;padding:0 0 2px;border:solid transparent;border-width:0 13px;background:none;font-family:var(--f-body);font-size:12px;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-sw button[aria-pressed="true"]{border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 13px stretch;color:var(--ink);font-weight:700}
+.me-more{display:flex;justify-content:center;margin:0 0 6px}
 .home-page > .pill{align-self:flex-start}
 .linkbtn{border:0;background:none;padding:4px;text-decoration:underline;font-size:12px;color:var(--ink-soft);align-self:center}
 /* tutorial: one step per page, picture guide on top */
@@ -2364,9 +2498,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
           <img class="sg-chest" src="assets/ui/chest-closed.webp" alt=""><img class="sg-chest open" src="assets/ui/chest-open.webp" alt=""><img class="sg-chest ring" src="assets/ui/chest-staple.webp" alt=""></div></div>
       <button class="pill big sg-open" type="button" id="sgOpen">열기</button>
       </div>
-      <div class="sg-done" id="sgDone" hidden><img src="assets/ui/complete-stamp.webp" alt=""><b>자물쇠를 모두 열었어요!</b>
+      <div class="sg-done" id="sgDone" hidden><div class="sgd-card" role="alertdialog" aria-label="자물쇠를 모두 열었어요!"><b>자물쇠를 모두 열었어요!</b>
         <div class="ab-reward" id="sgReward"></div>
-        <div><button class="pill" type="button" id="sgAgain">한 번 더</button><button class="pill big" type="button" id="sgBack" style="color:#fff">사건판으로</button></div></div>
+        <button class="sgd-go" type="button" id="sgBack">사건판으로</button><button class="sgd-again" type="button" id="sgAgain">한 번 더</button></div></div>
     </div>
   </div>
 
@@ -2374,9 +2508,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
     <div class="sg-card" role="dialog" aria-label="단어 짝맞추기">
       <div class="sg-top mg-top"><span class="sg-prog" id="mgProg"></span><div class="sg-track"><i id="mgTrack"></i></div><button class="close-button" type="button" id="mgClose" aria-label="닫기"></button></div>
       <div class="mg-board" id="mgBoard"><svg class="mg-str" id="mgStr" aria-hidden="true"></svg><div class="mg-cols"><div class="mg-col l" id="mgLeft"></div><div class="mg-col r" id="mgRight"></div></div></div>
-      <div class="sg-done" id="mgDone" hidden><img src="assets/ui/complete-stamp.webp" alt=""><b>단서를 모두 이었어요!</b>
+      <div class="sg-done" id="mgDone" hidden><div class="sgd-card" role="alertdialog" aria-label="단서를 모두 이었어요!"><b>단서를 모두 이었어요!</b>
         <div class="ab-reward" id="mgReward"></div>
-        <div><button class="pill" type="button" id="mgAgain">한 번 더</button><button class="pill big" type="button" id="mgBack" style="color:#fff">사건판으로</button></div></div>
+        <button class="sgd-go" type="button" id="mgBack">사건판으로</button><button class="sgd-again" type="button" id="mgAgain">한 번 더</button></div></div>
     </div>
   </div>
 
@@ -2388,9 +2522,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
         <div class="sw-area" id="swArea"><div class="sw-page"><div class="sw-slots" id="swSlots"></div></div><div class="sw-fb" id="swFb"></div><div class="sw-cards" id="swCards"></div></div>
       </div>
       <div class="sw-foot" id="swFoot"><button class="pill big" type="button" id="swCheck" disabled>확인</button></div>
-      <div class="sg-done" id="swDone" hidden><img src="assets/ui/complete-stamp.webp" alt=""><b>철자를 모두 썼어요!</b>
+      <div class="sg-done" id="swDone" hidden><div class="sgd-card" role="alertdialog" aria-label="철자를 모두 썼어요!"><b>철자를 모두 썼어요!</b>
         <div class="ab-reward" id="swReward"></div>
-        <div><button class="pill" type="button" id="swAgain">한 번 더</button><button class="pill big" type="button" id="swBack" style="color:#fff">사건판으로</button></div></div>
+        <button class="sgd-go" type="button" id="swBack">사건판으로</button><button class="sgd-again" type="button" id="swAgain">한 번 더</button></div></div>
     </div>
   </div>
 
@@ -2514,6 +2648,7 @@ const PICNIC_CASE = {
         { id:'r2', en:'What is in your bag?', ko:'네 가방 안에는 뭐가 들어 있니?' },
         { id:'r4', en:'Where did you go today?', ko:'오늘 어디에 갔었어?' }   // review 2026-11-17: "Who did you see today?" → "I can't remember who I saw." read oddly
       ],
+      needs:{ r2:['rosie:r1'], r4:['rosie:r2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       unlocks:{ r4:{ people:['duck'] } },
       // with the bag Ben gave back (user decision 2026-11-24: checked at Rosie's, not at Ben's house): talking to her
       // opens its close look until its inside has been seen (lookWhen)
@@ -2915,6 +3050,7 @@ const KITE_CASE = {
         { id:'b2', en:'What color is it?', ko:'무슨 색이야?' },
         { id:'b3', en:'Does it have a tail?', ko:'꼬리가 있어?' }
       ],
+      needs:{ b2:['toby:b1'], b3:['toby:b2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       // the kites from the trees, shown to him (once all he said is written down and a kite is in 소지품): the hand-over
       // (ending) starts, where one is picked from 소지품
       actions:[
@@ -3614,18 +3750,19 @@ const TWINS_CASE = {
     ada:{ a1:'응. 한 명은 나랑 일했어. 다른 한 명은 나갔어.', a4:'아니, 몰라. 여기 온 지 얼마 안 됐고, 둘이 나한테는 똑같아 보여.', a2:'시계를 고쳤어. 그 형제가 손가락을 베여서 내가 붕대를 감아 줬어.', a3:'아니. 경찰이 전화할 때까지 나랑 있었어.' }
   },
   // its own village (assets/places/README.md), a square
+  // building widths about 15% smaller (user request 2026-11-30: a little big)
   // a board map (user decision 2026-11-30, design/map-case-board-options.html, background A): a calm drawn board with the
   // places' own buildings on it (mapArt), the outside and the inside of the repair shop as one place (the door goes between)
   map:'assets/places/twins/map-board.webp', mapRatio:1060/1618, mapBoard:true,   // paper margin cut off (user: no frame, fill the screen)
   // its own tall pictures (ART, ART_FLOOR)
   places:[
     // where the van was found (Terry), and where Victor was hit (Iris): user decision 2026-11-25
-    { id:'outside', x:34.7, y:93, mapArt:{ src:'assets/places/twins/map-repair.webp', w:49 }, mapLabel:'Repair Shop', mapWith:['workshop'], label:'Outside the Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
+    { id:'outside', x:34.7, y:93, mapArt:{ src:'assets/places/twins/map-repair.webp', w:42 }, mapLabel:'Repair Shop', mapWith:['workshop'], label:'Outside the Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
       // the shop's door, both ways (user decision 2026-11-25), once Terry has told of the repair shop
       clues:[ { label:'Van', inspect:'van' }, { label:'Door', go:'workshop' } ],
       spots:[ { clue:0, x:68, y:58.5, w:28, h:32 }, { clue:1, x:18.6, y:51.4, w:13.8, h:36.6, when:['badger:t2'], door:true, arrow:'down' } ] },
-    { id:'road', x:73.3, y:65.8, mapArt:{ badge:'assets/places/twins/road.webp', w:25.6 }, label:'Accident Scene', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
-    { id:'hospital', x:26.7, y:53, mapArt:{ src:'assets/places/twins/map-hospital.webp', w:44 }, label:'Hospital', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
+    { id:'road', x:73.3, y:65.8, mapArt:{ badge:'assets/places/twins/road.webp', w:22 }, label:'Accident Scene', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
+    { id:'hospital', x:26.7, y:53, mapArt:{ src:'assets/places/twins/map-hospital.webp', w:37 }, label:'Hospital', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
     // Victor's music box on the bench (user decision 2026-11-25): he was really here, so whom he saw is the one who stayed
     { id:'workshop', doorOnly:true, x:85, y:92, label:'Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
       clues:[ { label:'Music box', prop:true, seen:true, audio:'audio/twins/detective-workshop-musicbox.mp3', en:"It's a music box. The name tag says Victor.", ko:'오르골이야. 이름표에 빅터라고 적혀 있어.' }, { label:'Door', go:'outside' } ],
@@ -3648,7 +3785,7 @@ const TWINS_CASE = {
     // the twins' interview rooms, one at a time, as if the player sat across the desk (user decisions 2026-11-24, 25): the
     // arrows at the sides change the room (rooms; a spot with room is only in that one). No questions, one line each when
     // tapped (clue.by: that person says it, not the detective), and the detective says only what is on the desk
-    { id:'station', x:74.7, y:31.7, mapArt:{ src:'assets/places/twins/map-police.webp', w:37 }, label:'Police Station', artWidth:896, artHeight:1200, fixed:true, rooms:2,
+    { id:'station', x:74.7, y:31.7, mapArt:{ src:'assets/places/twins/map-police.webp', w:31 }, label:'Police Station', artWidth:896, artHeight:1200, fixed:true, rooms:2,
       clues:[
         { label:'Evan', name:'Evan', prop:true, seen:true, by:{ name:'Evan', pitch:.95 }, audio:'audio/twins/evan-room.mp3', en:"It wasn't me. I got hurt at work.", ko:'내가 아니야. 일하다 다쳤어.' },
         { label:'Milo', name:'Milo', prop:true, seen:true, by:{ name:'Milo', pitch:1.05 }, audio:'audio/twins/milo-room.mp3', en:"It wasn't me. I got hurt at work.", ko:'내가 아니야. 일하다 다쳤어.' },
@@ -3861,6 +3998,7 @@ const UMBRELLA_CASE = {
         { id:'t2', en:'What pattern is on your umbrella?', ko:'네 우산에는 어떤 무늬가 있어?' },
         { id:'t3', en:'What color is your umbrella inside?', ko:'네 우산 안쪽은 무슨 색이야?' }
       ],
+      needs:{ t2:['tess:t1'], t3:['tess:t2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       // the give (v2): once every candidate has told what theirs is like and the umbrella is with the detective
       actions:[
         { id:'give', button:'Tess에게 우산 주기', en:'Is this umbrella yours?', ko:'이 우산 네 거야?', when:['@umbrella', 'finn:f2', 'tess:t3', 'ruby:r3'],
@@ -3893,6 +4031,7 @@ const UMBRELLA_CASE = {
         { id:'r2', en:'What pattern is on your umbrella?', ko:'네 우산에는 어떤 무늬가 있어?' },
         { id:'r3', en:'What color is your umbrella inside?', ko:'네 우산 안쪽은 무슨 색이야?' }
       ],
+      needs:{ r2:['ruby:r1'], r3:['ruby:r2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       // the owner: her yes starts the hand-over (ending)
       actions:[
         { id:'give', button:'Ruby에게 우산 주기', en:'Is this umbrella yours?', ko:'이 우산 네 거야?', when:['@umbrella', 'finn:f2', 'tess:t3', 'ruby:r3'], ending:true,
@@ -3923,6 +4062,7 @@ const UMBRELLA_CASE = {
         { id:'f1', en:'What is your umbrella like?', ko:'네 우산은 어떻게 생겼어?' },
         { id:'f2', en:'What pattern is on your umbrella?', ko:'네 우산에는 어떤 무늬가 있어?' }
       ],
+      needs:{ f2:['finn:f1'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       actions:[
         { id:'give', button:'Finn에게 우산 주기', en:'Is this umbrella yours?', ko:'이 우산 네 거야?', when:['@umbrella', 'finn:f2', 'tess:t3', 'ruby:r3'],
           answer:"No, it's not mine. Mine is a folding umbrella.", answerKo:'아니, 내 거 아니야. 내 건 접이식 우산이야.' }
@@ -4053,7 +4193,7 @@ const VIOLIN_CASE = {
       ],
       // design 3절: t0 → t5 → t1·t4, t1 → t2 (t3 "Where did you look?" taken out, user decision 2026-11-24: not needed
       // to solve; that the chairs are by the door is in the waiting room's picture and its chairs' line)
-      needs:{ t5:['tara:t0'], t1:['tara:t5'], t4:['tara:t5'], t2:['tara:t1'] },
+      needs:{ t5:['tara:t0'], t1:['tara:t5'], t2:['tara:t1'], t4:['tara:t2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       unlocks:{ t1:{ places:['waiting'] }, t4:{ people:['owen', 'ivo', 'momo'] } },
       answers:{
         t0:'My violin is missing. Can you find it before the contest?',
@@ -4093,7 +4233,7 @@ const VIOLIN_CASE = {
         { id:'o2', en:"When did you last see Tara's case?", ko:'타라의 케이스를 마지막으로 언제 봤니?' },
         { id:'o9', en:'Did you see anything strange?', ko:'이상한 걸 봤니?' }
       ],
-      needs:{ o8:['owen:o1'] },
+      needs:{ o8:['owen:o1'], o2:['owen:o8'], o9:['owen:o2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       answers:{
         o1:'I stayed next to the door the whole time.',
         o8:'I waited for my turn.',
@@ -4122,7 +4262,7 @@ const VIOLIN_CASE = {
         // after i2: how he could see Momo on the ladder (user decision 2026-11-17: asked first, it had no reason)
         { id:'i4', en:'How could you see Momo from the stage?', ko:'무대에서 모모를 어떻게 봤니?' }
       ],
-      needs:{ i3:['ivo:i1'], i2:['pip:p1'], i4:['ivo:i2'] },
+      needs:{ i3:['ivo:i1'], i2:['pip:p1', 'ivo:i3'], i4:['ivo:i2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       answers:{
         i1:'I was next to the music stand on the stage.',
         i3:'I wanted to practice the last part once more before the contest.',
@@ -4154,7 +4294,7 @@ const VIOLIN_CASE = {
       ],
       // design 3절: the curtain and what he carried once Owen has told about it; the cutters once they are found, the strings
       // seen, m4 written and Owen met
-      needs:{ m3:['momo:m1', 'owen:o9'], m4:['momo:m3', 'owen:o9'], m5:['@wire-cutters', '!seen-strings', 'momo:m4', 'met:owen'] },
+      needs:{ m2:['momo:m1'], m3:['momo:m1', 'owen:o9'], m4:['momo:m3', 'owen:o9'], m5:['@wire-cutters', '!seen-strings', 'momo:m4', 'met:owen'] },
       unlocks:{ m2:{ people:['pip'] } },
       answers:{
         m1:'I fixed the light next to the ladder. It went out after rehearsal.',
@@ -6263,7 +6403,7 @@ const miniSVG = id => FACE_ICONS.includes(id) || !SPRITES[id] && !DRAWN.includes
 // checked: the page got its 확인됨 stamp. first/firstWrong: the result of the first 노트 확인 (for the review).
 const newSpeakerState = () => ({ phase:'wait', order:[], recording:null, notes:{}, marks:{}, checked:false, questionChecks:{}, feedback:null, firstQuestions:{}, first:null, firstWrong:{} });
 const S = {
-  cur:START, view:START, slow:false, sel:null, investigate:false,
+  cur:START, view:START, slow:(() => { try { return localStorage.getItem('detective.slowDefault') === 'on'; } catch(e){ return false; } })(), sel:null,   // 마이's 처음 듣기 속도 investigate:false,
   hints:3,           // acorn hints left for the whole case (shared by everyone)
   findHints:3,       // no longer used: 단서 찾기 힌트 spends the same acorns as the notebook (acornHint)
   place:null, found:Object.fromEntries(PLACES.map(p => [p.id, new Set()])), evidence:[],
@@ -6876,7 +7016,10 @@ function renderDock(){
   renderWho(); renderChip(); renderAsk(); renderHint(); updateAccuse();
   const locked = talkLocked();
   // 소지품 too, like 지도 (user request: not while listening and writing down)
-  $('#app').classList.toggle('talk-locked', locked); $('#mapTab').disabled = locked && !ONE_PLACE; $('#itemsTab').disabled = locked && !!Object.keys(ITEMS).length;   // an unused one still says why
+  $('#app').classList.toggle('talk-locked', locked);
+  // faint but still tappable, so a tap can say why (user request 2026-11-30: 기록을 완료하면 열 수 있어요); an unused one says its own
+  [['#mapTab', !ONE_PLACE], ['#itemsTab', !!Object.keys(ITEMS).length]].forEach(([id, used]) => {
+    if(used) locked ? $(id).setAttribute('aria-disabled', 'true') : $(id).removeAttribute('aria-disabled'); });
   $('#app').classList.toggle('record-lock', recordLocked());
   const body = $('#dockBody');
   const mode = noteMode();
@@ -7279,11 +7422,16 @@ setInterval(bgmTick, 80);
 document.addEventListener('pointerdown', bgmStart, { capture:true });
 document.addEventListener('keydown', bgmStart, { capture:true });
 function renderBgm(){ $('#devBgm').textContent = bgm.on ? 'BGM 끄기' : 'BGM 켜기'; }
-$('#devBgm').onclick = () => {
-  bgm.on = !bgm.on; try { window.localStorage.setItem('detective.bgm', bgm.on ? 'on' : 'off'); } catch(e){}
-  bgm.on ? bgmStart() : bgmStop(); renderBgm();
-};
+$('#devBgm').onclick = () => setBgm(!bgm.on);
 renderBgm();
+// 마이's sound settings (user request 2026-11-30, M5): 효과음 off mutes every sound that is not a voice or the music
+const SFX_KEY = 'detective.sfx', SLOW_KEY = 'detective.slowDefault';
+const sfxOn = () => { try { return localStorage.getItem(SFX_KEY) !== 'off'; } catch(e){ return true; } };
+const slowDefault = () => { try { return localStorage.getItem(SLOW_KEY) === 'on'; } catch(e){ return false; } };
+const sfxEls = () => [...document.querySelectorAll('#app > audio')].filter(a => !['evidenceVoice', 'wordVoice'].includes(a.id))
+  .concat(typeof SG_TICKS === 'undefined' ? [] : [...SG_TICKS, SG_OPEN, SG_FAIL], typeof MG_SNAP === 'undefined' ? [] : MG_SNAP);
+function applySfx(){ const on = sfxOn(); sfxEls().forEach(a => { a.muted = !on; }); }
+function setBgm(on){ bgm.on = on; try { localStorage.setItem('detective.bgm', on ? 'on' : 'off'); } catch(e){} on ? bgmStart() : bgmStop(); renderBgm(); }
 $('#talkCamera').addEventListener('click', e => {
   if(!S.investigate && tapGo()) return;   // a tap on the screen goes on from a detective line, the person too
   if(S.investigate || ending || talkLocked() || linesPlaying() || $('#app').classList.contains('notes-open')) return;
@@ -7683,6 +7831,7 @@ function finishRecord(){
   const answers = blanksOf(S.cur, [qid]);
   recordFirst(S.cur, qid);
   const correct = answers.every(isRight);
+  if(correct) logLineRight();
   p.questionChecks[qid] = correct ? 'ok' : 'review';
   answers.forEach(answer => {
     if(correct) p.marks[answer.id] = 'ok';
@@ -7800,7 +7949,17 @@ function pronounceWord(key){
   voice.src = `audio/words/${file}.wav`;
   voice.preservesPitch = true;
   voice.playbackRate = S.slow ? .75 : 1;
-  voice.play().catch(() => { if(turn === speechTurn) toast('발음을 재생하지 못했어요. 다시 눌러 주세요.'); });
+  voice.play().catch(() => { if(turn === speechTurn && !ttsSay(WORDS[key][3] || key)) toast('발음을 재생하지 못했어요. 다시 눌러 주세요.'); });
+}
+// the browser voice for a word or a line with no recording (false when the browser has none)
+function ttsSay(text, who = {}, onEnd){
+  if(!('speechSynthesis' in window)) return false;
+  const u = new SpeechSynthesisUtterance(text.replace(/(^|\s)[A-Z][a-z]+:\s/g, '$1'));
+  u.lang = 'en-US'; u.rate = S.slow ? .72 : .95; u.pitch = who.pitch || 1;
+  if(voices.length) u.voice = voices[(who.voice || 0) % voices.length];
+  if(onEnd) u.onend = onEnd;
+  speechSynthesis.speak(u);
+  return true;
 }
 // A form or an example sentence of 이번 사건의 열쇠: its bundled clip (audio/examples/<grammar>-<page>.wav for the
 // form, <grammar>-<page>-<line>.wav for a sentence; the word book's local voice), never a person's recording.
@@ -8218,7 +8377,9 @@ $('#noteScrim').onclick = closeNotes;
 $('#evidenceBack').onclick = () => {
   $('#evidenceVoice').pause(); evidenceOpen = null; renderDock();
 };
-$('#mapTab').onclick = () => { if(!talkLocked()) openSheet($('#sheet-map').classList.contains('open') ? null : 'map'); };
+// while writing down (or still asking): not now, and why (user request 2026-11-30)
+const lockedTabLine = () => toast(recordLocked() ? '기록을 완료하면 열 수 있어요.' : '대화가 끝난 뒤에 열 수 있어요.');
+$('#mapTab').onclick = () => { if(talkLocked()) return lockedTabLine(); openSheet($('#sheet-map').classList.contains('open') ? null : 'map'); };
 $('#acornHint').onclick = () => {
   const p = st();
   if(!S.investigate && p.phase === 'record' && p.recording && S.view === S.cur) return useHint();
@@ -8381,7 +8542,7 @@ $('#itemsTab').closest('.nav').addEventListener('click', e => {
 }, true);
 $('#itemsTab').onclick = () => {
   if(drawerBrowse) return closeDrawer();
-  if(talkLocked()) return;
+  if(talkLocked()) return lockedTabLine();
   // not while someone's lines are being said or wait for a tap (user report 2026-11-24: opened during Ollie's greeting,
   // stopVoice cut the line's end off and the next line never came); the first greeting is before talkLocked holds
   if(S.cur && !S.investigate && !ending && (linesPlaying() || tapWait)) return toast('대화가 끝난 뒤에 열 수 있어요.');
@@ -8411,7 +8572,8 @@ function renderPlaces(){
     b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
     b.style.left = pl.x + '%'; b.style.top = pl.y + '%';
     if(art) b.style.width = art.w + '%';
-    b.innerHTML = (art ? `<span class="pin-art">${art.badge ? `<i style="background-image:url(${art.badge})"></i>` : `<img src="${art.src}" alt="" draggable="false">`}${ids.includes(S.place) ? '<img class="pin-det" src="assets/characters/detective-lens.webp" alt="" draggable="false">' : ''}</span>` : '') +
+    if(art) b.style.zIndex = Math.round(pl.y);   // the lower on the board, the nearer: a name over a building is not hidden behind the one above
+    b.innerHTML = (art ? `<span class="pin-art">${art.badge ? `<i style="background-image:url(${art.badge})"></i>` : `<img src="${art.src}" alt="" draggable="false">`}${ids.includes(S.place) ? '<img class="pin-det" src="assets/characters/dalton-lens.webp" alt="" draggable="false">' : ''}</span>` : '') +
       `<span class="pin-label">${esc(pl.mapLabel || pl.label)}</span>` +
       (people.length ? `<span class="pin-people">${people.flatMap(id => (spk(id).faces || [id]).map(face =>
         `<span class="mini" style="background:${spk(id).bg}">${miniSVG(face)}</span>`)).join('')}</span>` : '');
@@ -8987,6 +9149,7 @@ function renderInterrogationGauge(){
   const on = !!ending && (!!ending.script || ['confront', 'confession'].includes(ending.step));
   const questioning = !!ending && (!!ending.script || ending.step === 'confront');
   $('#app').classList.toggle('questioning', questioning);
+  $('#app').classList.toggle('can-leave', !!ending && ['handoff', 'go', 'call'].includes(ending.step) && !ending.script);
   $('#backTab').disabled = questioning && (ending.script ? !!$('.presented') : !ending.line || !!$('.presented'));
   $('#backTab').setAttribute('aria-label', questioning ? '심문 나가기' : '뒤로');
   $('#app').classList.toggle('interrogate', on);
@@ -9548,7 +9711,7 @@ function leaveEnding(){
   leaveInterview();
   if(CULPRIT) setMood(CULPRIT, null);
   enterPlace(returnPlace, true);
-  openSheet('map');
+  if(!ONE_PLACE) openSheet('map');   // a case in one place (the kite) has no map: back to the place itself
 }
 function present(ref){
   if(ending?.script) return scriptPresent(ref);
@@ -11603,7 +11766,7 @@ const TUT = [
   { title:'말을 걸고 질문해요', demo:'talk',
     text:'현장의 <b>동물 친구</b>를 누르면 말을 걸 수 있어요. <b>질문</b>을 고르면 노트가 올라오고 영어 대답이 들려요.' },
   { title:'빈칸을 채워요', demo:'blanks',
-    text:'<b>단어 카드</b>를 누르면 앞 빈칸부터 들어가요. 끌어다 놓거나 직접 써도 돼요. 막히면 오른쪽 위 <b>돋보기</b>를 눌러 한 칸을 채워요. 현장에서 누르면 찾을 곳이 반짝여요. 도토리는 사건마다 3개예요.' },
+    text:'<b>단어 카드</b>를 누르면 앞 빈칸부터 들어가요. 끌어다 놓거나 직접 써도 돼요. 막히면 오른쪽 위 <b>돋보기</b>를 눌러 한 칸을 채워요. 현장에서 누르면 찾을 곳이 반짝여요. 돋보기는 사건마다 3번 쓸 수 있어요.' },
   { title:'기록 완료로 확인해요', demo:'check',
     text:'빈칸을 다 채우고 <b>기록 완료</b>를 눌러요. 틀린 칸은 흔들려요. 다시 듣고 고쳐서 또 확인해요. 바르게 적으면 <b>새 장소나 인물</b>이 열려요.' },
   { title:'현장을 조사해요', demo:'place',
@@ -12336,6 +12499,38 @@ function markStudyDay(){
   if(days.includes(today)) return;
   try { localStorage.setItem(DAYS_KEY, JSON.stringify([...days, today].slice(-120))); } catch(e){}
 }
+// 마이's week chart and record (user pick 2026-11-30, 시안 D): the minutes the app was open and in use each day (a 15-second
+// tick counts while the page is visible and the player touched, typed or scrolled in the last 90 seconds), and every note sentence
+// written right. Preview runs (?preview) are left out.
+const DAYLOG_KEY = 'detective.dayLog', LINES_KEY = 'detective.linesRight';
+const dayLog = () => readJSON(DAYLOG_KEY, {});
+function addDayLog(field, n){
+  if(PREVIEW) return;
+  const log = dayLog(), today = dayKey();
+  log[today] = { s:0, n:0, ...log[today] };
+  log[today][field] += n;
+  const keep = Object.keys(log).sort().slice(-60);
+  try { localStorage.setItem(DAYLOG_KEY, JSON.stringify(Object.fromEntries(keep.map(k => [k, log[k]])))); } catch(e){}
+}
+const linesRight = () => { try { return +localStorage.getItem(LINES_KEY) || 0; } catch(e){ return 0; } };
+function logLineRight(){
+  if(PREVIEW) return;
+  addDayLog('n', 1);
+  try { localStorage.setItem(LINES_KEY, String(linesRight() + 1)); } catch(e){}
+}
+// lastInput: the last touch, key or wheel (kept for the cover nudge above)
+setInterval(() => { if(!document.hidden && Date.now() - lastInput < 90000) addDayLog('s', 15); }, 15000);
+// the longest run of days in a row among the study days kept
+function longestStreak(){
+  const days = [...new Set(studyDays())].sort();
+  let best = 0, run = 0, prev = null;
+  days.forEach(k => {
+    const d = new Date(k + 'T00:00:00');
+    run = prev && Math.round((d - prev) / 86400000) === 1 ? run + 1 : 1;
+    best = Math.max(best, run); prev = d;
+  });
+  return best;
+}
 function studyStreak(){
   const days = new Set(studyDays()), d = new Date();
   if(!days.has(dayKey(d))) d.setDate(d.getDate() - 1);   // today not studied yet: the streak still counts up to yesterday
@@ -12659,16 +12854,18 @@ function renderAcornBank(){
   el.querySelector('b').textContent = n;
   el.setAttribute('aria-label', `도토리 저금통 ${n}개`);
 }
+// a word game's done card opens with the chime of a line written down right
+function doneChime(){ const c = $('#correctChime'); c.currentTime = 0; c.play().catch(() => {}); }
 // the done panel's reward: acorns drop into the jar one by one (a click each), then the totals
 function giveAcorns(box, n){
   const before = acornBank(); setAcornBank(before + n);
-  box.innerHTML = `<img class="ab-jar" src="${jarPic(before)}" alt=""><span class="ab-count"><span class="plus">도토리 +0</span><span class="total">저금통 ${before}개</span></span>`;
+  box.innerHTML = `<img class="ab-jar" src="${jarPic(before)}" alt=""><span class="ab-count"><span class="plus">+0</span><span class="total">저금통 ${before}개</span></span>`;
   const jar = box.querySelector('.ab-jar'), plus = box.querySelector('.plus'), total = box.querySelector('.total');
   for(let i = 0; i < n; i++) setTimeout(() => {
     if(!box.isConnected) return;
     const a = document.createElement('img'); a.className = 'ab-drop'; a.src = 'assets/ui/icons-v2/acorn.webp'; a.alt = '';
     box.appendChild(a);
-    setTimeout(() => { a.remove(); plus.textContent = `도토리 +${i + 1}`; total.textContent = `저금통 ${before + i + 1}개`; jar.src = jarPic(before + i + 1); sgTick?.(); }, 600);
+    setTimeout(() => { a.remove(); plus.textContent = `+${i + 1}`; total.textContent = `저금통 ${before + i + 1}개`; jar.src = jarPic(before + i + 1); sgTick?.(); }, 600);
   }, 500 + i * 260);
 }
 /* ---------- 철자 금고 (spelling safe) ----------
@@ -12821,7 +13018,7 @@ function sgOpen(){
     if(sg.at < sg.words.length) return sgLoad();
     const done = safesOpened();
     if(sg.caseId && !done.includes(sg.caseId)){ done.push(sg.caseId); try { localStorage.setItem(SAFE_KEY, JSON.stringify(done)); } catch {} }
-    $('#sgDone').hidden = false; stampSound(150);
+    $('#sgDone').hidden = false; doneChime();
     giveAcorns($('#sgReward'), sg.first ? REWARD_FIRST : REWARD_AGAIN);
   }, last ? 3700 : 1500);
 }
@@ -12897,7 +13094,7 @@ function swCheck(){
 function swFinish(){
   const done = spellsDone();
   if(sw.caseId && !done.includes(sw.caseId)){ done.push(sw.caseId); try { localStorage.setItem(SPELL_KEY, JSON.stringify(done)); } catch {} }
-  $('#swDone').hidden = false; stampSound(150);
+  $('#swDone').hidden = false; doneChime();
   giveAcorns($('#swReward'), sw.first ? REWARD_FIRST : REWARD_AGAIN);
 }
 function closeSpellGame(){
@@ -13016,7 +13213,7 @@ function mgDrop(e){
       if(mg.at < mg.boards.length) return mgLoad();
       const first = !!mg.caseId && !matchesDone().includes(mg.caseId);
       if(mg.caseId){ const done = matchesDone(); if(!done.includes(mg.caseId)){ done.push(mg.caseId); try { localStorage.setItem(MATCH_KEY, JSON.stringify(done)); } catch {} } }
-      $('#mgDone').hidden = false; stampSound(150);
+      $('#mgDone').hidden = false; doneChime();
       giveAcorns($('#mgReward'), first ? REWARD_FIRST : REWARD_AGAIN);
     }, 900);
     return;
@@ -13441,7 +13638,7 @@ $('#caseKey').addEventListener('click', e => {
    (every blank once a case is solved), the line it came from plays with ▶, Korean only with 해석; 문법 = grammar cards;
    복습 = solved cases and the lines missed at the first check.
    마이: streak, totals, the how-to and the detective's name. All of it reads only what this device saved or the case in memory. */
-let homeTab = 'home', studyMode = 'words';
+let homeTab = 'home', studyMode = 'main';
 // A question whose words and grammar count as learned: checked right in the case in memory, or any once the case is solved.
 const knownQuestion = (id, qid) => solvedCases().includes(CASE.id) || per(id).questionChecks[qid] === 'ok';
 function learnedWords(){
@@ -13574,16 +13771,117 @@ homePan.addEventListener('click', e => { if(homeDragged){ homeDragged = false; e
 function sayHome(key, pop = true){ const was = !$('#homeSay').hidden; homeClosed = false; showHomeLine(key); popHomeSay(true, pop || !was); detectiveSay(`audio/detective-${key}.mp3`); }   // 홈's lines are the app's, not a case's: never from a case folder
 $('#homeSayClose').onclick = () => { stopVoice(); homeClosed = true; closeHomeSay(); };
 // 학습: one page with 단어 / 문법 / 복습 at the top
-function renderStudy(){
-  const switcher = `<div class="wb-switch">${[['words','단어'], ['grammar','문법'], ['review','복습']].map(([mode, label]) =>
-    `<button class="pill sm" type="button" data-study="${mode}" aria-pressed="${studyMode === mode}">${label}</button>`).join('')}</div>`;
-  $('#home-study').innerHTML = `<header class="cases-head"><h1>학습</h1></header>${switcher}` +
-    ({ words:studyWords, grammar:studyGrammar, review:studyReview })[studyMode]();
+// each case's own pack, for the lines missed in a case other than the one this page plays
+const CASE_PACKS = { 'missing-kite':KITE_CASE, 'honey-robber':MONTAGE_CASE, 'picnic-bag':PICNIC_CASE, 'unclaimed-umbrella':UMBRELLA_CASE,
+  'missing-violin':VIOLIN_CASE, 'christmas-star':CHRISTMAS_CASE, 'flowerbed':FLOWERBED_CASE, 'twins':TWINS_CASE, 'valentine-chocolate':VALENTINE_CASE, 'recipe-box':RECIPE_CASE };
+// a person of a case: this page's own (PEOPLE) or another case's pack; ko: that case's Korean answers
+const casePerson = (caseId, id) => caseId === CASE.id ? spk(id) : CASE_PACKS[caseId]?.people?.[id];
+const caseKo = (caseId, id, qid) => (caseId === CASE.id ? ANSWERS_KO : CASE_PACKS[caseId]?.answersKo)?.[id]?.[qid] || '';
+// every solved case's lines missed at its first check that can be played here: [{ c, rows:[{ ref, p, q, line }] }]
+function missedLines(){
+  const stats = caseStats();
+  return CASES.filter(c => solvedCases().includes(c.id)).map(c => ({ c, rows:(stats[c.id]?.missed || []).map(ref => {
+    const [id, qid] = ref.split(':'), p = casePerson(c.id, id), line = p?.answers?.[qid];
+    return line ? { ref, p, q:qs(p).find(q => q.id === qid)?.en || '', line } : null;
+  }).filter(Boolean) })).filter(g => g.rows.length);
 }
+// a missed line again: its recording (two speakers one after the other), else the browser voice
+function playMissed(caseId, ref){
+  const [id, qid] = ref.split(':'), p = casePerson(caseId, id);
+  if(!p) return;
+  stopVoice();
+  const turn = speechTurn, line = p.answers[qid], turns = speakerTurns(line);
+  const parts = turns.length > 1 ? turns.map(t => ({ src:p.audio?.[`${qid}-${t.name}`], text:t.text })) : [{ src:p.audio?.[qid], text:line }];
+  const next = i => {
+    if(i >= parts.length || turn !== speechTurn) return;
+    const { src, text } = parts[i], after = () => setTimeout(() => { if(turn === speechTurn) next(i + 1); }, 300);
+    if(!src) return ttsSay(text, p, after);
+    clip.src = src; clip.preservesPitch = true; clip.playbackRate = S.slow ? .75 : 1;
+    clip.addEventListener('ended', after, { once:true });
+    clip.play().catch(() => { if(turn === speechTurn) ttsSay(text, p, after); });
+  };
+  next(0);
+}
+// every kept word: this page's word book and the words kept in other solved cases' reviews
+function allKeptWords(){
+  const list = bookWords().map(w => ({ key:w.key, word:w.word, line:w.line, bid:w.bid })), seen = new Set(list.map(w => w.key));
+  PACK_WORDS.forEach(([id, , keys]) => {
+    if(!solvedCases().includes(id)) return;
+    (keptWords() || []).filter(k => keys.includes(k) && !seen.has(k)).forEach(k => { seen.add(k); list.push({ key:k, word:WORDS[k][3] || k }); });
+  });
+  return list;
+}
+const PLAY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="#4A3628"/></svg>`;
+const stHead = (title, k = '') => `<header class="st-head"><button class="st-back" type="button" data-study="main" aria-label="학습으로">‹</button><h1>${title}</h1>${k ? `<span class="k">${k}</span>` : ''}</header>`;
+function renderStudy(){
+  $('#home-study').innerHTML = ({ main:studyMain, again:studyAgain, quiz:studyQuiz,
+    words:() => stHead('단어') + studyWords(), grammar:() => stHead('문법') + studyGrammar() })[studyMode]();
+}
+function studyMain(){
+  const groups = missedLines(), missed = groups.reduce((n, g) => n + g.rows.length, 0), words = allKeptWords(), solved = solvedCases().length;
+  const recent = words.slice(-4).reverse();
+  return `<header class="cases-head"><h1>학습</h1></header>
+    <h2 class="st-sec">오늘의 연습</h2>
+    <div class="st-two">
+      <button class="st-card" type="button" data-study="again" ${missed ? '' : 'disabled'}><b>틀린 문장<br>다시 듣기</b>
+        <span class="n">${missed ? `${missed}문장 · 사건 ${groups.length}개` : '다시 들을 문장이 없어요'}</span><span class="st-chip">듣기 ▶</span></button>
+      <button class="st-card" type="button" data-study="quiz" ${words.length ? '' : 'disabled'}><b>단어<br>듣고 맞히기</b>
+        <span class="n">${words.length ? `모은 단어 ${words.length}개` : '단어를 모으면 열려요'}</span><span class="st-chip">시작 ▶</span></button>
+    </div>
+    <h2 class="st-sec">모아 둔 것</h2>
+    <div class="st-card">
+      <button class="st-li" type="button" data-study="words"><span class="tx"><b>단어</b><span>${words.length ? esc(words.slice(0, 3).map(w => w.word).join(' · ')) + (words.length > 3 ? ' …' : '') : '아직 없어요'}</span></span><span class="cnt">${words.length} ›</span></button>
+      <button class="st-li" type="button" data-study="grammar"><span class="tx"><b>문법</b><span>${bookGrammar().length ? esc(bookGrammar().slice(0, 2).map(id => { const { gr, ex } = gramEntry(id); return ex ? ex.head : gr.pattern; }).join(' · ')) : '아직 없어요'}</span></span><span class="cnt">${bookGrammar().length} ›</span></button>
+    </div>
+    ${solved ? `<h2 class="st-sec">해결한 사건 <small>${solved}</small></h2>${studyReview()}` : ''}
+    ${recent.length ? `<h2 class="st-sec">최근 모은 단어</h2><div class="st-card">${recent.map(w => `<div class="st-word"><b>${esc(w.word)}</b><span>${esc(WORDS[w.key][1])}</span>
+      <button class="replay-q" type="button" data-word-play="${esc(w.key)}" aria-label="${esc(w.word)} 발음 듣기">${playIcon}</button></div>`).join('')}</div>` : ''}`;
+}
+// 틀린 문장 다시 듣기: by case; the line stays hidden until 문장 (listen first)
+function studyAgain(){
+  const groups = missedLines();
+  return stHead('틀린 문장 다시 듣기', `${groups.reduce((n, g) => n + g.rows.length, 0)}문장`) + (!groups.length
+    ? studyEmpty('다시 들을 문장이 없어요.', '사건의 처음 확인에서 틀린 문장이 여기에 모여요.')
+    : groups.map(({ c, rows }) => `<h2 class="st-sec">${esc(c.title)} <small>${rows.length}</small></h2><div class="st-card">${rows.map(({ ref, p, q, line }) => {
+        const [id, qid] = ref.split(':');
+        return `<div class="wcard"><div class="wtop"><span class="wwho">${esc(p.name.split(' ')[0])}</span>
+          <button class="replay-q" type="button" data-again="${c.id}|${ref}" aria-label="다시 듣기">${playIcon}</button></div>
+          <span class="wq">Q. ${esc(q)}</span><p class="wline" hidden>${esc(line)}</p><p class="wko" hidden>${esc(caseKo(c.id, id, qid))}</p>
+          <span class="wbtns"><button class="pill sm" type="button" data-wen aria-pressed="false">문장</button><button class="pill sm" type="button" data-wko aria-pressed="false">해석</button></span></div>`;
+      }).join('')}</div>`).join(''));
+}
+// 단어 듣고 맞히기: up to 10 kept words, each heard and matched to its meaning among four (others of the same kind)
+let quiz = null;
+function newQuiz(){
+  const shuffle = a => [...a].sort(() => Math.random() - .5);
+  const items = shuffle(allKeptWords()).slice(0, 10).map(w => {
+    const [g, ko] = WORDS[w.key], others = Object.values(WORDS).filter(x => x[1] !== ko);
+    const same = shuffle([...new Set(others.filter(x => x[0] === g).map(x => x[1]))]), any = shuffle([...new Set(others.map(x => x[1]))]);
+    return { ...w, ko, choices:shuffle([ko, ...[...new Set([...same, ...any])].slice(0, 3)]) };
+  });
+  quiz = { items, i:0, right:0, tried:false, done:false };
+}
+function studyQuiz(){
+  if(!quiz) newQuiz();
+  const { items, i } = quiz, n = items.length;
+  if(i >= n) return stHead('단어 듣고 맞히기') + `<div class="qz-end"><b>${quiz.right} / ${n}</b><p>${quiz.right === n ? '모두 맞혔어요!' : `${n}문제 중 ${quiz.right}개를 한 번에 맞혔어요.`}</p>
+    <button class="st-chip" type="button" data-qz="again">다시 하기</button><button class="st-chip" type="button" data-study="main">학습으로</button></div>`;
+  const w = items[i];
+  return stHead('단어 듣고 맞히기', `${i + 1} / ${n}`) + `<div class="me-track"><i style="width:calc((100% - 6px) * ${(i + (quiz.done ? 1 : 0)) / n})"></i></div>
+    <div class="qz-play"><button class="qz-big" type="button" data-qz="play" aria-label="단어 듣기">${PLAY_SVG}</button></div>
+    <p class="qz-ask">들은 단어의 뜻은?</p>
+    <div class="qz-choices">${w.choices.map((c, k) => `<button class="qz-choice" type="button" data-qz-pick="${k}">${esc(c)}</button>`).join('')}</div>
+    <div class="qz-after" ${quiz.done ? '' : 'hidden'}><p class="ok">맞았어요! <b>${esc(w.word)}</b> · ${esc(w.ko)}</p>
+      ${w.line ? `<div class="st-card" style="margin:0"><p class="wline">${filledLine(w.line, w.bid)}</p></div>` : ''}
+      <button class="st-chip" type="button" data-qz="next">${i + 1 < n ? '다음 ›' : '결과 보기'}</button></div>`;
+}
+// what an empty 학습 page says, and how it fills: the bookmark as the review page shows it
+const studyEmpty = (what, how) => `<p class="home-empty">${what}<small>${how}</small></p>`;
+const keepMark = () => `<span class="keep-ic">${KEEP_ICON}</span>`;
 function studyGrammar(){
   const list = bookGrammar();
   return !list.length
-    ? `<p class="home-empty">아직 모은 문법이 없어요.</p>`
+    ? studyEmpty('아직 모은 문법이 없어요.', `사건을 푼 뒤 복습의 문법 카드에서 책갈피 ${keepMark()}를 누르면 여기에 모여요.`)
     : list.map(id => {
       const { gr, ex, uses } = gramEntry(id), n = uses.length;
       return `<button class="wcard" type="button" data-grammar="${esc(id)}" style="text-align:left;width:100%">
@@ -13601,7 +13899,7 @@ function studyWords(){
     return !list.length ? '' : `<h2 class="home-sec">${title} <small>${list.length}</small></h2>` + list.map(k => `<div class="wcard"><div class="wtop"><span class="wword">${esc(WORDS[k][3] || k)}</span><button class="replay-q" type="button" data-word-play="${esc(k)}" aria-label="${esc(WORDS[k][3] || k)} 발음 듣기">${playIcon}</button></div>${koToggle(WORDS[k][1])}</div>`).join('');
   }).join('');
   return !words.length && !others
-    ? `<p class="home-empty">아직 모은 단어가 없어요.</p>`
+    ? studyEmpty('아직 모은 단어가 없어요.', `사건을 푼 뒤 복습의 단어 옆 책갈피 ${keepMark()}를 누르면 여기에 모여요.`)
     : others + WORD_GROUPS.map(([g, label]) => {
         const list = words.filter(w => WORDS[w.key][0] === g);
         return !list.length ? '' : `<h2 class="home-sec">${label} <small>${list.length}</small></h2>` + list.map(w => {
@@ -13612,49 +13910,55 @@ function studyWords(){
         }).join('');
       }).join('');
 }
+// 해결한 사건 on the hub (user request 2026-11-30, from 시안 A): each case's cover as a small photo, its number and name,
+// and 복습 보기
 function studyReview(){
-  const stats = caseStats(), solved = CASES.filter(c => solvedCases().includes(c.id));
-  const missed = solved.filter(c => c.id === CASE.id).flatMap(c => stats[c.id]?.missed || []);
-  const picnicMissed = solved.some(c => c.id === 'picnic-bag') ? stats['picnic-bag']?.missed?.length || 0 : 0;
-  return (!solved.length
-    ? `<p class="home-empty">아직 해결한 사건이 없어요.</p>`
-    : solved.map(c => {
-        const st = stats[c.id];
-        return `<div class="wcard rv-case"><span><span class="case-no">${c.no}</span><span class="wword">${esc(c.title)}</span>
-          ${st ? `<span class="wsay">별 ${st.stars}개 · 처음 확인 ${st.ok}/${st.total}칸</span>` : ''}</span>
-          <button class="pill sm" type="button" data-open-review="${c.id}">복습 보기</button></div>`;
-      }).join('') +
-      `<h2 class="home-sec">다시 들을 문장 <small>${missed.length + picnicMissed}</small></h2>` + (picnicMissed ? `<div class="wcard"><span>바뀐 소풍 가방 · ${picnicMissed}문장</span><button class="pill sm" type="button" data-open-review="picnic-bag">복습 보기</button></div>` : '') + (!missed.length
-        ? (picnicMissed ? '' : `<p class="home-empty">처음부터 모두 맞혔어요.</p>`)
-        : missed.map(ref => {
-            const [id, qid] = ref.split(':'), s = spk(id);
-            return `<div class="wcard"><div class="wtop"><span class="wwho"><span class="mini" style="background:${s.bg}">${miniSVG(id)}</span>${esc(s.name)}</span>
-              <button class="replay-q" type="button" data-wplay="${ref}" aria-label="다시 듣기">${playIcon}</button></div>
-              <span class="wq">Q. ${esc(qs(s).find(q => q.id === qid).en)}</span>
-              <p class="wline" hidden>${esc(s.answers[qid])}</p>
-              <p class="wko" hidden>${esc(ANSWERS_KO[id]?.[qid] || '')}</p>
-              <span class="wbtns"><button class="pill sm" type="button" data-wen aria-pressed="false">문장</button><button class="pill sm" type="button" data-wko aria-pressed="false">해석</button></span></div>`;
-          }).join('')));
+  const solved = CASES.filter(c => solvedCases().includes(c.id));
+  return `<div class="st-card">${solved.map(c => `<button class="st-li" type="button" data-open-review="${c.id}">
+      <span class="st-thumb" aria-hidden="true">${casePicture(c)}</span>
+      <span class="tx"><span>${esc(c.no)}</span><b>${esc(c.title)}</b></span><span class="st-ghost">복습 보기 ›</span></button>`).join('')}</div>`;
 }
+// the rank on the ID card, by cases solved (M1)
+const RANKS = [[0, '견습 탐정', 'JUNIOR DETECTIVE'], [3, '탐정', 'DETECTIVE'], [6, '베테랑 탐정', 'SENIOR DETECTIVE'], [9, '수석 탐정', 'CHIEF DETECTIVE']];
 function renderMe(){
   const stats = Object.values(caseStats()), ok = stats.reduce((n, s) => n + s.ok, 0), total = stats.reduce((n, s) => n + s.total, 0);
-  const days = new Set(studyDays()), today = new Date(), monday = new Date(today);
+  const log = dayLog(), today = new Date(), monday = new Date(today);
   monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
   const week = [...'월화수목금토일'].map((label, i) => {
     const d = new Date(monday); d.setDate(monday.getDate() + i);
-    return `<span class="${days.has(dayKey(d)) ? 'on' : ''} ${dayKey(d) === dayKey(today) ? 'today' : ''}"><i></i>${label}</span>`;
-  }).join('');
-  $('#home-me').innerHTML = `<header class="cases-head"><h1>마이</h1></header>
-    <div class="stat-grid">
-      <div class="stat"><b>${studyStreak()}일</b><span>연속 학습</span></div>
-      <div class="stat"><b>${solvedCases().length}</b><span>해결한 사건</span></div>
-      <div class="stat"><b>${total ? Math.round(ok / total * 100) + '%' : '–'}</b><span>처음 확인 정확도</span></div>
-      <div class="stat"><b>${bookWords().length}</b><span>모은 단어</span></div>
-    </div>
-    <h2 class="home-sec">이번 주</h2><div class="week">${week}</div>
-    <h2 class="home-sec">설정</h2>
-    <button class="pill" type="button" data-howto>플레이 방법 다시 보기</button>
-    <button class="pill" type="button" data-rename>탐정 이름 바꾸기</button>`;
+    return { label, min: Math.round((log[dayKey(d)]?.s || 0) / 60), today: dayKey(d) === dayKey(today) };
+  });
+  const weekMin = week.reduce((n, d) => n + d.min, 0), top = Math.max(10, ...week.map(d => d.min)) * 1.3;   // headroom for the label over the tallest bar
+  const solved = solvedCases().length, r = RANKS.filter(([n]) => solved >= n).pop(), next = RANKS.find(([n]) => n > solved), rank = RANKS.indexOf(r);
+  const name = esc(detectiveName() || 'Detective');
+  // the card made when the detective was named, stamped as it was then, lying straight (user request 2026-11-30); the
+  // pencil after the name renames
+  const card = `<div class="id-card me-id" aria-label="탐정 사원증: ${name}, ${r[1]}">
+      <span class="id-photo" aria-hidden="true"></span>
+      <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="탐정 이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
+      <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">ACORN HOLLOW</span>
+      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span></div>`;
+  // the four ranks as badges (the one now bigger, the ones ahead faint)
+  const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
+      `<span class="${i === rank ? 'now' : i > rank ? 'no' : ''}"><img src="assets/ui/me/rank-${i + 1}.webp" alt="">${label}</span>`).join('')}</div>
+    <p class="me-next">${next ? `${next[1]}까지 사건 ${next[0] - solved}개` : '가장 높은 계급이에요'}</p></div>`;
+  const chart = `<div class="me-chart">${week.map((d, i) => `<button class="bar ${d.today ? 'today show' : ''} ${d.min ? '' : 'zero'}" type="button" aria-label="${d.label}요일 ${d.min}분">
+      <span class="tip" style="bottom:${d.min / top * 100}%">${d.min}분</span><i style="height:${d.min / top * 100}%"></i></button>`).join('')}</div>
+    <div class="me-days">${week.map(d => `<span class="${d.today ? 'today' : ''}">${d.label}</span>`).join('')}</div>`;
+  const pct = total ? Math.round(ok / total * 100) : 0;
+  // sound settings (and the speed new cases start at): two equal halves each
+  const sw = (key, on, a = '켜기', b = '끄기') => `<div class="me-sw"><button type="button" data-set="${key}" data-val="1" aria-pressed="${on}">${a}</button><button type="button" data-set="${key}" data-val="0" aria-pressed="${!on}">${b}</button></div>`;
+  $('#home-me').innerHTML = `<header class="cases-head"><h1>마이</h1></header>${card}${ranks}
+    <div class="me-card"><h2>이번 주</h2>
+      <div class="me-streak"><b>${studyStreak()}</b><span>일 연속</span><small>최장 ${longestStreak()}일 · 이번 주 ${weekMin}분</small></div>${chart}</div>
+    <div class="me-card r"><h2>내 기록</h2>
+      <div class="me-nums"><div><b>${solved}</b><span>해결한 사건</span></div><div><b>${bookWords().length}</b><span>모은 단어</span></div><div><b>${linesRight()}</b><span>받아 적은 문장</span></div></div>
+      <div class="me-acc"><div class="top"><span>처음 확인 정답률</span><b>${total ? pct + '%' : '–'}</b></div><div class="me-track">${pct ? `<i style="width:calc((100% - 6px) * ${pct / 100})"></i>` : ''}</div></div></div>
+    <div class="me-card"><h2>설정</h2>
+      <div class="set-row"><span>배경음</span>${sw('bgm', bgm.on)}</div>
+      <div class="set-row"><span>효과음</span>${sw('sfx', sfxOn())}</div>
+      <div class="set-row"><span>처음 듣기 속도</span>${sw('slow', !slowDefault(), '보통', '천천히')}</div></div>
+    <div class="me-more"><button class="pill" type="button" data-howto>플레이 방법 다시 보기</button></div>`;
 }
 function renderHome(){
   stopVoice();
@@ -13673,10 +13977,11 @@ $('#caseList').addEventListener('click', e => {
   const word = e.target.closest('[data-word-play]');
   if(word) return pronounceWord(word.dataset.wordPlay);
   const tab = e.target.closest('[data-home]');
-  if(tab){ if(tab.dataset.home !== homeTab){ homeTab = tab.dataset.home; renderHome(); } return; }
+  // 학습 opens on its hub, and its tab takes a page under the hub back there
+  if(tab){ if(tab.dataset.home !== homeTab || homeTab === 'study'){ homeTab = tab.dataset.home; if(homeTab === 'study') studyMode = 'main'; renderHome(); } return; }
   // 홈: the cork board and the bookshelf in the picture; the button in the detective's bubble (a case opens, or 학습 > 복습)
   const go = e.target.closest('[data-go]');
-  if(go){ homeTab = go.dataset.go; renderHome(); return; }
+  if(go){ homeTab = go.dataset.go; if(homeTab === 'study') studyMode = 'main'; renderHome(); return; }
   const note = e.target.closest('[data-note]');
   if(note){
     if(note.dataset.note === 'case') {
@@ -13684,12 +13989,35 @@ $('#caseList').addEventListener('click', e => {
       const next = CASES.find((c, i) => c.playable && !solved.includes(c.id) && (i === 0 || solved.includes(CASES[i - 1].id)));
       return startCase(false, next?.id || CASES[0].id);
     }
-    homeTab = 'study'; studyMode = 'review'; renderHome(); return;
+    homeTab = 'study'; studyMode = 'again'; renderHome(); return;
   }
   const play = e.target.closest('[data-wplay]');
   if(play) return play.dataset.sent ? replaySentence(play.dataset.wplay, +play.dataset.sent) : replayLine(play.dataset.wplay);
   const mode = e.target.closest('[data-study]');
-  if(mode){ studyMode = mode.dataset.study; renderStudy(); $('#home-study').scrollTop = 0; return; }
+  if(mode){
+    stopVoice(); studyMode = mode.dataset.study; renderStudy(); $('#home-study').scrollTop = 0;
+    if(studyMode === 'quiz'){ newQuiz(); renderStudy(); setTimeout(() => pronounceWord(quiz.items[0].key), 250); }
+    return;
+  }
+  const again = e.target.closest('[data-again]');
+  if(again){ const [caseId, ref] = again.dataset.again.split('|'); return playMissed(caseId, ref); }
+  const qz = e.target.closest('[data-qz]');
+  if(qz && quiz){
+    const act = qz.dataset.qz;
+    if(act === 'play') return pronounceWord(quiz.items[quiz.i].key);
+    if(act === 'next'){ quiz.i++; quiz.tried = quiz.done = false; renderStudy(); if(quiz.i < quiz.items.length) setTimeout(() => pronounceWord(quiz.items[quiz.i].key), 250); return; }
+    if(act === 'again'){ newQuiz(); renderStudy(); setTimeout(() => pronounceWord(quiz.items[0].key), 250); return; }
+  }
+  const pick = e.target.closest('[data-qz-pick]');
+  if(pick && quiz && !quiz.done){
+    const w = quiz.items[quiz.i], ok = w.choices[+pick.dataset.qzPick] === w.ko;
+    if(!ok){ pick.classList.add('wrong'); quiz.tried = true; return; }
+    if(!quiz.tried) quiz.right++;
+    quiz.done = true; renderStudy();
+    $('#home-study').querySelectorAll('.qz-choice')[+pick.dataset.qzPick].classList.add('right');
+    $('#home-study').querySelectorAll('.qz-choice').forEach(b => { b.disabled = true; });
+    return;
+  }
   const grammar = e.target.closest('[data-grammar]');
   if(grammar) return openGrammar(grammar.dataset.grammar, grammar.dataset.words);
   const toggle = e.target.closest('[data-wko], [data-wen]');
@@ -13704,7 +14032,21 @@ $('#caseList').addEventListener('click', e => {
   }
   if(e.target.closest('[data-howto]')) openTutorial(false);
   if(e.target.closest('[data-rename]')) renameDetective();
+  const bar = e.target.closest('.me-chart .bar');
+  if(bar) bar.parentElement.querySelectorAll('.bar').forEach(b => b.classList.toggle('show', b === bar));
+  const set = e.target.closest('[data-set]');
+  if(set){
+    const on = set.dataset.val === '1', key = set.dataset.set, top = $('#home-me').scrollTop;
+    if(key === 'bgm') setBgm(on);
+    try {
+      if(key === 'sfx'){ localStorage.setItem(SFX_KEY, on ? 'on' : 'off'); applySfx(); }
+      // 보통 is the first button (on = normal speed); 천천히 is kept as on. A case not yet begun starts at it
+      if(key === 'slow') localStorage.setItem(SLOW_KEY, on ? 'off' : 'on');
+    } catch(err){}
+    renderMe(); $('#home-me').scrollTop = top;
+  }
 });
+applySfx();
 
 /* ---------- test tools ---------- */
 // Write the correct answer into every blank of the given questions; returns how many blanks were filled.
