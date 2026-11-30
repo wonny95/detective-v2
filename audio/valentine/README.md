@@ -31,9 +31,9 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `detective-suzy-act-slip.mp3` | `4427e4d2-30b6-4303-838a-b78fbd047669` |
 | `detective-think-ask-suzy.mp3` | `7624efa1-2765-4b13-a2d9-cba93adb0a26` |
 | `detective-think-tell-suzy.mp3` | `6e617ab9-16e8-4a79-8f8d-5f1b54f94df1` |
-| `detective-think-packed.mp3` | `9acf6149-7386-44de-98ca-53e6c63b58e0` (포장을 마친 뒤 "Suzy doesn't know the order is wrong. Let's tell her.", 2026-11-30; 같은 날 처음 녹음한 "There are too many pink hearts…" `0b4e3628`을 바꿈. `think-ask-suzy`·`think-tell-suzy`는 이제 안 씀) |
+| `detective-think-packed.mp3` | `29f92917-7b4c-4f68-97b0-491e4dc4fd99` (포장을 마친 뒤 "Some boxes have no flower. Let's go to Suzy's shop.", 2026-11-30 루프 점검 B1; 그 전 "Suzy doesn't know the order is wrong. Let's tell her." `9acf6149`, 처음 "There are too many pink hearts…" `0b4e3628`) |
 | `detective-think-classroom.mp3` | `e591ba18-fd4e-488a-a7c6-328dbfd68bee` |
-| `detective-slip-again.mp3` | `445f9129-a2ac-4084-a585-4d59dc49e37a` |
+| `detective-slip-again.mp3` | `d7b153d2-51ab-4a5f-abe0-62d348c6e53b` ("Hmm… let's think again.", 2026-11-30 루프 점검 B6; 그 전 "Let's look at the gift boxes again." `445f9129`) |
 | `detective-pack-same.mp3` | `510e9727-3f2b-4307-ab8e-73ca26deaa03` |
 | `detective-clue-chalkboard.mp3` | `ec1c13b0-6584-4b48-8b89-bd305e035be8` (교실 v2에서 칠판 대사를 빼며 쓰지 않음) |
 | `detective-clue-books.mp3` | `3659118c-9883-413e-a304-b826937af4f7` (2026-11-27, 교실 v2의 책장) |

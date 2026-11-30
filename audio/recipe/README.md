@@ -4,7 +4,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 
 - `detective-suzy-r0.mp3`: "How can I help you?" — 화단 사건 `audio/flowerbed/detective-ollie-n0.mp3` 복사.
 - `suzy-end1.mp3`("Lemon! It's Grandma's lemon cake!")는 감정 없이 녹음함. 더 신나게 하려면 higgsfield.ai/audio 웹에서 emotion을 넣어 다시(AGENTS "감정이 있는 음성").
-- `detective-end.mp3`는 11.2초: 숫자·글자 사이마다 약 0.5초 쉼.
+- `detective-end.mp3`는 9.8초(2026-11-30 새 쪽수로 다시): 숫자·글자 사이마다 쉼.
 
 | 파일 | 대사 | job |
 |---|---|---|
@@ -18,12 +18,16 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `detective-suzy-r1.mp3` | What kind of lock is it? | `f4f06f3d-f6e3-44a6-85db-604ce99cfe1e` |
 | `detective-suzy-r2.mp3` | Is there a clue for the lock? (2026-11-30. 전 "Where is your grandma?" `c58b0d0a…`) | `ee15c267-2403-489b-b366-c93273f24121` |
 | `detective-think-book.mp3` | Let's find the pages. | `f4691222-a90a-428f-bee8-962c2d413dad` |
+| `detective-memo-full.mp3` | L, E, M, O, N. Let's try the box! (메모가 다 찼을 때, 2026-11-30) | `330ea99d-1e80-411c-a414-54cc865bbb8e` |
+| `suzy-note.mp3` | Let me read it. Pages forty, sixteen, thirty, eighteen and ninety. (2026-11-30 정답 쪽을 -teen·-ty로 섞으며 다시; 그 전 nineteen… `22ad7724`) | `dbf6f47d-117d-464c-89f8-1d47fa39be25` |
+| `detective-box-first.mp3` | Let's find the password first. (메모가 차기 전 상자, 2026-11-30) | `5239c371-2c33-40ff-a052-65ce6deaedb6` |
+| `num-13·14·16·18·19·30·40·60·80·90.wav` | Page thirteen. … Page ninety. (복습 숫자 듣기, Windows Zira, 0크레딧, 2026-11-30) | — |
 | `detective-think-note.mp3` | It's a note from Grandma! Let's read it. (레시피북 뒤 쪽지를 처음 열 때, 2026-11-30) | `3e642223-c867-4406-af09-e2cf3679142d` |
 | `detective-apron.mp3` | An old apron hangs on the wall. It was Grandma's. (주방 소품, 2026-11-27) | `484208d5-b796-42c9-8f97-695b842ce755` |
 | `detective-stove.mp3` | A little pot sits on the stove. It smells sweet. (끝의 작은 소리를 잘라 4.6초) | `4796a140-a95a-4adb-9119-3413e4fc8eaf` |
 | `detective-spoons.mp3` | Wooden spoons and a rolling pin. Grandma used them every day. | `d40d1c1c-4ef6-404d-8839-4cf835f7b521` |
 | `detective-window.mp3` | It is snowing outside. The kitchen is warm. | `77924aa8-ec91-4dfc-9468-a969e1f803be` |
-| `detective-end.mp3` | Pages nineteen, sixteen, thirteen, eighteen and fourteen. L, E, M, O, N. | `126c2051-32c3-4afa-9182-6ffc4b37384f` |
+| `detective-end.mp3` | Pages forty, sixteen, thirty, eighteen and ninety. L, E, M, O, N. (2026-11-30 다시, 9.8초; 그 전 nineteen… 판) | `b5c5b4b5-fe12-4c5e-980d-d11225383cb1` |
 
 ## 효과음
 

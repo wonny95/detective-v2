@@ -10,6 +10,12 @@
 > - **스테이지 전체를 난이도 하로**(2026-11-27): 문장은 짧게, 한 문장에 정보 하나. 쪽지의 빈칸은 쪽수 다섯 개만, 자물쇠 칸마다 글자는 3개.
 > - **시크릿 레시피는 돌아가신 할머니가 남긴 유산**(사용자 결정 2026-11-27): 할머니는 작년에 돌아가셨고, 상자와 쪽지를 수지에게 남겼다. 여행 설정은 뺐다. 슬픔을 크게 다루지 않고, 할머니의 레시피를 물려받는 따뜻한 이야기로 간다.
 > - **할머니의 음성 메시지 대신 할머니의 쪽지**(2026-11-27): 할머니는 떠나기 전 조리대에 쪽지를 두고 갔다. 할머니는 목소리도 그림도 없고, 잡음 연출도 없다.
+> - **정답 쪽을 -teen과 -ty로 섞는다**(사용자 결정 2026-11-30, 다섯 쪽이 모두 10번대라 쉬웠음): L 40 · E 16 · M 30 · O 18 · N 90. 짝이 되는 쪽에는 다른 글자(14 A · 60 T · 13 C · 80 P · 19 B), 자물쇠 칸마다 그 함정 글자가 하나씩. 쪽지는 Pages forty, sixteen, thirty, eighteen and ninety. (아래 예전 결정의 19 · 16 · 13 · 18 · 14를 대신함)
+> - **쪽지는 쪽수를 영어 단어로 적고, 수지가 소리 내어 읽어 준다**(사용자 결정 2026-11-30): 쪽지에 Pages forty, sixteen, thirty, eighteen and ninety.이 그대로 보이고, 쪽지가 뜨면 수지가 "Let me read it. Pages nineteen, …"이라고 읽어 준다(말풍선에도 같은 글, 해석 없음). 쪽지를 다시 누르면 또 읽는다. 같은 날 잠깐 쪽수를 떨리는 글씨·얼룩으로 가리고 말풍선을 빈칸으로 했다가 사용자 요청으로 되돌림. 할머니 목소리는 쓰지 않는다(돌아가신 할머니).
+> - **메모를 다 채워야 자물쇠**(점검 ②): 그 전에 상자를 누르면 탐정 "Let's find the password first." 질문은 r0 → r1 → r2 차례. 메모가 다 차면 탐정 "L, E, M, O, N. Let's try the box!"(점검 ⑦, 자물쇠는 저절로 열리지 않음).
+> - **레시피북의 돋보기**(점검 ⑤): 다음에 찾을 쪽의 탭 → 넘길 화살표 → 그 쪽의 큰 글자 순으로 반짝임, 메모에 틀린 글자가 있으면 그 칸.
+> - **복습에 숫자 듣기 5문제**(점검 ④): 쪽지의 쪽수와 그 -ty 짝(19/90, 16/60, 13/30, 18/80, 14/40) 중 하나를 듣고 고름.
+> - **수지 그림**(점검 ⑥): 이 사건에서는 정면 그림만(발렌타인의 쟁반 든 자세를 쓰지 않음).
 > - **쪽지는 화면에 크게 띄우고 소리는 아직 넣지 않는다**(2026-11-27): 쪽지 글씨가 또렷이 보이고, 쪽수는 영어 단어(nineteen, sixteen…)로 적혀 있다. 그래서 쪽수는 듣기가 아니라 -teen / -ty 철자를 읽고 구별하는 문제가 된다. 플레이해 보고 소리가 필요하다 싶으면 그때 읽어 주는 녹음을 더한다.
 > - **LEMON의 쪽은 책 안에서 뒤섞여 있고, 쪽지에는 L-E-M-O-N 순서로 적혀 있다**(2026-11-27): L은 19쪽(맨 뒤), E 16쪽, M 13쪽, O 18쪽, N 14쪽. 쪽지는 19 → 16 → 13 → 18 → 14 순서로 부른다. 책을 앞에서부터 넘기며 모으면 M-N-E-O-L처럼 섞이므로, 쪽지(노트) 순서대로 찾아가야 한다.
 >
@@ -34,7 +40,7 @@
 
 | 표현 | 누가, 어디서 | 플레이어가 하는 일 |
 |---|---|---|
-| **nineteen · sixteen · thirteen · eighteen · fourteen** | 할머니 쪽지(크게 뜸) | 읽고 그 쪽을 찾기(책에 thirty · forty · sixty · eighty · ninety 쪽도 있음) |
+| **forty · sixteen · thirty · eighteen · ninety** (11-30 전: nineteen · sixteen · thirteen · eighteen · fourteen) | 할머니 쪽지(크게 뜸) | 읽고 그 쪽을 찾기(책에 thirty · forty · sixty · eighty · ninety 쪽도 있음) |
 | **five letters** | 수지 r1 | 받아 적기, 자물쇠 칸 수 |
 | **locked · password** | 수지 r0, 할머니 쪽지 | 듣기 |
 
@@ -48,7 +54,7 @@
 - **문장은 짧게.** 대답은 한두 문장, 한 문장에 정보 하나. 관용 표현(Thank goodness 등)은 쓰지 않는다.
 - **받아쓰기 3문항, 빈칸 6칸.** 수지의 대답만, 문장마다 빈칸 하나. 쪽지는 받아 적지 않고 크게 보고 읽는다.
 - **쪽지는 언제든 다시 볼 수 있음:** 조리대의 쪽지를 다시 누르거나, 레시피북 화면 구석의 작은 쪽지를 누르면 크게 뜬다. 그래서 레시피북 단계는 "쪽지의 쪽을 찾아 모으기"만 하면 된다.
-- **쪽지는 LEMON 순서로**(19 · 16 · 13 · 18 · 14): 책 속 쪽은 뒤섞여 있지만, 노트에 적은 순서대로 찾아가 모으면 그대로 LEMON이 된다. 앞에서부터 넘기며 모으면 M-N-E-O-L처럼 섞이고, 메모 칸 글자를 눌러 빼고 다시 모으면 된다.
+- **쪽지는 LEMON 순서로**(40 · 16 · 30 · 18 · 90, 11-30 전: 19 · 16 · 13 · 18 · 14): 책 속 쪽은 뒤섞여 있지만, 노트에 적은 순서대로 찾아가 모으면 그대로 LEMON이 된다. 앞에서부터 넘기며 모으면 M-N-E-O-L처럼 섞이고, 메모 칸 글자를 눌러 빼고 다시 모으면 된다.
 - **레시피북은 몇 쪽만:** 10–19쪽과 30 · 40 · 60 · 80 · 90쪽, 15쪽만 넘긴다(쪽 사이를 건너뛰는 책갈피 탭).
 - **모은 글자는 메모 칸에 쌓임:** 꾸민 첫 글자를 누르면 화면 아래 메모 칸에 차례로 놓이고, 누르면 빠진다. 자물쇠 화면에도 같은 메모가 보인다.
 - **자물쇠 다이얼은 다섯 칸, 칸마다 글자 3개.** 맞는 글자와 -ty 쪽의 글자, 다른 글자 하나(아래 표).
@@ -94,7 +100,7 @@
 조리대의 쪽지를 누르면 쪽지가 화면 가운데에 크게 뜬다(확대 조사 화면). 대사·녹음·받아쓰기는 없다(소리는 플레이해 보고 정함). 화면 밖을 누르면 닫히고, 언제든 다시 볼 수 있다.
 
 #### 쪽지 내용
-- **쪽지** · Dear Suzy, the password is in my recipe book. Look at the big letters. Pages nineteen, sixteen, thirteen, eighteen and fourteen. Love, Grandma. / 수지에게. 비밀번호는 내 레시피북 안에 있단다. 큰 글자들을 보렴. 19쪽, 16쪽, 13쪽, 18쪽, 14쪽. 사랑하는 할머니가.(한국어는 `해석`을 눌렀을 때만)
+- **쪽지** · Dear Suzy, the password is in my recipe book. Look at the big letters. Pages forty, sixteen, thirty, eighteen and ninety. Love, Grandma. / 수지에게. 비밀번호는 내 레시피북 안에 있단다. 큰 글자들을 보렴. 40쪽, 16쪽, 30쪽, 18쪽, 90쪽. 사랑하는 할머니가.(한국어는 `해석`을 눌렀을 때만)
 - 쪽수는 숫자가 아니라 **영어 단어**로 적는다. 그래야 nineteen과 ninety를 구별하며 읽는다.
 - 쪽지 글씨는 그림에 그리지 않고 **코드로 얹는다**(손글씨 느낌 글꼴). 쪽지 그림은 빈 종이만 만든다(Higgsfield는 글자를 틀리게 그리기 쉬움).
 - 비밀번호 단어는 쪽지에 없다. 쪽수는 L-E-M-O-N 글자 순서로 적혀 있다(작은 수부터가 아님).
@@ -117,18 +123,18 @@
 | 10 | Rice cake | R | |
 | 11 | Jam roll | J | |
 | 12 | Scones | S | |
-| **13** | **M**uffins | **M** | 정답 3번째 |
-| **14** | **N**ut cookies | **N** | 정답 5번째 |
+| 13 | Cookies | C | thirteen ↔ thirty (3번째 칸 함정) |
+| 14 | Apple pie | A | fourteen ↔ forty (1번째 칸 함정) |
 | 15 | Gingerbread | G | |
 | **16** | **E**gg tart | **E** | 정답 2번째 |
 | 17 | Honey cake | H | |
 | **18** | **O**atmeal bread | **O** | 정답 4번째 |
-| **19** | **L**ollipops | **L** | 정답 1번째(맨 뒤 쪽) |
-| 30 | Cookies | C | thirteen ↔ thirty (3번째 칸) |
-| 40 | Apple pie | A | fourteen ↔ forty (5번째 칸) |
-| 60 | Toffee | T | sixteen ↔ sixty (2번째 칸) |
-| 80 | Pancakes | P | eighteen ↔ eighty (4번째 칸) |
-| 90 | Brownies | B | nineteen ↔ ninety (1번째 칸) |
+| 19 | Brownies | B | nineteen ↔ ninety (5번째 칸 함정) |
+| **30** | **M**uffins | **M** | 정답 3번째 |
+| **40** | **L**ollipops | **L** | 정답 1번째 |
+| 60 | Toffee | T | sixteen ↔ sixty (2번째 칸 함정) |
+| 80 | Pancakes | P | eighteen ↔ eighty (4번째 칸 함정) |
+| **90** | **N**ut cookies | **N** | 정답 5번째 |
 
 - 레몬이 들어간 레시피는 책에 없다(시크릿 레시피는 상자 안에만).
 
@@ -154,7 +160,7 @@
 
 - 확대 화면에 **시크릿 레시피 카드**(Secret Lemon Cake, 레몬 그림)와 **할머니의 쪽지**.
 - **쪽지**(크게 뜸, 소리 없음) · You did it, Suzy! Now it is your recipe. Love, Grandma. / 해냈구나, 수지! 이제 네 레시피란다. 사랑하는 할머니가.
-- **탐정** · Pages nineteen, sixteen, thirteen, eighteen and fourteen. L, E, M, O, N. / 19쪽, 16쪽, 13쪽, 18쪽, 14쪽. L, E, M, O, N. (플레이어가 한 것을 다시 말함)
+- **탐정** · Pages forty, sixteen, thirty, eighteen and ninety. L, E, M, O, N. / 40쪽, 16쪽, 30쪽, 18쪽, 90쪽. L, E, M, O, N. (플레이어가 한 것을 다시 말함)
 - **수지** · Lemon! It's Grandma's lemon cake! / 레몬! 할머니의 레몬 케이크야!
 - **수지** · Thank you, Detective! / 고마워, 탐정!
 - → 복습.
@@ -178,7 +184,7 @@
 - **이번 사건의 열쇠(문법 카드):** `-teen과 -ty`
   - **thirteen ↔ thirty** · -teen은 뒤를 세게(thir**TEEN**), -ty는 앞을 세게(**THIR**ty).
   - 13–19 · 30–90 짝 다섯: thirteen/thirty, fourteen/forty, sixteen/sixty, eighteen/eighty, nineteen/ninety.
-  - 카드 예문(사용자 결정 2026-11-27, 실제 대화에서 쓰는 자연스러운 문장으로): Did you say thirteen or thirty? — Thirteen. One, three. / Open your books to page sixteen. / My grandma is sixty years old. 뜻 줄은 thirteen / thirty 13 / 30 · fourteen / forty 14 / 40.
+  - 카드 예문(사용자 결정 2026-11-27, 실제 대화에서 쓰는 자연스러운 문장으로): There are thirteen students in my class.(사용자 결정 2026-11-30: 첫 예문을 평범한 문장으로) / Open your books to page sixteen. / My grandma is sixty years old. 뜻 줄은 thirteen / thirty 13 / 30 · fourteen / forty 14 / 40.
 - **같이 나오는 문법:** It's ~, be locked, have + 숫자 + 명사(five letters), Look at ~.
 - **사건 단어:** recipe, recipe book, box, lock, locked, password, word, letter, five, page, big, year, note, shelf, grandma, lemon, cake.
 - **다시 들을 문장 후보:** 탐정의 끝 대사(쪽수 다섯), r1(five letters).

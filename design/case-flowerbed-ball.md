@@ -58,9 +58,9 @@
 
 #### pablo:t1 · 화단에 들어갔는지
 - **질문** · Did you go into the flowerbed? / 화단에 들어갔니?
-- **대답** · No, I didn't. I played ball with my puppy. / 아니, 안 들어갔어. 내 강아지랑 공놀이했어. (2026-11-30 사용자 결정. 전: I played with my tennis ball.)
-- 노트 · No, I [didn't]. I [played] ball with my [puppy].
-- 보기 · didn't / played / puppy / did / plays / kitten / brother
+- **대답** · No, I didn't. I played with my puppy and my tennis ball. / 아니, 안 들어갔어. 내 강아지랑 테니스공을 갖고 놀았어. (2026-11-30 사용자 결정, 루프 점검 A6: 테니스공을 되살려 크고 둥근 자국이 거스의 축구공을 가리키게. 그 전: I played ball with my puppy. / I played with my tennis ball.)
+- 노트 · No, I [didn't]. I [played] with my [puppy] and my [tennis] ball.
+- 보기 · didn't / played / puppy / tennis / did / plays / kitten / soccer
 - 조건 · 파블로 인사 뒤. 파블로는 작은 테니스공을 들고 있다.
 
 ### 장면 5 · 거스

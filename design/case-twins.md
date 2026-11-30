@@ -107,13 +107,13 @@
 - No, I don't. I'm new here, and they look the same to me.
 - 아니, 몰라. 여기 온 지 얼마 안 됐고, 둘이 나한테는 똑같아 보여.
 - 노트: Ada is [new] at the repair shop. / The twins look the [same] to her.
-- 보기: some · new · near · same
+- 보기: some · new · now · near · same · save
 
 **a2** What did he do with you? / 그 형제는 너랑 뭘 했어?
 - We fixed a clock. He cut his finger, so I put a bandage on it.
 - 시계를 고쳤어. 그 형제가 손가락을 베여서 내가 붕대를 감아 줬어.
 - 노트: One twin and Ada [fixed] a clock. / He cut his [finger].
-- 보기: finger · foot · found · fixed
+- 보기: finger · mixed · foot · found · fixed · face
 
 **a3** Did he leave the repair shop? / 그 형제가 수리점을 나갔어?
 - No. He stayed with me until the police called.
