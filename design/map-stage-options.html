@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>지도 시안 I: 스테이지 지도</title>
+<style>
+body{margin:0;background:#B5BFA6;font-family:system-ui,sans-serif;color:#4a3628;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px}
+h1{font-size:20px;margin:0} p.note{margin:0;font-size:14px;max-width:900px;text-align:center;line-height:1.6}
+.row{display:flex;gap:36px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.cap{text-align:center;font-weight:700;margin-bottom:8px}
+.phone{width:390px;height:780px;border-radius:38px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.18);background:#9DC56C}
+.scroll{position:absolute;inset:0 0 64px 0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.full{width:390px;transform:scale(.46);transform-origin:0 0;height:calc(var(--h)*1px)}
+.fullbox{width:180px;overflow:hidden;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.board{position:relative;width:390px;background:
+  radial-gradient(circle at 20% 15%,rgba(255,255,255,.18),transparent 30%),
+  radial-gradient(circle at 80% 45%,rgba(255,255,255,.14),transparent 28%),
+  radial-gradient(circle at 30% 75%,rgba(60,110,40,.16),transparent 30%),#9DC56C}
+.board svg{position:absolute;left:0;top:0}
+.node{position:absolute;transform:translate(-50%,-88%);width:var(--w);display:flex;flex-direction:column;align-items:center}
+.node .art{position:relative;width:100%}
+.node .art img{display:block;width:100%;filter:drop-shadow(0 5px 0 rgba(40,70,25,.25))}
+/* locked: the same sticker as a dark green silhouette */
+.node.locked .art img{visibility:hidden}
+.node.locked .art::before{content:'';position:absolute;inset:0;background:#4F7D3C;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.board .node .lock{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:40px;height:46px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.plq{margin-top:-8px;background:#FFF8EC;border:2.5px solid #6b4a32;border-radius:12px;padding:2px 10px 3px;font:800 12px system-ui;white-space:nowrap;display:flex;gap:5px;align-items:center;box-shadow:0 3px 0 rgba(60,40,20,.18)}
+.plq i{font-style:normal;background:#C9DB5E;color:#3d4a14;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:11px}
+.node.solved .plq i{background:#5E9C5A;color:#fff}
+.node.isnew .plq i{background:#E8708A;color:#fff}
+.node.locked .plq{background:#E3EAD6;color:#7d8c6c;border-color:#7d8c6c}
+.node.locked .plq i{background:#a8b597;color:#fff}
+.stars{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:2px 8px;font-size:15px;letter-spacing:1px;color:#F2B84B;box-shadow:0 3px 0 rgba(0,0,0,.1);white-space:nowrap}
+.stars s{color:#d6d6d6;text-decoration:none}
+.new{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#E8708A;color:#fff;font:900 14px system-ui;padding:3px 12px;border-radius:999px;border:3px solid #fff;animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+.node.isnew .art img{animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 5px 0 rgba(40,70,25,.25))}}
+.soon{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:6px 14px;font:700 14px system-ui;color:#c86b7f;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.det{position:absolute;transform:translate(-50%,-100%);font-size:34px}
+.head{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:linear-gradient(rgba(245,232,211,.97),rgba(245,232,211,.85));border-bottom:2px solid #6b4a32;z-index:2;font:800 16px system-ui}
+.head small{font-size:13px;color:#8a6a4a}
+.tab{position:absolute;left:0;right:0;bottom:0;height:64px;background:#F5E8D3;border-top:2px solid #6b4a32;display:flex;justify-content:space-around;align-items:center;font-size:13px;font-weight:700;z-index:2}
+</style></head><body>
+<h1>지도 시안 I: 스테이지 지도</h1>
+<p class="note">사건을 길로 이어 아래에서 위로 올라가요. 푼 사건은 색이 칠해진 건물 + 별, 지금 사건은 빛나는 건물 + NEW, 잠긴 사건은 같은 건물의 진한 초록 실루엣 + 자물쇠예요. 건물은 기존 지도에서 오려 둔 그림, 바탕·길·나무는 코드로 그린 임시본(0크레딧). 100스테이지는 10~12사건씩 한 장(구역)으로 나눠 맨 위에서 다음 장으로 넘어가요.</p>
+<div class="row">
+  <div><div class="cap">폰 화면 (지금 사건 위치로 스크롤, 직접 스크롤해 보기)</div>
+    <div class="phone"><div class="head"><span>🗺️ 1장 · 봄 마을</span><small>해결 4 / 11</small></div><div class="scroll" id="sc"></div>
+    <div class="tab"><span>사건</span><span>노트</span><span>소지품</span></div></div></div>
+  <div><div class="cap">1장 전체 펼친 모습</div><div class="fullbox" id="fb"></div></div>
+</div>
+<script>
+const S='map-sticker-old/';
+// no, name, sticker, width, state, stars
+const C=[[1,'Missing Kite','windmill',90,'solved',3],[2,'Whose Umbrella?','store',100,'solved',2],[3,'Honey Shop Robber','shop',130,'solved',3],
+[4,'The Flowers','house',115,'solved',1],[5,'A Sweet Mistake','val-school',150,'isnew'],[6,'Secret Recipe','cottage',110,'locked'],
+[7,'Mixed-Up Bags','cabin',115,'locked'],[8,'Which Twin?','repair',145,'locked'],[9,'Missing Violin','concert',120,'locked'],
+[10,'Library Mystery','library',140,'locked'],[11,'Christmas Star','xmas-tent',105,'locked']];
+const STEP=190, H=STEP*C.length+330, XS=[115,275,300,120,90,270,300,130,95,260,290];
+const pts=C.map((c,i)=>[XS[i],H-120-i*STEP]);
+const TOPPT=[200,90];
+function pathD(p){ // smooth curve through the points (Catmull-Rom to cubic)
+  let d=`M${p[0][0]},${p[0][1]+90}L${p[0][0]},${p[0][1]}`;
+  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+    d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`;}
+  return d;
+}
+const all=[...pts,TOPPT], done=pts.slice(0,5);
+const lockSvg='<svg class="lock" viewBox="0 0 30 34"><path d="M8 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#E9F0DC" stroke-width="4"/><rect x="3" y="14" width="24" height="18" rx="5" fill="#E9F0DC"/><circle cx="15" cy="22" r="3" fill="#4F7D3C"/><rect x="13.5" y="23" width="3" height="5" fill="#4F7D3C"/></svg>';
+function trees(){let s='';for(let i=0;i<60;i++){const x=(i*97)%390,y=(i*211)%H;
+  if(pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<85))continue;
+  s+=i%3?`<path d="M${x},${y-26} l14,26 h-28 z" fill="#5E8E46" stroke="#3E6A32" stroke-width="2"/>`:`<circle cx="${x}" cy="${y-10}" r="11" fill="#6FA052" stroke="#3E6A32" stroke-width="2"/>`;}return s;}
+function board(){
+  return `<div class="board" style="height:${H}px"><svg width="390" height="${H}">
+   <path d="${pathD(all)}" fill="none" stroke="#7FA457" stroke-width="40" stroke-linecap="round"/>
+   <path d="${pathD(all)}" fill="none" stroke="#F1E9BE" stroke-width="30" stroke-linecap="round"/>
+   <path d="${pathD(done)}" fill="none" stroke="#E8C77A" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/>
+   ${trees()}
+   <ellipse cx="320" cy="${H-60}" rx="50" ry="22" fill="#8EC6DC" stroke="#5E97B0" stroke-width="3"/></svg>`+
+   C.map(([n,t,k,w,st,sr],i)=>{const [x,y]=pts[i];
+     return `<div class="node ${st}" style="left:${x}px;top:${y}px;--w:${w}px"><div class="art" style="--src:url(${S}${k}.png)">
+       ${st==='solved'?`<div class="stars">${'★'.repeat(sr)}<s>${'★'.repeat(3-sr)}</s></div>`:''}${st==='isnew'?'<div class="new">NEW</div>':''}
+       <img src="${S}${k}.png" alt="">${st==='locked'?lockSvg:''}</div><div class="plq"><i>${n}</i>${st==='locked'?'???':t}</div></div>`}).join('')+
+   `<div class="soon" style="left:${TOPPT[0]}px;top:${TOPPT[1]}px">2장 · 숲속 마을 →<br><small>Coming soon…</small></div>
+    <div class="det" style="left:${pts[4][0]+70}px;top:${pts[4][1]+10}px">🕵️</div></div>`;
+}
+const sc=document.getElementById('sc'); sc.innerHTML=board(); sc.scrollTop=pts[4][1]-330;
+const fb=document.getElementById('fb'); fb.innerHTML=`<div class="full" style="--h:${H}">${board()}</div>`; fb.style.height=(H*.46)+'px';
+</script>
+</body></html>

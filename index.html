@@ -215,11 +215,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .art-stage:has(.think-place) #accuseFoot{visibility:hidden}
 #app:has(#drawer.open) #sayBubble.det{visibility:hidden}
 .bubble.say.det.think-place.top{top:58px;bottom:auto;transform-origin:50% 0}
-/* a detective line in a conversation waits for a tap on the screen (tapWait): a small blinking mark under the face */
-.bubble.say.det.wait-tap::after{display:block;left:40px;bottom:24px;width:0;height:0;transform:none;background:none;border:7px solid transparent;border-bottom:0;border-top:9px solid #A0703A;animation:tap-cue 1s ease-in-out infinite}
-/* a person's line waiting for a tap: the same mark at the bubble's bottom left (its ::after is the tail) */
-.bubble.say .say-cue{display:none;position:absolute;left:22px;bottom:18px;width:0;height:0;border:7px solid transparent;border-bottom:0;border-top:9px solid #A0703A;animation:tap-cue 1s ease-in-out infinite}
+/* a detective line in a conversation waits for a tap on the screen (tapWait): a small blinking mark at the bubble's
+   bottom right, where the eye ends the line (user pick 2026-11-30: 재생·해석 on the left, the mark on the right) */
+.bubble.say.det.wait-tap::after{display:block;left:auto;right:22px;bottom:20px;width:0;height:0;transform:none;background:none;border:7px solid transparent;border-bottom:0;border-top:9px solid #A0703A;animation:tap-cue 1s ease-in-out infinite}
+/* a person's line waiting for a tap: the same mark at the bubble's bottom right (its ::after is the tail) */
+.bubble.say .say-cue{display:none;position:absolute;right:22px;bottom:20px;width:0;height:0;border:7px solid transparent;border-bottom:0;border-top:9px solid #A0703A;animation:tap-cue 1s ease-in-out infinite}
 .bubble.say.wait-tap:not(.det) .say-cue{display:block}
+/* the mark that waits for a tap: ▼ nudging down (user request 2026-11-30: ▶ tried, back to ▼ as in most references) */
 @keyframes tap-cue{0%,100%{opacity:.35;translate:0 0}50%{opacity:1;translate:0 3px}}
 .tap-cue{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom, 0px));z-index:6;width:0;height:0;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top:12px solid #A0703A;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 2px #fff);pointer-events:none;animation:tap-cue 1s ease-in-out infinite}
 .tap-cue[hidden]{display:none}
@@ -242,7 +244,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .bubble.say.det.prop-say .play-btn{width:28px;height:28px}
 .bubble.say .say-ko{display:block;margin-top:6px;padding-top:6px;font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.45;color:var(--berry)}
 .bubble.say .say-ko[hidden]{display:none}
-.bubble.say .say-foot{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-top:12px;padding-top:9px}
+.bubble.say .say-foot{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin-top:12px;padding-top:9px;padding-right:32px}
 .bubble.say .say-foot .pill{position:static;border:2px solid transparent;border-image:var(--btn) 60 62 62 62 fill / var(--bw) calc(var(--bw) * 1.03) stretch;min-height:30px;padding:0 10px;font-family:var(--f-display);font-size:12px;color:var(--ink)}
 .bubble.say .say-foot svg{width:9px;height:9px}
 .interrogation-gauge{position:absolute;top:10px;left:50%;z-index:5;display:flex;align-items:center;width:280px;max-width:calc(100% - 48px);transform:translateX(-50%);pointer-events:none}
@@ -1344,6 +1346,35 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 @keyframes pin-ring{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.45)}}
 @media(prefers-reduced-motion:reduce){.pin.fresh,.pin.fresh::after{animation:none}.pin.fresh{box-shadow:0 0 0 4px var(--honey)}}
 .pin-label{display:flex;align-items:center;gap:4px}
+/* a board map (PACK.mapBoard, the twins case): as wide as the screen (or just enough to fill its height), not the
+   village map's 160%; each place is its own building (or a
+   round picture of it) standing on the board, its name on a tag below, the place the detective is at glows */
+.map.map-board{width:max(100cqw, 100cqh * var(--map-ratio))}
+.pin.bld{transform:translate(-50%,-85%);border:0;background:none;box-shadow:none;padding:0;gap:0;white-space:normal}
+.pin.bld .pin-art{display:block;width:100%}
+.pin.bld .pin-art img{display:block;width:100%;filter:drop-shadow(0 0 2px rgba(60,40,20,.35)) drop-shadow(0 6px 0 rgba(40,60,25,.28))}
+.pin.bld.badge .pin-art{aspect-ratio:1;border-radius:50%;background:#FFF8EC;padding:5px;box-sizing:border-box;box-shadow:0 5px 0 rgba(40,60,25,.25);position:relative}
+.pin.bld.badge .pin-art::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:8px solid transparent;border-top:13px solid #FFF8EC;border-bottom:0}
+.pin.bld.badge .pin-art i{display:block;width:100%;height:100%;border-radius:50%;background:center/cover no-repeat}
+.pin.bld .pin-label{margin-top:-4px;border:2px solid var(--ink);background:var(--paper);border-radius:var(--r-wobble);padding:3px 10px;white-space:nowrap;box-shadow:2px 2px 0 rgba(74,54,40,.25)}
+.pin.bld.badge .pin-label{margin-top:10px}
+.pin.bld .pin-people{margin-top:3px}
+.pin.bld.here .pin-art img{animation:pin-glow 1.5s ease-in-out infinite}
+.pin.bld.badge.here .pin-art{box-shadow:0 0 0 4px var(--honey),0 5px 0 rgba(40,60,25,.25)}
+@keyframes pin-glow{50%{filter:drop-shadow(0 0 9px #fff) drop-shadow(0 6px 0 rgba(40,60,25,.28))}}
+.pin.bld.fresh{animation-name:pin-pop-bld}
+@keyframes pin-pop-bld{from{transform:translate(-50%,-85%) scale(0)}to{transform:translate(-50%,-85%) scale(1)}}
+/* a new place on a board map: no honey ring, the building itself grows and shrinks a few times (user request) */
+.pin.bld.fresh::after{display:none}
+.pin.bld.fresh .pin-art{animation:bld-pulse .7s ease-in-out 1.1s 5;transform-origin:50% 90%}
+@keyframes bld-pulse{50%{transform:scale(1.14)}}
+/* where the detective is: the detective stands by the building (user request) */
+.pin.bld .pin-art{position:relative}
+.pin-det{position:absolute;right:-14%;bottom:-6%;width:34%;max-width:64px;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite;pointer-events:none}
+.pin.bld .pin-art img.pin-det{width:34%;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite}
+.pin.bld.badge .pin-art img.pin-det{right:-30%;bottom:-14%;width:60%}
+@keyframes pin-det-hop{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.pin.bld.here .pin-art img,.pin.bld.fresh .pin-art,.pin-det{animation:none!important}.pin.bld.fresh .pin-art{transform:scale(1.08)}}
 .pin-people{display:flex;gap:2px}
 .pin-people .mini{width:24px;height:24px;border-width:1.5px}
 
@@ -1603,12 +1634,14 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .sw-foot{padding:14px 18px 22px;border-top:2px dashed var(--line);transition:background-color .2s}
 .sw-foot .pill.big{width:100%;filter:drop-shadow(0 4px 0 rgba(74,54,40,.3))}
 .sw-foot .pill.big:disabled{filter:none}
-.sw-fb{display:none;align-items:center;gap:10px;margin-bottom:10px;font-family:var(--f-display);font-size:19px}
+.sw-foot.ok .pill.big{--btn:url(assets/ui/buttons/sage-flat.webp);color:var(--ink)}
+/* the result right under the word written (user request 2026-11-30: not down at the foot), in place of the letter cards */
+.sw-fb{display:none;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:var(--r-wobble-2);font-family:var(--f-display);font-size:19px;text-align:left}
+.sw-area.ok .sw-cards,.sw-area.no .sw-cards{display:none}
+.sw-area.ok .sw-fb{display:flex;color:var(--moss-deep);background:rgba(141,180,142,.22)}
+.sw-area.no .sw-fb{display:flex;color:var(--no);background:rgba(194,91,91,.10)}
 .sw-fb img{width:58px;transform:rotate(-10deg)}
 .sw-fb small{display:block;font-family:var(--f-hand);font-weight:700;font-size:16px;color:var(--ink);margin-top:2px}
-.sw-foot.ok{background:rgba(141,180,142,.22)} .sw-foot.ok .sw-fb{display:flex;color:var(--moss-deep)}
-.sw-foot.no{background:rgba(194,91,91,.10)} .sw-foot.no .sw-fb{display:flex;color:var(--no)}
-.sw-foot.ok .pill.big{--btn:url(assets/ui/buttons/sage-flat.webp);color:var(--ink)}
 /* the board slot's picture: three letter cards */
 .cf-spell{display:flex;gap:3px}
 .cf-spell i{display:grid;place-items:center;width:17px;height:21px;border:1.5px solid var(--ink);border-radius:4px 5px 4px 5px;background:#FFFDF7;
@@ -2352,9 +2385,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
       <div class="sw-top"><span class="sg-prog" id="swProg"></span><div class="sg-track"><i id="swTrack"></i></div><button class="close-button" type="button" id="swClose" aria-label="닫기"></button></div>
       <div class="sw-main">
         <div class="sw-say"><button class="play-btn" type="button" id="swPlay" aria-label="단어 듣기"></button><span class="sg-meaning" id="swMeaning"></span></div>
-        <div class="sw-area" id="swArea"><div class="sw-page"><div class="sw-slots" id="swSlots"></div></div><div class="sw-cards" id="swCards"></div></div>
+        <div class="sw-area" id="swArea"><div class="sw-page"><div class="sw-slots" id="swSlots"></div></div><div class="sw-fb" id="swFb"></div><div class="sw-cards" id="swCards"></div></div>
       </div>
-      <div class="sw-foot" id="swFoot"><div class="sw-fb" id="swFb"></div><button class="pill big" type="button" id="swCheck" disabled>확인</button></div>
+      <div class="sw-foot" id="swFoot"><button class="pill big" type="button" id="swCheck" disabled>확인</button></div>
       <div class="sg-done" id="swDone" hidden><img src="assets/ui/complete-stamp.webp" alt=""><b>철자를 모두 썼어요!</b>
         <div class="ab-reward" id="swReward"></div>
         <div><button class="pill" type="button" id="swAgain">한 번 더</button><button class="pill big" type="button" id="swBack" style="color:#fff">사건판으로</button></div></div>
@@ -3581,18 +3614,20 @@ const TWINS_CASE = {
     ada:{ a1:'응. 한 명은 나랑 일했어. 다른 한 명은 나갔어.', a4:'아니, 몰라. 여기 온 지 얼마 안 됐고, 둘이 나한테는 똑같아 보여.', a2:'시계를 고쳤어. 그 형제가 손가락을 베여서 내가 붕대를 감아 줬어.', a3:'아니. 경찰이 전화할 때까지 나랑 있었어.' }
   },
   // its own village (assets/places/README.md), a square
-  map:'assets/places/twins/map.webp', mapRatio:1,
+  // a board map (user decision 2026-11-30, design/map-case-board-options.html, background A): a calm drawn board with the
+  // places' own buildings on it (mapArt), the outside and the inside of the repair shop as one place (the door goes between)
+  map:'assets/places/twins/map-board.webp', mapRatio:1060/1618, mapBoard:true,   // paper margin cut off (user: no frame, fill the screen)
   // its own tall pictures (ART, ART_FLOOR)
   places:[
     // where the van was found (Terry), and where Victor was hit (Iris): user decision 2026-11-25
-    { id:'outside', x:58, y:84.5, label:'Outside the Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
+    { id:'outside', x:34.7, y:93, mapArt:{ src:'assets/places/twins/map-repair.webp', w:49 }, mapLabel:'Repair Shop', mapWith:['workshop'], label:'Outside the Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
       // the shop's door, both ways (user decision 2026-11-25), once Terry has told of the repair shop
       clues:[ { label:'Van', inspect:'van' }, { label:'Door', go:'workshop' } ],
       spots:[ { clue:0, x:68, y:58.5, w:28, h:32 }, { clue:1, x:18.6, y:51.4, w:13.8, h:36.6, when:['badger:t2'], door:true, arrow:'down' } ] },
-    { id:'road', x:33, y:60, label:'Accident Scene', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
-    { id:'hospital', x:21, y:33.5, label:'Hospital', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
+    { id:'road', x:73.3, y:65.8, mapArt:{ badge:'assets/places/twins/road.webp', w:25.6 }, label:'Accident Scene', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
+    { id:'hospital', x:26.7, y:53, mapArt:{ src:'assets/places/twins/map-hospital.webp', w:44 }, label:'Hospital', artWidth:1376, artHeight:1056, sizeRef:768, clues:[], spots:[] },
     // Victor's music box on the bench (user decision 2026-11-25): he was really here, so whom he saw is the one who stayed
-    { id:'workshop', x:85, y:92, label:'Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
+    { id:'workshop', doorOnly:true, x:85, y:92, label:'Repair Shop', artWidth:1376, artHeight:1056, sizeRef:768,
       clues:[ { label:'Music box', prop:true, seen:true, audio:'audio/twins/detective-workshop-musicbox.mp3', en:"It's a music box. The name tag says Victor.", ko:'오르골이야. 이름표에 빅터라고 적혀 있어.' }, { label:'Door', go:'outside' } ],
       spots:[ { clue:0, x:29.5, y:52, w:13, h:16 }, { clue:1, x:67.9, y:23.2, w:22.1, h:62.5, door:true, arrow:'down' } ] },
     // inside the van (user decision 2026-11-25): only the wheel is needed (Terry's question); the rest is there to be
@@ -3613,7 +3648,7 @@ const TWINS_CASE = {
     // the twins' interview rooms, one at a time, as if the player sat across the desk (user decisions 2026-11-24, 25): the
     // arrows at the sides change the room (rooms; a spot with room is only in that one). No questions, one line each when
     // tapped (clue.by: that person says it, not the detective), and the detective says only what is on the desk
-    { id:'station', x:84, y:31, label:'Police Station', artWidth:896, artHeight:1200, fixed:true, rooms:2,
+    { id:'station', x:74.7, y:31.7, mapArt:{ src:'assets/places/twins/map-police.webp', w:37 }, label:'Police Station', artWidth:896, artHeight:1200, fixed:true, rooms:2,
       clues:[
         { label:'Evan', name:'Evan', prop:true, seen:true, by:{ name:'Evan', pitch:.95 }, audio:'audio/twins/evan-room.mp3', en:"It wasn't me. I got hurt at work.", ko:'내가 아니야. 일하다 다쳤어.' },
         { label:'Milo', name:'Milo', prop:true, seen:true, by:{ name:'Milo', pitch:1.05 }, audio:'audio/twins/milo-room.mp3', en:"It wasn't me. I got hurt at work.", ko:'내가 아니야. 일하다 다쳤어.' },
@@ -5160,6 +5195,8 @@ const ACCUSE_ON = !PACK?.noBoard || !!PACK.handoffGo, ACCUSE_LABEL = PACK?.noBoa
 // a case can have its own map picture (PACK.map), 9:16 as the village map or PACK.mapRatio (width / height)
 if(PACK?.map) document.querySelector('.map-art').src = PACK.map;
 if(PACK?.mapRatio) document.querySelector('#map').style.setProperty('--map-ratio', PACK.mapRatio);
+// a board map (twins) is drawn about as wide as the screen, not 160% (user: a scroll is fine)
+if(PACK?.mapBoard) document.querySelector('#map').classList.add('map-board');
 const PEOPLE = PACK ? PACK.people : {
   // the partner — met first, at the crime scene
   badger: { id:'badger', name:'Officer Terry', ko:'테리 경관', job:'동료 경찰', place:'library', partner:true,
@@ -6897,7 +6934,8 @@ function renderDock(){
 
   // Keep the person tabs on finished statement pages, including the completed conversation summary.
   // Hide them only while the current answer is being written or its check result is on screen.
-  if(mode !== 'record' && mode !== 'feedback') html += `<div class="nfaces">${S.met.filter(id => per(id).phase !== 'wait' || id === 'betty' || S.named.has(id)).map(id => {
+  // one who only joins the ending (joins: Evan owning up) has no questions, so no page of his own (user report 2026-11-30)
+  if(mode !== 'record' && mode !== 'feedback') html += `<div class="nfaces">${S.met.filter(id => !spk(id).joins && (per(id).phase !== 'wait' || id === 'betty' || S.named.has(id))).map(id => {
     const s = spk(id), all = qs(s).length, done = qs(s).filter(q => per(id).questionChecks[q.id] === 'ok').length;
     return `<button class="nface" type="button" data-face="${id}" aria-pressed="${id === S.view}"><span class="pic"><span class="mini" style="background:${s.bg}">${miniSVG(id)}</span><i class="${done === all ? 'done' : ''}">${done === all ? '✓' : `${done}/${all}`}</i></span>${esc(id === 'betty' ? 'Mrs. Bear' : s.name)}</button>`;
   }).join('')}</div>`;
@@ -8364,15 +8402,20 @@ function renderPlaces(){
   $('#mapEmpty').hidden = known.length > 0;
   known.forEach(pl => {
     // no clue counts or "all found" marks anywhere: how many things are worth photographing is the player's to find out
-    const people = peopleAt(pl.id);
+    // a board map's place (PACK.mapBoard): its own building (or a round picture of it) over the name; a place shown with
+    // others (mapWith: the repair shop's inside, through its door) brings their people and is "here" while one is open
+    const ids = [pl.id, ...(pl.mapWith || [])], art = pl.mapArt;
+    const people = ids.flatMap(peopleAt);
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'pin' + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
+    b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
     b.style.left = pl.x + '%'; b.style.top = pl.y + '%';
-    b.innerHTML = `<span class="pin-label">${esc(pl.label)}</span>` +
+    if(art) b.style.width = art.w + '%';
+    b.innerHTML = (art ? `<span class="pin-art">${art.badge ? `<i style="background-image:url(${art.badge})"></i>` : `<img src="${art.src}" alt="" draggable="false">`}${ids.includes(S.place) ? '<img class="pin-det" src="assets/characters/detective-lens.webp" alt="" draggable="false">' : ''}</span>` : '') +
+      `<span class="pin-label">${esc(pl.mapLabel || pl.label)}</span>` +
       (people.length ? `<span class="pin-people">${people.flatMap(id => (spk(id).faces || [id]).map(face =>
         `<span class="mini" style="background:${spk(id).bg}">${miniSVG(face)}</span>`)).join('')}</span>` : '');
-    b.setAttribute('aria-label', [pl.label, ...people.map(id => spk(id).name)].filter(Boolean).join(', '));
+    b.setAttribute('aria-label', [pl.mapLabel || pl.label, ...people.map(id => spk(id).name)].filter(Boolean).join(', '));
     b.onclick = () => enterPlace(pl.id);
     map.appendChild(b);
   });
@@ -8421,6 +8464,10 @@ function unlock(u){
     S.met.push(id); people.push(id); newPerson = true;
     if(!S.known.has(spk(id).place)){ S.known.add(spk(id).place); places.push(spk(id).place); }
   });
+  // a door-only place (the twins' repair shop inside) opens quietly: no map notice, no "갈 수 있어요"; the door's arrow
+  // showing up in the place before it is how the player finds it (user request 2026-11-30)
+  const shown = places.filter(id => !placeOf(id)?.doorOnly);
+  places.length = 0; places.push(...shown);
   const newPlace = places.length > 0;
   if(!newPlace && !newPerson) return {};
   renderPlaces();
@@ -9232,9 +9279,16 @@ function endingControls(){
   const tools = '';   // 다시 듣기 and 해석 are in the speech bubble
   if(e.step === 'confront') return e.line === ENDING.opening ? '' : tools + `<button class="pill big green" type="button" data-end="present">증거 내밀기</button>`;
   if(e.step === 'handoff') return `<button class="pill big green" type="button" data-end="give">${esc(ENDING.handoff[e.round].giveLabel || '가방 건네주기')}</button>`;
-  if(e.step === 'go') return `<button class="pill big" type="button" data-end="go">${esc(ENDING.handoff[e.round].goLabel)}</button>`;
-  return tools + `<button class="pill big" type="button" data-end="next">다음</button>`;
+  if(e.step === 'go' && !goByTap()) return `<button class="pill big" type="button" data-end="go">${esc(ENDING.handoff[e.round].goLabel)}</button>`;
+  return '';   // the rest go on with a tap on the screen once said, as everywhere else (endTap)
 }
+// A line of the ending that once had a 다음 button (owning up, thanks, the closing words, in every case) goes on like
+// any other line: once it has been said, a tap on the screen or the bubble (user decision 2026-11-30)
+// a thought before the next person whose button only said 다음 (the umbrella's and the star's) goes on the same way;
+// a button that names a place (Lobby로 가기, Tree Square로 가기) stays
+const goByTap = () => ending?.step === 'go' && ENDING.handoff[ending.round]?.goLabel === '다음';
+const endTapStep = () => !!ending?.line && (goByTap() || !['ask', 'say', 'call', 'confront', 'handoff', 'go'].includes(ending.step));
+const endTap = line => endTapStep() ? () => { if(ending?.line === line) waitTap(() => { if(ending?.line === line) endingNext(); }); } : null;
 function endingAction(action, who){
   const e = ending; if(!e) return;
   if(action === 'ask') return scriptAsk();
@@ -9261,7 +9315,7 @@ function endingFocus(who){
 function endingSay(line, mood, onDone){
   clearTimeout(endTimer);
   ending.line = line;
-  ending.lineDone = onDone || null;
+  ending.lineDone = onDone || endTap(line);
   renderSay(line);
   if(mood !== undefined){ if(mood) S.mood[line.who] = mood; else delete S.mood[line.who]; }
   if(!endingFocus(line.who) && mood !== undefined) renderScene(placeIdOf(S.cur));
@@ -9565,6 +9619,7 @@ function endingNext(){
     e.step = 'closing'; return endingSay(ENDING.closing);
   }
   if(e.step === 'closing') return finishEnding();
+  if(e.step === 'go') return handoffOpen();
   // the explanation before the bag goes over: the give button comes with its last line
   if(e.step === 'handoffPre'){
     const before = ENDING.handoff[e.round].before;
@@ -9634,9 +9689,10 @@ function sayHandoff(line){
   // with its mood (Gus's sorry face as he owns up, the flowerbed loop check A2: the sneeze face stayed)
   if(line.who && !line.det) return endingSay(line, line.mood);
   if(line.focus) endingFocus(line.focus);
-  ending.line = detLine(line); ending.lineDone = null;
+  ending.line = detLine(line); ending.lineDone = endTap(ending.line);
   renderSay(ending.line); renderDock();
-  if(!line.think) endTimer = setTimeout(() => detectiveSay(line.key, null, null, line.en), 500);
+  if(!line.think) endTimer = setTimeout(() => detectiveSay(line.key, ending.lineDone, null, line.en), 500);
+  else ending.lineDone?.();   // a thought is not said aloud: the tap is waited for at once
 }
 function handOver(ref){
   const round = ENDING.handoff[ending.round], right = ref === `@${round.give}`;
@@ -12827,7 +12883,7 @@ function swCheck(){
   $('#swArea').classList.add(ok ? 'ok' : 'no'); $('#swFoot').classList.add(ok ? 'ok' : 'no');
   if(ok){
     $('#swFb').innerHTML = '<img src="assets/ui/complete-stamp.webp" alt=""><span>잘했어요!</span>';
-    sw.done++; swCount(); stampSound(0);
+    sw.done++; swCount();   // no stamp sound on each word (user request 2026-11-30), only at the end
     // right: on to the next word by itself after a moment (user request 2026-11-30), no 계속 to press
     $('#swCheck').disabled = true;
     const q = sw.q; setTimeout(() => { if(sw && sw.q === q && sw.state === 'shown') swNext(); }, 1100);

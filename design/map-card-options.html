@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>지도 시안 G: 흐린 바탕 + 장소 카드</title>
+<style>
+body{margin:0;background:#B5BFA6;font-family:system-ui,sans-serif;color:#4a3628;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px}
+h1{font-size:20px;margin:0} p.note{margin:0;font-size:14px;max-width:920px;text-align:center;line-height:1.6}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.cap{text-align:center;font-weight:700;margin-bottom:8px}
+.phone{width:375px;height:700px;border-radius:36px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.18);background:#F6EFE0}
+.world{width:900px;height:640px;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.18);background:#F6EFE0}
+.map{position:absolute;left:0;top:0;width:1800px;height:1280px;transform-origin:0 0}
+/* faded background: the generated ground, washed out so the places stand out */
+.bg{position:absolute;left:0;top:0;width:1800px;height:1280px;filter:saturate(.45) brightness(1.1) contrast(.85)}
+.wash{position:absolute;left:0;top:0;width:1800px;height:1280px;background:rgba(250,243,228,.42)}
+/* home: case sticker + name plaque */
+.cs{position:absolute;display:flex;flex-direction:column;align-items:center}
+.cs img{display:block;width:100%;filter:drop-shadow(0 6px 0 rgba(90,60,30,.18))}
+.plq{margin-top:-14px;background:#FFF8EC;border:3px solid #6b4a32;border-radius:14px;padding:4px 14px 5px;text-align:center;white-space:nowrap;box-shadow:0 4px 0 rgba(90,60,30,.18)}
+.plq b{display:block;font-size:13px;color:#a07a5a;letter-spacing:.5px}
+.plq span{font-size:21px;font-weight:800}
+.cs.locked img{filter:grayscale(1) opacity(.55)}
+.cs.locked .plq{opacity:.7}
+.stamp{position:absolute;right:-18px;top:18%;width:96px;height:96px;border:5px solid #C8423A;border-radius:50%;color:#C8423A;font:900 22px system-ui;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);background:rgba(255,248,236,.75);letter-spacing:1px}
+.new{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#E8708A;color:#fff;font:800 20px system-ui;padding:4px 14px;border-radius:999px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.12);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+/* case: place cards (rounded square with the place picture) */
+.pc{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.pc .tile{width:78px;height:78px;border-radius:22px;background:#fff;padding:5px;box-shadow:0 6px 14px rgba(70,45,25,.25)}
+.pc .tile div{width:100%;height:100%;border-radius:17px;background-size:cover;background-position:center}
+.pc .lb{background:#FFF8EC;border:2px solid #6b4a32;border-radius:10px;padding:2px 8px;font:700 12px system-ui;white-space:nowrap}
+.pc.here .tile{outline:4px solid #F2B84B}
+.pc.seen .tile::after{content:'✓';position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:#5E9C5A;color:#fff;font:900 15px/24px system-ui;text-align:center}
+.pc .tile{position:relative}
+.top{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:center;font:800 16px system-ui;background:linear-gradient(#F6EFE0,rgba(246,239,224,0))}
+.tab{position:absolute;left:0;right:0;bottom:0;height:64px;background:#F5E8D3;border-top:2px solid #6b4a32;display:flex;justify-content:space-around;align-items:center;font-size:13px;font-weight:700}
+</style></head><body>
+<h1>지도 시안 G: 흐린 바탕 + 장소 카드</h1>
+<p class="note">바탕은 방금 만든 땅 그림을 흐리게 처리한 거예요(새 그림 아님). 홈 지도에는 사건마다 건물 스티커 하나와 이름표를 얹고, 푼 사건은 SOLVED 도장, 지금 할 사건은 NEW, 아직 못 여는 사건은 흑백이에요. 사건 안에서는 같은 바탕을 그 구역만 확대하고, 장소를 그 장소 그림이 든 둥근 카드로 보여 줘요.</p>
+<div class="row">
+  <div><div class="cap">① 홈의 마을 전체 지도</div><div class="world" id="world"></div></div>
+</div>
+<div class="row">
+  <div><div class="cap">② 쌍둥이 사건 지도</div><div class="phone" id="twins"></div></div>
+  <div><div class="cap">③ 크리스마스 사건 지도</div><div class="phone" id="xmas"></div></div>
+</div>
+<script>
+const BG='<img class="bg" src="map-sticker-bg.jpg" alt=""><div class="wash"></div>';
+// case no, english name, sticker, x, y, width, state
+const CASES=[['01','Kite Hill','windmill',80,40,150,'solved'],['02','Toy Bazaar','store',650,930,150,'solved'],
+['03','Honey Shop','shop',410,720,210,'solved'],['04','Flower Garden','house',690,680,170,'solved'],
+['05','Classroom','val-school',1040,700,250,'isnew'],['06','Kitchen','cottage',830,960,150,''],
+['07','Picnic Lake','cabin',520,1040,140,''],['08','Repair Shop','repair',1460,300,270,''],
+['09','Concert Hall','concert',790,60,200,''],['10','Library','library',250,130,240,''],
+['11','Christmas Fair','xmas-tent',1600,920,150,'locked']];
+function home(el){
+  el.innerHTML='<div class="map" style="transform:scale(.5)">'+BG+CASES.map(([n,t,k,x,y,w,s])=>
+    `<div class="cs ${s}" style="left:${x}px;top:${y}px;width:${w}px">${s==='isnew'?'<div class="new">NEW</div>':''}<img src="map-sticker-old/${k}.png" alt="">
+     <div class="plq"><b>CASE ${n}</b><span>${t}</span></div>${s==='solved'?'<div class="stamp">SOLVED</div>':''}</div>`).join('')+'</div>';
+}
+function caseMap(el,scale,ox,oy,title,cards){
+  el.innerHTML=`<div class="map" style="transform:translate(${-ox}px,${-oy}px) scale(${scale})">`+BG+'</div>'+
+    cards.map(([t,img,x,y,cls])=>`<div class="pc ${cls||''}" style="left:${x}px;top:${y}px"><div class="tile"><div style="background-image:url(${img})"></div></div><div class="lb">${t}</div></div>`).join('')+
+    `<div class="top">${title}</div><div class="tab"><span>지도</span><span>노트</span><span>소지품</span></div>`;
+}
+home(document.getElementById('world'));
+const T='../assets/places/twins/', X='../assets/places/christmas/';
+caseMap(document.getElementById('twins'),.62,1650*.62-375,0,'Case 08 · 같은 얼굴의 운전자',
+  [['Hospital',T+'hospital.webp',120,190,'seen'],['Accident Scene',T+'road.webp',245,330,'seen'],
+   ['Outside the Repair Shop',T+'outside.webp',190,500,'here'],['Repair Shop',T+'workshop.webp',300,600,'']]);
+caseMap(document.getElementById('xmas'),.75,1275*.75,1280*.75-636,'Case 11 · 사라진 크리스마스트리의 별',
+  [['Storeroom',X+'storeroom.jpg',270,190,'seen'],['Sleigh',X+'sleigh.jpg',110,300,'seen'],
+   ['Gift Tent',X+'tent.jpg',290,420,'here'],['Christmas Tree',X+'tree.jpg',140,560,'']]);
+</script>
+</body></html>

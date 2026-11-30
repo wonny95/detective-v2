@@ -1,0 +1,12 @@
+# 통합 마을 지도 (작업 중, 2026-11-30)
+
+사건마다 따로 있던 지도를 마을 한 장으로 합치는 작업. 사건 안에서는 그 사건의 구역만 잘라 보여 주고, 전체는 홈 마을 지도용.
+
+- `world-wide-higgsfield-original.png` (5504×3072, 쓸 후보): Nano Banana 2.1, 16:9 4K, 3크레딧, job `a0f93798-d8d1-40ce-a363-d9b6be50bce2`. 화풍 참조 빵집 장소 그림 `../bakery-higgsfield.webp`(media `2f81129d-a53a-4427-bc17-2c63bca64bad`, "drawing style only"). 3칸×2줄 구역: 위 언덕·문화 / 중앙 광장 / 큰길·병원, 아래 호숫가 공원 / 시장 거리 / 주택가. `world-wide-preview.jpg`는 1/4 미리보기.
+- `world-a-` · `world-b-higgsfield-original.png` (3072×5504, 안 씀): 9:16 4K 2장, 6크레딧, job `73006c0e-…`·`be3a1677-…`. 참조로 넣은 옛 낮 지도(media `0000ac2b-…`)의 배치를 그대로 베끼고 글자·빵집 2개가 나와 버림. `world-ab-compare.jpg`는 둘을 나란히 줄인 것.
+- 타일 시험(2026-11-30, 각 2크레딧, Nano Banana 2.1 1:1 2K): `tile-square-higgsfield-original.png`(job `ed14db00-…`, 참조 `crop-square.jpg` media `9109b94d-…`), `tile-road-higgsfield-original.png`(job `9675c240-…`, 참조 `crop-road.jpg` `f3e9264b-…` + 쌍둥이 `outside.webp` `5193815c-…`·`road.webp` `b64c1cc5-…`). 규칙: 네 변 숲 띠, 변 가운데에만 길, 빈 터 하나. `tiles-joined-preview.jpg`는 둘을 붙인 미리보기.
+- 타일 시험 2(산울타리 뺌, 1K, 각 1.5크레딧): `tile-square-v2-higgsfield-original.png`(job `b2daa3c9-…`), `tile-road-v2-higgsfield-original.png`(job `5502440e-…`), 붙인 미리보기 `tiles-v2-joined-preview.jpg`. 광장은 네 변 가운데 길이 맞음. 큰길은 왼쪽 길이 왼쪽 아래에서 들어오고 아래 출구가 없음. 둘 다 가장자리에 종이 여백·테두리가 그려짐.
+- 타일 시험 3(밑그림, 1K, 1.5크레딧): 밑그림 `tile-guide.png`(코드로 만듦: 가장자리 숲 자리 + 네 변 가운데 길, media `a390d428-…`)과 광장 타일 v2(job `b2daa3c9-…`, 화풍·시점 맞춤)를 참조로 `tile-road-v3-higgsfield-original.png`(job `e3ac1780-…`). 네 변 가운데 길이 맞고 광장과 이어짐. 가장자리 여백 75px을 잘라 붙인 미리보기 `tiles-v3-joined-cropped.jpg`. 이웃 타일을 참조로 넣으니 빈 터·덤불 배치까지 베낌.
+- 스티커 지도 바탕(시안 F, 3크레딧, Nano Banana 2.1 4K 3:2, job `d7870133-…`): 밑그림 `sticker-bg-guide.png`(코드로 만든 길·호수·광장·눈 구역·건물 자리, media `a9b1ce5d-…`) + 빵집 그림 참조 → `sticker-bg-higgsfield-original.png`(5056×3392), 시안용 `design/map-sticker-bg.jpg`. 게임에 안 씀.
+- 건물 없는 평면 지도(시안 H, 2K 3:2 2장, 4크레딧, job `e20e2d8b-…`·`6497f7a5-…`, 빵집 참조) → `flat-bg-a/b-higgsfield-original.png`, 시안용 `design/map-flat-bg-a/b.jpg`. 게임에 안 씀.
+- 쌍둥이 사건 그림판(시안 J, 각 2K 2:3 2장, 4크레딧씩, 빵집 참조): 장소 4곳 밑그림 `twins-board-guide.png`(media `43057ebf-…`, job `aa8efea6-…`·`6886bfb4-…` → `twins-board-a/b-…`), 경찰서를 넣은 5곳 `twins-board-guide-5.png`(`bbdc6b75-…`, job `6443f007-…`·`51603e77-…` → `twins-board5-a/b-…`), 수리점을 합친 4곳·차분한 풀밭 `twins-board-guide-4.png`(`abcc537b-…`, job `97ca45f9-…`·`4f7815e0-…` → `twins-board4-a/b-…`). **게임에 쓰는 것은 `twins-board4-a-higgsfield-original.png`**(사용자 결정 바탕 A): 흰 종이 여백을 잘라 1060×1618로 줄인 것이 `../twins/map-board.webp`.

@@ -12,6 +12,8 @@
 
 - 지도 `map-higgsfield-original.png`(2048×2048, 1:1 2K): 2026-11-25 Claude 제작(사용자 승인), nano_banana_2_1, job `f414056b-8cce-4aea-9e09-a4e834d15408`, 2크레딧, 참고는 수리점 앞 job(화풍·수리점·밴만). 요지: 위에서 비스듬히 본 새 마을, 왼쪽 위 병원·오른쪽 위 경찰서·가운데 분수 광장·냇물과 다리·굽은 길의 급정거 자국과 고깔·오른쪽 아래 수리점과 밴, 인물·글자 없음.
 
+- 지도(건물 지도) `map-board.webp`: 바탕은 `world/twins-board4-a-higgsfield-original.png`(출처는 `world/README.md`)의 흰 여백을 잘라 1060×1618로 줄인 것. 건물 `map-police.webp`·`map-hospital.webp`·`map-repair.webp`는 기존 지도 그림에서 OpenCV GrabCut으로 오려 흰 테두리를 단 것(시안 `design/map-sticker-old/`와 같음, 0크레딧).
+
 ## 쌍둥이 면담 (`twins/`)
 
 - 2026-11-24 Claude 제작(사용자 요청): `interview-evan-higgsfield-original.png`(896×1200, Higgsfield nano_banana_2_1 3:4, job `8f9b17b6-b7bc-42cd-b4d7-f99572dd8db1`, 1.5크레딧, 참고 그림 `station-interview-room`·`evan-talk`). 프롬프트 요지: 지금 조사실과 같은 방에서 책상을 사이에 두고 마주 본 1인칭, 미어캣이 의자에 앉아 두 손을 책상에 올림, 노트북·서류·길과 파란 밴 사진, 글자·다른 인물 없음.
