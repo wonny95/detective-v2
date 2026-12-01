@@ -84,6 +84,10 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--berry);outline
 .art > .art-floor,.art > .art-sky{display:none}
 .stage-area .art-sky{display:block;position:absolute;left:0;bottom:100%;width:100%;height:auto;pointer-events:none}
 .stage-area .art-floor,.art-wrap .art > .art-floor{display:block;position:absolute;left:0;top:100%;width:100%;height:auto;pointer-events:none}
+/* a picture whose drawing goes on over the floor under it (the kite park's ball kite): the floor behind the picture */
+.art:has(> svg.over-floor){isolation:isolate}
+.art > svg.over-floor{overflow:visible}
+.art:has(> svg.over-floor) > .art-floor{z-index:-1}
 .art-wrap .art{height:calc(100% * var(--art-share, 1))}
 .stage-area .spot,.stage-area .scene-npc span{display:none}
 .stage-area .scene-npc{pointer-events:none}
@@ -179,6 +183,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .kite-look .bed-front:not(.hint){transform-box:fill-box;transform-origin:50% 100%;animation:bed-sway 2.8s ease-in-out infinite}
 .kite-look .bed-front.hint{animation:cover-hint 2.4s ease-in-out infinite}
 .kite-look .bed-front{filter:none!important}
+/* the middle tree's leaves over its kite are the park itself: they stay still (a sway would show their edge) and do not
+   glow; a hint lights them softly instead of a shake */
+.kite-look .tree-front:not(.hint){animation:none!important;filter:none!important}
+.kite-look .tree-front.hint{animation:tree-hint 2.4s ease-in-out infinite!important}
+@keyframes tree-hint{0%,50%,100%{filter:none}70%{filter:brightness(1.12) drop-shadow(0 0 6px rgba(255,214,90,.8))}}
 @keyframes bed-sway{0%,100%{transform:skewX(-1deg)}50%{transform:skewX(1deg)}}
 /* the ball rolling off the kite (ballArt): the ball and its shadow along, the ball turning, a small bounce back */
 .ball-wrap.roll{animation:ball-go 1s cubic-bezier(.25,.7,.35,1) both}
@@ -685,6 +694,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* the slot the next word goes in */
 .rv-slot.next{background:rgba(242,207,115,.55);box-shadow:inset 0 0 0 1.5px #E0A526}
 .rv-slot{display:inline-block;box-sizing:border-box;min-width:4.5em;height:28px;margin:0 2px;padding:0 8px;vertical-align:middle;border:0;border-radius:8px;background:rgba(125,106,88,.17);font:inherit;font-weight:700;line-height:28px;color:#34506E;text-align:center}
+.rv-slot.hot{background:rgba(141,180,142,.4)}
 .rv-slot.hit{background:rgba(94,138,99,.18);color:var(--ok)}
 .rv-slot.miss{animation:ink-miss .55s ease-out both}
 .rv-nums{display:flex;justify-content:center;gap:16px;margin:18px 0 6px}
@@ -831,11 +841,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .ev-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
 .capture-flash{position:absolute;inset:0;z-index:7;background:#fff;pointer-events:none;animation:shutter-flash .38s ease-out forwards}
 .capture-view{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(30,28,24,.72);overflow:hidden}
-.capture-frame{width:calc(100% - 32px);max-width:520px;aspect-ratio:4/3;border:3px solid #FFFDF7;border-radius:6px;overflow:hidden;box-shadow:0 8px 28px #0005;animation:evidence-zoom .45s ease-out both}
-.capture-frame svg{display:block;width:100%;height:100%;background:var(--paper)}
+/* the frame is the polaroid card already drawn for the case photos (assets/ui/polaroid-card.webp, as .polaroid /
+   .pol-photo; user request 2026-12-01: use the photo frame made before, not a white edge), its wider foot below */
+.capture-frame{width:calc(100% - 32px);max-width:520px;box-sizing:border-box;padding:12px 12px 34px;background:url(assets/ui/polaroid-card.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(2px 6px 8px rgba(0,0,0,.4));animation:evidence-zoom .45s ease-out both}
+.capture-frame svg{display:block;width:100%;height:auto;aspect-ratio:4/3;box-sizing:border-box;border:1.5px solid var(--ink);background:var(--paper)}
 /* A photo shown during a conversation uses the same frame, with room for the current speech bubble. */
 .capture-view.talk-photo{z-index:4;pointer-events:none;padding:12px 16px;box-sizing:border-box}
-.talk-photo .capture-frame{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:4/3;margin:0;box-sizing:border-box}
+.talk-photo .capture-frame{width:auto;height:auto;max-width:100%;max-height:100%;margin:0;box-sizing:border-box}
 @keyframes evidence-zoom{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
 @keyframes shutter-flash{0%{opacity:0}15%{opacity:.78}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.capture-flash{animation:none;opacity:0}}
@@ -1784,8 +1796,8 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
   filter:drop-shadow(1px 6px 8px rgba(40,25,10,.3));animation:sgd-in .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes sgd-in{from{transform:translateY(16px) scale(.94);opacity:0}}
 .sgd-card > b{font-family:var(--f-display);font-weight:400;font-size:21px;margin-bottom:4px}
-.sgd-go{align-self:stretch;margin-top:10px;display:flex;align-items:center;justify-content:center;height:46px;padding:0 6px 3px;border:solid transparent;border-width:0 23px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 23px stretch;background:none;font:700 17px/1 var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap}
-.sgd-go:active{transform:translateY(2px)}
+.sgd-go{align-self:stretch;margin-top:10px;display:flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border:2px solid transparent;border-image:url(assets/ui/buttons/honey-flat.webp) 60 62 62 62 fill / 20px 20.6px stretch;background:none;font:700 17px/1 var(--f-body);color:var(--ink);cursor:pointer;white-space:nowrap}
+.sgd-go:active{transform:translateY(1px);filter:brightness(.94)}
 .sgd-again{border:0;background:none;padding:8px;font:400 14px/1 var(--f-body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sg-done,.sgd-card{animation:none}}
 /* 도토리 저금통 (user decision 2026-11-23, scripts/cut-acorn-jar.py): a finished word game drops its acorns into the jar */
@@ -1874,10 +1886,10 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .st-two .st-card .n{font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
 .st-two .st-card[disabled]{cursor:default}
 .st-two .st-card[disabled] .st-chip{filter:grayscale(.8);opacity:.5}
-/* the parts sheet's honey chip as a button (assets/ui/me/chip.webp) */
-.st-chip{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;height:32px;padding:0 4px 2px;border:solid transparent;border-width:0 16px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 16px stretch;background:none;font:700 13px/1 var(--f-body);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the honey paper button, flat as the game's other buttons (user request 2026-12-01: the raised chip did not fit) */
+.st-chip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap;height:34px;padding:0 14px;border:2px solid transparent;border-image:url(assets/ui/buttons/honey-flat.webp) 60 62 62 62 fill / 13px 13.4px stretch;background:none;font:700 13px/1 var(--f-display);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .st-two .st-card .st-chip{margin-top:auto;align-self:stretch}
-button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:translateY(2px)}
+button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:translateY(1px);filter:brightness(.94)}
 .st-li{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;border:0;border-bottom:1.5px dashed #DCC9A6;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .st-card > .st-li:last-child,.st-card > .st-word:last-child{border-bottom:0}
 .st-li .tx{flex:1;min-width:0}
@@ -1904,18 +1916,23 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 #home-study .st-card .wcard:last-child{border-bottom:0}
 /* 단어 듣고 맞히기: hear a kept word, pick its meaning from four */
 .qz-play{display:flex;flex-direction:column;align-items:center;gap:12px;margin:14px 0 6px}
-.qz-big{width:92px;height:92px;border:2px solid #6b4a2b;border-radius:50%;background:linear-gradient(#F6D985,#E9B94F);box-shadow:0 4px 0 #C99A3A,0 8px 14px rgba(120,80,20,.2);display:grid;place-items:center;cursor:pointer}
-.qz-big svg{width:34px;height:34px;margin-left:5px}
-.qz-big:active{transform:translateY(3px);box-shadow:0 1px 0 #C99A3A}
+/* the big ▶ is the game's round play button (.play-btn), larger */
+.qz-big{width:92px;height:92px;padding:0;border:0;border-radius:50%;background:url(assets/ui/icons/play.webp) 58% 50%/42% auto no-repeat,url(assets/ui/buttons/round-cream.webp) center/100% no-repeat;cursor:pointer}
+.qz-big svg{display:none}
+.qz-big:active{transform:translateY(1px);filter:brightness(.94)}
 .qz-ask{margin:4px 0 12px;text-align:center;font-family:var(--f-display);font-size:17px}
 .qz-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qz-choice{min-height:62px;padding:2px 4px;border:10px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 10px stretch;background:none;font:700 16px/1.25 var(--f-body);color:var(--ink);cursor:pointer;filter:drop-shadow(1px 3px 2px rgba(90,60,30,.16));-webkit-tap-highlight-color:transparent}
-.qz-choice.right{border-width:10px 16px;border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 16px stretch}
+.qz-choice.right{border-image:url(assets/ui/buttons/honey-flat.webp) 60 62 62 62 fill / 20px 20.6px stretch;filter:none}
 .qz-choice.wrong,.qz-choice:disabled:not(.right){opacity:.45}
 .qz-choice.wrong{text-decoration:line-through}
 /* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
-#home-study .wbtns .pill.sm{border:0;box-shadow:none;border-radius:14px;padding:5px 12px;background:#EADBBB;font-family:var(--f-body);font-size:12px;color:var(--ink-soft)}
-#home-study .wbtns .pill.sm[aria-pressed="true"]{background:linear-gradient(#F6D985,#EBBE55);color:var(--ink);font-weight:700}
+/* 틀린 문장 다시 듣기: the name, then ▶ 문장 해석 together on the right (as 다시 듣기 · 해석 in a bubble), the question under
+   them, what is opened under that */
+#home-study .wcard .wtop .wbtns{margin-left:auto;align-items:center}
+#home-study .wcard .wtop .wbtns .replay-q{margin:0}
+#home-study .wcard .wq{font-size:13px}
+#home-study .wcard .wline{margin-top:2px;font-family:var(--f-body);font-size:15px;color:var(--ink)}
 .qz-after{margin-top:16px}
 .qz-after .ok{margin:0 0 8px;font-family:var(--f-display);font-size:16px}
 .qz-after .st-chip{width:100%;margin-top:12px}
@@ -1978,10 +1995,9 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1.5px dashed #DCC9A6;font-size:14px}
 .set-row:last-of-type{border-bottom:0}
 /* one size of switch: two equal halves in a sunken paper groove, the chosen half a raised honey chip */
-.me-sw{position:relative;display:grid;grid-template-columns:repeat(2,58px);padding:5px 5px 4px}
-.me-sw::before{content:"";position:absolute;inset:0;border:solid transparent;border-width:0 18px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 18px stretch}
-.me-sw button{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;height:27px;padding:0 0 2px;border:solid transparent;border-width:0 13px;background:none;font-family:var(--f-body);font-size:12px;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.me-sw button[aria-pressed="true"]{border-image:url(assets/ui/me/chip.webp) 0 30 fill / 0 13px stretch;color:var(--ink);font-weight:700}
+.me-sw{display:grid;grid-template-columns:repeat(2,58px);gap:4px}
+.me-sw button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;height:30px;padding:0;border:2px solid transparent;border-image:url(assets/ui/buttons/cream-flat.webp) 60 62 62 62 fill / 11px 11.3px stretch;background:none;font-family:var(--f-display);font-size:12px;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-sw button[aria-pressed="true"]{border-image-source:url(assets/ui/buttons/honey-flat.webp);color:var(--ink);font-weight:700}
 .me-more{display:flex;justify-content:center;margin:0 0 6px}
 .home-page > .pill{align-self:flex-start}
 .linkbtn{border:0;background:none;padding:4px;text-decoration:underline;font-size:12px;color:var(--ink-soft);align-self:center}
@@ -2939,18 +2955,28 @@ const PICNIC_CASE = {
 // the six kites hidden in the park (user requests 2026-11-18: kites of different shapes, the shape a clue; not in plain
 // sight, a tree or the flower bed looked at close, its leaves cleared away or its flowers parted, then the kite taken into 소지품;
 // not all in the trees: some in the flower bed, one lying on the path in plain sight). n: the kite
-// (assets/places/kite/kite2-<n>.webp, scripts/cut-kites-v2.py; kite-<n> in 소지품), x / y: its middle and top in the
+// (assets/places/kite/kite-messy-<n>.webp in the park, a little crumpled; kite2-<n>.webp spread flat in 소지품 and the give;
+// scripts/cut-kites-v4.py), x / y: its middle and top in the
 // park picture (px of 1376xKITE_H), r: its tilt around just under its top (lying ones about -75), s: its size against
 // KITE_K, at: tree / bed / ground, cover: what hides it (px; the leaves cut out of the trees, the flowers round the kite in the
 // flower bed, bedSlot), the leaves cleared and the flowers parted by a tap in the close look.
 // The kite on the ground has no cover and no close look: a tap in the park takes it.
-const KITE_K = 110 / 426;
+const KITE_K = 110 / 238;
 // the park's band (2026-12-01, the redrawn 9:16 park: scripts/cut-kite-places.py), as the other tall bands
 const KITE_H = 1056;
-const KITE_PICS = { 1:[425, 1082], 2:[425, 1084], 3:[425, 691], 4:[425, 1082], 5:[441, 1080], 6:[318, 1082] };
-// the leaves over a tree's kite (user request 2026-12-01: the drawn clumps looked pasted on, user pick B): cut out of
-// the park picture itself (leafcover-<place>-<i>.webp, scripts/cut-kite-places.py, a soft oval), so they are the tree
-// as drawn until a tap sweeps one away; the kite under them shows on the same leaves
+// the kites redrawn as made kites (user request 2026-12-01: the feathered birds and the fish looked alive): 1 Toby's
+// red-and-yellow bird, 2 red-and-yellow diamond, 3 red-and-yellow bird with short tails, 4 blue-and-green bird,
+// 5 butterfly, 6 orange-and-blue star. KITE_PICS: the flat ones (kite2-<n>), KITE_MESSY: the crumpled ones in the park
+const KITE_PICS = { 1:[238, 557], 2:[187, 559], 3:[237, 361], 4:[238, 557], 5:[245, 557], 6:[228, 557] };
+const KITE_MESSY = { 1:[231, 561], 2:[186, 561], 3:[211, 363], 4:[272, 559], 5:[238, 558], 6:[201, 524] };
+// the leaf clumps over a tree's kite (Higgsfield, scripts/cut-kite-leaf-sheet.py: leafclump-1..4.webp, picture px) and
+// the small puffs that fly when one is cleared (leaf-1..8.webp). (2026-12-01 the ovals cut out of the park picture,
+// leafcover-*, were tried and looked like blurred patches; user: the drawn clumps are better, so back to them)
+const KITE_CLUMPS = { 'leafclump-1':[422, 262], 'leafclump-2':[267, 289], 'leafclump-3':[304, 337], 'leafclump-4':[227, 411] };
+// a clump is drawn in its own shape, about 1.3 times the area of its box and on the same middle (the box is then that)
+const coverBox = c => { const pic = KITE_CLUMPS[c.img]; if(!pic) return c;
+  const sc = Math.sqrt(c.w * c.h * 1.3 / (pic[0] * pic[1])), w = pic[0] * sc, h = pic[1] * sc;
+  return { img:c.img, x:c.x + c.w / 2 - w / 2, y:c.y + c.h / 2 - h / 2, w, h }; };
 // The flower bed's kite (user request 2026-12-01: the separate bunches parting looked foreign): the bed is drawn full of
 // flowers in the park itself, and once more with the flowers in its middle bent apart (one Higgsfield picture,
 // scripts/cut-kite-places.py). The kite stands in the middle, its top over the flowers (bed-front.webp, the standing
@@ -2958,7 +2984,16 @@ const KITE_PICS = { 1:[425, 1082], 2:[425, 1084], 3:[425, 691], 4:[425, 1082], 5
 // planter's board bed-board.webp over the kite's foot), and it stands back once the kite is taken (bedArt). BED_PIC: the
 // pieces' box in park px; the cover (the tap) is the flowers round the kite.
 const BED_PIC = { x:400, y:640, w:600, h:168 };
-const bedSlot = k => ({ ...k, part:true, cover:[{ x:k.x - 95, y:690, w:190, h:95 }] });
+// (the kite lies on its side behind the flowers, user request 2026-12-01: cx is the middle it lies across, x its top
+// as for the others; r -90 turns it with the tails to the right)
+const bedSlot = k => ({ ...k, part:true, cover:[{ x:(k.cx ?? k.x) - 95, y:690, w:190, h:95 }] });
+// The middle tree's kite the same way (user request 2026-12-01: the trees as the bed, the leaves parting a little
+// instead of drawn clumps swept away; one Higgsfield picture, scripts/cut-kite-tree.py): the kite hangs in the crown
+// under the park's own leaves (tree-mid-front.webp, so only its tails show), a tap turns the crown to the parted one
+// (tree-mid-parted.webp, the leaves over it with the gap open: tree-mid-front-parted.webp). TREE_PIC: their box.
+const TREE_PIC = { x:420, y:80, w:380, h:427 };
+const treeSlot = k => ({ ...k, part:true, pics:{ box:TREE_PIC, parted:'tree-mid-parted', front:'tree-mid-front', over:'tree-mid-front-parted', cls:'tree-front' },
+  cover:[{ x:532, y:192, w:160, h:160 }] });
 // The kite under a ball on the lawn (user idea 2026-11-18: a park, so a ball on it): the soccer ball (assets/props,
 // scripts/cut-balls.py) lies on the kite's body, its tails out; a tap in the close look rolls the ball off (dx, dy: up
 // the lawn and a little aside, so it stays on the narrow phone screen; turning as it goes, a bounce at the end) and it
@@ -2971,12 +3006,12 @@ const ballSlot = k => { const b = k.ball, box = (x, y) => ({ x:x - b.d / 2, y:y 
 // Toby's kite (1) never the one in plain sight on the path. ?kites=421365 picks one (for testing).
 // (every kite's body is in the top of its picture, so the leaves, the flowers and the ball hide any of them)
 const KITE_PLACES = [
-  { at:'tree', x:200, y:190, r:-8, cover:[['leafcover-0-0', 105, 165, 110, 175], ['leafcover-0-1', 185, 165, 110, 175]] },
-  { at:'tree', x:610, y:238, r:6, cover:[['leafcover-1-0', 515, 213, 110, 175], ['leafcover-1-1', 595, 213, 110, 175]] },
-  { at:'bed', x:705, y:655, s:.55, r:4, cover:[] },
-  { at:'ball', x:633, y:980, r:84, s:.6, ball:{ cx:628, cy:1000, d:84, dx:16, dy:-96 }, cover:[] },
-  { at:'ground', x:930, y:880, r:-80, cover:[] },
-  { at:'tree', x:1150, y:220, r:-6, cover:[['leafcover-5-0', 1055, 195, 110, 175], ['leafcover-5-1', 1135, 195, 110, 175]] }
+  { at:'tree', x:200, y:190, r:-8, cover:[['leafclump-2', 102, 168, 136, 137], ['leafclump-3', 162, 178, 136, 133]] },
+  { at:'tree', x:610, y:238, r:6, parts:true, cover:[] },
+  { at:'bed', x:640, cx:705, y:684, s:.6, r:-68, cover:[] },
+  { at:'ball', x:700, y:1050, r:84, s:1.8, ball:{ cx:650, cy:1048, d:84, dx:16, dy:-96 }, cover:[] },
+  { at:'ground', x:780, y:860, r:-80, s:1.5, cover:[] },
+  { at:'tree', x:1150, y:220, r:-6, cover:[['leafclump-3', 1052, 198, 136, 137], ['leafclump-4', 1112, 208, 136, 133]] }
 ];
 const KITE_ORDER_OLD = [4, 2, 1, 3, 6, 5];
 const KITE_ORDER = (() => {
@@ -2995,10 +3030,10 @@ const KITE_ORDER = (() => {
   return o;
 })();
 const KITE_SLOTS = KITE_PLACES.map((p, i) => ({ ...p, n:KITE_ORDER[i] }))
-  .map(k => k.at === 'bed' ? bedSlot(k) : k.ball ? ballSlot(k) : ({ ...k, cover:k.cover.map(([img, x, y, w, h]) => ({ img, x, y, w, h })) }));
+  .map(k => k.at === 'bed' ? bedSlot(k) : k.parts ? treeSlot(k) : k.ball ? ballSlot(k) : ({ ...k, cover:k.cover.map(([img, x, y, w, h]) => coverBox({ img, x, y, w, h })) }));
 // where a kite is drawn (px of the park picture), turned as it is drawn: the box around it
 // (a function: bedSlot uses it while KITE_SLOTS is made)
-function kiteBox(k){ const [w, h] = KITE_PICS[k.n], s = KITE_K * (k.s || 1), cx = k.x, cy = k.y + 20, a = k.r * Math.PI / 180;
+function kiteBox(k){ const [w, h] = KITE_MESSY[k.n], s = KITE_K * (k.s || 1), cx = k.x, cy = k.y + 20, a = k.r * Math.PI / 180;
   const pts = [[k.x - w * s / 2, k.y], [k.x + w * s / 2, k.y], [k.x - w * s / 2, k.y + h * s], [k.x + w * s / 2, k.y + h * s]]
     .map(([x, y]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x = Math.min(...xs) - 10, y = Math.min(...ys) - 10;
@@ -3013,17 +3048,19 @@ const kiteView = k => { const w = 1376 / KITE_ZOOM, h = 768 / KITE_ZOOM, b = kit
   // centred on what hides it (the phone shows only the middle of the picture)
   const cx = k.cover.reduce((t, c) => t + c.x + c.w / 2, 0) / (k.cover.length || 1) || b.x + b.w / 2;
   const x = cx - w / 2, y = k.at === 'tree' ? k.y - 70 : b.y + b.h / 2 - h / 2;
-  return { x:Math.min(Math.max(x, 0), 1376 - w), y:Math.min(Math.max(y, 0), KITE_H - h), w, h }; };
+  // (the ball's may go down onto the floor under the picture: its big kite lies across the edge, the close look draws
+  // the floor too)
+  return { x:Math.min(Math.max(x, 0), 1376 - w), y:Math.min(Math.max(y, 0), (k.ball ? KITE_H + 300 : KITE_H) - h), w, h }; };
 // a box in the park picture as a spot (% of the picture), or as a spot of the close look (view)
 const kiteSpot = (b, v = { x:0, y:0, w:1376, h:KITE_H }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
 // what the detective says of each kite (only what it looks like); 1 is Toby's, each other differs in one thing
 const KITE_LOOKS = {
   1:{ en:'A red and yellow bird kite. It has two long tails.', ko:'빨간색과 노란색 새 연. 긴 꼬리가 두 개 있어.' },
-  2:{ en:'A red and yellow bird kite. It has one long tail.', ko:'빨간색과 노란색 새 연. 긴 꼬리가 하나 있어.' },
+  2:{ en:'A red and yellow diamond kite. It has two long tails.', ko:'빨간색과 노란색 마름모 연. 긴 꼬리가 두 개 있어.' },
   3:{ en:'A red and yellow bird kite. It has two short tails.', ko:'빨간색과 노란색 새 연. 짧은 꼬리가 두 개 있어.' },
   4:{ en:'A blue and green bird kite. It has two long tails.', ko:'파란색과 초록색 새 연. 긴 꼬리가 두 개 있어.' },
   5:{ en:'A purple and pink butterfly kite. It has two long tails.', ko:'보라색과 분홍색 나비 연. 긴 꼬리가 두 개 있어.' },
-  6:{ en:'An orange fish kite with blue stripes. It has one long tail.', ko:'파란 줄무늬가 있는 주황색 물고기 연. 긴 꼬리가 하나 있어.' }
+  6:{ en:'An orange and blue star kite. It has two long tails.', ko:'주황색과 파란색 별 연. 긴 꼬리가 두 개 있어.' }
 };
 /* Case 01 사라진 연 (?case=kite, user request 2026-11-18): the easiest case, before the umbrella. One person (Toby Bear, a
    boy cub, the client; Betty Bear until 2026-11-18, user decision), one place (the park). A gust took Toby's kite into
@@ -3136,7 +3173,7 @@ const KITE_CASE = {
   ending:{ handoff:[
     { to:'toby', open:{ think:true, en:'토비의 연을 골라 건네주자.' }, give:'kite-1', giveLabel:'연 건네주기',
       wrong:{
-        'kite-2':{ key:'no-one', en:'No. My kite has two tails.', ko:'아니. 내 연은 꼬리가 두 개야.' },
+        'kite-2':{ key:'no-bird', en:'No. My kite is a bird.', ko:'아니. 내 연은 새 모양이야.' },
         'kite-3':{ key:'no-short', en:'No. My kite has long tails.', ko:'아니. 내 연은 꼬리가 길어.' },
         'kite-4':{ key:'no-color', en:'No. My kite is red and yellow.', ko:'아니. 내 연은 빨간색과 노란색이야.' },
         'kite-5':{ key:'no-bird', en:'No. My kite is a bird.', ko:'아니. 내 연은 새 모양이야.' },
@@ -3967,7 +4004,7 @@ const UMBRELLA_CASE = {
           // opens (user request 2026-11-18); box: the umbrella in the sprite, px
           // art: the umbrella cut out of ella-give.webp (its paws left as holes), laid over it at artBox, glowing to say "tap";
           // paws: her paws cut from the same picture (scripts/cut-ella-paws.py) on top, so the glow goes round the umbrella only
-          hold:{ item:'umbrella', mood:'give', box:[8, 356, 606, 495], art:'assets/characters/ella-give-umbrella.webp', paws:'assets/characters/ella-give-paws.webp', artBox:[24, 362, 591, 488] } }
+          hold:{ item:'umbrella', mood:'give', box:[8, 356, 606, 495], art:'assets/characters/ella-give-umbrella.webp', paws:'assets/characters/ella-give-paws.webp', artBox:[18, 361, 594, 489] } }
       ],
       answers:{
         // she points at the umbrella stand by the door: far off, so "that" (design 2절)
@@ -3980,7 +4017,7 @@ const UMBRELLA_CASE = {
         e0:["- someone {{d|left}} the umbrella at the village hall"],
         e1:["- three friends {{b|lost}} their umbrellas"]
       },
-      bank:{ e0:['lost','left','lent','felt'], e1:['lose','lost','left','lent'] }
+      bank:{ e0:['lost','left','lent','felt','let','lift','leave','laughed'], e1:['lose','lost','left','lent','last','lots','loss','list'] }
     },
     tess: { id:'tess', name:'Tess Tortoise', unnamed:'Tortoise', ko:'거북 테스', job:'토이 네스트 직원', place:'hall', witness:true, required:true, pitch:.95, voice:0, bg:'#DDE8D5',
       // MiniMax Callan, emotion happy (the user's recording of hello set the voice; the rest made on the Higgsfield site).
@@ -4102,9 +4139,22 @@ const UMBRELLA_CASE = {
   },
   places:[
     { id:'hall', x:84, y:28, label:'Village Hall', artWidth:1376, artHeight:768,
-      // the redrawn hall has nothing to look at (2026-11-18: no banner)
-      clues:[],
-      spots:[]},
+      // the things only looked at (prop: the detective's sentence, no photo; user pick 2026-12-01). The spots keep to the
+      // parts no one stands in front of (the board's and the window's tops; the chair behind Ella is left out)
+      clues:[
+        { label:'Clock', prop:true, audio:'audio/umbrella/detective-hall-clock.mp3', en:"It's four o'clock.", ko:'4시야.' },
+        { label:'Window', prop:true, audio:'audio/umbrella/detective-hall-window.mp3', en:"It's sunny outside.", ko:'밖은 맑아.' },
+        { label:'Notice board', prop:true, audio:'audio/umbrella/detective-hall-board.mp3', en:'There are notes and pictures on the board.', ko:'게시판에 메모랑 그림이 있어.' },
+        { label:'Plant', prop:true, audio:'audio/umbrella/detective-hall-plant.mp3', en:'A big plant is in a red pot.', ko:'빨간 화분에 큰 식물이 있어.' },
+        { label:'Festival poster', prop:true, audio:'audio/umbrella/detective-hall-poster.mp3', en:"It's a poster for the village festival.", ko:'마을 축제 포스터야.' }
+      ],
+      spots:[
+        { clue:0, x:51.5, y:1.5, w:10.5, h:19 },
+        { clue:1, x:66.5, y:9, w:20, h:36 },
+        { clue:2, x:21, y:21, w:28.5, h:24 },
+        { clue:3, x:10.5, y:34, w:16, h:56 },
+        { clue:4, x:52.3, y:27.5, w:10.8, h:27.7 }
+      ]},
     // Toy Nest and Windmill Hill left the case 2026-11-18 (everyone in the hall); their pictures stay in ART and on disk
     // the close look (inspect): the umbrella alone, folded or open (S.unfolded); never on the map
     { id:'umbrella', inspect:true, fixed:true, label:'Umbrella', artWidth:1376, artHeight:768,
@@ -5560,7 +5610,7 @@ const WORDS = {
 // names come from the case's people (spk().ko), not from here; X's adds 의.
 const GLOSS = {
   // the kite case (2026-11-18)
-  kite:'연', park:'공원', somewhere:'어딘가에', fell:'떨어졌다 (fall의 과거)', bird:'새', butterfly:'나비', pink:'분홍색', tail:'꼬리', tails:'꼬리 (tail 여러 개)', fish:'물고기', wind:'바람', stripes:'줄무늬',
+  kite:'연', park:'공원', somewhere:'어딘가에', fell:'떨어졌다 (fall의 과거)', bird:'새', butterfly:'나비', pink:'분홍색', tail:'꼬리', tails:'꼬리 (tail 여러 개)', fish:'물고기', diamond:'마름모', wind:'바람', stripes:'줄무늬',
   // phrases
   // the Christmas star case (user: some words on its note showed no meaning)
   'information desk':'안내소', 'gift tent':'선물 포장 천막', 'tree square':'트리 광장', 'candy cane':'지팡이 사탕', 'look into':'조사하다',
@@ -8107,8 +8157,9 @@ function dragMove(e){
   }
   drag.ghost.style.left = e.clientX+'px'; drag.ghost.style.top = e.clientY+'px';
   const under = document.elementFromPoint(e.clientX, e.clientY);
-  const target = under?.closest?.('.blank');
-  const hot = target && !target.readOnly ? target : null;
+  // a note blank, or a slot of the review's 다시 들을 문장 (user request 2026-12-01: drag there as in the note)
+  const target = under?.closest?.('.blank, [data-rv-slot]');
+  const hot = target && !target.readOnly && !(target.dataset.rvSlot && rv?.solved) ? target : null;
   if(drag.hot && drag.hot !== hot) drag.hot.classList.remove('hot');
   if(hot) hot.classList.add('hot');
   drag.hot = hot;
@@ -8121,7 +8172,10 @@ function dragEnd(e){
     drag.ghost.remove();
     if(drag.hot){
       drag.hot.classList.remove('hot');
-      if(e.type === 'pointerup'){ fillBlank(drag.hot, word); wordPlacementFeedback(drag.hot); }
+      if(e.type === 'pointerup'){
+        if(drag.hot.dataset.rvSlot) rvFill(drag.hot, word);
+        else { fillBlank(drag.hot, word); wordPlacementFeedback(drag.hot); }
+      }
     }
     clearSel();
   }
@@ -9130,7 +9184,8 @@ function fitTalkPhoto(){
   const bottom = det ? scene.clientHeight - bubble.offsetTop + 12 : 20;
   view.style.paddingTop = `${top + 12}px`; view.style.paddingBottom = `${bottom + 12}px`;
   // Fit both narrow phones and short desktop previews without cropping the image or covering the words.
-  view.querySelector('.capture-frame').style.width = `${Math.max(0, Math.min(scene.clientWidth - 32, (scene.clientHeight - top - bottom - 24) * 4 / 3, 520))}px`;
+  // the card's paper round the 4:3 photo: 12 px at the sides and top, 34 px at its foot (.capture-frame)
+  view.querySelector('.capture-frame').style.width = `${Math.max(0, Math.min(scene.clientWidth - 32, (scene.clientHeight - top - bottom - 24 - 46) * 4 / 3 + 24, 520))}px`;
 }
 new ResizeObserver(fitTalkPhoto).observe($('#sayBubble'));
 // 해석 in the bubble: the Korean of the line under the English (user decision: in every part of the ending)
@@ -10040,7 +10095,7 @@ function renderReview(dir){
     body = `<h2 class="rv-title">다시 들을 문장 <small>${rv.card + 1} / ${rv.missed.length}</small></h2>
       <p class="rv-q">${esc(qs(s).find(q => q.id === qid).en)}</p>
       <div class="rv-quiz"><div class="rv-play"><button class="play-btn" type="button" data-rv-play aria-label="대답 듣기"></button><button class="pill sm" type="button" data-rv-slow>천천히</button></div>${lines}</div>
-      ${rv.solved ? '' : `<div class="bank">${(s.bank?.[qid] || []).map(w => `<button class="word" type="button" data-rv-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}`;
+      ${rv.solved ? '' : `<div class="bank">${(s.bank?.[qid] || []).map(w => `<button class="word" type="button" data-rv-word="${esc(w)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}`;
     // right: the blanks turn green and the player goes on (user decision: no automatic turn)
     foot = rv.solved ? `<button class="pill big" type="button" data-rv-card>다음</button>` : `<button class="pill big" type="button" data-rv-check>확인</button>`;
   }
@@ -10104,6 +10159,14 @@ function renderReview(dir){
     if(leave) card.append(leave);
   }
 }
+// a word put in a slot of 다시 들을 문장: tapped (the next empty slot) or dragged onto a slot (it replaces what is there)
+function rvFill(slot, w){
+  if(!rv || rv.solved) return;
+  rv.filled[slot.dataset.rvSlot] = w; slot.textContent = w; slot.classList.remove('miss'); rvMarkNext();
+}
+// the word cards drag onto the slots as the note's cards onto its blanks (dragStart … dragEnd)
+['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((type, i) =>
+  $('#reviewCard').addEventListener(type, [dragStart, dragMove, dragEnd, dragEnd][i]));
 // 다시 들을 문장: the first empty slot is where the next word goes (yellow, as the note's next blank)
 function rvMarkNext(){
   const slots = [...document.querySelectorAll('#reviewCard [data-rv-slot]')], next = rv?.solved ? null : slots.find(x => !rv.filled[x.dataset.rvSlot]);
@@ -10269,8 +10332,10 @@ $('#review').addEventListener('click', e => {
   if(e.target.closest('[data-rv-slow]')){ const was = S.slow; S.slow = true; replayLine(ref); S.slow = was; return; }
   const word = e.target.closest('[data-rv-word]');
   if(word){
+    // a card just dragged onto a slot is not also put in the next one
+    if(suppressWordClick && e.detail !== 0){ suppressWordClick = false; return; }
     const empty = [...document.querySelectorAll('#reviewCard [data-rv-slot]')].find(b => !rv.filled[b.dataset.rvSlot]);
-    if(empty){ rv.filled[empty.dataset.rvSlot] = word.dataset.rvWord; empty.textContent = word.dataset.rvWord; empty.classList.remove('miss'); rvMarkNext(); }
+    if(empty) rvFill(empty, word.dataset.rvWord);
     return;
   }
   const slot = e.target.closest('[data-rv-slot]');
@@ -10825,15 +10890,17 @@ const PIP_SHADOW = '<image href="assets/places/violin/pip-silhouette.webp" x="57
 // kiteMoving: the bed's flowers parting or standing back just now ({ n, way:'part'|'back', until }), drawn moving once
 let kiteMoving = null;
 const kiteGone = k => S.flags.has(`took:kite-${k.n}`) || S.items.includes(`kite-${k.n}`);
-const bedArt = k => { const gone = kiteGone(k), parted = !gone && S.flags.has(`cover-${k.n}-0`);
+// (the middle tree the same, with its own pictures: k.pics)
+const BED_PICS = { box:BED_PIC, parted:'bed-parted', front:'bed-front', over:'bed-board', cls:'bed-front' };
+const bedArt = k => { const gone = kiteGone(k), parted = !gone && S.flags.has(`cover-${k.n}-0`), P = k.pics || BED_PICS, B = P.box;
   const moving = kiteMoving?.n === k.n && Date.now() < kiteMoving.until ? kiteMoving.way : '';
-  const pic = (name, cls = '', cover = '') => `<image ${cover}class="${cls}" href="assets/places/kite/${name}.webp" x="${BED_PIC.x}" y="${BED_PIC.y}" width="${BED_PIC.w}" height="${BED_PIC.h}"/>`;
+  const pic = (name, cls = '', cover = '') => `<image ${cover}class="${cls}" href="assets/places/kite/${name}.webp" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}"/>`;
   // parting (or standing back as the kite is taken): the parted bed fades in (out) with a little sway
-  if(gone) return moving === 'back' ? pic('bed-parted', 'bed-parted out') : '';
-  return parted ? pic('bed-parted', `bed-parted${moving === 'part' ? ' in' : ''}`) + kitePic(k) + pic('bed-board')
-    : kitePic(k) + pic('bed-front', 'bed-front', `data-cover="${k.n}-0" `); };
-const kitePic = k => { const [w, h] = KITE_PICS[k.n], sc = KITE_K * (k.s || 1);
-  return `<image href="assets/places/kite/kite2-${k.n}.webp" x="${k.x - w * sc / 2}" y="${k.y}" width="${w * sc}" height="${h * sc}" transform="rotate(${k.r} ${k.x} ${k.y + 20})"/>`; };
+  if(gone) return moving === 'back' ? pic(P.parted, 'bed-parted out') : '';
+  return parted ? pic(P.parted, `bed-parted${moving === 'part' ? ' in' : ''}`) + kitePic(k) + pic(P.over)
+    : kitePic(k) + pic(P.front, P.cls, `data-cover="${k.n}-0" `); };
+const kitePic = k => { const [w, h] = KITE_MESSY[k.n], sc = KITE_K * (k.s || 1);
+  return `<image href="assets/places/kite/kite-messy-${k.n}.webp" x="${k.x - w * sc / 2}" y="${k.y}" width="${w * sc}" height="${h * sc}" transform="rotate(${k.r} ${k.x} ${k.y + 20})"/>`; };
 // the ball, where it lies or where it rolled to (the shadow goes along, the ball turns)
 const ballArt = k => { const b = k.ball, rolled = S.flags.has(`cover-${k.n}-0`), x = b.cx + (rolled ? b.dx : 0), y = b.cy + (rolled ? b.dy : 0);
   const moving = kiteMoving?.n === k.n && Date.now() < kiteMoving.until, turn = Math.hypot(b.dx, b.dy) / (Math.PI * b.d) * 360;
@@ -10843,8 +10910,8 @@ const ballArt = k => { const b = k.ball, rolled = S.flags.has(`cover-${k.n}-0`),
 const kitesArt = () => KITE_SLOTS.filter(k => k.part || k.ball || !kiteGone(k)).map(k => {
   if(k.part) return bedArt(k);
   if(k.ball) return ballArt(k);
-  const [w, h] = KITE_PICS[k.n], sc = KITE_K * (k.s || 1);
-  return `<image href="assets/places/kite/kite2-${k.n}.webp" x="${k.x - w * sc / 2}" y="${k.y}" width="${w * sc}" height="${h * sc}" transform="rotate(${k.r} ${k.x} ${k.y + 20})"/>` +
+  const [w, h] = KITE_MESSY[k.n], sc = KITE_K * (k.s || 1);
+  return `<image href="assets/places/kite/kite-messy-${k.n}.webp" x="${k.x - w * sc / 2}" y="${k.y}" width="${w * sc}" height="${h * sc}" transform="rotate(${k.r} ${k.x} ${k.y + 20})"/>` +
     // data-cover: the one a tap clears away (clearCover)
     k.cover.map((c, i) => S.flags.has(`cover-${k.n}-${i}`) ? ''
       : `<image data-cover="${k.n}-${i}" style="animation-delay:-${((k.n * 7 + i * 5) % 10) / 4}s" href="assets/places/kite/${c.img}.webp" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" preserveAspectRatio="none"/>`).join('');
@@ -11012,7 +11079,7 @@ const ART = {
 // the kite case's close looks: the park around one kite, KITE_ZOOM times larger (kiteView)
 KITE_SLOTS.forEach(k => { const v = kiteView(k);
   // kite-look: in the close look the covers sway a little (user request 2026-11-18), not in the park itself
-  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${KITE_ZOOM}) translate(${-v.x} ${-v.y})">${ART.park()}</g>`; });
+  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${KITE_ZOOM}) translate(${-v.x} ${-v.y})"><image href="assets/places/kite/park-floor.jpg" y="${KITE_H}" width="1376" height="585"/>${ART.park()}</g>`; });
 // Floor below each picture's bottom edge (Higgsfield outpaint, cut at the seam). Only the
 // conversation camera shows it, behind the question buttons; investigation keeps the original frame.
 // The picture's continuation above its top edge, shown only in the conversation and ending camera: the lit square's
@@ -11187,7 +11254,9 @@ function renderScene(placeId = S.place){
   const floor = ART_FLOOR[pl.id], artHeight = pl.artHeight || 600;
   // the place view shows up to 30% of the floor extension under the picture, so the feet are not on the edge
   art.style.setProperty('--art-share', artHeight / (artHeight + (floor ? Math.min(floor.h, artHeight * .3) : 0)));
-  art.innerHTML = `<svg viewBox="0 0 ${pl.artWidth || 900} ${pl.artHeight || 600}" aria-hidden="true">${ART[pl.id]()}</svg>` +
+  // (the kite case's park: the big kite under the ball lies across the picture's lower edge onto the floor under it,
+  // user request 2026-12-01: lower and bigger, so it is drawn over the floor: over-floor)
+  art.innerHTML = `<svg${KITE && pl.id === 'park' ? ' class="over-floor"' : ''} viewBox="0 0 ${pl.artWidth || 900} ${pl.artHeight || 600}" aria-hidden="true">${ART[pl.id]()}</svg>` +
     (floor ? `<img class="art-floor" src="${floor.src}" alt=""${floor.overlap ? ` style="top:${100 - floor.overlap / artHeight * 100}%"` : ''}>` : '') +
     (ART_SKY[pl.id]?.src ? `<img class="art-sky" src="${ART_SKY[pl.id].src}" alt="">` : '') +
     pl.spots.filter(spotShown).map(s => `<button class="spot${s.door ? ' door' : ''}${s.front ? ' front' : ''}${S.found[pl.id].has(s.clue) ? ' found' : ''}${lookedAt(pl, s.clue) ? ' looked' : ''}" type="button" data-clue="${s.clue}"
@@ -11387,7 +11456,7 @@ function takeFromPlace(pl, i){
   // the flower bed's: the flowers part to the sides (bedArt, drawn so with the flag) and stay so; the ball on the lawn
   // rolls off (ballArt; Higgsfield Mirelo SFX, job 2680bce0)
   if(el && (clue.part || clue.roll)){
-    const sound = $('#lookSound'); sound.src = `audio/kite/${clue.roll ? 'ball-roll' : 'leaves-rustle'}.mp3`; sound.currentTime = 0; sound.play().catch(() => {});
+    const sound = $('#lookSound'); sound.src = `audio/kite/${clue.roll ? 'ball-kick' : 'leaves-rustle'}.mp3`; /* ball-kick: a soft tap (user 2026-12-01: ball-roll sounded like a car dragged) */ sound.currentTime = 0; sound.play().catch(() => {});
     kiteMoving = { n:+clue.cover.split('-')[0], way:'part', until:Date.now() + 1100 };
     return takeAfterClear(pl, i);
   }
@@ -13964,9 +14033,8 @@ function studyAgain(){
     : groups.map(({ c, rows }) => `<h2 class="st-sec">${esc(c.title)} <small>${rows.length}</small></h2><div class="st-card">${rows.map(({ ref, p, q, line }) => {
         const [id, qid] = ref.split(':');
         return `<div class="wcard"><div class="wtop"><span class="wwho">${esc(p.name.split(' ')[0])}</span>
-          <button class="replay-q" type="button" data-again="${c.id}|${ref}" aria-label="다시 듣기">${playIcon}</button></div>
-          <span class="wq">Q. ${esc(q)}</span><p class="wline" hidden>${esc(line)}</p><p class="wko" hidden>${esc(caseKo(c.id, id, qid))}</p>
-          <span class="wbtns"><button class="pill sm" type="button" data-wen aria-pressed="false">문장</button><button class="pill sm" type="button" data-wko aria-pressed="false">해석</button></span></div>`;
+          <span class="wbtns"><button class="replay-q" type="button" data-again="${c.id}|${ref}" aria-label="다시 듣기">${playIcon}</button><button class="pill sm" type="button" data-wen aria-pressed="false">문장</button><button class="pill sm" type="button" data-wko aria-pressed="false">해석</button></span></div>
+          <span class="wq">Q. ${esc(q)}</span><p class="wline" hidden>${esc(line)}</p><p class="wko" hidden>${esc(caseKo(c.id, id, qid))}</p></div>`;
       }).join('')}</div>`).join(''));
 }
 // 단어 듣고 맞히기: up to 10 kept words, each heard and matched to its meaning among four (others of the same kind)
@@ -14366,7 +14434,8 @@ const PREVIEW_OF = {
     ['handoff', '벤에게 전달'], ['handback', '로지에게 전달'], ['review', '복습']],
   'missing-violin':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['deduce', '추리 보드'],
     ['questioning', '오웬 심문'], ['return', '타라에게 반환'], ['review', '복습']],
-  'unclaimed-umbrella':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['inspect', '우산 조사'],
+  // no 지도: one place, the hall (ONE_PLACE, user request 2026-12-01)
+  'unclaimed-umbrella':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['inspect', '우산 조사'],
     ['handoff', '루비에게 전달'], ['handback', '엘라에게 보고'], ['review', '복습']],
   case01:[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['deduce', '추리 보드'],
     ['call', '경찰에게 알리기'], ['interview', '심문'], ['confession', '자백'], ['review', '복습']]

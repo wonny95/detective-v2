@@ -8,12 +8,10 @@ place (park.webp; artHeight 1056, sizeRef 768, as the other tall bands), the law
 ART_FLOOR, not mirrored: it is drawn to the bottom). park-hi.webp is the same band at the original's full size
 (1536 wide), drawn in the park and its close looks (KITE_ZOOM) so they stay sharp.
 
-The leaves over the tree kites (user pick B, 2026-12-01): no leaves drawn apart from the park. Each cover is cut out of
-the band itself (leafcover-<place>-<i>.webp, two per tree, LEAF_COVERS: the same boxes as KITE_PLACES' tree covers in
-index.html), so it sits on the picture exactly as the picture is; a tap sweeps it away and the kite under it shows, on
-the same leaves. Its edge: a soft oval, the whole of it (a mask of the leaves alone left holes in the pale leaves and
-over the branches, where the kite showed through), the spots chosen in the thick of the leaves.
-The old pictures (park-v3/park-higgsfield/park-v2 originals, bed-noflowers-original.png, leafclump-*, leaves-sheet-*)
+The leaves over the tree kites: the drawn leaf clumps (leafclump-*, scripts/cut-kite-leaf-sheet.py), not cut here.
+(2026-12-01 soft ovals cut out of this band, leafcover-*, were tried and looked like blurred patches; user: the drawn
+clumps are better. The ovals were taken out of this script and their files sent to the Recycle Bin.)
+The old pictures (park-v3/park-higgsfield/park-v2 originals, bed-noflowers-original.png, leaves-sheet-*)
 are kept on disk, not used. The parted-leaves try (job aea6c6f3) is not used (user pick B).
 The flower bed (user request 2026-12-01: the separate bunches parting looked foreign; one picture with the flowers
 standing and parted, made in one go): bed-flowers-higgsfield-original.png (Nano Banana 2 1K 16:9, job 86bc7ea9), two
@@ -26,12 +24,6 @@ Run from the project folder: python -I scripts/cut-kite-places.py"""
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 D = 'assets/places/kite/'
 TOP, BAND = 824, 1056
-# KITE_PLACES' tree covers in index.html: [place index, [x, y, w, h] per cover] (park px of the 1376-wide band)
-LEAF_COVERS = {
-    0: [(105, 165, 110, 175), (185, 165, 110, 175)],
-    1: [(515, 213, 110, 175), (595, 213, 110, 175)],
-    5: [(1055, 195, 110, 175), (1135, 195, 110, 175)],
-}
 
 full = Image.open(D + 'park-v5-higgsfield-original.png').convert('RGB')
 k = full.width / 1376
@@ -79,14 +71,3 @@ band.resize((1376, BAND), Image.LANCZOS).save(D + 'park.webp', quality=88)
 floor = im.crop((0, TOP + BAND, 1376, im.height))
 floor.save(D + 'park-floor.jpg', quality=85)
 print('park', im.size, 'band', band.size, 'floor h', floor.height)
-
-for place, covers in LEAF_COVERS.items():
-    for i, (x, y, w, h) in enumerate(covers):
-        box = tuple(round(v * k) for v in (x, y, x + w, y + h))
-        piece = band.crop(box)
-        oval = Image.new('L', piece.size, 0)
-        ImageDraw.Draw(oval).ellipse((piece.width * .08, piece.height * .06, piece.width * .92, piece.height * .94), fill=255)
-        oval = oval.filter(ImageFilter.GaussianBlur(piece.width * .07))
-        out = piece.convert('RGBA'); out.putalpha(oval)
-        out.save(D + f'leafcover-{place}-{i}.webp', quality=92)
-        print(f'leafcover-{place}-{i}', out.size)

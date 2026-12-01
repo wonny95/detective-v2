@@ -1,6 +1,6 @@
 """Ella's two paws on the umbrella she holds out (user pick 2026-11-26, idea 4: the umbrella glows and grows a little
 under her paws): the paws cut from assets/characters/ella-give.webp into a layer the size of the umbrella's tap box
-(hold.artBox in index.html, 24,362 - 591,488), laid over the growing umbrella so the paws stay put and keep holding it.
+(hold.artBox in index.html, 18,361 - 594,489: the user's own umbrella cut, 2026-12-01), laid over the growing umbrella so the paws stay put and keep holding it.
 Writes assets/characters/ella-give-paws.webp.
 
 Run: python -I scripts/cut-ella-paws.py   (Pillow only)
@@ -8,7 +8,7 @@ Run: python -I scripts/cut-ella-paws.py   (Pillow only)
 from PIL import Image, ImageFilter
 D = 'assets/characters/'
 E = Image.open(D + 'ella-give.webp').convert('RGBA')
-BOX = (24, 362, 591, 488)
+BOX = (18, 361, 594, 489)
 # where each paw is in the sprite (px), a little roomy, and a point inside it
 PAWS = [((146, 410, 212, 472), (180, 440)), ((408, 410, 476, 472), (440, 440))]
 src = E.crop(BOX); p = src.load()
