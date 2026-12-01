@@ -11,3 +11,5 @@
 - 출처: 이주임 제작 Paperlogy v1.0, 눈누 배포본(jsDelivr `projectnoonnu/2408-3@1.0`). 2026-10-19 Claude가 받았다.
 - 라이선스: SIL Open Font License 1.1. 상업적 사용·웹 임베딩·재배포가 가능하고, 글꼴 파일 자체를 단독으로 판매할 수 없다.
 - `--f-display`의 SemiBold는 `font-weight:400` 규칙을 그대로 둔 채 제목 굵기를 내려고 별도 이름으로 등록했다.
+
+- `PatrickHand-Regular.woff2`: Patrick Hand (Google Fonts, SIL Open Font License 1.1), latin 부분만(약 24KB, 2026-12-01 fonts.gstatic.com). 시크릿 레시피의 손글씨 쪽지·레시피북(`RB_HAND`). 예전 Ink Free는 Windows에만 있어 폰에서 필기체로 바뀌었다.

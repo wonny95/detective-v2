@@ -13,6 +13,9 @@
 @font-face{font-family:"Paperlogy";src:url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Paperlogy Display";src:url("assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Paperlogy Display";src:url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+/* the recipe case's handwritten notes (user report 2026-12-01: phones fell back to their own script font): Patrick Hand,
+   Google Fonts (SIL OFL), latin subset */
+@font-face{font-family:"Patrick Hand";src:url("assets/fonts/PatrickHand-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 /* base reset (was supplied by the artifact host) */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font-size:14px}
@@ -166,16 +169,17 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* what is still to be cleared glows, as the thing held out does (.held-item; user request 2026-11-26) */
 .kite-look g[data-cover]{animation:cover-glow 1.6s ease-in-out infinite}
 @keyframes cover-glow{0%,100%{filter:drop-shadow(0 0 2px #FFF6C8) drop-shadow(0 0 2px #FFF6C8) drop-shadow(0 0 7px rgba(255,205,70,.7))}50%{filter:drop-shadow(0 0 3px #FFF6C8) drop-shadow(0 0 3px #FFF6C8) drop-shadow(0 0 12px rgba(255,200,50,1))}}
-.kite-look .bed-rest .bunch:not(.part):not(.back){animation:bunch-sway 2.8s ease-in-out infinite}
-.kite-look .bed-rest .bunch:nth-child(3n+1){animation-delay:-.9s}.kite-look .bed-rest .bunch:nth-child(3n+2){animation-delay:-1.8s}
-@keyframes bunch-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@keyframes cover-sway{0%,100%{transform:rotate(-1.6deg) translateX(-1px)}50%{transform:rotate(1.6deg) translateX(1px)}}
-/* the flower bed's bunches turn from their base: apart (--a, bedArt) when tapped, back up once the kite is taken */
-.bed-bunches .bunch{transform-box:fill-box;transform-origin:50% 100%}
-.bed-bunches .bunch.part{animation:bunch-part .75s cubic-bezier(.3,1.5,.5,1) both}
-.bed-bunches .bunch.back{animation:bunch-back .9s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes bunch-part{from{transform:none}to{transform:translateX(var(--x)) rotate(var(--a))}}
-@keyframes bunch-back{from{transform:translateX(var(--x)) rotate(var(--a))}to{transform:none}}
+.bed-parted{transform-box:fill-box;transform-origin:50% 100%}
+.bed-parted.in{animation:bed-in .6s ease-out both}
+.bed-parted.out{animation:bed-out .7s ease-in both}
+@media(prefers-reduced-motion:reduce){.bed-parted.out{display:none}}
+@keyframes bed-in{0%{opacity:0;transform:scaleX(.99)}40%{transform:scaleX(1.01) rotate(.4deg)}100%{opacity:1;transform:none}}
+@keyframes bed-out{0%{opacity:1}100%{opacity:0}}
+/* the bed's flowers do not glow (user request 2026-12-01): only sway, and shake for a hint */
+.kite-look .bed-front:not(.hint){transform-box:fill-box;transform-origin:50% 100%;animation:bed-sway 2.8s ease-in-out infinite}
+.kite-look .bed-front.hint{animation:cover-hint 2.4s ease-in-out infinite}
+.kite-look .bed-front{filter:none!important}
+@keyframes bed-sway{0%,100%{transform:skewX(-1deg)}50%{transform:skewX(1deg)}}
 /* the ball rolling off the kite (ballArt): the ball and its shadow along, the ball turning, a small bounce back */
 .ball-wrap.roll{animation:ball-go 1s cubic-bezier(.25,.7,.35,1) both}
 .ball-wrap .ball{transform-box:fill-box;transform-origin:50% 50%}
@@ -184,13 +188,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @keyframes ball-spin{0%{transform:rotate(0)}80%{transform:rotate(calc(var(--turn) + 12deg))}100%{transform:rotate(var(--turn))}}
 /* the nudge in a close look (user pick A 2026-11-19, design/kite-cover-hint.html; some players did not see what to
    tap): one thing still hiding a kite gives a bigger shake now and then, the same ! as a person's (.cover-bang) over it */
-.kite-look image[data-cover].hint,.kite-look .bed-rest[data-cover].hint .bunch,.kite-look .ball-wrap[data-cover].hint .ball{transform-box:fill-box;transform-origin:50% 100%;animation:cover-hint 2.4s ease-in-out infinite}
+.kite-look image[data-cover].hint,.kite-look .ball-wrap[data-cover].hint .ball{transform-box:fill-box;transform-origin:50% 100%;animation:cover-hint 2.4s ease-in-out infinite}
 .kite-look image[data-cover].hint{animation:cover-hint 2.4s ease-in-out infinite,cover-glow 1.6s ease-in-out infinite}
 @keyframes cover-hint{0%,50%,100%{transform:none}58%{transform:rotate(-6deg)}66%{transform:rotate(5deg)}74%{transform:rotate(-3deg)}82%{transform:rotate(1.5deg)}90%{transform:none}}
 .cover-bang{transform-box:fill-box;transform-origin:50% 100%;pointer-events:none;animation:bang-pop .45s cubic-bezier(.3,1.6,.5,1) both,bang-hop 2.4s ease-in-out .5s infinite}
 @keyframes bang-pop{from{opacity:0;transform:scale(.2)}}
 @keyframes bang-hop{0%,58%,100%{transform:none}66%{transform:translateY(-12%) rotate(-8deg)}74%{transform:rotate(6deg) scale(1.05,.95)}82%{transform:rotate(-3deg)}90%{transform:none}}
-@media(prefers-reduced-motion:reduce){.kite-look [data-cover]{filter:drop-shadow(0 0 3px #FFF3B8) drop-shadow(0 0 7px rgba(255,214,90,.85))}.kite-look image[data-cover],.kite-look g[data-cover],.bed-bunches .bunch,.ball-wrap,.ball-wrap .ball,.kite-look [data-cover].hint,.kite-look [data-cover].hint .bunch,.cover-bang{animation:none}}
+@media(prefers-reduced-motion:reduce){.kite-look [data-cover]{filter:drop-shadow(0 0 3px #FFF3B8) drop-shadow(0 0 7px rgba(255,214,90,.85))}.kite-look image[data-cover],.kite-look g[data-cover],.bed-parted,.ball-wrap,.ball-wrap .ball,.kite-look [data-cover].hint,.cover-bang{animation:none}}
 .handed.give{animation:bag-give 1.3s cubic-bezier(.25,.7,.3,1) forwards}
 .handed.take{animation:bag-take 1.3s ease-in forwards}
 @keyframes bag-give{0%{opacity:0;transform:translate(-50%,120%) scale(1.25) rotate(-8deg)}20%{opacity:1}62%{transform:translate(-50%,0) scale(.8) rotate(4deg)}74%{transform:translate(-50%,0) scale(.8) rotate(-3deg)}84%{opacity:1;transform:translate(-50%,0) scale(.8) rotate(0)}100%{opacity:0;transform:translate(-50%,4%) scale(.72)}}
@@ -673,8 +677,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
    천천히 on the right and the note's line(s) with the blanks; no speaker, no first answers, no sentences */
 .rv-q{margin:0;font-family:var(--f-display);font-size:17px}
 .rv-quiz{padding:12px 14px;background:#FFFDF7;border:2px solid var(--line);border-radius:12px}
-.rv-play{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:4px}
+.rv-play{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-bottom:4px}
 .rv-quiz .nline{font-size:17px;line-height:34px;background-size:100% 34px}
+/* a memo line: the note's "-" in front, the words wrapping under the words (not under the "-") */
+.rv-quiz .nline.dash{display:grid;grid-template-columns:14px 1fr}
+.rv-quiz .nline.dash::before{content:"-";color:var(--ink-soft)}
+/* the slot the next word goes in */
+.rv-slot.next{background:rgba(242,207,115,.55);box-shadow:inset 0 0 0 1.5px #E0A526}
 .rv-slot{display:inline-block;box-sizing:border-box;min-width:4.5em;height:28px;margin:0 2px;padding:0 8px;vertical-align:middle;border:0;border-radius:8px;background:rgba(125,106,88,.17);font:inherit;font-weight:700;line-height:28px;color:#34506E;text-align:center}
 .rv-slot.hit{background:rgba(94,138,99,.18);color:var(--ok)}
 .rv-slot.miss{animation:ink-miss .55s ease-out both}
@@ -939,6 +948,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .blank.no{color:var(--no);text-decoration:line-through 2.5px var(--no)}
 .howto{font-size:12px;color:var(--ink-soft);margin:0;line-height:1.5}
 .bank{display:flex;flex-wrap:wrap;gap:8px}
+/* the word cards pinned to the notebook's foot while writing (user pick 2026-12-01, 1+2), on the panel's own paper with a
+   soft edge above; on a short screen the notebook also grows while writing, as it does at a scene */
+.dock-body > .bank{position:sticky;bottom:-18px;z-index:2;margin:auto -2px -18px;padding:12px 2px 18px;
+  background:linear-gradient(rgba(252,250,237,0),#FCFAED 12px);box-shadow:0 -10px 10px -8px rgba(74,54,40,.12)}
+.app.writing.short .dock{height:80%}
 /* word cards: one cream paper (user decision: the rotating colours meant nothing); a word already on the page fades */
 .word{touch-action:none;user-select:none;-webkit-user-select:none;border:1.5px solid var(--ink);border-radius:12px 14px 11px 15px;background:#FFFDF7;padding:5px 12px;font-family:var(--f-hand);font-weight:700;font-size:15px;color:var(--ink);box-shadow:1.5px 2px 0 rgba(74,54,40,.18);cursor:grab;transition:opacity .2s}
 .word.used{opacity:.4;box-shadow:none}
@@ -986,7 +1000,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @keyframes find-glow{0%{box-shadow:0 0 0 0 rgba(255,226,140,0)}15%,55%{box-shadow:0 0 0 4px rgba(255,244,200,.95),0 0 26px 12px rgba(255,204,84,.8);background:rgba(255,240,190,.25)}100%{box-shadow:0 0 0 0 rgba(255,226,140,0)}}
 #art .scene-npc.hinted{animation:none}
 #art .scene-npc.hinted svg{animation:find-glow-npc 1.8s ease-out}
-#art g.hinted{animation:find-glow-npc 1.8s ease-out}   /* the recipe book's tab, arrow, letter or memo slot (SVG: no box-shadow) */
+#art g.hinted,#art image.hinted{animation:find-glow-npc 1.8s ease-out}   /* the recipe book's tab, arrow, letter or memo slot; a chocolate and its gift box (SVG: no box-shadow) */
 @keyframes find-glow-npc{15%,55%{filter:drop-shadow(0 0 6px #FFE89A) drop-shadow(0 0 14px rgba(255,200,80,.9))}}
 #foldBtn.hinted,.wiggle{animation:find-wiggle .6s ease-in-out}
 @keyframes find-wiggle{20%{transform:rotate(-8deg) scale(1.08)}45%{transform:rotate(7deg) scale(1.08)}70%{transform:rotate(-4deg)}}
@@ -2923,42 +2937,28 @@ const PICNIC_CASE = {
    would have no `audio` entry and play with the browser's voice (all recorded, 2026-11-18).
    `actions`: something asked that is not written down (the close look, the give). */
 // the six kites hidden in the park (user requests 2026-11-18: kites of different shapes, the shape a clue; not in plain
-// sight, a tree or the flower bed looked at close, its leaves or flowers cleared away, then the kite taken into 소지품;
+// sight, a tree or the flower bed looked at close, its leaves cleared away or its flowers parted, then the kite taken into 소지품;
 // not all in the trees: some in the flower bed, one lying on the path in plain sight). n: the kite
 // (assets/places/kite/kite2-<n>.webp, scripts/cut-kites-v2.py; kite-<n> in 소지품), x / y: its middle and top in the
-// park picture (px of 1376x768), r: its tilt around just under its top (lying ones about -75), s: its size against
-// KITE_K, at: tree / bed / ground, cover: what hides it (px; the leaf clumps in the trees, the flower bunches in the
+// park picture (px of 1376xKITE_H), r: its tilt around just under its top (lying ones about -75), s: its size against
+// KITE_K, at: tree / bed / ground, cover: what hides it (px; the leaves cut out of the trees, the flowers round the kite in the
 // flower bed, bedSlot), the leaves cleared and the flowers parted by a tap in the close look.
 // The kite on the ground has no cover and no close look: a tap in the park takes it.
 const KITE_K = 110 / 426;
+// the park's band (2026-12-01, the redrawn 9:16 park: scripts/cut-kite-places.py), as the other tall bands
+const KITE_H = 1056;
 const KITE_PICS = { 1:[425, 1082], 2:[425, 1084], 3:[425, 691], 4:[425, 1082], 5:[441, 1080], 6:[318, 1082] };
-// the leaf clumps (Higgsfield, drawn after the park's own crowns, scripts/cut-kite-leaf-sheet.py: leafclump-1..4.webp,
-// picture px) and the small puffs that fly when one is cleared (leaf-1..8.webp)
-const KITE_CLUMPS = { 'leafclump-1':[422, 262], 'leafclump-2':[267, 289], 'leafclump-3':[304, 337], 'leafclump-4':[227, 411] };
-// a clump is drawn in its own shape, about 1.3 times the area of its box and on the same middle (the box is then that)
-const coverBox = c => { const pic = KITE_CLUMPS[c.img]; if(!pic) return c;
-  const sc = Math.sqrt(c.w * c.h * 1.3 / (pic[0] * pic[1])), w = pic[0] * sc, h = pic[1] * sc;
-  return { img:c.img, x:c.x + c.w / 2 - w / 2, y:c.y + c.h / 2 - h / 2, w, h }; };
-// The flower bed's kites (user request 2026-11-18, with sketches): stuck upright in the bed, its top just over the
-// flowers; a tap parts the flowers to both sides (each bunch turned from its base, the ones nearest the kite most) and
-// they stand back once the kite is taken. The bunches: Higgsfield, scripts/cut-kite-flower-sheet.py (flower-1..6.webp,
-// picture px); five each side of the kite on the bed's soil line (KITE_BED, park px), one box round them all (the cover
-// the tap is on, 'n-0'). The painted flowers are out of the bed (scripts/cut-kite-places.py), so the rest of the bed
-// has the same bunches, standing (KITE_BED_REST: right of the kite's own, the bed's inside is x 457-941).
-// (560: the bunches' foot on the front rim, so they stand in the soil, not over the back edge; user request 2026-11-26)
-const KITE_BED = 560, KITE_BUNCH_H = 54;
-const KITE_FLOWERS = [[231, 169], [200, 155], [219, 153], [211, 159], [206, 154], [209, 155]];
-const kiteBunch = (cx, i, seed, a = 0, sx = 0) => { const f = (i * 5 + seed) % 6, [fw, fh] = KITE_FLOWERS[f];
-  const bh = KITE_BUNCH_H * (.92 + ((i * 7 + seed) % 4) * .04), bw = fw * bh / fh;
-  return { f:f + 1, x:cx - bw / 2, y:KITE_BED + 2 - bh, w:bw, h:bh, a, sx }; };
-const KITE_BED_REST = Array.from({ length:7 }, (_, i) => kiteBunch(672 + i * 38, i, 4));
-const bedSlot = k => {
-  // the clumps are low and wide: they lean out and slide aside (sx) as they part
-  const bunches = [-82, -50, -20, 20, 50, 82].map((d, i) => kiteBunch(k.x + d, i, k.n, Math.sign(d) * (22 - Math.abs(d) * .12), Math.sign(d) * (56 - Math.abs(d) * .2)));
-  // the kite lying across the bed behind the flowers (user request 2026-11-18: not upright, bigger), its middle where
-  // it is asked (x) and its upper edge a little over the flowers
-  const box = kiteBox({ ...k, y:0 }), y = KITE_BED - 30 - (box.y + box.h / 2), dx = k.x - (box.x + box.w / 2);
-  return { ...k, x:k.x + dx, y, part:true, bunches, cover:[{ x:k.x - 100, y:KITE_BED - KITE_BUNCH_H - 8, w:200, h:KITE_BUNCH_H + 10 }] }; };
+// the leaves over a tree's kite (user request 2026-12-01: the drawn clumps looked pasted on, user pick B): cut out of
+// the park picture itself (leafcover-<place>-<i>.webp, scripts/cut-kite-places.py, a soft oval), so they are the tree
+// as drawn until a tap sweeps one away; the kite under them shows on the same leaves
+// The flower bed's kite (user request 2026-12-01: the separate bunches parting looked foreign): the bed is drawn full of
+// flowers in the park itself, and once more with the flowers in its middle bent apart (one Higgsfield picture,
+// scripts/cut-kite-places.py). The kite stands in the middle, its top over the flowers (bed-front.webp, the standing
+// flowers round it, drawn over it); a tap in the close look turns the bed to the parted one (bed-parted.webp, the
+// planter's board bed-board.webp over the kite's foot), and it stands back once the kite is taken (bedArt). BED_PIC: the
+// pieces' box in park px; the cover (the tap) is the flowers round the kite.
+const BED_PIC = { x:400, y:640, w:600, h:168 };
+const bedSlot = k => ({ ...k, part:true, cover:[{ x:k.x - 95, y:690, w:190, h:95 }] });
 // The kite under a ball on the lawn (user idea 2026-11-18: a park, so a ball on it): the soccer ball (assets/props,
 // scripts/cut-balls.py) lies on the kite's body, its tails out; a tap in the close look rolls the ball off (dx, dy: up
 // the lawn and a little aside, so it stays on the narrow phone screen; turning as it goes, a bounce at the end) and it
@@ -2971,12 +2971,12 @@ const ballSlot = k => { const b = k.ball, box = (x, y) => ({ x:x - b.d / 2, y:y 
 // Toby's kite (1) never the one in plain sight on the path. ?kites=421365 picks one (for testing).
 // (every kite's body is in the top of its picture, so the leaves, the flowers and the ball hide any of them)
 const KITE_PLACES = [
-  { at:'tree', x:150, y:60, r:-8, cover:[['leafclump-2', 52, 38, 136, 137], ['leafclump-3', 112, 48, 136, 133]] },
-  { at:'tree', x:385, y:95, r:6, cover:[['leafclump-1', 287, 73, 136, 137], ['leafclump-2', 347, 83, 136, 133]] },
-  { at:'bed', x:560, s:.42, r:-72, cover:[] },
-  { at:'ball', x:633, y:670, r:84, s:.6, ball:{ cx:628, cy:690, d:84, dx:16, dy:-96 }, cover:[] },
-  { at:'ground', x:930, y:615, r:-80, cover:[] },
-  { at:'tree', x:1110, y:35, r:-6, cover:[['leafclump-3', 1012, 13, 136, 137], ['leafclump-4', 1072, 23, 136, 133]] }
+  { at:'tree', x:200, y:190, r:-8, cover:[['leafcover-0-0', 105, 165, 110, 175], ['leafcover-0-1', 185, 165, 110, 175]] },
+  { at:'tree', x:610, y:238, r:6, cover:[['leafcover-1-0', 515, 213, 110, 175], ['leafcover-1-1', 595, 213, 110, 175]] },
+  { at:'bed', x:705, y:655, s:.55, r:4, cover:[] },
+  { at:'ball', x:633, y:980, r:84, s:.6, ball:{ cx:628, cy:1000, d:84, dx:16, dy:-96 }, cover:[] },
+  { at:'ground', x:930, y:880, r:-80, cover:[] },
+  { at:'tree', x:1150, y:220, r:-6, cover:[['leafcover-5-0', 1055, 195, 110, 175], ['leafcover-5-1', 1135, 195, 110, 175]] }
 ];
 const KITE_ORDER_OLD = [4, 2, 1, 3, 6, 5];
 const KITE_ORDER = (() => {
@@ -2995,7 +2995,7 @@ const KITE_ORDER = (() => {
   return o;
 })();
 const KITE_SLOTS = KITE_PLACES.map((p, i) => ({ ...p, n:KITE_ORDER[i] }))
-  .map(k => k.at === 'bed' ? bedSlot(k) : k.ball ? ballSlot(k) : ({ ...k, cover:k.cover.map(([img, x, y, w, h]) => coverBox({ img, x, y, w, h })) }));
+  .map(k => k.at === 'bed' ? bedSlot(k) : k.ball ? ballSlot(k) : ({ ...k, cover:k.cover.map(([img, x, y, w, h]) => ({ img, x, y, w, h })) }));
 // where a kite is drawn (px of the park picture), turned as it is drawn: the box around it
 // (a function: bedSlot uses it while KITE_SLOTS is made)
 function kiteBox(k){ const [w, h] = KITE_PICS[k.n], s = KITE_K * (k.s || 1), cx = k.x, cy = k.y + 20, a = k.r * Math.PI / 180;
@@ -3013,9 +3013,9 @@ const kiteView = k => { const w = 1376 / KITE_ZOOM, h = 768 / KITE_ZOOM, b = kit
   // centred on what hides it (the phone shows only the middle of the picture)
   const cx = k.cover.reduce((t, c) => t + c.x + c.w / 2, 0) / (k.cover.length || 1) || b.x + b.w / 2;
   const x = cx - w / 2, y = k.at === 'tree' ? k.y - 70 : b.y + b.h / 2 - h / 2;
-  return { x:Math.min(Math.max(x, 0), 1376 - w), y:Math.min(Math.max(y, 0), 768 - h), w, h }; };
+  return { x:Math.min(Math.max(x, 0), 1376 - w), y:Math.min(Math.max(y, 0), KITE_H - h), w, h }; };
 // a box in the park picture as a spot (% of the picture), or as a spot of the close look (view)
-const kiteSpot = (b, v = { x:0, y:0, w:1376, h:768 }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
+const kiteSpot = (b, v = { x:0, y:0, w:1376, h:KITE_H }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
 // what the detective says of each kite (only what it looks like); 1 is Toby's, each other differs in one thing
 const KITE_LOOKS = {
   1:{ en:'A red and yellow bird kite. It has two long tails.', ko:'빨간색과 노란색 새 연. 긴 꼬리가 두 개 있어.' },
@@ -3090,7 +3090,7 @@ const KITE_CASE = {
   places:[
     // the park: a tree or the flower bed with a kite opens its close look (the kite's tail shows under the leaves or
     // flowers); the kite on the path is taken right there
-    { id:'park', x:50, y:50, label:'Park', artWidth:1376, artHeight:768,
+    { id:'park', x:50, y:50, label:'Park', artWidth:1376, artHeight:KITE_H, sizeRef:768,
       clues:KITE_SLOTS.map(k => k.at === 'ground' ? { label:'Kite', take:`kite-${k.n}`, lines:[ { key:`kite-${k.n}`, ...KITE_LOOKS[k.n] } ] }
         : { label:k.at === 'bed' ? 'Flower bed' : k.ball ? 'Ball' : 'Tree', inspect:`look-${k.n}` }),
       spots:KITE_SLOTS.map((k, i) => ({ clue:i, unless:[`!took:kite-${k.n}`], ...kiteSpot(kiteArea(k)) })) },
@@ -7013,6 +7013,7 @@ let freshCheck = null;   // 'person:question' just written down right: its block
 let missCheck = null;    // 'person:question' just checked with wrong blanks: they shake on the next render only
 function renderDock(){
   clearWordFlights(); hideGloss();
+  $('#app').classList.remove('writing');
   renderWho(); renderChip(); renderAsk(); renderHint(); updateAccuse();
   const locked = talkLocked();
   // 소지품 too, like 지도 (user request: not while listening and writing down)
@@ -7095,6 +7096,12 @@ function renderDock(){
   }
 
   body.innerHTML = html;
+  // while writing an answer the word cards stay at the notebook's foot (user report 2026-12-01: on a short phone they
+  // were below the lines, out of sight); the lines scroll above them, never under them
+  const bank = body.querySelector('#bank');
+  $('#app').classList.toggle('writing', !!bank);
+  $('#app').classList.toggle('short', $('#app').clientHeight < 720);   // the game screen itself, not the window
+  body.style.scrollPaddingBottom = bank ? `${bank.offsetHeight + 12}px` : '';
   // the chosen face into view by scrolling only its own row: scrollIntoView would also scroll the window (the closed
   // notebook sits below the screen), and the whole game jolted up when a case started
   const face = body.querySelector('.nface[aria-pressed="true"]'), row = face?.parentElement;
@@ -7109,8 +7116,8 @@ function renderDock(){
   // scroll only the notebook (scrollIntoView would also scroll the clipped app frame)
   const now = body.querySelector('.nblock.now');
   if(now){
-    const r = now.getBoundingClientRect(), b = body.getBoundingClientRect();
-    if(r.bottom > b.bottom) body.scrollTop += r.bottom - b.bottom + 8;
+    const r = now.getBoundingClientRect(), b = body.getBoundingClientRect(), foot = b.bottom - (bank ? bank.offsetHeight : 0);
+    if(r.bottom > foot) body.scrollTop += r.bottom - foot + 8;
     if(r.top < b.top) body.scrollTop -= b.top - r.top + 8;
   }
 }
@@ -10014,21 +10021,22 @@ function renderReview(dir){
   }
   if(step === 'missed'){
     const ref = rv.missed[rv.card], [id, qid] = ref.split(':'), s = spk(id), wrong = rv.wrong[ref] || {};
-    // the blanks to write again: the ones wrong at first (all of the question's when an older save did not keep them);
-    // only the note lines that have one
+    // the blanks to write again: the ones wrong at first (all of the question's when an older save did not keep them).
+    // Every line of the answer's note (user request 2026-12-01: one recording, so the whole of it), the blanks right at
+    // first filled in green; memo lines with the note's "-" (user pick: mockup A, design/review-missed-options.html)
     const slots = Object.keys(wrong).length ? Object.keys(wrong) : blanksOf(id, [qid]).map(b => b.id);
     const lines = s.notes[qid].map(raw => {
-      let html = '', last = 0, has = false;
+      let html = '', last = 0;
       const line = noteText(raw);
       line.replace(BLANK_RE, (m, bid, ans, idx) => {
-        has ||= slots.includes(bid);
         html += esc(line.slice(last, idx)) + (slots.includes(bid)
           ? `<button class="rv-slot${rv.solved ? ' hit' : ''}" type="button" data-rv-slot="${bid}">${esc(rv.filled[bid] || '')}</button>`
           : `<span class="got">${esc(ans.split('/')[0])}</span>`);
         last = idx + m.length; return m;
       });
-      return has ? `<div class="nline${memoLine(raw) ? ' memo' : ''}">${html}${esc(line.slice(last))}</div>` : '';
+      return `<div class="nline${memoLine(raw) ? ' dash' : ''}"><span>${html}${esc(line.slice(last))}</span></div>`;
     }).join('');
+    // the detective's question on its own over the note, the play buttons at the note's top left (user request)
     body = `<h2 class="rv-title">다시 들을 문장 <small>${rv.card + 1} / ${rv.missed.length}</small></h2>
       <p class="rv-q">${esc(qs(s).find(q => q.id === qid).en)}</p>
       <div class="rv-quiz"><div class="rv-play"><button class="play-btn" type="button" data-rv-play aria-label="대답 듣기"></button><button class="pill sm" type="button" data-rv-slow>천천히</button></div>${lines}</div>
@@ -10088,12 +10096,18 @@ function renderReview(dir){
     `<div class="rv-body${step === 'result' ? ' mid' : step === 'words' ? ' words' : ''}">${body}</div>
     <div class="rv-dots${dir ? ' turn' : ''}" aria-label="복습 ${rv.step + 1} / ${rv.steps.length}">${rv.steps.map((x, i) => `<i${i === rv.step ? ' class="now"' : ''}></i>`).join('')}</div>
     <div class="rv-foot">${foot}</div>`;
+  rvMarkNext();
   if(dir){
     const body = card.querySelector('.rv-body');
     body.style.setProperty('--dir', dir); body.classList.add('rv-enter');
     body.addEventListener('animationend', e => { if(e.target === body) body.classList.remove('rv-enter'); });
     if(leave) card.append(leave);
   }
+}
+// 다시 들을 문장: the first empty slot is where the next word goes (yellow, as the note's next blank)
+function rvMarkNext(){
+  const slots = [...document.querySelectorAll('#reviewCard [data-rv-slot]')], next = rv?.solved ? null : slots.find(x => !rv.filled[x.dataset.rvSlot]);
+  slots.forEach(x => x.classList.toggle('next', x === next));
 }
 // The case's photo on the review's file (CASES[].photo): { who, img, cx } the culprit's mugshot, { place, clue } a thing found.
 function reviewPhoto(c){
@@ -10256,11 +10270,11 @@ $('#review').addEventListener('click', e => {
   const word = e.target.closest('[data-rv-word]');
   if(word){
     const empty = [...document.querySelectorAll('#reviewCard [data-rv-slot]')].find(b => !rv.filled[b.dataset.rvSlot]);
-    if(empty){ rv.filled[empty.dataset.rvSlot] = word.dataset.rvWord; empty.textContent = word.dataset.rvWord; empty.classList.remove('miss'); }
+    if(empty){ rv.filled[empty.dataset.rvSlot] = word.dataset.rvWord; empty.textContent = word.dataset.rvWord; empty.classList.remove('miss'); rvMarkNext(); }
     return;
   }
   const slot = e.target.closest('[data-rv-slot]');
-  if(slot){ if(rv.solved) return; delete rv.filled[slot.dataset.rvSlot]; slot.textContent = ''; return; }
+  if(slot){ if(rv.solved) return; delete rv.filled[slot.dataset.rvSlot]; slot.textContent = ''; rvMarkNext(); return; }
   if(e.target.closest('[data-rv-check]')){
     const [id, qid] = ref.split(':'), slots = [...document.querySelectorAll('#reviewCard [data-rv-slot]')];
     // the slots hold what is written now and the rest show the note's words: the swaps are judged on that
@@ -10272,7 +10286,7 @@ $('#review').addEventListener('click', e => {
     if(wrong.length){
       // the wrong ones are emptied with a shake; the right answer is never shown
       wrong.forEach(b => { delete rv.filled[b.dataset.rvSlot]; b.textContent = ''; b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss'); });
-      return;
+      rvMarkNext(); return;
     }
     rv.solved = true; renderReview();
     return;
@@ -10509,7 +10523,7 @@ document.addEventListener('pointerdown', e => {
 const RB = 'assets/places/recipe/';
 const rbLook = inner => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>` +
   `<image href="${RB}kitchen.webp" y="-150" width="1376" height="1056" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>${inner}`;
-const RB_HAND = `font-family="'Ink Free','Segoe Print','Comic Sans MS',cursive" fill="#3E2C22"`;
+const RB_HAND = `font-family="'Patrick Hand','Comic Sans MS',cursive" fill="#3E2C22"`;
 const rbLines = (lines, x, y, gap, size) => lines.map((t, i) => `<text x="${x}" y="${y + i * gap}" font-size="${size}" ${RB_HAND}>${esc(t)}</text>`).join('');
 // Grandma's note (장면 2): her words, the pages written out as words (user request 2026-11-30: back from the scribbled,
 // stained numbers tried for the check ①); Suzy still reads it aloud (the place's readBy; a tap on the note again)
@@ -10545,13 +10559,12 @@ function recipeOpenArt(){
     `<rect x="584" y="144" width="52" height="16" fill="#F7C9D6" opacity=".85"/></g>` +
     hand('You need:', 452, 300, 'font-weight="700" ') + need.map((t, i) => hand(`· ${t}`, 456, 326 + i * 25)).join('') +
     hand('Steps:', 452, 438, 'font-weight="700" ') + steps.map((t, i) => hand(`${i + 1}. ${t}`, 456, 464 + i * 25)).join('') +
-    `<text x="762" y="122" text-anchor="end" font-size="17" fill="#C2557A" font-family="'Ink Free','Segoe Print',cursive">secret! ♥</text></g>`;
+    `<text x="762" y="122" text-anchor="end" font-size="17" fill="#C2557A" font-family="'Patrick Hand',cursive">secret! ♥</text></g>`;
   const note = `<image href="${RB}note.webp" x="612" y="470" width="190" height="253"/>` +
     rbLines(['You did it, Suzy!', 'Now it is your recipe.'], 626, 530, 27, 17.5) + `<text x="766" y="600" text-anchor="end" font-size="20" ${RB_HAND}>Love, Grandma</text>`;
   return rbLook(`<g class="look-keep">${page}${note}</g>`);   // a tap on the page or the note does not close it
 }
-/* The recipe book open (장면 3): one page at a time (the phone's width), the tabs 10 · 30 · 40 · 60 · 80 · 90 above it
-   (10: pages 10-19), ‹ › and the memo's five slots under it. A page's decorated first letter tapped goes into the next
+/* The recipe book open (장면 3): one page at a time (the phone's width), the tabs 10–19 · 30 · 40 · 60 · 80 · 90 above it, ‹ › and the memo's five slots under it. A page's decorated first letter tapped goes into the next
    memo slot; a filled slot tapped gives its letter back. The small note on the page's corner opens Grandma's note.
    S.rb: { at:the page shown (index into RB_PAGES), memo:[letters] }. The detective says nothing about the letters. */
 // the open book picture (book-open.webp 824×611, Higgsfield, its six blank tabs = 10 · 30 · 40 · 60 · 80 · 90) drawn
@@ -10587,7 +10600,7 @@ function recipeArt(){
   const R = X(450), hand = (t, x, y, more = '') => `<text x="${x}" y="${y}" font-size="13" ${more}${RB_HAND}>${esc(t)}</text>`;
   const recipe = hand('You need:', R, Y(140), 'font-weight="700" ') + need.map((t, i) => hand(`· ${t}`, R + 3, Y(180 + i * 38))).join('') +
     hand('Steps:', R, Y(362), 'font-weight="700" ') + steps.map((t, i) => hand(`${i + 1}. ${t}`, R + 3, Y(402 + i * 38))).join('') +
-    `<text x="${X(772)}" y="${Y(532)}" text-anchor="end" font-size="12.5" fill="#C2557A" font-family="'Ink Free','Segoe Print',cursive">yum! ♥</text>`;
+    `<text x="${X(772)}" y="${Y(532)}" text-anchor="end" font-size="12.5" fill="#C2557A" font-family="'Patrick Hand',cursive">yum! ♥</text>`;
   // Grandma's note tucked behind the book, sticking out of its top edge over the left page, until it has been read and kept (user decision
   // 2026-11-30: the little note on the right page's corner is gone)
   const note = S.items.includes('grandma-note') ? '' : `<g class="rb-note"><image href="${RB}note.webp" x="${X(120)}" y="${Y(-70)}" width="${140 * k}" height="${212 * k}" transform="rotate(-8 ${X(190)} ${Y(36)})"/></g>`;
@@ -10814,19 +10827,20 @@ let kiteMoving = null;
 const kiteGone = k => S.flags.has(`took:kite-${k.n}`) || S.items.includes(`kite-${k.n}`);
 const bedArt = k => { const gone = kiteGone(k), parted = !gone && S.flags.has(`cover-${k.n}-0`);
   const moving = kiteMoving?.n === k.n && Date.now() < kiteMoving.until ? kiteMoving.way : '';
-  const kite = gone ? '' : kitePic(k);
-  return kite + `<g ${parted || gone ? '' : `data-cover="${k.n}-0" `}class="bed-bunches${parted ? '' : ' bed-rest'}">` + k.bunches.map(b =>
-    bunchPic(b, moving ? ` ${moving}` : '', parted ? `;transform:translateX(${b.sx.toFixed(0)}px) rotate(${b.a.toFixed(1)}deg)` : '')).join('') + '</g>'; };
+  const pic = (name, cls = '', cover = '') => `<image ${cover}class="${cls}" href="assets/places/kite/${name}.webp" x="${BED_PIC.x}" y="${BED_PIC.y}" width="${BED_PIC.w}" height="${BED_PIC.h}"/>`;
+  // parting (or standing back as the kite is taken): the parted bed fades in (out) with a little sway
+  if(gone) return moving === 'back' ? pic('bed-parted', 'bed-parted out') : '';
+  return parted ? pic('bed-parted', `bed-parted${moving === 'part' ? ' in' : ''}`) + kitePic(k) + pic('bed-board')
+    : kitePic(k) + pic('bed-front', 'bed-front', `data-cover="${k.n}-0" `); };
 const kitePic = k => { const [w, h] = KITE_PICS[k.n], sc = KITE_K * (k.s || 1);
   return `<image href="assets/places/kite/kite2-${k.n}.webp" x="${k.x - w * sc / 2}" y="${k.y}" width="${w * sc}" height="${h * sc}" transform="rotate(${k.r} ${k.x} ${k.y + 20})"/>`; };
-const bunchPic = (b, cls = '', style = '') => `<image class="bunch${cls}" style="--a:${b.a.toFixed(1)}deg;--x:${(b.sx || 0).toFixed(0)}px${style}" href="assets/places/kite/flower-${b.f}.webp" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`;
 // the ball, where it lies or where it rolled to (the shadow goes along, the ball turns)
 const ballArt = k => { const b = k.ball, rolled = S.flags.has(`cover-${k.n}-0`), x = b.cx + (rolled ? b.dx : 0), y = b.cy + (rolled ? b.dy : 0);
   const moving = kiteMoving?.n === k.n && Date.now() < kiteMoving.until, turn = Math.hypot(b.dx, b.dy) / (Math.PI * b.d) * 360;
   return (kiteGone(k) ? '' : kitePic(k)) + `<g ${rolled ? '' : `data-cover="${k.n}-0" `}class="ball-wrap${moving ? ' roll' : ''}" style="--dx:${b.dx}px;--dy:${b.dy}px">` +
     `<ellipse cx="${x}" cy="${y + b.d * .46}" rx="${b.d * .42}" ry="${b.d * .1}" fill="rgba(60,48,20,.22)"/>` +
     `<image class="ball${moving ? ' spin' : ''}" style="--turn:${turn.toFixed(0)}deg${rolled ? `;transform:rotate(${turn.toFixed(0)}deg)` : ''}" href="assets/props/ball-soccer.webp" x="${x - b.d / 2}" y="${y - b.d / 2}" width="${b.d}" height="${b.d}"/></g>`; };
-const kitesArt = () => `<g class="bed-bunches bed-rest">${KITE_BED_REST.map(b => bunchPic(b)).join('')}</g>` + KITE_SLOTS.filter(k => k.part || k.ball || !kiteGone(k)).map(k => {
+const kitesArt = () => KITE_SLOTS.filter(k => k.part || k.ball || !kiteGone(k)).map(k => {
   if(k.part) return bedArt(k);
   if(k.ball) return ballArt(k);
   const [w, h] = KITE_PICS[k.n], sc = KITE_K * (k.s || 1);
@@ -10902,7 +10916,7 @@ const ART = {
   // the kite case's park (the full-size band, park-hi.webp, so the close looks stay sharp) and its six hidden kites
   // the robbery case's street by the honey shop (scripts/cut-montage-places.py)
   shop: () => `<image href="assets/places/montage/shop.webp" width="1376" height="768"/>`,
-  park: () => `<image href="assets/places/kite/park-hi.webp" width="1376" height="768"/>` + kitesArt(),
+  park: () => `<image href="assets/places/kite/park-hi.webp" width="1376" height="${KITE_H}"/>` + kitesArt(),
   toynest: () => `<image href="assets/places/umbrella/toynest.webp" width="1376" height="768"/>
     <text x="1013" y="234" text-anchor="middle" font-size="40" font-weight="700" fill="#FFF8E6" stroke="#5E4630" stroke-width="1.5" paint-order="stroke" font-family="Georgia,serif" transform="rotate(1 1013 220)">Toy Nest</text>`,
   windmill: () => `<image href="assets/places/umbrella/windmill.webp" width="1376" height="768"/>`,
@@ -11028,7 +11042,7 @@ const ART_FLOOR = {
   lobby:   { src:'assets/places/picnic-storyboard/lobby-floor.webp', h:531, overlap:110 },
   // the umbrella case: one tall picture each, as Betty's home
   hall:    { src:'assets/places/umbrella/hall-floor.jpg', h:975 },
-  park:    { src:'assets/places/kite/park-floor.jpg', h:900 },
+  park:    { src:'assets/places/kite/park-floor.jpg', h:585 },
   shop:    { src:'assets/places/montage/shop-floor.jpg', h:900 },
   toynest: { src:'assets/places/umbrella/toynest-floor.jpg', h:1015 },
   windmill:{ src:'assets/places/umbrella/windmill-floor.jpg', h:1025 },
@@ -11550,7 +11564,7 @@ $('#art').addEventListener('click', e => {
 const hasNext = sp => availableQuestions(sp).length > 0 || lookDue(sp.id) || pickDue(sp.id) ||
   (sp.actions || []).some(a => actionOpen(a) && (a.flag || (a.inspect && !S.found[a.inspect]?.size)));
 // the kite case's close looks (user pick A 2026-11-19): sooner, on one thing still hiding a kite (covers in the
-// picture, kitesArt: a leaf clump, the flower bed's bunches, the ball): it shakes (.hint) under the same !
+// picture, kitesArt: the leaves, the flowers round the bed kite, the ball): it shakes (.hint) under the same !
 const COVER_NUDGE_AFTER = 6000;
 let lastInput = Date.now();
 function clearNudge(){
@@ -11664,23 +11678,44 @@ function renderSceneHead(){
 $('#evCount').addEventListener('click', () => { S.view = 'evidence'; evidenceOpen = null; setNotes(true); renderDock(); });
 
 /* ---------- 단서 찾기 힌트 ----------
-   Only where to look, never what it is or what it means. What is still needed comes from the case's own data: the
-   questioning's photos of a step no photo answers yet (ENDING.confront), and the photos and looks the deduction waits
-   for (PACK.needed, PACK.ready). In the place showing, in this order: such a thing drawn here; the thing that opens a
-   close look holding one (Coco's folded slip, the star in Tess's box); in a flip close look, its button when the thing
-   is on the other side; someone here who still has questions. Optional looks and the scale are never pointed at.
-   Nothing here: no hint spent, the map button wiggles (〈 in a close look). */
+   Only where to look, never what it is or what it means. What is still needed comes from the case's own data when it
+   has lists (HINT_LISTED): the questioning's photos of a step no photo answers yet (ENDING.confront), and the photos,
+   looks, things carried ('@item') and things done ('!flag') the deduction waits for (PACK.needed, PACK.ready). A case
+   without lists (the kite, the flowerbed, Valentine, the recipe, the honey shop, the picnic) counts everything still to
+   do (user request 2026-12-01: the hint said there was nothing here while kites, the flower, the chocolate box, the
+   recipe book, the lock or a give button were waiting): a thing to pick up, a photo not taken, a close look with
+   something to do in it, the box's lock once the memo has the word.
+   In the place showing, in this order: a needed thing drawn here, or the thing opening a close look that holds one; in a
+   flip close look its button, in another room the arrow; someone here with a question; someone whose close look holds
+   a needed thing (Ella's umbrella, Owen's sleeves); anything else still to do here; someone with something to do (a look,
+   their pick, an action not done yet); whoever can be handed the thing or named (every one of them here sparkles, so the
+   hint never says which); the place next door. Things only looked at (prop) are never pointed at; on the scale, a box
+   not on a pan (any one, never the heavy one first). Nothing here: if there is something elsewhere, no hint spent, the
+   map button (〈 in a close look) wiggles; nothing anywhere and the deduction open: its button; else a note only. */
 const clueRefOnly = c => !/^[@!]/.test(c) && !c.startsWith('met:') && !c.includes(':') && c.lastIndexOf('-') > 0;
+const HINT_LISTED = !!(ENDING?.confront?.length || PACK?.needed?.length || PACK?.ready?.length);
+// the spots a wanted key is: 'place-clue' itself; '@item' where it is picked up (take) or photographed into 소지품 (give);
+// '!flag' the tap that sets it (take '!flag' or a clue's flag)
+function refsFor(key){
+  if(clueRefOnly(key)) return [key];
+  const out = [];
+  if(/^[@!]/.test(key)) PLACES.forEach(pl => pl.clues.forEach((c, i) => {
+    if(key[0] === '@' ? c.take === key.slice(1) || c.give === key.slice(1) : c.take === key || c.flag === key.slice(1)) out.push(`${pl.id}-${i}`); }));
+  return out;
+}
 function stillNeeded(){
-  const refs = new Set();
+  const want = new Set(), refs = new Set();
   (ENDING.confront || []).forEach(step => {
     const photos = step.accept.filter(key => !isSayRef(key));
-    if(step.together) photos.filter(key => !cond(key)).forEach(key => refs.add(key));
-    else if(photos.length && !photos.some(cond)) photos.forEach(key => refs.add(key));
+    if(step.together) photos.filter(key => !cond(key)).forEach(key => want.add(key));
+    else if(photos.length && !photos.some(cond)) photos.forEach(key => want.add(key));
   });
-  [...(PACK?.needed || []), ...(PACK?.ready || [])].filter(clueRefOnly).forEach(key => { if(!cond(key)) refs.add(key); });
-  // a flag the deduction waits for that a tap does (take '!flag': Tess's table seen from the sleigh)
-  (PACK?.ready || []).filter(c => c.startsWith('!') && !cond(c)).forEach(flag => PLACES.forEach(pl => pl.clues.forEach((c, i) => { if(c.take === flag) refs.add(`${pl.id}-${i}`); })));
+  [...(PACK?.needed || []), ...(PACK?.ready || [])].forEach(key => { if(!isSayRef(key) && !cond(key)) want.add(key); });
+  want.forEach(key => refsFor(key).forEach(r => refs.add(r)));
+  // a needed spot not there yet because a tap has to come first (the violin's curtain before the gold button under it)
+  [...refs].forEach(r => { const at = r.lastIndexOf('-'), pl = placeOf(r.slice(0, at)), i = +r.slice(at + 1);
+    (pl?.spots || []).filter(s => s.clue === i && !spotOn(s)).forEach(s =>
+      (s.when || []).filter(w => w[0] === '!' && !cond(w)).forEach(w => refsFor(w).forEach(x => refs.add(x)))); });
   return refs;
 }
 // a place, or a close look opened from it, still holding one of refs
@@ -11691,12 +11726,59 @@ function holdsNeeded(placeId, refs, seen){
   return !!pl && !pl.balance && pl.spots.some(s => !s.talk && spotOn(s) &&
     (refs.has(`${pl.id}-${s.clue}`) || !!pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, seen)));
 }
-// in the recipe book (the recipe case check ⑤, user decision 2026-11-30): the next page the note names, in the note's
-// order (RB_NEED). A wrong letter in the memo first: its slot; on that page: its big letter; in that page's tab group
-// (10 · 30 · …): the arrow towards it; else that tab. Memo right and full: nothing
+// the recipe case: Grandma's note read (opened once, or kept in 소지품), the memo holding the box's word
+const rbNoteRead = () => S.items.includes('grandma-note') || S.flags.has('note-seen');
+const rbMemoRight = () => rbState().memo.join('') === PACK.lock.word;
+// something still to do at this spot (see above), or in the close look it opens
+function spotTodo(pl, s, refs, seen){
+  if(s.talk || !spotOn(s)) return false;
+  if(refs.has(`${pl.id}-${s.clue}`)) return true;
+  const c = pl.clues[s.clue];
+  if(c.inspect) return lookTodo(c.inspect, refs, seen);
+  if(HINT_LISTED || c.prop || c.go || c.weigh !== undefined || c.plate !== undefined || c.openPlate !== undefined) return false;
+  if(c.wait && !c.wait.until.every(cond)) return false;
+  if(c.lock) return !S.flags.has('box-open') && rbMemoRight();
+  if(c.take) return c.take.startsWith('!') ? !S.flags.has(c.take.slice(1)) : !S.items.includes(c.take) && !S.flags.has(`took:${c.take}`);
+  return !S.found[pl.id]?.has(s.clue);
+}
+function lookTodo(id, refs, seen = new Set()){
+  if(seen.has(id)) return false;
+  seen.add(id);
+  const pl = placeOf(id);
+  if(!pl) return false;
+  if(pl.packing) return !S.flags.has('packed') || packPhase2();
+  if(pl.recipeBook) return !rbNoteRead() || !rbMemoRight();
+  if(pl.balance) return !!pl.balance.flag && !S.flags.has(pl.balance.flag);
+  return pl.spots.some(s => spotTodo(pl, s, refs, seen));
+}
+// what someone has for the detective now: 'ask' (a question), 'need' (a close look of theirs holding a needed thing),
+// 'act' (a look, their pick, an after beat, an action not done yet), 'final' (handing the thing over or naming who)
+function npcTodo(id, refs){
+  const sp = spk(id), p = per(id);
+  if(!sp) return null;
+  if(availableQuestions(sp).length || p.phase === 'wait' || p.helloCut) return 'ask';
+  if(lookDue(id) || pickDue(id) || afterDue(id)) return 'act';
+  let kind = null;
+  for(const a of sp.actions || []){
+    if(a.hidden || a.guess || !actionOpen(a)) continue;
+    if(a.inspect && holdsNeeded(a.inspect, refs, new Set())) return 'need';
+    if(a.ending || a.id === 'give') kind ||= 'final';
+    else if(a.flag || a.inspect && !HINT_LISTED && (!S.found[a.inspect]?.size || lookTodo(a.inspect, refs))) kind = 'act';
+  }
+  return kind;
+}
+// a place (not a close look) with something to do in it, or someone there with something to do
+const placeTodo = (id, refs) => { const pl = placeOf(id);
+  return !!pl && !pl.inspect && (pl.spots.some(s => spotTodo(pl, s, refs, new Set([pl.id]))) || peopleAt(id).some(p => npcTodo(p, refs))); };
+const todoSomewhere = () => { const refs = stillNeeded(); return [...S.known].some(id => id !== S.place && placeTodo(id, refs)); };
+// in the recipe book (the recipe case check ⑤, user decision 2026-11-30): Grandma's note first while it is unread
+// (2026-12-01: the pages are in it), then the next page the note names, in the note's order (RB_NEED). A wrong letter
+// in the memo first: its slot; on that page: its big letter; in that page's tab group (10 · 30 · …): the arrow towards
+// it; else that tab. Memo right and full: nothing
 const RB_NEED = [40, 16, 30, 18, 90];
 function bookHintTarget(){
-  const st = rbState(), word = 'LEMON', wrong = st.memo.findIndex((c, i) => c !== word[i]);
+  if(!rbNoteRead()){ const el = $('#art .rb-note'); if(el) return { el, key:'book-note' }; }
+  const st = rbState(), word = PACK.lock.word, wrong = st.memo.findIndex((c, i) => c !== word[i]);
   if(wrong >= 0) return { el:$(`#art .rb-slot[data-slot="${wrong}"]`), key:'book-memo' };
   if(st.memo.length >= RB_NEED.length) return null;
   const want = RB_NEED[st.memo.length], now = RB_PAGES[st.at][0], group = p => Math.max(...RB_TABS.filter(t => t <= p));
@@ -11704,21 +11786,53 @@ function bookHintTarget(){
     : $(`#art .rb-tab[data-tab="${group(want)}"]`);
   return el ? { el, key:'book-page' } : null;
 }
+// in the Valentine packing (user request 2026-12-01: the hint said there was nothing here while chocolates were left):
+// a chocolate that fits a box, and that box (the first one not full that one fits), sparkle together. Packed and no
+// flowers carried: nothing here
+function packHintTarget(){
+  const P = packState(), phase2 = packPhase2();
+  if(!phase2 && S.flags.has('packed')) return null;
+  const left = phase2 ? P.flowers.map(i => ({ id:`f${i}`, k:'fl' })) : P.left.map(i => ({ id:String(i), k:PK.chocs[i].k }));
+  for(let n = 0; n < 8; n++){
+    const m = P.b[n];
+    if(boxFull(m)) continue;
+    const c = left.find(c => packSlot(m, c.k) >= 0);
+    const el = c && $(`#art .pk-choc[data-choc="${c.id}"]`), box = $(`#art .pk-box[data-box="${n}"]`);
+    if(el && box) return { el, also:[box], key:'pack-choc' };
+  }
+  return null;
+}
+// on the scale (the Christmas star case): until two different weights have been on the pans, the first box not on one
+function weighHintTarget(pl){
+  if(!pl.balance.flag || S.flags.has(pl.balance.flag)) return null;
+  const s = pl.spots.find(s => pl.clues[s.clue].weigh !== undefined && spotShown(s)), el = s && $(`#art .spot[data-clue="${s.clue}"]`);
+  return el ? { el, key:'weigh-box' } : null;
+}
 function findHintTarget(){
-  if(placeObj()?.recipeBook) return bookHintTarget();
-  const pl = placeObj(), refs = stillNeeded(), shown = pl.spots.filter(spotShown);
-  // of those, one on the screen first (fewer arrows)
-  const spots = [...shown.filter(s => refs.has(`${pl.id}-${s.clue}`)),
-    ...shown.filter(s => pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, new Set([pl.id])))]
-    .map(s => $(`#art .spot[data-clue="${s.clue}"]`)).filter(Boolean);
-  const box = $('.art-stage').getBoundingClientRect();
+  const pl = placeObj();
+  if(pl.recipeBook) return bookHintTarget();
+  if(pl.packing) return packHintTarget();
+  if(pl.balance) return weighHintTarget(pl);
+  const refs = stillNeeded(), box = $('.art-stage').getBoundingClientRect();
   const onScreen = el => { const r = el.getBoundingClientRect(), cx = r.left + r.width / 2; return cx >= box.left && cx <= box.right; };
-  if(spots.length){ const el = spots.find(onScreen) || spots[0]; return { el, key:`${pl.id}-${el.dataset.clue}` }; }
-  if(pl.spots.some(s => !s.talk && (s.folded || s.open) && spotOn(s) && refs.has(`${pl.id}-${s.clue}`))) return { el:$('#foldBtn'), key:`fold-${pl.id}` };
-  // in another room of this place (rooms): the arrow
-  if(pl.rooms && pl.spots.some(s => s.room !== undefined && s.room !== roomOn() && spotOn(s) && refs.has(`${pl.id}-${s.clue}`))) return { el:$(roomOn() < pl.rooms - 1 ? '.room-arrow.right' : '.room-arrow.left'), key:`room-${pl.id}` };
-  const npc = [...$('#art').querySelectorAll('.scene-npc')].find(b => per(b.dataset.talk).phase !== 'done' && availableQuestions(spk(b.dataset.talk)).length);
-  return npc ? { el:npc, key:`talk-${npc.dataset.talk}` } : null;
+  // spots passing test: one drawn now (on the screen first: fewer arrows); else the flip button or the other room's arrow
+  const spotHint = test => {
+    const els = pl.spots.filter(s => spotShown(s) && test(s)).map(s => $(`#art .spot[data-clue="${s.clue}"]`)).filter(Boolean);
+    if(els.length){ const el = els.find(onScreen) || els[0]; return { el, key:`${pl.id}-${el.dataset.clue}` }; }
+    if(pl.spots.some(s => !s.talk && (s.folded || s.open) && spotOn(s) && test(s))) return { el:$('#foldBtn'), key:`fold-${pl.id}` };
+    if(pl.rooms && pl.spots.some(s => s.room !== undefined && s.room !== roomOn() && spotOn(s) && test(s)))
+      return { el:$(roomOn() < pl.rooms - 1 ? '.room-arrow.right' : '.room-arrow.left'), key:`room-${pl.id}` };
+    return null;
+  };
+  const npcs = [...$('#art').querySelectorAll('.scene-npc')].map(el => ({ el, kind:npcTodo(el.dataset.talk, refs) }));
+  const npcHint = (kind, all) => { const els = npcs.filter(n => n.kind === kind).map(n => n.el); if(!els.length) return null;
+    const el = els.find(onScreen) || els[0]; return { el, also:all ? els.filter(e => e !== el) : [], key:`talk-${el.dataset.talk}` }; };
+  const side = pl.side && !pl.rooms && S.known.has(pl.side.to) && placeTodo(pl.side.to, refs) && $(`[data-room="${pl.side.dir}"]:not([hidden])`);
+  return spotHint(s => refs.has(`${pl.id}-${s.clue}`) || !!pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, new Set([pl.id])))
+    || npcHint('ask') || npcHint('need')
+    || spotHint(s => spotTodo(pl, s, refs, new Set([pl.id])))
+    || npcHint('act') || npcHint('final', true)
+    || (side ? { el:side, key:`side-${pl.id}` } : null);
 }
 // the detective says where to look (PACK.hints[key]), over the place as a thought is said; a case without them: the sparkle only
 function sayFindHint(key){
@@ -11728,20 +11842,25 @@ function sayFindHint(key){
 function wiggle(el){ el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle'); setTimeout(() => el.classList.remove('wiggle'), 700); }
 function useFindHint(){
   const pl = placeObj();
-  if(!S.investigate || !pl || pl.balance || ending || $('#art .hinted, #foldBtn.hinted, .find-edge, .art-stage .think-place')) return;
+  if(!S.investigate || !pl || ending || $('#art .hinted, #foldBtn.hinted, .find-edge, .art-stage .think-place')) return;
   if(acornsLeft() <= 0) return toast('돋보기를 다 썼어요.');
   const target = findHintTarget();
-  // nothing to find here: the way out wiggles, a short note says where to try (user request 2026-11-17), no hint spent
   if(!target){
-    if(pl.inspect || !ONE_PLACE) wiggle(pl.inspect ? $('#backTab') : $('#mapTab')); sayFindHint('none');
-    toast(pl.inspect ? '여기서는 찾을 게 없어요. 돌아가서 써 보세요.' : ONE_PLACE ? '여기서는 찾을 게 없어요.' : '여기서는 찾을 게 없어요. 다른 장소에 가서 써 보세요.');
+    // nothing here and nothing anywhere, the deduction open: its button (a hint spent)
+    const there = todoSomewhere(), go = !there && $('#accuseFoot:not([hidden]) button');
+    if(go){ spendAcorn(); saveGame(); renderSceneHead(); wiggle(go); return; }
+    // something elsewhere: the way out wiggles, a short note says where to try (user request 2026-11-17), no hint spent
+    if(there && (pl.inspect || !ONE_PLACE)) wiggle(pl.inspect ? $('#backTab') : $('#mapTab'));
+    sayFindHint('none');
+    toast(!there ? '여기서는 찾을 게 없어요.' : pl.inspect ? '여기서는 찾을 게 없어요. 돌아가서 써 보세요.' : ONE_PLACE ? '여기서는 찾을 게 없어요.' : '여기서는 찾을 게 없어요. 다른 장소에 가서 써 보세요.');
     return;
   }
-  const { el, key } = target;
+  const { el, also = [], key } = target;
   spendAcorn(); saveGame(); renderSceneHead();
   closePropSay(); cancelCapture();
   sayFindHint(key);
-  el.classList.add('hinted'); setTimeout(() => el.classList.remove('hinted'), 1800);
+  // (the side arrow already glowing while its place is new keeps its glow)
+  [el, ...also].filter(e => e && !e.classList.contains('hinted')).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
   if(!el.closest('#art')) return;
   // off the screen: an arrow at that edge (the camera does not move)
   const stage = $('.art-stage'), box = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), cx = r.left + r.width / 2;

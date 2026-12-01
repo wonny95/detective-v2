@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복습 · 다시 들을 문장 시안 3개</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Paperlogy Display";src:url("../assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400}
+:root{--paper:#FBF4E6;--line:#E3D5B8;--ink:#4A3628;--ink-soft:#7D6A58;--ok:#5E8A63;--berry:#C96F86;
+  --f-d:"Paperlogy Display","Paperlogy",system-ui,sans-serif;--f-b:"Paperlogy",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#B5BDA4;font-family:var(--f-b);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+header.top{padding:40px 28px 4px}
+header.top h1{margin:0 0 6px;font-family:var(--f-d);font-weight:400;font-size:22px}
+header.top p{margin:0;font-size:14px;line-height:1.6;color:#3E3A2E;max-width:1250px}
+.row{display:flex;flex-wrap:wrap;gap:26px;padding:18px 28px 40px;align-items:flex-start}
+.opt{width:340px}
+.opt h2{margin:0 0 4px;font-family:var(--f-d);font-weight:400;font-size:18px}
+.opt .why{margin:0 0 10px;font-size:13px;line-height:1.5;min-height:96px;color:#3E3A2E}
+/* the review page as in the game (#review .mcard.review) */
+.phone{width:340px;height:660px;border-radius:22px;overflow:hidden;background:var(--paper);box-shadow:0 10px 30px rgba(40,40,20,.25);
+  display:flex;flex-direction:column;padding:20px 20px 18px;gap:14px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.title{margin:0;font-family:var(--f-d);font-weight:400;font-size:22px;display:flex;align-items:baseline;gap:8px}
+.title small{font-size:14px;color:var(--ink-soft)}
+.q{margin:0;font-family:var(--f-d);font-size:17px}
+.dots{display:flex;justify-content:center;gap:9px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(74,54,40,.22)}
+.dots i.now{background:#E0A526;transform:scale(1.3)}
+/* paper buttons (assets/ui/buttons/*-flat.webp) */
+.pill{--btn:url(../assets/ui/buttons/cream-flat.webp);--bw:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid transparent;background:none;
+  border-image:var(--btn) 60 62 62 62 fill / var(--bw) calc(var(--bw) * 1.03) stretch;padding:6px 12px;font-family:var(--f-d);font-size:14px}
+.pill.sm{--bw:12px;height:32px;padding:0 10px;font-size:12px}
+.pill.big{--btn:url(../assets/ui/buttons/berry-flat.webp);--bw:20px;width:100%;height:52px;font-size:17px;color:#fff}
+.play{flex:none;width:32px;height:32px;padding:0;border:0;background:url(../assets/ui/icons/play.webp) 58% 50%/46% auto no-repeat,url(../assets/ui/buttons/round-cream.webp) center/100% no-repeat}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:1.5px solid var(--ink);border-radius:12px 14px 11px 15px;background:#FFFDF7;padding:5px 12px;font-weight:700;font-size:15px;box-shadow:1.5px 2px 0 rgba(74,54,40,.18)}
+/* note lines (.nline) */
+.nline{font-size:17px;line-height:34px;min-height:34px;background:linear-gradient(to top,var(--line) 0 2px,transparent 2px) 0 0/100% 34px}
+.slot{display:inline-block;min-width:4.5em;height:28px;margin:0 2px;padding:0 8px;vertical-align:middle;border:0;border-radius:8px;background:rgba(125,106,88,.17);font-weight:700;line-height:28px;text-align:center;color:#34506E}
+.slot.next{background:rgba(242,207,115,.55);box-shadow:inset 0 0 0 1.5px #E0A526}
+.got{font-weight:700;color:var(--ok)}
+.dash{display:grid;grid-template-columns:14px 1fr}
+.dash::before{content:"-";color:var(--ink-soft)}
+.card{padding:12px 14px;background:#FFFDF7;border:2px solid var(--line);border-radius:12px}
+/* now: the user's screenshot, one line only, the bullet hanging outside */
+.now .play-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:4px}
+.now .nline{padding-left:14px;text-indent:-14px}
+.now .nline::before{content:"•";display:inline-block;width:14px;color:var(--ink-soft);font-weight:700}
+/* A: the whole answer in the note, listening on the question's row */
+.a .qrow{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:4px;border-bottom:1.5px dashed var(--line)}
+.a .qrow .q{flex:1;font-size:15px}
+/* B: a listening bar on its own, the note under it */
+.b .bar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:14px;background:#F4EAD4}
+.b .bar .play{width:44px;height:44px}
+.b .bar span{flex:1;font-size:13px;color:var(--ink-soft)}
+.b .lbl{margin:0 0 2px;font-size:12px;color:var(--ink-soft)}
+/* C: who asked and who answered */
+.c .who{font-size:12px;color:var(--ink-soft);margin:0 0 4px}
+.c .ask{align-self:flex-end;max-width:80%;padding:8px 12px;border-radius:14px 14px 4px 14px;background:#E9EFE0;font-family:var(--f-d);font-size:15px}
+.c .card .head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.c .card .head b{flex:1;font-family:var(--f-d);font-weight:400;font-size:14px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>복습 · 다시 들을 문장 · 시안 3개</h1>
+  <p>예시: 화단 사건 올리의 n1 대답(녹음 한 개, 노트 세 줄). 지금은 틀린 빈칸이 있는 줄 하나만 나오고, 점(•)이 칸 밖으로 튀어나오고, 재생 버튼이 오른쪽 위에 떠 있어요.
+  세 시안 모두 <b>그 대답의 노트 줄을 전부</b> 보여 줘요(녹음을 나누지 않으니까). 처음에 맞힌 빈칸은 초록 글씨로 채워 두고, 틀렸던 빈칸만 다시 채워요. 줄머리는 노트와 같은 "-". 새 그림·아이콘 없음, 0크레딧.</p>
+</header>
+<div class="row" id="row"></div>
+<script>
+const BANK = ['played', 'sneeze', 'plays', 'hear', 'laugh', 'heard'];
+const bank = `<div class="bank">${BANK.map(w => `<button class="word">${w}</button>`).join('')}</div>`;
+const LINES = ['No, I didn\'t.', 'But I <span class="got">heard</span> a <span class="got">sneeze</span> by my flowers!', 'Gus and Pablo <span class="slot next"></span> ball next door.'];
+const lines = LINES.map(l => `<div class="nline dash"><span>${l}</span></div>`).join('');
+const dots = '<div class="dots"><i></i><i class="now"></i><i></i><i></i></div>';
+const foot = '<button class="pill big">확인</button>';
+const phone = (cls, inner) => `<div class="phone ${cls}"><div class="body">${inner}</div>${dots}${foot}</div>`;
+const title = '<h2 class="title">다시 들을 문장 <small>1 / 1</small></h2>';
+const OPTS = [
+  ['지금', '틀린 빈칸이 있는 줄 하나만. 점이 칸 밖으로 나가고, 재생 버튼이 오른쪽 위에 떠 있어요.',
+    phone('now', `${title}<p class="q">Did you see anyone?</p><div class="card"><div class="play-row"><button class="play"></button><button class="pill sm">천천히</button></div>
+      <div class="nline">Gus and Pablo <span class="slot"></span> ball next door.</div></div>${bank}`)],
+  ['A. 노트 한 장 (추천)', '질문과 듣기 버튼을 노트 맨 위 한 줄에 함께 두고, 그 아래 대답 세 줄. 지금 모양에서 가장 적게 바뀌어요. 다음 칠 빈칸은 노란색.',
+    phone('a', `${title}<div class="card"><div class="qrow"><p class="q">Did you see anyone?</p><button class="play"></button><button class="pill sm">천천히</button></div>${lines}</div>${bank}`)],
+  ['B. 듣기 막대 따로', '큰 재생 버튼과 천천히를 노트 위 막대로 빼요. 듣기가 먼저 눈에 들어와요. 질문은 노트 안 작은 글씨.',
+    phone('b', `${title}<div class="bar"><button class="play"></button><span>대답 전체 듣기</span><button class="pill sm">천천히</button></div>
+      <div class="card"><p class="lbl">Did you see anyone?</p>${lines}</div>${bank}`)],
+  ['C. 묻고 답하기', '탐정의 질문은 오른쪽 말풍선, 그 아래 대답 노트에 말한 사람 이름과 듣기 버튼. 누가 한 말인지 바로 보여요.',
+    phone('c', `${title}<p class="ask">Did you see anyone?</p><div class="card"><div class="head"><b>Ollie</b><button class="play"></button><button class="pill sm">천천히</button></div>${lines}</div>${bank}`)]
+];
+document.getElementById('row').innerHTML = OPTS.map(([h, why, html]) => `<div class="opt"><h2>${h}</h2><p class="why">${why}</p>${html}</div>`).join('');
+</script>
+</body>
+</html>

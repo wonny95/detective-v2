@@ -1,7 +1,7 @@
 """Case card covers made from the game's own pictures (no Higgsfield; user request 2026-11-19):
 - assets/places/kite/kite-cover.jpg: the kite case's park as it is now (park.webp) with its kites where the case hides
-  them (KITE_SLOTS in index.html: three in the trees under leaf clumps, one under the ball, one on the path; the flower
-  bed with its bunches; the one in the bed left hidden)
+  them (KITE_SLOTS in index.html: three in the trees under their leaves, one behind the bed's flowers, one under the
+  ball, one on the path)
 - assets/places/montage/cover.jpg: the robbery case's wanted poster with the bear's face kept secret (user sketch: the
   bear's outline hatched over, a question mark on the face), so the card does not give the answer away. The bear's
   outline is the montage's blank bear (assets/montage/src/base2-higgsfield-original.png).
@@ -10,13 +10,12 @@ import math
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 # ---------- the kite case ----------
+# the redrawn park (2026-12-01, 1376x1056 band, scripts/cut-kite-places.py): the leaves over the tree kites are cut out
+# of the picture itself (leafcover-*), the bed's kite stands behind its flowers (bed-front), as the game draws them
 K = 'assets/places/kite/'
 park = Image.open(K + 'park.webp').convert('RGBA')
 KITE_K = 110 / 426
 KITE_PICS = {1: (425, 1082), 2: (425, 1084), 3: (425, 691), 4: (425, 1082), 5: (441, 1080), 6: (318, 1082)}
-KITE_CLUMPS = {'leafclump-1': (422, 262), 'leafclump-2': (267, 289), 'leafclump-3': (304, 337), 'leafclump-4': (227, 411)}
-KITE_FLOWERS = [(231, 169), (200, 155), (219, 153), (211, 159), (206, 154), (209, 155)]
-KITE_BED, BUNCH_H = 552, 54
 
 def put(img, src, x, y, w, h):
     img.alpha_composite(Image.open(src).convert('RGBA').resize((round(w), round(h)), Image.LANCZOS), (round(x), round(y)))
@@ -28,24 +27,14 @@ def kite(img, n, x, y, r, s=1):
     put(layer, f'{K}kite2-{n}.png', x - w * k / 2, y, w * k, h * k)
     img.alpha_composite(layer.rotate(-r, center=(x, y + 20), resample=Image.BICUBIC))
 
-def clump(img, name, x, y, w, h):
-    pw, ph = KITE_CLUMPS[name]; sc = math.sqrt(w * h * 1.3 / (pw * ph)); W, H = pw * sc, ph * sc
-    put(img, f'{K}{name}.png', x + w / 2 - W / 2, y + h / 2 - H / 2, W, H)
-
-def bunch(img, cx, i, seed):
-    f = (i * 5 + seed) % 6; fw, fh = KITE_FLOWERS[f]
-    bh = BUNCH_H * (.92 + ((i * 7 + seed) % 4) * .04); bw = fw * bh / fh
-    put(img, f'{K}flower-{f + 1}.png', cx - bw / 2, KITE_BED + 2 - bh, bw, bh)
-
-for n, x, y, r, s in ((4, 150, 60, -8, 1), (2, 385, 95, 6, 1), (5, 1110, 35, -6, 1), (6, 930, 615, -80, 1), (3, 633, 670, 84, .6)):
+for n, x, y, r, s in ((4, 200, 190, -8, 1), (2, 610, 238, 6, 1), (1, 705, 655, 4, .55), (5, 1150, 220, -6, 1), (6, 930, 880, -80, 1), (3, 633, 980, 84, .6)):
     kite(park, n, x, y, r, s)
-for args in (('leafclump-2', 52, 38, 136, 137), ('leafclump-3', 112, 48, 136, 133), ('leafclump-1', 287, 73, 136, 137),
-             ('leafclump-2', 347, 83, 136, 133), ('leafclump-3', 1012, 13, 136, 137), ('leafclump-4', 1072, 23, 136, 133)):
-    clump(park, *args)
-for i, d in enumerate([-82, -50, -20, 20, 50, 82]): bunch(park, 560 + d, i, 1)
-for i in range(7): bunch(park, 672 + i * 38, i, 4)
-put(park, 'assets/props/ball-soccer.png', 628 - 42, 690 - 42, 84, 84)
-park.convert('RGB').resize((688, 384), Image.LANCZOS).save(K + 'kite-cover.jpg', quality=88)
+for place, xs, y in ((0, (105, 185), 165), (1, (515, 595), 213), (5, (1055, 1135), 195)):
+    for i, x in enumerate(xs): put(park, f'{K}leafcover-{place}-{i}.webp', x, y, 110, 175)
+put(park, K + 'bed-front.webp', 400, 640, 600, 168)
+put(park, 'assets/props/ball-soccer.png', 628 - 42, 1000 - 42, 84, 84)
+# the card's 16:9: from the tree kites' tails to the ball on the lawn
+park.crop((0, 280, 1376, 1048)).convert('RGB').resize((688, 384), Image.LANCZOS).save(K + 'kite-cover.jpg', quality=88)
 
 # ---------- the robbery case ----------
 M = 'assets/places/montage/'
