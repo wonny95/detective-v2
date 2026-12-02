@@ -22,7 +22,7 @@ for tag in (r'<!doctype html>\s*', r'<html[^>]*>\s*', r'</html>\s*', r'<head>\s*
     html = re.sub(tag, '', html, count=1, flags=re.I)
 if not keep_dev:
     # the handlers stay (their buttons still exist); the buttons are just not shown
-    html = html.replace('</style>', '.devtools{display:none!important}\n</style>', 1)
+    html = html.replace('</style>', '.devtools,.devtoggle{display:none!important}\n</style>', 1)
 
 # comments can name files loosely (e.g. "tack-red/-grey.webp"), so only the code is scanned
 code = re.sub(r'/\*.*?\*/|<!--.*?-->|^[ \t]*//[^\n]*', '', html, flags=re.S | re.M)

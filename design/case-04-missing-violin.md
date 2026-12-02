@@ -2,6 +2,16 @@
 
 **2026-11-04 개발 인계 · 스토리 2차 수정 완료 · 엔진 점검 완료 · 2026-11-07 빠진 대사 확정.** 이후 설계서·대본 수정은 Claude Code와 사용자가 진행하며 Codex는 읽기만 한다. 인계는 바로 개발을 시작하라는 뜻이 아니라 문제 목록을 먼저 사용자에게 보여 주는 점검부터 진행한다는 뜻이다. 2026-11-04 사용자와 합의한 2차 수정을 이 파일에 반영했다([점검 기록](case-04-review.md) 맨 위). 교육 순서 Case 04 B이고, 앱에서는 Case 03으로 나오며 도서관은 Case 04로 민다(사용자 결정). [장면별 기획 화면](case-04-missing-violin.html)을 함께 본다.
 
+## 0. 쉬운 판 (사용자 결정 2026-12-01) — 아래 절보다 우선
+
+앞 사건(Case 01–08)처럼 쉽게 만든다. 아래 절에 남은 니퍼·현·추리 보드 이야기는 이 절이 대신한다.
+
+- **현 이야기 뺌**: 오웬은 대회에서 이기고 싶어 타라의 케이스를 커튼 뒤에 **숨기기만** 했다. 니퍼(대기실 오른쪽 의자 아래), 모모 m5 "Whose cutters are these?", 케이스 열기(끊어진 현), 탐정 생각 think-cutters, 심문의 세 번째 반박(o11·d6·o12·d7)과 d4/o10 "Did you cut the strings?"를 뺐다. 심문은 반박 하나(사용자 결정 2026-12-01, 다음 사건들의 심문 연습으로 짧게 남김): d0 "Owen, did you move Tara's case?" → 오웬 o3 "No. Maybe Momo moved it. Momo went behind the curtain." → 단추나 오웬 소매 사진을 내밀기 → d2 → d2-question → o6 자백 → d5 "Why did you do that?" → o7. 모모 반박(이보 i2)과 o4·d8("I stayed next to the door" 쪽)은 뺐다(모모는 타라의 질문에서 이미 걸러진다).
+- **결말**: 탐정 "Owen hid your case behind the curtain."(녹음된 end1의 앞 문장만 잘라 씀) → "Here is your violin." → 타라 "Thank you for finding my violin and telling me what happened." 끝. "I'm sorry about your strings.", 타라의 "My poor strings…"는 뺐다.
+- **질문 줄임(20 → 15)**: 타라 t5(언제 알았나), 오웬 o8(왜 거기)·o2(마지막으로 본 때), 이보 i3(왜 남았나)·i4(무대에서 어떻게 봤나)를 뺐다. 순서: 타라 t0 → t1 → t2 → t4, 오웬 o1 → o9, 이보 i1 → (핍 p1 뒤) i2. 받아 적기 보기는 그대로.
+- **추리 보드 없음**: 모두의 이야기를 다 받아 적고 케이스·단추를 챙기고 오웬의 소매를 보면, 탐정이 "Let's go back to Tara."라고 생각하고 로비의 타라가 "Who took my violin?"이라고 묻는다(쌍둥이 사건의 테리, 화단 사건의 올리와 같은 방식). 고르는 말: "It was Owen." / "It was Momo." / "It was Ivo.". 오웬이면 탐정이 "There was a gold button under the curtain. Owen's sleeve is missing a button."이라고 말하고 바로 대기실에서 오웬 심문으로. 틀리면 "Hmm… that doesn't fit. Let me look again."(화단 사건 녹음을 그대로 씀) 뒤 무대 뒤에 다녀와야 다시 묻는다. 처음 고른 답이 별에 반영된다.
+- **새 녹음이 필요한 줄**(아직 없음, 브라우저 목소리로 나옴): 타라 "Who took my violin?", 탐정 "It was Owen." · "It was Momo." · "It was Ivo." · 위의 단추 줄 · "Let's go back to Tara."
+
 노트는 탐정이 들은 사실을 정리하는 짧은 메모다. NPC의 대답 전체를 따옴표로 옮기지 않는다. 빈칸의 ID·정답·순서는 유지하며, 대명사·장소 표현의 원형이 빈칸인 경우에만 화자를 명시하고 해당 표현을 짧게 인용한다. 실제 대답과 음성은 지문 보기에서 그대로 확인한다.
 
 ## 1. 의뢰와 진실 — 제작자용

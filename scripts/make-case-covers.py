@@ -10,14 +10,13 @@ import math
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 # ---------- the kite case ----------
-# the redrawn park (2026-12-01, 1376x1056 band, scripts/cut-kite-places.py): the drawn leaf clumps over the tree kites
-# (leafclump-*, KITE_CLUMPS / coverBox in index.html), the bed's kite stands behind its flowers (bed-front), and the
+# the redrawn park (2026-12-01, 1376x1056 band, scripts/cut-kite-places.py): the tree kites under the park's own leaves
+# (tree-<t>-front, TREE_PICS in index.html), the bed's kite stands behind its flowers (bed-front), and the
 # crumpled kites of the park (kite-messy-<n>, scripts/cut-kites-v4.py), as the game draws them
 K = 'assets/places/kite/'
 park = Image.open(K + 'park.webp').convert('RGBA')
 KITE_K = 110 / 238
 KITE_MESSY = {1: (231, 561), 2: (186, 561), 3: (211, 363), 4: (272, 559), 5: (238, 558), 6: (201, 524)}
-KITE_CLUMPS = {'leafclump-1': (422, 262), 'leafclump-2': (267, 289), 'leafclump-3': (304, 337), 'leafclump-4': (227, 411)}
 
 def put(img, src, x, y, w, h):
     img.alpha_composite(Image.open(src).convert('RGBA').resize((round(w), round(h)), Image.LANCZOS), (round(x), round(y)))
@@ -33,16 +32,12 @@ def kite(img, n, x, y, r, s=1):
     layer = layer.rotate(-r, center=(P + x, P + y + 20), resample=Image.BICUBIC)
     img.alpha_composite(layer.crop((P, P, P + img.width, P + img.height)))
 
-for n, x, y, r, s in ((4, 200, 190, -8, 1), (2, 610, 238, 6, 1), (1, 640, 684, -68, .6), (5, 1150, 220, -6, 1), (6, 780, 860, -80, 1.5), (3, 700, 1050, 84, 1.8)):
+for n, x, y, r, s in ((4, 220, 180, -8, 1), (2, 610, 238, 6, 1), (1, 640, 684, -68, .6), (5, 1157, 200, -6, 1), (6, 780, 860, -80, 1.5), (3, 700, 1050, 84, 1.8)):
     kite(park, n, x, y, r, s)
-# a clump is drawn in its own shape, about 1.3 times the area of its box and on the same middle (coverBox)
-for img, x, y, w, h in (('leafclump-2', 102, 168, 136, 137), ('leafclump-3', 162, 178, 136, 133),
-                        ('leafclump-3', 1052, 198, 136, 137), ('leafclump-4', 1112, 208, 136, 133)):
-    pw, ph = KITE_CLUMPS[img]; sc = (w * h * 1.3 / (pw * ph)) ** .5
-    put(park, f'{K}{img}.webp', x + w / 2 - pw * sc / 2, y + h / 2 - ph * sc / 2, pw * sc, ph * sc)
 put(park, K + 'bed-front.webp', 400, 640, 600, 168)
-# the middle tree's kite under the park's own leaves (TREE_PIC, scripts/cut-kite-tree.py)
-put(park, K + 'tree-mid-front.webp', 420, 80, 380, 427)
+# the tree kites under the park's own leaves (TREE_PICS, scripts/cut-kite-tree.py)
+for t, x, w in (('left', 0, 427), ('mid', 420, 380), ('right', 936, 427)):
+    put(park, f'{K}tree-{t}-front.webp', x, 80, w, 427)
 put(park, 'assets/props/ball-soccer.png', 650 - 42, 1048 - 42, 84, 84)
 # the card's 16:9: from the tree kites' tails to the ball on the lawn
 park.crop((0, 280, 1376, 1048)).convert('RGB').resize((688, 384), Image.LANCZOS).save(K + 'kite-cover.jpg', quality=88)
