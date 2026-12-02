@@ -11,6 +11,12 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-02 · Claude · (이 커밋) · 달튼 탐정사무소 브랜딩·캐릭터 설정 기획(0크레딧, 문서만)
+
+- 사용자 요청(앱 가칭 [달튼 탐정사무소], 탐정 생쥐 기본 이름 달튼): 사용자와 정한 내용을 `design/branding-dalton.md`에 정리. 영어 이름 Detective Dalton, 부제 "듣고 푸는 영어 사건", 표기 시안 1-B, 홈 이름표 Detective Dalton, 플레이어 = 견습 탐정(ASSISTANT DETECTIVE, 이름은 직접 지음, 신분증 사진 칸 비움), 달튼 = 차분한 듣기의 달인(입버릇 "Every word is a clue.", 배경은 정하지 않음), 테리 경관 = 믿고 맡기는 동료(성별 정하지 않음 → 대명사 쓰지 않음), 계급 1단계 영어만 ASSISTANT DETECTIVE로. 시안 `design/branding-dalton-options.html`(5179).
+- 게임(`index.html`)은 고치지 않음. 반영할 곳과 첫 만남 대사 초안(재녹음 3줄)은 문서 8절.
+- **다음**: 사용자가 요청하면 8절대로 게임에 반영(첫 만남 대사 확정·재녹음 포함). 고른 시안이 들어가면 시안 파일 정리
+
 ## 2026-12-01 · Claude · (이 커밋) · 태블릿에서 게임 화면 크게 + 테스트 도구 보이기/숨기기 버튼(0크레딧)
 
 - 사용자 요청("2번 해 줘"): 태블릿에서 세로 폰 화면을 비율 그대로 화면 높이에 맞춰 키움. index.html 스크립트 맨 앞 "큰 화면" 절(`FIT`): `<html>`에 CSS `zoom`. zoom을 쓰면 브라우저가 위치(getBoundingClientRect, 포인터 clientX/Y, elementFromPoint, getScreenCTM, innerWidth/innerHeight, visualViewport)를 확대된 픽셀로 주고 CSS 길이는 그대로라 게임의 위치 계산(약 60곳)이 어긋남 → 그 값들을 zoom으로 나눠 돌려주는 덧씌우기로 해결(getScreenCTM은 SVGMatrix로 돌려줘야 함, 아니면 발렌타인 포장 드래그가 멈춤).
