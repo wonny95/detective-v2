@@ -1,4 +1,4 @@
-﻿# 달콤한 실수 — 발렌타인 주문 확인
+# 달콤한 실수 — 발렌타인 주문 확인
 
 **2026-11-26 · Case 05(Case 04 뒤) · L1-04 수량 표현 · 쉬운 사건 · Claude Code가 사용자와 기획(Codex 거치지 않음, 사용자 결정) · 개발 쪽 파일 · 사용자 검토 중 · 개발 전.** 보기 쉬운 판: [case-valentine-chocolate.html](case-valentine-chocolate.html) · 학습 지도: [learning-plan-app.html](learning-plan-app.html)
 
@@ -185,8 +185,8 @@ s1을 기록하고 포장을 마쳤으면, 수지 앞에 탐정의 선택 대사
 - **이번 사건의 열쇠(새 문법 카드):** `수량 표현`
   - **too many / not enough** · 필요한 것보다 많다 / 모자라다. There are too many pink hearts. There are not enough flowers.
   - **enough** · 충분하다. There are enough flower chocolates for everyone.
-  - **a lot of / a few** · 많은 / 몇 개의(셀 수 있는 것). I made a lot of pink heart chocolates. There are a few in the kitchen.
-  - **some / any** · 긍정문은 some, 부정문·의문문은 any. Yes, I have some! I don't have any square chocolates. Do you have any flower chocolates?
+  - **a lot of** · 많은(셀 수 있는 것). I made a lot of pink heart chocolates. There are a lot of books on the shelf. (a few는 수지 s2를 빼면서(2026-11-30) 들을 곳이 없어져 열쇠 카드에서 뺌, 사용자 결정 2026-12-02)
+  - **some** · 좀, 몇몇. Some shapes look wrong. There are some flowers by the window. Some boxes have no flower. (any도 s2와 함께 들을 곳이 없어져 열쇠 카드에서 뺌, 사용자 결정 2026-12-02)
 - **같이 나오는 문법:** 복수형 -s(hearts, flowers, squares), There are ~, each + 단수 명사.
 - **사건 단어:** chocolate, heart, pink, brown, flower, square, shape, student, order, pack, others, gift box, each, enough, a lot of, a few, some, any, too many, eight, thirty-two, kitchen, wrong, Valentine's Day.
 - **다시 들을 문장 후보:** s1(a lot of), s2(some / a few / any), t1(eight).
@@ -198,7 +198,7 @@ s1을 기록하고 포장을 마쳤으면, 수지 앞에 탐정의 선택 대사
 | 선물 상자 포장 | 확대 화면의 초콜릿을 끌어 선물 상자 위에 놓으면 그 상자의 맞는 빈 홈으로 들어감(한 상자에 같은 색 하트 둘은 안 됨). 넣을 자리가 없으면 튕겨 돌아오고, 같은 색 하트로 처음 튕길 때 탐정 대사. 상자 밖이면 그냥 돌아옴. 다 찬 상자는 뚜껑·리본. 끝나면 남은 것을 소지품으로, 결과를 단서 카드로. 받아 온 꽃으로 빈 홈 채우기. 시작할 때 네모 홈은 이미 차 있음 | 연 사건의 덮개 치우기(누르면 움직임), 확대 조사 `inspect`. 끌기는 새 조작(터치·마우스 모두), 튕기는 움직임은 미니게임 자물쇠 흔들림을 참고 |
 | 주문 확인 쪽지 | 쪽지 한 장의 고르기 칸 3개. 틀리면 흔들림, 맞으면 다음 대사와 s2 질문(쪽지를 맞힌 뒤 열리는 질문 조건) | 추리 보드의 빈칸 드롭다운(`#deduceDrop`) |
 | 건네고 받기 | 남은 분홍 하트 3 → 꽃 3 | 소풍 가방 `give` / `take` |
-| 새 문법 카드 | `quantity`(too many / not enough / enough / a lot of / a few / some / any) | `GRAMMAR`의 다른 카드 |
+| 새 문법 카드 | `quantity`(too many / not enough / enough / a lot of / some; a few·any는 2026-12-02에 뺌) | `GRAMMAR`의 다른 카드 |
 
 ## 그림·녹음 한눈에 (자세한 방법은 아래 "그림 제작 계획")
 

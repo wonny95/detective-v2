@@ -10,3 +10,13 @@ Higgsfield `text2speech_v2` MiniMax, 감정 없음, MCP로 생성. 파일 이름
 | 토비 | Bram (연 사건과 같음, 이 사건은 감정 없음) | hello, past(2026-11-19 "He ran right past me!", 예전 back은 안 씀), hat, ears, yes, end, no-hat, no-ears |
 | 베티 | Vera (도서관 사건과 같음) | hello, scarf, vest, yes, end, no-scarf, no-vest (vest·no-vest 2026-11-19 "a navy vest"로 다시, 첫 녹음 -v1) |
 | 탐정 | Grady | badger-act-what, badger-act-see, bruno-act-face, toby-act-face(2026-11-19 "Did you see him?"로 다시, 첫 녹음 -v1), betty-act-wear, think-witness, think-badger(Sergeant Badger로 읽음), give-pic, clear |
+
+## 2026-12-02 · 3스테이지 학습 표현(has) 살펴보기
+
+탐정 Grady(MiniMax `e2a2d2e6…`), 약 0.9크레딧.
+
+| job | 문장 | 파일 |
+|---|---|---|
+| `d1973ad4` | The sign has a honey pot on it. | detective-shop-sign.mp3 |
+| `9f0149e5` | The awning has yellow and white stripes. | detective-shop-awning.mp3 |
+| `afdf1d2c` | The round window has lots of honey jars. | detective-shop-window.mp3 |

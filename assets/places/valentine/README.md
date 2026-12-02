@@ -16,3 +16,7 @@
 | `cover.webp`(800×563) | Claude 합성(0크레딧), `scripts/make-valentine-cover.py`, 2026-11-27 | 사건 목록 표지: 교실 그림의 선생님 책상에 `desk-boxes.webp`를 얹고(그림자) 칠판·하트 장식이 보이게 1.42 비율로 자름 |
 | `review-boxes.webp`(840×360) | Claude 합성(0크레딧), 같은 스크립트 | 복습 사진: 흐린 교실 위에 포장을 마친 선물 상자(`gift-closed.webp`) 8개를 한 줄로 |
 | `pile-pink-hearts-1·2·3.webp`, `pile-flowers-1·2·3.webp`(300×240) | Claude 합성(0크레딧), `scripts/make-valentine-piles.py`, 2026-11-27 | 소지품의 남은 분홍 하트·받은 꽃 초콜릿을 낱개로(1개 가운데, 2개 나란히, 3개 아래 둘·위 하나). 잘라 둔 `choc-pink-heart`·`choc-flower`를 긴 변 150으로 줄여 돌려 놓기만 함(덧그림 없음) |
+
+## 2026-12-02 · 선물 상자 안쪽 베이지
+
+- 사용자 요청(초콜릿 색과 구분이 안 됨): `gift-open.webp`의 갈색 안쪽(분홍 테두리 안 22..298 × 22..290)을 `scripts/recolor-valentine-gift-beige.py`로 베이지(#ECDBBE)로, 그림자는 황갈색·밝은 곳은 크림색. 0크레딧. 원본은 `gift-open-brown-v1.webp`.

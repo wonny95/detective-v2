@@ -34,3 +34,11 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | 파일 | 내용 | job |
 |---|---|---|
 | `page-turn-higgsfield-original.mp3` | 레시피북 쪽 넘기기(Higgsfield Mirelo SFX `mirelo_text_to_audio`, 2초, 0.5크레딧, 2026-11-30). 게임은 앞 0.4초만 Web Audio로 3.2배 키워 재생(`rbPageSound`, 뒤는 작은 바스락) | `ad4da301-6080-4a07-9898-b9b664477c2e` |
+
+## 2026-12-02 · 6스테이지 학습 표현(-teen) 레인지
+
+탐정 Grady(MiniMax `e2a2d2e6…`). 예전 녹음은 `backup-stove-v1/`. (앞치마 "Grandma wore it for fifty years." job `f834ef81`는 사용자가 바꿔 쓰지 않음)
+
+| job | 문장 | 파일 |
+|---|---|---|
+| `0548f223` | A little pot sits on the stove. It smells sweet. It needs fifteen more minutes. | detective-stove.mp3 |
