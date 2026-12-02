@@ -11,6 +11,12 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-02 · Claude · (이 커밋) · 달튼 첫 만남 대사 확정, 마을 이름 없앰(0크레딧, 문서만)
+
+- 사용자 결정: `design/branding-dalton.md` 8절에 첫 만남 4줄 확정(intro1 "…the detective of the forest village.", intro2 "My big ears catch every word."(달튼은 귀가 큼), askname "You must be my new assistant. What's your name?", named "What a great name! Let's get to work!"(이름 바꾸기에도 맞음)). 마을 이름 Acorn Hollow는 쓰지 않고 "숲속 마을"로: 신분증 셋째 줄 `DALTON'S OFFICE`, 홈 `home-quiet`는 "A quiet day in the forest."
+- 게임은 고치지 않음. 다시 녹음할 것 5줄(Grady).
+- **다음**: 사용자가 요청하면 8절대로 게임 반영 + 5줄 녹음(비용 먼저 알림)
+
 ## 2026-12-02 · Claude · (이 커밋) · 달튼 탐정사무소 브랜딩·캐릭터 설정 기획(0크레딧, 문서만)
 
 - 사용자 요청(앱 가칭 [달튼 탐정사무소], 탐정 생쥐 기본 이름 달튼): 사용자와 정한 내용을 `design/branding-dalton.md`에 정리. 영어 이름 Detective Dalton, 부제 "듣고 푸는 영어 사건", 표기 시안 1-B, 홈 이름표 Detective Dalton, 플레이어 = 견습 탐정(ASSISTANT DETECTIVE, 이름은 직접 지음, 신분증 사진 칸 비움), 달튼 = 차분한 듣기의 달인(입버릇 "Every word is a clue.", 배경은 정하지 않음), 테리 경관 = 믿고 맡기는 동료(성별 정하지 않음 → 대명사 쓰지 않음), 계급 1단계 영어만 ASSISTANT DETECTIVE로. 시안 `design/branding-dalton-options.html`(5179).

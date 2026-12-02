@@ -14,7 +14,8 @@
 | 홈 이름표 | 시안 3-A: `Detective Dalton` |
 | 탐정 | 생쥐 **달튼(Dalton)**, 사무소의 주인이자 탐정 |
 | 플레이어 | 달튼 사무소의 **견습 탐정** (영어 직함 `ASSISTANT DETECTIVE`), 첫 만남에서 이름을 직접 짓는다 |
-| 견습 탐정증 | 시안 2-A: 사진 칸은 비우고, 둘째 줄 `ASSISTANT DETECTIVE`, 셋째 줄 `ACORN HOLLOW`, 도토리 도장 |
+| 견습 탐정증 | 시안 2-A: 사진 칸은 비우고, 둘째 줄 `ASSISTANT DETECTIVE`, 도토리 도장. 셋째 줄은 마을 이름 대신 `DALTON'S OFFICE`(시안 2-C의 줄) |
+| 마을 | 고유 이름 없이 **숲속 마을**(the forest village). `Acorn Hollow`(도토리 골짜기)는 쓰지 않는다 |
 | 달튼 성격 | 차분한 듣기의 달인 |
 | 달튼 입버릇 | **"Every word is a clue."** (모든 말이 단서야.) |
 | 달튼 배경 | 정하지 않음 (필요할 때 사건에서 정한다) |
@@ -43,7 +44,7 @@
 
 ## 3. 세계관
 
-- 무대는 숲속 동물 마을 **Acorn Hollow(도토리 골짜기)**다. 도서관, 빵집, 카페, 마을 회관, 광장, 꿀 가게 등이 있다.
+- 무대는 이름 없는 **숲속 마을**(the forest village)이다(사용자 결정: 고유 지명보다 "숲속 마을" 느낌). 도서관, 빵집, 카페, 마을 회관, 광장, 꿀 가게 등이 있다. 예전 이름 `Acorn Hollow`(도토리 골짜기)는 쓰지 않는다.
 - **달튼 탐정사무소**는 나무 속의 아늑한 사무소다(홈 그림 `assets/places/detective-office-wide.jpg`). 마을 사람들이 잃어버린 물건, 착오, 작은 사건을 들고 찾아온다.
 - 일상적인 분실·착오는 의뢰인이 사무소에 직접 부탁한다. 경찰이 끼어들어야 하는 사건에서만 테리 경관이 일을 가져온다(기존 규칙).
 - 사건 속 인물들은 탐정을 이름 없이 `Detective`라고 부른다. 견습 탐정도 사무소의 탐정이므로 이 호칭은 바꾸지 않는다. 그래서 녹음을 다시 할 필요가 없다.
@@ -59,7 +60,7 @@
 ### 성격: 차분한 듣기의 달인
 
 - 말수가 적고 침착하다. 서두르지 않고 끝까지 듣는다.
-- 귀가 작지만 무엇이든 놓치지 않는다. "My ears are small, but they catch every word."
+- 큰 귀로 무엇이든 놓치지 않는다. "My big ears catch every word."(그림의 달튼은 귀가 크다. 예전 대사 "My ears are small"은 쓰지 않는다)
 - 수첩을 아낀다. "My notebook is my best friend."
 - 견습 탐정을 믿고 맡긴다. 결론은 견습 탐정이 내게 하고, 자기는 본 것과 들은 것만 말한다. 게임의 규칙("탐정은 대신 결론을 내지 않는다")을 달튼의 성격으로 삼는다. 달튼은 답을 알려 주는 대신 갈 곳을 짚어 주는 선배다.
 - 칭찬은 "함께"로 한다. "We found … together!"
@@ -83,7 +84,7 @@
   - 플레이어는 대답을 듣고 수첩에 받아 적는다. 노트는 지금처럼 탐정 쪽에서 쓴 짧은 메모다.
   - 증거 내밀기, 추리, 고르기, 건네기는 플레이어가 한다. 달튼은 본 것과 들은 것만 말한다.
 - 이름: 플레이어가 직접 짓는다. 랜덤 이름 후보는 지금처럼 쓴다. 이름은 홈, 마이 페이지, 신분증에 글로만 나오고, 어느 녹음에서도 부르지 않는다.
-- **견습 탐정증**(시안 2-A): 사진 칸은 비운다(플레이어 그림이 없음). 둘째 줄은 계급의 영어 직함, 셋째 줄은 `ACORN HOLLOW`, 도장은 도토리다.
+- **견습 탐정증**(시안 2-A): 사진 칸은 비운다(플레이어 그림이 없음). 둘째 줄은 계급의 영어 직함, 셋째 줄은 `DALTON'S OFFICE`, 도장은 도토리다.
 - **계급 사다리**(마이 페이지, 풀어 낸 사건 수 0·3·6·9): `견습 탐정 ASSISTANT DETECTIVE` → `탐정 DETECTIVE` → `베테랑 탐정 SENIOR DETECTIVE` → `수석 탐정 CHIEF DETECTIVE`. 1단계의 영어만 지금 `JUNIOR DETECTIVE`에서 바꾼다.
 
 ## 6. 테리 경관 (Officer Terry)
@@ -114,28 +115,32 @@
 | 홈 이름표 `#officePlate` (`renderHomeOffice()`) | `Detective <플레이어 이름>` / `탐정 사무소` | 항상 `Detective Dalton` |
 | 신분증 사진 `.id-photo` (첫 만남과 마이 페이지) | 달튼 얼굴 | 비움 |
 | 첫 만남 신분증 둘째 줄 `.id-title` | `DETECTIVE` | `ASSISTANT DETECTIVE` |
+| 신분증 셋째 줄 `.id-town` (첫 만남과 마이 페이지 `renderMe()`) | `ACORN HOLLOW` | `DALTON'S OFFICE` |
+| 홈 대사 `DETECTIVE['home-quiet']` | A quiet day in Acorn Hollow. / 도토리 골짜기의 조용한 하루야. | A quiet day in the forest. / 숲속의 조용한 하루야. **다시 녹음**(Grady, 1줄) |
 | `RANKS[0]` | `JUNIOR DETECTIVE` | `ASSISTANT DETECTIVE` |
 | 신분증 안내 `#idGuide` | `탐정의 이름을 지어 주세요` | `견습 탐정의 이름을 적어 주세요` (제안) |
 | 이름 바꾸기 등 aria-label과 일본어 표 | `탐정 이름`, `탐정 이름 바꾸기`, `탐정 사원증` | `내 이름`, `이름 바꾸기`, `견습 탐정증` (제안) |
 | 이름이 없을 때 마이 페이지 기본값 | `Detective` | `Assistant` (제안) |
-| 첫 만남 대사 `DETECTIVE.intro1·askname·named` | 플레이어가 탐정의 이름을 지어 줌 | 아래 초안. **녹음을 다시 해야 한다**(Grady, 3줄, 줄당 약 0.15–0.3크레딧) |
+| 첫 만남 대사 `DETECTIVE.intro1·intro2·askname·named` | 플레이어가 탐정의 이름을 지어 줌 | 아래 확정 대사. **다시 녹음**(Grady, 4줄) |
+| 일본어 표의 위 대사 5줄 | 예전 문장의 번역 | 새 문장으로 다시 번역 |
 | `the detective` 주석 | "The player is the detective" | 달튼이 탐정이고 플레이어는 견습 탐정이라고 고쳐 씀 |
 | `HANDOFF.md` 0절 | 탐정 = 플레이어 | 이 문서를 가리키게 고침 |
 
-### 첫 만남 대사 초안 (사용자 확인 필요)
+### 첫 만남 대사 (사용자 확정 2026-12-02)
 
 | 키 | 영어 | 해석 |
 |---|---|---|
-| intro1 | Welcome to my office. I'm Dalton, the detective of Acorn Hollow. | 내 사무소에 온 걸 환영해. 나는 도토리 골짜기의 탐정, 달튼이야. |
-| intro2 (그대로) | My ears are small, but they catch every word. | 내 귀는 작지만, 어떤 말도 놓치지 않지. |
-| askname | I need a helper with good ears. What's your name? | 귀 밝은 조수가 필요해. 네 이름은 뭐니? |
-| named | Welcome to the team. Let's get to work! | 우리 팀에 온 걸 환영해. 이제 일하러 가자! |
+| intro1 | Welcome to my office. I'm Dalton, the detective of the forest village. | 내 사무소에 온 걸 환영해. 나는 숲속 마을의 탐정, 달튼이야. |
+| intro2 | My big ears catch every word. | 내 큰 귀는 어떤 말도 놓치지 않지. |
+| askname | You must be my new assistant. What's your name? | 네가 새 조수구나. 이름이 뭐야? |
+| named | What a great name! Let's get to work! | 멋진 이름이야! 이제 일하러 가자! |
 
-홈의 다른 대사(`home-*`, `clear-*`, `chat1–4`)는 달튼이 견습 탐정에게 하는 말로 그대로 맞으므로 바꾸지 않는다.
+- `named`는 마이 페이지에서 이름을 바꿀 때도 도장 뒤에 나온다(`renameDetective()`). 그래서 두 경우에 다 맞는 문장으로 골랐다.
+- 다시 녹음할 것: 위 4줄과 `home-quiet` 1줄, 모두 5줄(Grady, 감정 없음, MCP로 가능). 비용은 만들기 전에 알린다.
+- 홈의 다른 대사(`home-going·new·again`, `clear-*`, `chat1–4`)는 달튼이 견습 탐정에게 하는 말로 그대로 맞으므로 바꾸지 않는다.
 
 ## 9. 아직 정하지 않은 것
 
-- 첫 만남 대사 초안(8절)의 최종 문장과 재녹음 여부
 - 반복 등장 인물(7절)의 성격과 관계
 - 앱 아이콘과 공유 미리보기 그림(시안 1-D처럼 달튼을 곁들일지)
 - 달튼의 배경 이야기 (필요할 때)
