@@ -87,7 +87,10 @@ http.createServer((req, res) => {
       // a mockup page on the mockup server gets a button back to the list (user request 2026-11-27)
       const back = DESIGN && url.startsWith('/design/') ? BACK_TO_LIST : '';
       let html = data.toString('utf8');
-      html = html.includes('</body>') ? html.replace('</body>', back + RELOAD_SNIPPET + '\n</body>') : html + back + RELOAD_SNIPPET;
+      // not in a frame (a mockup showing the game itself, several at once): each would hold a connection open, and the
+      // browser's few per server ran out, so the later frames never loaded; the page around them reloads anyway
+      const reload = req.headers['sec-fetch-dest'] === 'iframe' ? '' : RELOAD_SNIPPET;
+      html = html.includes('</body>') ? html.replace('</body>', back + reload + '\n</body>') : html + back + reload;
       data = Buffer.from(html);
     }
     res.writeHead(200, headers).end(data);

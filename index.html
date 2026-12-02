@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>숲속 탐정</title>
+<title>달튼 탐정사무소</title>
 <link rel="preload" href="assets/fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/ui/complete-stamp.webp" as="image">
 <style>
@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px dashed var(--berry);outline-offset:2px}
 .hidden-svg{position:absolute;width:0;height:0}
 
-.app{position:relative;width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:var(--paper)}
+.app{position:relative;width:100%;max-width:var(--app-w, 430px);height:100%;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:var(--paper)}
 @media (min-width:520px){
   body{align-items:center;padding-block:16px}
   .app{height:min(900px,calc(100% - 8px));border:0;border-radius:38px 42px 36px 44px/44px 36px 42px 38px;box-shadow:none}
@@ -65,6 +65,9 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--berry);outline
 html.fit-zoom body{padding-block:8px}
 html.fit-zoom .app{height:calc(100% - 16px)}
 html.fit-zoom .devtools{zoom:calc(1 / var(--fit-z, 1))}
+/* the frame as wide as the screen (a tablet held upright): no margin, no rounded corners */
+html.fit-full body{padding:0}
+html.fit-full .app{height:100%;border-radius:0}
 .main{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;overflow:clip}
 
 /* ---------- stage ---------- */
@@ -88,6 +91,10 @@ html.fit-zoom .devtools{zoom:calc(1 / var(--fit-z, 1))}
 .art > .art-floor,.art > .art-sky{display:none}
 .stage-area .art-sky{display:block;position:absolute;left:0;bottom:100%;width:100%;height:auto;pointer-events:none}
 .stage-area .art-floor,.art-wrap .art > .art-floor{display:block;position:absolute;left:0;top:100%;width:100%;height:auto;pointer-events:none}
+/* the floor and sky pictures overlap the place picture by a pixel: edge to edge, a scale that falls between screen pixels
+   (a big screen's zoom) left a thin light line of the background between them (user report 2026-12-02) */
+.stage-area .art-floor,.art-wrap .art > .art-floor{margin-top:-1px}
+.stage-area .art-sky{margin-bottom:-1px}
 /* a picture whose drawing goes on over the floor under it (the kite park's ball kite): the floor behind the picture */
 .art:has(> svg.over-floor){isolation:isolate}
 .art > svg.over-floor{overflow:visible}
@@ -826,20 +833,20 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* evidence notebook: two photos per row so several fit on screen at once */
 /* the list: two photo cards per row, each with only its name and where it was found; a card opens it */
 .evidence-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:stretch}
+/* the cards' 📌 stand out over their top right corner: room for it inside the scrolling page (user report 2026-12-02: it was cut) */
+.evidence-page:has(> .ev-cell){padding:10px 10px 0}
 .evidence-page .empty-note,.evidence-page .evidence-detail{grid-column:1 / -1;margin:0}
 .ev-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;box-sizing:border-box;text-align:left;padding:6px 6px 8px;background:#FFFDF7;border:2px solid var(--ink);border-radius:5px;box-shadow:2px 3px 0 rgba(74,54,40,.12)}
 .ev-card:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(74,54,40,.12)}
 .ev-card .evidence-photo{margin-bottom:3px;border-width:1px;border-color:var(--line);border-radius:0}
 /* every title keeps two lines' room (longer ones end in …), so all cards and their photos line up */
 .ev-card .ev-title{align-self:stretch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.4em;font-family:var(--f-hand);font-weight:700;font-size:15px;line-height:1.2}
-.ev-card .place{font-size:11px;color:var(--ink-soft)}
 /* one piece of evidence: the photo, the detective's sentence (played on opening, the play button again), 해석, and 내밀기 in the ending */
 .evidence-detail{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .ev-back{border:0;background:none;padding:2px 0;font-family:var(--f-display);font-size:14px;color:var(--ink-soft)}
 .dock-head .ev-back{justify-self:start;min-height:36px}
 .evidence-photo{display:block;align-self:stretch;margin:0 0 2px;aspect-ratio:4/3;overflow:hidden;border:2px solid var(--ink);border-radius:6px;background:var(--paper-2)}
 .evidence-photo svg{display:block;width:100%;height:100%}
-.evidence-detail .place{font-size:12px;color:var(--ink-soft)}
 .evidence-detail h4{margin:0;font-family:var(--f-hand);font-size:20px;line-height:1.2}
 .evidence-detail p{margin:0;font-size:16px;line-height:1.5}
 .evidence-detail .ko{font-size:14px;font-weight:700;color:var(--berry)}
@@ -903,6 +910,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .gcard .gpattern{margin:0;font-family:var(--f-hand);font-weight:700;font-size:24px;line-height:1.2}
 .gcard-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .gcard .gko{margin:0;font-size:14px;line-height:1.6}
+/* opened from underlined words: the words big with the line's highlighter, their meaning, then the grammar smaller */
+.gcard .gphrase{margin:0;padding-right:4px;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.25;text-wrap:balance}
+.gcard .gphrase span{background:linear-gradient(transparent 62%,rgba(242,207,115,.6) 62%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gcard .gphrase-ko{margin:-6px 0 0;font-size:17px;font-weight:700;line-height:1.45;color:var(--berry);word-break:keep-all}
+.gsub{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px dashed var(--line)}
+.gsub .gpattern{font-size:20px}
+.gsub .gexplain{margin-top:0;padding-top:0;border-top:0}
 .gex{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:2px dashed var(--line)}
 .gex h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:14px;color:var(--ink-soft)}
 .gline{display:flex;flex-direction:column;gap:2px;background:#FFFDF7;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -1050,7 +1064,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .scene-npc span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);padding:2px 8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--f-hand);font-size:13px;font-weight:700;white-space:nowrap}
 .spot-glint{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(255,214,102,.95)) drop-shadow(0 1px 1px rgba(74,54,40,.45));animation:spot-glint 4.8s infinite ease-in-out}
 .spot-glint path{fill:#FFF9DC;stroke:#E5B04A;stroke-width:.8}
-.spot:is(.looked,.found) .spot-glint{display:none}
+.spot:is(.looked,.found) .spot-glint:not(.keep){display:none}
 @keyframes spot-glint{0%,58%,100%{opacity:0;scale:.3;rotate:-20deg}72%{opacity:1;scale:1.1;rotate:0deg}80%{opacity:.9;scale:.9}92%{opacity:0;scale:.4;rotate:20deg}}
 @media(prefers-reduced-motion:reduce){.spot-glint{animation:none;opacity:.8}}
 /* someone drawn into the picture (a clue with name), named as the people standing in a place are */
@@ -2146,6 +2160,24 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .office-close{position:absolute;top:14px;right:14px;z-index:3}
 .office-close[hidden]{display:none}
 .office-go:active{transform:translateX(-50%) translateY(1px)}
+/* choosing the player's character (first meeting, before Dalton's lines; user pick 2026-12-02: one at a time, < > to turn;
+   smaller than Dalton, user request) */
+.office.picking::after{opacity:1}
+.office.picking .office-det{opacity:0}
+.pick-wrap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:max(14px,calc(16% - 46px)) 0 6%;box-sizing:border-box}
+.pick-wrap[hidden]{display:none}
+.pick-stage{--h:min(58%,40vh);position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;margin-top:12px;touch-action:pan-y}
+.pick-stage img{height:var(--h);max-width:60%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(30,20,10,.35))}
+.pick-stage img.hop{animation:det-hop .5s ease-out}
+.pick-arrow{position:absolute;bottom:calc(var(--h) / 2 - 24px);width:48px;height:48px;border:0;border-radius:50%;background:#FFF8E9;box-shadow:0 3px 0 rgba(52,32,17,.3);cursor:pointer}
+.pick-arrow::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border:solid var(--ink);border-width:0 0 3px 3px;transform:translate(-30%,-50%) rotate(45deg)}
+.pick-arrow.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.pick-arrow.prev{left:14px}.pick-arrow.next{right:14px}
+.pick-arrow:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(52,32,17,.3)}
+.pick-dots{display:flex;gap:8px;margin:14px 0 16px}
+.pick-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,248,233,.45)}
+.pick-dots i.on{background:var(--honey)}
+.pick-ok{flex-shrink:0;min-width:150px;justify-content:center}
 .id-wrap{position:absolute;left:0;right:0;top:max(14px,calc(16% - 46px));z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px}
 .id-wrap[hidden]{display:none}
 /* what to do, above the card (it keeps its room once stamped, so the card stays where it is) */
@@ -2156,7 +2188,8 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 /* the ID card picture (assets/ui/detective-id-card.webp); boxes in % of the picture: photo, three lines, stamp circle */
 .id-card{position:relative;flex-shrink:0;width:min(90%,350px);aspect-ratio:1143/747;background:url(assets/ui/detective-id-card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 6px rgba(30,20,10,.35));transform:rotate(-2deg);animation:id-in .4s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes id-in{from{opacity:0;transform:translateY(60px) rotate(-6deg)}}
-.id-photo{position:absolute;left:11.3%;top:24.9%;width:29.6%;height:50.6%;background:url(assets/ui/icons-v2/dalton.webp) center/94% no-repeat}
+.id-photo{position:absolute;left:11.3%;top:24.9%;width:29.6%;height:50.6%;overflow:hidden;container-type:size}
+.id-photo .doll{position:absolute;left:-12.5%;width:125%;top:calc((100cqh - 226.97cqw) * .17)}   /* the player's chosen character, head and shoulders (user request 2026-12-02); empty if none was chosen */
 .id-name{position:absolute;left:47.5%;top:37.1%;width:42.5%;box-sizing:border-box;margin:0;padding:0 0 2px;transform:translateY(-100%);border:0;border-radius:0;background:transparent;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink);caret-color:transparent;outline:none}
 .id-name:focus-visible{outline:none}
 .id-line{position:absolute;left:47.5%;transform:translateY(-100%);padding-bottom:3px;font-family:var(--f-display);font-size:11px;letter-spacing:.06em;color:var(--ink);opacity:.75}
@@ -2203,20 +2236,73 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
    .oh-pan) and opens centred on the detective. The picture's own box fills the height (cropped 62% down on a screen
    wider than the picture), so the detective and the spots stay on their places in it; everything inside is in % of
    the picture (1843×1376) */
-.oh-pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-user-select:none;user-select:none}
+/* 2026-12-02 (user decision, design/home-two-spots-options.html): a wider office (2752×1536) with two spots, Dalton's
+   desk on the left (28%) and the player's corner on the right (71%: wardrobe, keepsake shelf); a phone shows one, both
+   at the size they had. Dragged only (no buttons): a swipe settles on a spot (scroll-snap; a mouse drag picks by
+   direction), and the game moves it itself (homeSpot) */
+.oh-pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-user-select:none;user-select:none;scroll-snap-type:x mandatory}
+.oh-pan.free{scroll-snap-type:none}
+.oh-snap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:center;pointer-events:none}
 .oh-pan img{-webkit-user-drag:none}
 .oh-pan::-webkit-scrollbar{display:none}
-.oh-stage{--oh-h:max(100cqh,calc(100cqw * 1376 / 1843));position:relative;top:calc((100cqh - var(--oh-h)) * .62);width:calc(var(--oh-h) * 1843 / 1376);height:var(--oh-h);background:url(assets/places/detective-office-wide.jpg) center/100% 100% no-repeat}
+.oh-stage{--oh-h:max(100cqh,calc(100cqw * 1536 / 2752));position:relative;top:calc((100cqh - var(--oh-h)) * .62);width:calc(var(--oh-h) * 2752 / 1536);height:var(--oh-h);background:url(assets/places/detective-office-home.webp) center/100% 100% no-repeat}
 .oh-spot{position:absolute;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
 .oh-spot:active{background:rgba(255,248,233,.18)}
 /* the box keeps the pose's own shape (--ar): a button sized only by its child's % height collapses and squeezes it */
-.oh-det{position:absolute;left:50%;bottom:25%;height:32%;aspect-ratio:var(--ar,627/700);padding:0;border:0;background:none;transform:translateX(calc(var(--ax,.5) * -100%));cursor:pointer}
+.oh-det{position:absolute;left:28%;bottom:25%;height:32%;aspect-ratio:var(--ar,627/700);padding:0;border:0;background:none;transform:translateX(calc(var(--ax,.5) * -100%));cursor:pointer}
 .oh-det:active{transform:translateX(calc(var(--ax,.5) * -100%)) translateY(1px)}
+/* the player's character on the rug of their corner, about Dalton's size (user request 2026-12-02: its drawing has room
+   above the head, so the box is taller than his; feet on his line); its name tag below */
+.oh-me{position:absolute;left:71%;bottom:25.5%;height:36%;aspect-ratio:760/1380;padding:0;border:0;background:none;transform:translateX(-50%);cursor:pointer}
+.oh-me[hidden]{display:none}
+.oh-me .doll{width:100%;height:100%}
+.oh-me.hop .doll{animation:det-hop .5s ease-out}
+.oh-tag{position:absolute;left:71%;bottom:calc(25.5% - 30px);transform:translateX(-50%);padding:3px 12px;border-radius:12px;background:var(--paper);font-family:var(--f-display);font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 2px 0 rgba(52,32,17,.18)}
+.oh-tag[hidden]{display:none}
+.oh-tag small{font-size:11px;color:var(--ink-soft)}
+.oh-spot[hidden]{display:none}
+/* the stage's key expression in the detective's lines (keyHtml): bold with a honey highlighter under it */
+mark.kx{font-weight:700;color:inherit;background:linear-gradient(transparent 55%,rgba(255,200,70,.55) 55%);padding:0 1px;border-radius:2px}
+/* the player's character in layers (user request 2026-12-02: 옷장): the body, then each worn piece laid over it in %
+   of the shared 760×1380 canvas (playerDoll) */
+.doll{position:relative;display:block;aspect-ratio:760/1380}
+.doll img{position:absolute;left:0;top:0;width:100%;pointer-events:none;-webkit-user-drag:none}
+.doll .doll-body{height:100%}
+/* 옷장 (user request 2026-12-02, design/player-avatar-options.html 2-A): the character large in front of the wardrobe,
+   below it a tab per part and the pieces as cards; a tap puts it on at once */
+.ward{padding:0;place-items:stretch}
+.ward-card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--paper)}
+.ward-stage{position:relative;flex:1;min-height:0;background:#6B4A30 url(assets/places/detective-office-home.webp) 61% 70%/auto 135% no-repeat;overflow:hidden}
+.ward-title{position:absolute;top:16px;left:16px;margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/buttons/cream-flat.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.4;color:var(--ink)}
+.ward-close{position:absolute;z-index:2;top:16px;right:16px}
+/* centred by its box, not a transform: the hop animates transform and would push it off the middle */
+#wardDoll{position:absolute;left:0;right:0;top:0;bottom:4%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.ward-stage .doll{height:84%}
+.ward-stage .doll.hop{animation:det-hop .5s ease-out}
+.ward-sheet{flex:none;margin-top:-18px;position:relative;border-radius:18px 18px 0 0;background:var(--paper);padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.ward-tabs{display:flex;gap:6px;margin-bottom:12px}
+.ward-tab{flex:1;min-width:0;max-width:96px;padding:6px 0;border:0;border-radius:10px;background:var(--paper-2);font-family:var(--f-display);font-size:14px;color:var(--ink-soft);cursor:pointer}
+.ward-tab.on{background:var(--honey);color:var(--ink)}
+.ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ward-item{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;cursor:pointer}
+.ward-item.on{border-color:var(--berry);background:#FFF6F0}
+.ward-item .ic{position:relative;width:72%;aspect-ratio:1;overflow:hidden;container-type:size}
+.ward-item .ic .doll{position:absolute;left:-25%;width:150%;top:-30cqw}
+/* each card framed on its part: the head (hat, glasses), the body (top, bag), the feet */
+.ward-item .ic:is([data-part=top],[data-part=bag]) .doll{left:-15%;width:130%;top:-96cqw}
+.ward-item .ic[data-part=shoes] .doll{left:-15%;width:130%;top:-142cqw}
+.ward-tabs{overflow-x:auto;scrollbar-width:none}
+.ward-item .lbl{max-width:100%;font-family:var(--f-display);font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the bubble is centred over Dalton (not the wide picture): an anchor a screen wide around him, kept inside the picture */
+.oh-say-at{position:absolute;top:0;bottom:0;left:max(0px,calc(28% - 50cqw));width:100cqw;pointer-events:none}
+.oh-say-at > .oh-say{pointer-events:auto}
 /* the line above the cork board (user request: raised off the board), its tail down toward the detective; when 해석
    opens it grows downward, its top staying put (user request: growing upward ran it under the name plate on a phone;
    --ko-h, homeKoShift). It is as wide as
-   its words and buttons (up to 88% of the screen, with roomy paper margins, user request), centred over the detective; a line can break where its text has \n (user request: home-new) */
-.oh-say{position:absolute;left:0;right:0;margin-inline:auto;bottom:calc(72% - var(--ko-h, 0px));z-index:2;box-sizing:border-box;width:fit-content;max-width:88cqw;padding:22px 24px 18px;font-family:var(--f-hand);font-size:16px;line-height:1.38;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px)}
+   its words and buttons (up to 88% of the screen, with roomy paper margins, user request), centred over the detective; a line can break where its text has \n (user request: home-new).
+   On a short screen it comes down below the name plate (--say-drop, homeSayClear; user request 2026-12-02: no bubble
+   over the buttons, however short the screen) */
+.oh-say{position:absolute;left:0;right:0;margin-inline:auto;bottom:calc(72% - var(--ko-h, 0px) - var(--say-drop, 0px));z-index:2;box-sizing:border-box;width:fit-content;max-width:88cqw;padding:22px 24px 18px;font-family:var(--f-hand);font-size:16px;line-height:1.38;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px)}
 .oh-say[hidden]{display:none}
 /* the bubble pops out like every speech bubble (see bubble-pop); .pop/.hop are put back on every time (popHomeSay) so
    a tap on the detective plays it again even while the bubble is open */
@@ -2251,6 +2337,8 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 @media (min-width:768px){ .devtoggle{display:block;position:fixed;z-index:201;left:16px;bottom:16px;font-size:13px;padding:8px 14px} }
 html.dev-hidden .devtools{display:none!important}
 html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
+/* the frame filling the screen: the button sits small at the top middle, off the game's own buttons */
+html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%);font-size:11px;padding:3px 10px;opacity:.75}
 .devpreview small{font-family:var(--f-display);font-size:13px;color:var(--ink-soft);text-align:center}
 /* 미리보기: the case switch on top, then that case's parts only (user request: not too many buttons at once) */
 .devpreview{gap:6px;width:172px}
@@ -2472,14 +2560,18 @@ html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
   <section class="cases" id="caseList" aria-label="홈">
     <div class="home-page" id="home-home">
       <div class="oh-pan" id="homePan"><div class="oh-stage">
-        <button class="oh-spot" type="button" data-go="cases" style="left:46.5%;top:27.5%;width:18.5%;height:17.5%" aria-label="사건 게시판"></button>
-        <button class="oh-spot" type="button" data-go="study" style="left:64.5%;top:51.5%;width:15.5%;height:25.5%" aria-label="책장"></button>
+        <span class="oh-snap" id="snapDalton" style="left:28%"></span><span class="oh-snap" id="snapMe" style="left:71%"></span>
+        <button class="oh-spot" type="button" data-go="cases" style="left:25.5%;top:28%;width:12.5%;height:17%" aria-label="사건 게시판"></button>
+        <button class="oh-spot" type="button" data-go="study" style="left:38.5%;top:52%;width:11.5%;height:25%" aria-label="책장"></button>
         <button class="oh-det det" type="button" id="officeDetective" aria-label="탐정"></button>
-        <div class="oh-say" id="homeSay" hidden aria-live="polite">
+        <button class="oh-spot" type="button" id="homeWard" hidden style="left:55%;top:36%;width:10.5%;height:36%" aria-label="옷장"></button>
+        <button class="oh-me" type="button" id="homeMe" hidden aria-label="내 캐릭터"></button>
+        <span class="oh-tag" id="homeTag" hidden></span>
+        <div class="oh-say-at"><div class="oh-say" id="homeSay" hidden aria-live="polite">
           <button class="close-button oh-close" type="button" id="homeSayClose" aria-label="말풍선 닫기"></button>
           <p id="homeEn"></p><p class="office-ko" id="homeKo" hidden></p>
           <div class="office-foot"><button class="pill hint oh-go" type="button" id="homeGo" hidden></button><button class="play-btn" type="button" id="homeReplay" aria-label="다시 듣기"></button><button class="pill sm" type="button" id="homeKoBtn" aria-pressed="false">해석</button></div>
-        </div>
+        </div></div>
       </div></div>
       <div class="oh-top"><h1 class="oh-plate" id="officePlate">탐정 사무소</h1><span class="streak" id="homeStreak" hidden></span></div>
     </div>
@@ -2584,6 +2676,13 @@ html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
   <div class="modal" id="grammar" hidden>
     <div class="mcard gcard" id="grammarCard" role="dialog" aria-labelledby="grammarTitle"></div>
   </div>
+  <!-- 옷장: the player's character and the outfit pieces they can put on (openWardrobe) -->
+  <div class="modal ward" id="wardrobe" hidden>
+    <div class="ward-card" role="dialog" aria-labelledby="wardTitle">
+      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">옷장</h2><button class="close-button ward-close" type="button" id="wardClose" aria-label="옷장 닫기"></button><span id="wardDoll"></span></div>
+      <div class="ward-sheet"><div class="ward-tabs" id="wardTabs" role="tablist"></div><div class="ward-grid" id="wardGrid"></div></div>
+    </div>
+  </div>
 
   <!-- The detective's office: the first meeting and naming, a new case's first line, renaming (see "the detective") -->
   <section class="office" id="office" hidden aria-label="탐정 사무소">
@@ -2591,20 +2690,28 @@ html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
     <div class="id-wrap" id="idWrap" hidden>
       <p class="id-guide" id="idGuide"></p>
       <div class="id-card">
-        <span class="id-photo" aria-hidden="true"></span>
-        <input class="id-name" id="idName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="탐정 이름">
-        <span class="id-line id-title" aria-hidden="true">DETECTIVE</span>
-        <span class="id-line id-town" aria-hidden="true">ACORN HOLLOW</span>
+        <span class="id-photo" id="idPhoto" aria-hidden="true"></span>
+        <input class="id-name" id="idName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="내 이름">
+        <span class="id-line id-title" aria-hidden="true">ASSISTANT DETECTIVE</span>
+        <span class="id-line id-town" aria-hidden="true">DALTON'S OFFICE</span>
         <span class="id-stamp" id="idStamp" hidden aria-hidden="true"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span>
       </div>
       <div class="id-actions" id="idActions"><button class="pill" type="button" id="idDice">랜덤 이름</button><button class="pill hint" type="button" id="idStampBtn">확정하기</button></div>
+    </div>
+    <div class="pick-wrap" id="pickWrap" hidden>
+      <p class="id-guide">당신의 탐정 캐릭터를 골라 주세요</p>
+      <div class="pick-stage" id="pickStage"><img id="pickImg" alt="">
+        <button class="pick-arrow prev" type="button" data-pick="-1" aria-label="이전"></button>
+        <button class="pick-arrow next" type="button" data-pick="1" aria-label="다음"></button></div>
+      <div class="pick-dots" id="pickDots" aria-hidden="true"></div>
+      <button class="pill hint pick-ok" type="button" id="pickOk">이걸로 할게요</button>
     </div>
     <div class="office-say" id="officeSay" hidden aria-live="polite">
       <p id="officeEn"></p><p class="office-ko" id="officeKo" hidden></p>
       <div class="office-foot"><span class="office-next" aria-hidden="true"></span><button class="play-btn" type="button" id="officeReplay" aria-label="다시 듣기"></button><button class="pill sm" type="button" id="officeKoBtn" aria-pressed="false">해석</button></div>
     </div>
     <button class="pill big office-go" type="button" id="officeGo" hidden>시작하기</button>
-    <button class="close-button office-close" type="button" id="officeClose" aria-label="탐정 이름 바꾸기 닫기" hidden></button>
+    <button class="close-button office-close" type="button" id="officeClose" aria-label="이름 바꾸기 닫기" hidden></button>
     <div class="vkb" id="vkb" hidden aria-hidden="true"></div>
   </section>
 
@@ -2636,9 +2743,11 @@ html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
 
 <script>
 (() => {
-/* ---------- 큰 화면 (tablets) ----------
-   On a screen wider than a phone the phone-shaped game grows to the screen's height, its proportions kept (user request
-   2026-12-01: 태블릿에서 크게). The whole page is zoomed (CSS zoom on <html>); the browser then reports positions
+/* ---------- 큰 화면 (tablets, computers) ----------
+   On a screen wider than a phone the game grows to the screen's height (user request 2026-12-01: 태블릿에서 크게) and
+   the frame widens to fill the screen, up to 4:5 (user request 2026-12-02: 초록 배경 없이 꽉 차게; the places are
+   wide pictures seen through the frame, so a wider frame shows more of them). A screen wider than that (a computer, a
+   tablet on its side) keeps the ground on both sides. The whole page is zoomed (CSS zoom on <html>); the browser then reports positions
    (getBoundingClientRect, pointer clientX/Y, elementFromPoint, getScreenCTM, innerWidth/innerHeight, visualViewport) in
    zoomed pixels while CSS lengths stay unzoomed, so those are divided back here: every position the game works out stays
    in the same units as without zoom. Phones (narrower than 600) and screens not tall enough keep zoom 1. The test tools
@@ -2651,22 +2760,29 @@ const FIT = (() => {
   // the test tools on both sides (each ~170px, shown from 768px wide) keep their room beside the frame
   const tools = () => [...document.querySelectorAll('.devtools')].some(d => getComputedStyle(d).display !== 'none');
   const asked = +new URLSearchParams(location.search).get('fit');   // ?fit=1.3: that zoom (testing)
-  // touch screens only (tablets): a computer keeps the frame as it is (the reviews and the AI tests run there; the test
-  // browser's own clicks would miss on a zoomed page)
-  const touch = matchMedia('(pointer: coarse)');
+  // (?fit=1 keeps zoom 1: the AI test browser's own clicks miss on a zoomed page)
+  // the widest frame a place picture still covers: at most 4:5, and on a short screen less (a place picture is about
+  // 1.25 times as wide as the scene above the buttons, the frame's height less about 250)
+  const widest = H => Math.min(H * 0.8, (H - 250) * 1.25);
   const measure = () => {
-    if(asked >= 1 && asked <= 3) return asked;
-    const w = realW.call(window), h = realH.call(window);
-    const z = w < 600 || !touch.matches ? 1 : Math.min(h / 860, (w - (tools() ? 360 : 40)) / 430);
-    return z < 1.05 ? 1 : Math.round(z * 1000) / 1000;
+    const w = realW.call(window), h = realH.call(window), room = tools() ? 360 : 0;
+    if(w < 600) return { z:1, fw:0 };   // a phone: the frame is the screen
+    let z = asked >= 1 && asked <= 3 ? asked : Math.min(h / 860, (w - room - 40) / 430);
+    z = z < 1.05 ? 1 : Math.round(z * 1000) / 1000;
+    const W = w / z, H = h / z;
+    const fw = Math.floor(Math.max(Math.min(430, W), Math.min(W - room, widest(H))));
+    return { z, fw, full: fw >= W - 1 };
   };
-  // true when the zoom changed
+  // true when the zoom or the frame's width changed
   const apply = () => {
-    const z = measure(); if(z === fit.z) return false;
-    fit.z = z;
-    document.documentElement.style.zoom = z === 1 ? '' : z;
-    document.documentElement.classList.toggle('fit-zoom', z !== 1);
-    document.documentElement.style.setProperty('--fit-z', z);
+    const { z, fw, full } = measure(), root = document.documentElement;
+    if(z === fit.z && fw === fit.fw && !!full === !!fit.full) return false;
+    Object.assign(fit, { z, fw, full });
+    root.style.zoom = z === 1 ? '' : z;
+    root.classList.toggle('fit-zoom', z !== 1);
+    root.classList.toggle('fit-full', !!full);
+    root.style.setProperty('--fit-z', z);
+    if(fw) root.style.setProperty('--app-w', fw + 'px'); else root.style.removeProperty('--app-w');
     return true;
   };
   const by = v => v / fit.z, times = v => v * fit.z;
@@ -2707,7 +2823,6 @@ const FIT = (() => {
   apply();
   // before the game's own resize handlers (added later), so they measure with the new zoom
   addEventListener('resize', apply);
-  touch.addEventListener?.('change', apply);
   return fit;
 })();
 // 미리보기 (test tools): ?preview=<part> runs the page on a copy of this device's records kept in memory, so nothing is
@@ -3146,13 +3261,22 @@ const kiteView = k => { const w = 1376 / KITE_ZOOM, h = 768 / KITE_ZOOM, b = kit
 // a box in the park picture as a spot (% of the picture), or as a spot of the close look (view)
 const kiteSpot = (b, v = { x:0, y:0, w:1376, h:KITE_H }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
 // what the detective says of each kite (only what it looks like); 1 is Toby's, each other differs in one thing
+// the park's things to look at (user decision 2026-12-02): a box in park px (1376 wide, the band)
+const KITE_PROPS = [
+  { id:'bench', label:'Bench', en:'The bench is long and brown.', ko:'벤치가 길고 갈색이야.', box:{ x:1172, y:620, w:204, h:200 } },
+  { id:'lamp', label:'Lamp', en:'The lamp is tall. It has a little glass top.', ko:'가로등이 키가 커. 작은 유리 머리가 있어.', box:{ x:958, y:290, w:72, h:330 } },
+  { id:'plant', label:'Plant', en:'This plant has big green leaves.', ko:'이 식물은 커다란 초록 잎이 있어.', box:{ x:0, y:560, w:270, h:225 } },
+  { id:'fence', label:'Fence', en:'The fence has pointy tops.', ko:'울타리 끝이 뾰족해.', box:{ x:455, y:598, w:500, h:52 } }
+];
 const KITE_LOOKS = {
-  1:{ en:'A red and yellow bird kite. It has two long tails.', ko:'빨간색과 노란색 새 연. 긴 꼬리가 두 개 있어.' },
-  2:{ en:'A red and yellow diamond kite. It has two long tails.', ko:'빨간색과 노란색 마름모 연. 긴 꼬리가 두 개 있어.' },
-  3:{ en:'A red and yellow bird kite. It has two short tails.', ko:'빨간색과 노란색 새 연. 짧은 꼬리가 두 개 있어.' },
-  4:{ en:'A blue and green bird kite. It has two long tails.', ko:'파란색과 초록색 새 연. 긴 꼬리가 두 개 있어.' },
-  5:{ en:'A purple and pink butterfly kite. It has two long tails.', ko:'보라색과 분홍색 나비 연. 긴 꼬리가 두 개 있어.' },
-  6:{ en:'An orange and blue star kite. It has two long tails.', ko:'주황색과 파란색 별 연. 긴 꼬리가 두 개 있어.' }
+  // "It is … / It has …", the case's own words (user decision 2026-12-02: the detective's lines on things use the
+  // stage's key expression; the first sentence was a bare "A red and yellow bird kite.")
+  1:{ en:'It is a red and yellow bird kite. It has two long tails.', ko:'빨간색과 노란색 새 연이야. 긴 꼬리가 두 개 있어.' },
+  2:{ en:'It is a red and yellow diamond kite. It has two long tails.', ko:'빨간색과 노란색 마름모 연이야. 긴 꼬리가 두 개 있어.' },
+  3:{ en:'It is a red and yellow bird kite. It has two short tails.', ko:'빨간색과 노란색 새 연이야. 짧은 꼬리가 두 개 있어.' },
+  4:{ en:'It is a blue and green bird kite. It has two long tails.', ko:'파란색과 초록색 새 연이야. 긴 꼬리가 두 개 있어.' },
+  5:{ en:'It is a purple and pink butterfly kite. It has two long tails.', ko:'보라색과 분홍색 나비 연이야. 긴 꼬리가 두 개 있어.' },
+  6:{ en:'It is an orange and blue star kite. It has two long tails.', ko:'주황색과 파란색 별 연이야. 긴 꼬리가 두 개 있어.' }
 };
 /* Case 01 사라진 연 (?case=kite, user request 2026-11-18): the easiest case, before the umbrella. One person (Toby Bear, a
    boy cub, the client; Betty Bear until 2026-11-18, user decision), one place (the park). A gust took Toby's kite into
@@ -3164,7 +3288,9 @@ const KITE_LOOKS = {
 const KITE_CASE = {
   start:'toby',
   noBoard:true,   // no deduction board: picking the kite is the solving
-  noGlints:true,   // looking for the kites is the puzzle
+  // every hiding place sparkles until its kite is taken (user request 2026-12-02: the hidden kites were missed), so
+  // a tree or the bed looked into and left still sparkles (keepGlints)
+  keepGlints:true,
   people:{
     toby: { id:'toby', name:'Toby Bear', ko:'곰 토비', job:'의뢰인', place:'park', witness:true, required:true, pitch:1.3, voice:4, bg:'#F3E2B8', openingQuestion:'b0',
       // MiniMax Bram (young male, user pick 2026-11-18), emotion happy, made on the Higgsfield web
@@ -3220,9 +3346,12 @@ const KITE_CASE = {
     // the park: a tree or the flower bed with a kite opens its close look (the kite's tail shows under the leaves or
     // flowers); the kite on the path is taken right there
     { id:'park', x:50, y:50, label:'Park', artWidth:1376, artHeight:KITE_H, sizeRef:768,
-      clues:KITE_SLOTS.map(k => k.at === 'ground' ? { label:'Kite', take:`kite-${k.n}`, lines:[ { key:`kite-${k.n}`, ...KITE_LOOKS[k.n] } ] }
+      clues:[...KITE_SLOTS.map(k => k.at === 'ground' ? { label:'Kite', take:`kite-${k.n}`, lines:[ { key:`kite-${k.n}`, ...KITE_LOOKS[k.n] } ] }
         : { label:k.at === 'bed' ? 'Flower bed' : k.ball ? 'Ball' : 'Tree', inspect:`look-${k.n}` }),
-      spots:KITE_SLOTS.map((k, i) => ({ clue:i, unless:[`!took:kite-${k.n}`], ...kiteSpot(kiteArea(k)) })) },
+        // the park's own things, only looked at, said with is / has (user decision 2026-12-02)
+        ...KITE_PROPS.map(p => ({ label:p.label, prop:true, en:p.en, ko:p.ko, audio:`audio/kite/detective-prop-${p.id}.mp3` }))],
+      spots:[...KITE_SLOTS.map((k, i) => ({ clue:i, unless:[`!took:kite-${k.n}`], ...kiteSpot(kiteArea(k)) })),
+        ...KITE_PROPS.map((p, i) => ({ clue:KITE_SLOTS.length + i, ...kiteSpot(p.box) }))] },
     // the close looks: each clump of leaves or flowers cleared by a tap (take '!flag', left for play in 미리보기), then
     // the kite to take
     ...KITE_SLOTS.filter(k => k.cover.length).map(k => { const v = kiteView(k), covers = k.cover.map((c, i) => `cover-${k.n}-${i}`);
@@ -4319,7 +4448,9 @@ UMBRELLA_CASE.places.forEach(pl => pl.clues.forEach((c, i) => c.audio = `audio/u
    The detective's lines are recorded (audio/violin/, scripts/violin-detective-lines.js); the others are still read by
    the browser's voice (speak with no recording). */
 // every question written down: what Tara's question (pick) waits for, with the case, the button and Owen's sleeves
-const VIOLIN_DONE = ['tara:t4', 'owen:o9', 'ivo:i2', 'momo:m2', 'momo:m4', 'pip:p2'];
+// the sleeves are the main solving (user decision 2026-12-02): the gold button from under the curtain, then everyone's
+// sleeves; the questions about when the light came back on and Momo's toolbox are gone
+const VIOLIN_DONE = ['tara:t2', 'owen:o1', 'ivo:i1', 'momo:m2', 'pip:p1', 'sleeves-owen-0', 'sleeves-ivo-0', 'sleeves-momo-0'];
 const VIOLIN_CASE = {
   start:'tara',
   noBoard:true,   // no deduction board (user decision 2026-12-01): telling Tara who it was is the solving
@@ -4333,37 +4464,36 @@ const VIOLIN_CASE = {
         { id:'t0', en:'How can I help you?', ko:'무엇을 도와줄까?' },
         // t5 "When did you notice…?" taken out (user decision 2026-12-01: an easier case, only what the solving uses)
         { id:'t1', en:'Where did you leave it?', ko:'어디에 두었니?' },
-        { id:'t2', en:'What does your case look like?', ko:'케이스는 어떻게 생겼니?' },
-        { id:'t4', en:'Who did you see before you left?', ko:'자리를 비우기 전에 누구를 봤니?' }
+        { id:'t2', en:'What does your case look like?', ko:'케이스는 어떻게 생겼니?' }
+        // t4 "Who did you see before you left?" taken out (user decision 2026-12-02: Tara knows nothing of the others;
+        // the detective thinks "Let's ask everyone in the music hall." and they appear after t2)
       ],
       // design 3절: t0 → t5 → t1·t4, t1 → t2 (t3 "Where did you look?" taken out, user decision 2026-11-24: not needed
       // to solve; that the chairs are by the door is in the waiting room's picture and its chairs' line)
-      needs:{ t1:['tara:t0'], t2:['tara:t1'], t4:['tara:t2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
-      unlocks:{ t1:{ places:['waiting'] }, t4:{ people:['owen', 'ivo', 'momo'] } },
+      needs:{ t1:['tara:t0'], t2:['tara:t1'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
+      unlocks:{ t1:{ places:['waiting'] } },
       answers:{
         t0:'My violin is missing. Can you find it before the contest?',
         t1:'I left it in its case, next to the left chair in the waiting room.',
-        t2:'There is a yellow moon sticker on my black case.',
-        t4:"A dog in the waiting room, a goat on stage, a mole backstage. I don't know their names."
+        t2:'There is a yellow moon sticker on my black case.'
       },
       notes:{
         t0:["- Tara's violin is {{a|missing}}","- asked me to {{b|find}} it before the contest"],
         t1:["- Tara left it {{e|in}} its case","- {{f|next to}} the left chair in the {{g|waiting room}}"],
-        t2:["- {{n|There is}} a {{h|yellow moon}} sticker {{i|on}} Tara's black case"],
-        t4:["- {{k|dog}}: waiting room","- {{l|goat}}: stage","- {{m|mole}}: backstage","- Tara does not know their names"]
+        t2:["- {{n|There is}} a {{h|yellow moon}} sticker {{i|on}} Tara's black case"]
       },
       bank:{ t0:['fine','leave','find','mixing','broken','missing'], t1:['next to','in','under','behind','lobby','on','waiting room'],
-        t2:['in','on','There are','under','yellow spoon','yellow star','They are','yellow moon','There is'], t4:['rabbit','deer','goat','fox','dog','mole','bear'] },
+        t2:['in','on','There are','under','yellow spoon','yellow star','They are','yellow moon','There is'] },
       // design 4절: her photo of the case, handed over once t2 is written down: it goes into 소지품 (user decision
       // 2026-11-17: the questioning never holds it up, so it is not an evidence photo)
       after:{ t2:{ lines:[
         { key:'photo-give', en:"Here's a photo of my case.", ko:'내 케이스 사진이야.', photo:'taraphoto-0' },
         { det:true, key:'photo', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.', photo:'taraphoto-0' }
-      ], give:'tara-photo' } },
+      ], give:'tara-photo', thenThought:true } },   // then the detective's "Let's ask everyone…" (think-ask)
       // no deduction board (user decision 2026-12-01, as cases 1-8): once everyone has been heard, the case and the button
       // found and Owen's sleeves seen, Tara asks who it was and the detective names one (the twins case's pick); the right
       // name starts Owen's questioning, a wrong one sends the player back to the backstage room first
-      pick:{ when:[...VIOLIN_DONE, '@violin-case', '@gold-button', 'sleeves-owen-0'], back:'backstage',
+      pick:{ when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], back:'backstage',
         ask:{ key:'who', en:'Who took my violin?', ko:'누가 내 바이올린을 가져갔어?' },
         again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
       actions:[
@@ -4385,20 +4515,19 @@ const VIOLIN_CASE = {
         { key:'hello2', en:"I'll tell you what I can.", ko:'내가 아는 건 말해 줄게.' }
       ],
       questions:[
-        { id:'o1', en:'Where were you after rehearsal?', ko:'리허설 뒤 어디에 있었니?' },
-        // o8 "Why were you there?" and o2 "When did you last see Tara's case?" taken out (user decision 2026-12-01)
-        { id:'o9', en:'Did you see anything strange?', ko:'이상한 걸 봤니?' }
+        // everyone is asked the same "Did you see a violin?" (user decision 2026-12-02; was "Where were you after
+        // rehearsal?"), the answer the same lie he says again when questioned (o13's recording)
+        { id:'o1', en:'Did you see a violin?', ko:'바이올린을 봤니?' },
+        // o8 "Why were you there?" and o2 "When did you last see Tara's case?" taken out (user decision 2026-12-01);
+        // o9 "Did you see anything strange?" (Momo's toolbox) too, with the sleeves the main solving (2026-12-02)
       ],
-      needs:{ o9:['owen:o1'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       answers:{
-        o1:'I stayed next to the door the whole time.',
-        o9:'Momo, the stage helper, carried a black toolbox behind the curtain.'
+        o1:'No. I stayed next to the door the whole time.'
       },
       notes:{
-        o1:["- Owen stayed {{a|next to}} the door the {{b|whole time}}"],
-        o9:["- Momo carried a {{e|black toolbox}}","- {{f|behind}} the curtain"]
+        o1:["- Owen did not see a violin","- stayed {{a|next to}} the door the {{b|whole time}}"]
       },
-      bank:{ o1:['behind','last time','under','next to','whole day','whole time'], o9:['black toolbox','black box','next to','behind','black case','under'] },
+      bank:{ o1:['behind','last time','under','next to','whole day','whole time'] },
       actions:[ { id:'sleeves', en:'Can I look at your sleeves?', ko:'소매 좀 봐도 될까?', when:['@gold-button'], answer:'My sleeves? OK.', answerKo:'내 소매? 그래.', inspect:'sleeves-owen' } ]
     },
     ivo: { id:'ivo', name:'Ivo Goat', ko:'염소 이보', job:'출연자', place:'stage', witness:true, required:true, pitch:1.05, voice:0, bg:'#DDE3EE',
@@ -4408,21 +4537,20 @@ const VIOLIN_CASE = {
         { key:'hello2', en:'Of course. What would you like to know?', ko:'물론이야. 무엇이 궁금하니?' }
       ],
       questions:[
-        { id:'i1', en:'Where were you after rehearsal?', ko:'리허설 뒤 어디에 있었니?' },
+        // the same question as everyone (user decision 2026-12-02: "Did you see a violin?"; his "Where were you after
+        // rehearsal?" had been taken out earlier that day as not used in the solving)
+        { id:'i1', en:'Did you see a violin?', ko:'바이올린을 봤니?' },
         // i3 "Why did you stay on stage?" and i4 "How could you see Momo from the stage?" taken out (user decision
-        // 2026-12-01); the open side curtain is still in the stage picture and its line
-        { id:'i2', en:'What did you see when the light came back on?', ko:'조명이 다시 켜졌을 때 무엇을 봤니?' }
+        // 2026-12-01); the open side curtain is still in the stage picture and its line. i2 "What did you see when the
+        // light came back on?" taken out too (2026-12-02: the sleeves are the main solving)
       ],
-      needs:{ i2:['pip:p1', 'ivo:i1'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       answers:{
-        i1:'I was next to the music stand on the stage.',
-        i2:'Momo was on the ladder, next to the light. I was still on the stage.'
+        i1:'No. I was next to the music stand on the stage.'
       },
       notes:{
-        i1:["- Ivo: {{a|next to}} the {{b|music stand}}","- {{c|on}} the {{d|stage}}"],
-        i2:["- when the light came back on:","- Momo {{k|on}} the {{l|ladder}}, {{m|next to}} the light","- Ivo still {{n|on}} the {{o|stage}}"]
+        i1:["- Ivo did not see a violin","- was {{a|next to}} the {{b|music stand}}","- {{c|on}} the {{d|stage}}"]
       },
-      bank:{ i1:['behind','under','stage','music stand','lobby','next to','on','toolbox'], i2:['stage','ladder','lobby','under','on','on','next to','behind','chair'] },
+      bank:{ i1:['behind','under','stage','music stand','lobby','next to','on','toolbox'] },
       actions:[ { id:'sleeves', en:'Can I look at your sleeves?', ko:'소매 좀 봐도 될까?', when:['@gold-button'], answer:'Sure. Take a look.', answerKo:'그럼. 봐.', inspect:'sleeves-ivo' } ]
     },
     momo: { id:'momo', name:'Momo Mole', ko:'두더지 모모', job:'조명 담당', place:'backstage', witness:true, required:true, pitch:.95, voice:1, bg:'#E2E4D2',
@@ -4432,48 +4560,38 @@ const VIOLIN_CASE = {
         { key:'hello2', en:'Oh, I see. I help with the stage lights.', ko:'아, 그렇구나. 나는 무대 조명을 돕고 있어.' }
       ],
       questions:[
-        { id:'m1', en:'What did you do after rehearsal?', ko:'리허설 뒤에 뭘 했니?' },
-        { id:'m3', en:'Did you go behind the curtain?', ko:'커튼 뒤에도 갔니?' },
-        { id:'m4', en:'What did you carry?', ko:'무엇을 들고 갔니?' },
+        { id:'m1', en:'Did you see a violin?', ko:'바이올린을 봤니?' },   // the same as everyone (user decision 2026-12-02; was "What did you do after rehearsal?")
         { id:'m2', en:'Who else was nearby?', ko:'근처에 또 누가 있었니?' }
-        // m5 "Whose cutters are these?" taken out with the strings (user decision 2026-12-01: Owen only hid the case)
+        // m5 "Whose cutters are these?" taken out with the strings (user decision 2026-12-01: Owen only hid the case);
+        // m3 "Did you go behind the curtain?" and m4 "What did you carry?" (2026-12-02: the sleeves are the main solving)
       ],
-      // design 3절: the curtain and what he carried once Owen has told about it
-      needs:{ m2:['momo:m1'], m3:['momo:m1', 'owen:o9'], m4:['momo:m3', 'owen:o9'] },
+      needs:{ m2:['momo:m1'] },
       unlocks:{ m2:{ people:['pip'] } },
       answers:{
-        m1:'I fixed the light next to the ladder. It went out after rehearsal.',
-        m3:'Yes. There are spare bulbs on the shelf behind the curtain. I needed one.',
-        m4:'My black toolbox. I put it under the shelf before climbing the ladder.',
+        m1:'No. I fixed the light next to the ladder. It went out after rehearsal.',
         m2:'Pip was by the side passage. I was busy with the light.'
       },
       notes:{
-        m1:["- Momo {{a|fixed}} the light {{b|next to}} the ladder","- light went out after rehearsal"],
-        m3:["- {{k|There are}} spare {{c|bulbs}} on the shelf {{d|behind}} the curtain","- Momo needed one and went behind the curtain"],
-        m4:["- Momo's {{e|black toolbox}}","- put it {{f|under}} the shelf before climbing the ladder"],
+        m1:["- Momo did not see a violin","- {{a|fixed}} the light {{b|next to}} the ladder","- light went out after rehearsal"],
         m2:["- {{g|Pip}}: by the side passage","- Momo was busy with the {{h|light}}"]
       },
-      bank:{ m1:['behind','next to','found','mixed','fixed','under'], m3:['behind','under','buttons','bulbs','bells','There is','They are','next to','There are'], m4:['behind','under','black case','black box','on','black toolbox'],
+      bank:{ m1:['behind','next to','found','mixed','fixed','under'],
         m2:['light','Tara','right','night','Pip','Ivo'] },
       actions:[ { id:'sleeves', en:'Can I look at your sleeves?', ko:'소매 좀 봐도 될까?', when:['@gold-button'], answer:'OK. These are my work clothes.', answerKo:'그래. 이건 내 작업복이야.', inspect:'sleeves-momo' } ]
     },
     pip: { id:'pip', name:'Pip Sparrow', ko:'참새 핍', job:'자원봉사자', place:'passage', witness:true, required:true, pitch:1.5, voice:2, bg:'#DCEBF3',
       hello:[ { key:'hello', en:"Hi there! I'm Pip.", ko:'안녕! 난 핍이야.' } ],
       questions:[
-        { id:'p1', en:'Did you see a violin?', ko:'바이올린을 봤니?' },
-        { id:'p2', en:'Could you see who it was?', ko:'누군지 봤니?' }
+        { id:'p1', en:'Did you see a violin?', ko:'바이올린을 봤니?' }
+        // p2 "Could you see who it was?" ("No…") taken out (user decision 2026-12-02: the sleeves tell who)
       ],
-      needs:{ p2:['pip:p1'] },
       answers:{
-        p1:'No, but someone carried a black case behind the curtain when the light came back on.',
-        // user decision 2026-11-17: asked who it was, he says he could not see who (not a sticker)
-        p2:"No. I only saw the case through the door. I couldn't see who carried it."
+        p1:'No, but someone carried a black case behind the curtain when the light came back on.'
       },
       notes:{
-        p1:["- Pip did not see a violin","- someone carried a {{a|black case}} {{b|behind}} the curtain","- when the light came back on"],
-        p2:["- Pip only saw the case through the {{c|door}}","- Pip {{d|couldn't}} see who carried it"]
+        p1:["- Pip did not see a violin","- someone carried a {{a|black case}} {{b|behind}} the curtain","- when the light came back on"]
       },
-      bank:{ p1:['black toolbox','black case','next to','behind','black bag','under'], p2:["couldn't","didn't",'wall','window','door','could','floor'] }
+      bank:{ p1:['black toolbox','black case','next to','behind','black bag','under'] }
     }
   },
   phrases:[
@@ -4483,23 +4601,18 @@ const VIOLIN_CASE = {
     'tara:t1':[['place-prep','in its case'], ['place-prep','next to the left chair']],
     'tara:t2':[['place-prep','There is a yellow moon sticker on my black case']],
     'owen:o1':[['place-prep','next to the door']],
-    'owen:o9':[['place-prep','behind the curtain']],
     'ivo:i1':[['be-past','I was'], ['place-prep','next to the music stand on the stage']],
-    'ivo:i2':[['place-prep','on the ladder, next to the light']],
     'momo:m1':[['past-reg','fixed'], ['place-prep','next to the ladder']],
-    'momo:m3':[['place-prep','There are spare bulbs on the shelf behind the curtain']],
-    'momo:m4':[['place-prep','under the shelf']],
-    'pip:p1':[['place-prep','behind the curtain']],
-    'pip:p2':[['negative',"couldn't see"]]
+    'pip:p1':[['place-prep','behind the curtain']]
   },
   answersKo:{
     tara:{ t0:'바이올린이 없어졌어. 대회 전에 찾아줄 수 있어?', t1:'케이스에 넣어서 출연자 대기실 왼쪽 의자 옆에 두었어.',
-      t2:'내 검은 케이스에는 노란 달 스티커가 있어.', t4:'대기실의 강아지, 무대 위의 염소, 무대 뒤의 두더지를 봤어. 이름은 몰라.' },
-    owen:{ o1:'난 줄곧 문 옆에 있었어.', o9:'무대 일을 돕는 모모가 검은 공구함을 들고 커튼 뒤로 갔어.' },
-    ivo:{ i1:'무대 위 악보대 옆에 있었어.', i2:'모모는 조명 옆 사다리 위에 있었어. 나는 여전히 무대 위에 있었고.' },
-    momo:{ m1:'사다리 옆 조명을 고쳤어. 리허설 뒤에 꺼졌거든.', m3:'응. 커튼 뒤 선반에 예비 전구들이 있어. 하나 필요했어.', m4:'내 검은 공구함이야. 사다리에 올라가기 전에 선반 아래에 두었어.',
+      t2:'내 검은 케이스에는 노란 달 스티커가 있어.' },
+    owen:{ o1:'아니. 난 줄곧 문 옆에 있었어.' },
+    ivo:{ i1:'아니. 무대 위 악보대 옆에 있었어.' },
+    momo:{ m1:'아니. 사다리 옆 조명을 고쳤어. 리허설 뒤에 꺼졌거든.',
       m2:'핍이 옆 통로에 있었어. 난 조명 일로 바빴어.' },
-    pip:{ p1:'아니. 하지만 조명이 다시 켜졌을 때 누군가 검은 케이스를 커튼 뒤로 가져갔어.', p2:'아니. 문 너머로 케이스만 봤어. 누가 들고 갔는지는 못 봤어.' }
+    pip:{ p1:'아니. 하지만 조명이 다시 켜졌을 때 누군가 검은 케이스를 커튼 뒤로 가져갔어.' }
   },
   // four rooms of the music hall (one building on the map); the detective's sentences from design 6·7·10절. A spot's
   // when/unless: conditions for it to be there; a clue's take: picked up into 소지품 after its lines (no photo)
@@ -4628,9 +4741,11 @@ const VIOLIN_CASE = {
   // the detective's thoughts, once each, when their conditions are met (design 8절; the cutters' once m5 opens, user
   // decision 2026-11-07)
   thoughts:[
+    // Tara has told all she knows (no t4, user decision 2026-12-02): the others in the hall are to be asked
+    { when:['tara:t2'], unlocks:{ people:['owen', 'ivo', 'momo'] }, line:{ key:'think-ask', en:"Let's ask everyone in the music hall.", ko:'연주회장 안의 모두에게 물어보자.' } },
     { when:['@gold-button'], line:{ key:'think-sleeves', en:"I should look at everyone's sleeves.", ko:'다들 소매를 살펴봐야겠어.' } },
     // Tara's question is due (her pick): back to the lobby (as the twins' "Let's talk to Officer Terry.")
-    { when:[...VIOLIN_DONE, '@violin-case', '@gold-button', 'sleeves-owen-0'], line:{ key:'think-tara', en:"Let's go back to Tara.", ko:'타라에게 돌아가자.' } }
+    { when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], line:{ key:'think-tara', en:"Let's go back to Tara.", ko:'타라에게 돌아가자.' } }
   ],
   // no 비교하기 (user decision 2026-11-17: the detective said the piece matched, the player's to decide): the player looks
   // at the cutters and the open case in 소지품 and answers it on the deduction board
@@ -4667,9 +4782,10 @@ const VIOLIN_CASE = {
     intro:[],
     script:[
       { ask:true, key:'d0', en:"Owen, did you move Tara's case?", ko:'오웬, 네가 타라의 케이스를 옮겼니?' },
-      // one claim (user decision 2026-12-01: Momo is already ruled out by Tara's question): the button or Owen's sleeve
+      // one claim: he says again what he told the detective (o1, user decision 2026-12-02: the lie heard earlier is the
+      // one caught; was o3 "Maybe Momo moved it…"); the button or Owen's sleeve
       { claim:true, accept:['@gold-button', 'sleeves-owen-0'],
-        lines:[ { who:'owen', key:'o3', en:'No. Maybe Momo moved it. Momo went behind the curtain.', ko:'아니. 모모가 옮겼을지도 몰라. 모모는 커튼 뒤에 갔잖아.' } ],
+        lines:[ { who:'owen', key:'o13', en:'No. I stayed next to the door the whole time.', ko:'아니. 난 줄곧 문 옆에 있었어.' } ],
         hit:[ { det:true, key:'d2', en:'This matches the button on your sleeve. The other one is missing.', ko:'이건 네 소매의 단추와 같아. 다른 쪽 단추는 없어졌고.' } ] },
       { ask:true, key:'d2-question', en:'Why was this button under the curtain?', ko:'왜 이 단추가 커튼 아래에 있었을까?' },
       { lines:[ { who:'owen', key:'o6', mood:'nervous', en:'My sleeve caught on the curtain hook. I hid the case behind the curtain.', ko:'소매가 커튼 고리에 걸렸어. 내가 케이스를 커튼 뒤에 숨겼어.' } ] },
@@ -4699,11 +4815,15 @@ Object.entries({ 'violin-case':'s2', 'gold-button':'item-gold-button', 'wire-cut
 // MiniMax Evie; her hello is the user's own with emotion sad, the rest without emotion, user decision), Owen (Miles),
 // Ivo (Jasper), Momo (Barrett), Pip (Pixie), all without emotion (user decision)
 Object.entries({ tara:['hello', 't0', 't5', 't1', 't2', 't4', 'photo-give', 'end1', 'end2'],
-  owen:['hello', 'hello2', 'o1', 'o8', 'o2', 'o9', 'sleeves', 'o3', 'o4', 'o6', 'o11', 'o12', 'o10', 'o7', 'wrong'],
+  owen:['hello', 'hello2', 'o1', 'o8', 'o2', 'o9', 'sleeves', 'o3', 'o13', 'o4', 'o6', 'o11', 'o12', 'o10', 'o7', 'wrong'],
   ivo:['hello', 'hello2', 'i1', 'i3', 'i4', 'i2', 'sleeves'], momo:['hello', 'hello2', 'm1', 'm3', 'm4', 'm2', 'm5', 'sleeves'],
   pip:['hello', 'p1', 'p2'] }).forEach(([id, keys]) => {
   VIOLIN_CASE.people[id].audio = Object.fromEntries(keys.map(k => [k, `audio/violin/${id}-${k}.mp3`]));
 });
+// the answers to "Did you see a violin?" (2026-12-02), each starting with "No.": Owen's is his recorded o13
+Object.assign(VIOLIN_CASE.people.owen.audio, { o1:'audio/violin/owen-o13.mp3' });
+Object.assign(VIOLIN_CASE.people.ivo.audio, { i1:'audio/violin/ivo-i1b.mp3' });
+Object.assign(VIOLIN_CASE.people.momo.audio, { m1:'audio/violin/momo-m1b.mp3' });
 /* Case 05 사라진 크리스마스트리의 별 (?case=christmas, design/case-10-christmas-star.md): the town's solid gold star went
    missing from the festival storeroom. Nico, who only carries and delivers the gifts, hid it in a gift box on his sleigh
    among Coco's four boxes of mittens. Tess's six toy gifts are all still on her table and her gold toy star is a light
@@ -5992,7 +6112,7 @@ const PHRASE_LINES = PACK ? PACK.phrases : [
 // Re-measure when a recording is replaced. Used where a learning screen shows one sentence (grammar card, word book).
 const SENTENCE_TIMES = KITE ? { 'toby:b0':[[0, 1.9], [2.15, 4.26]] } : MONTAGE_ON ? {} : VIOLIN ? { 'tara:t0':[[0, 1.6], [1.8, 3.6]], 'tara:t5':[[0, 1.3], [1.55, 3.4]],
   'tara:t4':[[0, 4.35], [4.55, 5.9]], 'ivo:i4':[[0, 1.4], [2.4, 4.05]], 'ivo:i2':[[0, 2.35], [2.8, 3.95]],
-  'momo:m1':[[0, 1.9], [2.35, 3.9]], 'momo:m3':[[0, .7], [1.05, 4], [4.55, 5.45]], 'momo:m4':[[0, 1.4], [2.05, 4.45]], 'momo:m2':[[0, 1.75], [2, 3.2]],
+  'momo:m1':[[0, .75], [.9, 2.6], [2.8, 4.2]], 'ivo:i1':[[0, .45], [.75, 3]], 'owen:o1':[[0, .8], [1.6, 4.9]], 'momo:m3':[[0, .7], [1.05, 4], [4.55, 5.45]], 'momo:m4':[[0, 1.4], [2.05, 4.45]], 'momo:m2':[[0, 1.75], [2, 3.2]],
   'momo:m5':[[0, .9], [1.3, 2.65]], 'pip:p2':[[0, .75], [.9, 3.15], [3.3, 5.07]] } : UMBRELLA ? { 'ella:e0':[[0, 2.04], [2.41, 3.19]], 'ella:e1':[[0, 1.07], [1.42, 2.85]], 'ruby:r1':[[0, 1.03], [1.42, 2.38]],
   'tess:t0':[[0, .6], [.92, 2.8], [2.96, 4.3]], 'tess:t1':[[0, .98], [1.63, 2.58]], 'tess:t4':[[0, 1.13], [1.44, 2.2], [2.45, 3.85]],
   'tess:t5':[[0, 1.65], [1.91, 3.7]], 'finn:f1':[[0, 2.12], [2.51, 3.58]], 'finn:f2':[[0, 1.34], [1.69, 2.52]] } : TWINS ? {
@@ -6803,9 +6923,12 @@ function renderHint(){
 // icons looked like the bottom menu's and busy)
 const NOTE_CATS = [['people', '인물', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5h8.4a3 3 0 0 1 3 3v4.8a3 3 0 0 1-3 3H8.8l-3.6 3v-3H5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3z"/><path fill="currentColor" opacity=".6" d="M17.6 8.6h1.6a2.8 2.8 0 0 1 2.8 2.8v3.6a2.8 2.8 0 0 1-2.8 2.8v2.6l-3-2.6h-2.4a2.8 2.8 0 0 1-2.4-1.4h2.6a4.5 4.5 0 0 0 3.6-4.4z"/></svg>'], ['evidence', '증거', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.5 7h3l1.6-2.5h5.8L16.5 7h3a2.5 2.5 0 0 1 2.5 2.5v8.3a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.8V9.5A2.5 2.5 0 0 1 4.5 7zM12 9.6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>'], ['memo', '메모', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a4.6 4.6 0 0 1 2.9 8.2l.4 1.5h1.6a1.8 1.8 0 0 1 0 3.6h-3.6v4.6a1.3 1.3 0 0 1-2.6 0v-4.6H7.1a1.8 1.8 0 0 1 0-3.6h1.6l.4-1.5A4.6 4.6 0 0 1 12 2.5z"/></svg>']];
 const noteCat = () => S.view === 'evidence' || S.view === 'memo' ? S.view : 'people';
-let notePerson = null, memoNew = 0;   // memoNew: pins added since the memo was last open (the number on its tab)
+let notePerson = null;
+// pins added since the memo was last open (the number on its tab): which ones, so taking a pin off again takes it off
+// the number too (user report 2026-12-02: pinning and unpinning one piece over and over kept adding to it)
+const memoNew = new Set();
 function renderWho(){
-  $('#noteCats').innerHTML = NOTE_CATS.map(([k, label, img]) => `<button class="ncat" type="button" data-cat="${k}" aria-pressed="${noteCat() === k}" aria-label="${label}"><span class="face"><span class="stamp">${img}</span></span>${k === 'memo' && memoNew ? `<span class="badge">${memoNew}</span>` : ''}</button>`).join('');
+  $('#noteCats').innerHTML = NOTE_CATS.map(([k, label, img]) => `<button class="ncat" type="button" data-cat="${k}" aria-pressed="${noteCat() === k}" aria-label="${label}"><span class="face"><span class="stamp">${img}</span></span>${k === 'memo' && memoNew.size ? `<span class="badge">${memoNew.size}</span>` : ''}</button>`).join('');
 }
 $('#noteCats').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if(!b || recordLocked()) return;
@@ -6817,8 +6940,8 @@ $('#noteCats').addEventListener('click', e => {
 const pinBtn = key => `<button class="nb-pin${S.memo.pins.includes(key) ? ' on' : ''}" type="button" data-pin="${key}" aria-label="메모에 붙이기" aria-pressed="${S.memo.pins.includes(key)}"><svg aria-hidden="true"><use href="#pinIcon"/></svg></button>`;
 function togglePin(key){
   const pins = S.memo.pins;
-  if(pins.includes(key)) pins.splice(pins.indexOf(key), 1);
-  else { pins.push(key); memoNew++; }
+  if(pins.includes(key)){ pins.splice(pins.indexOf(key), 1); memoNew.delete(key); }
+  else { pins.push(key); memoNew.add(key); }
   saveGame();
 }
 // what was written for a checked question, blanks filled
@@ -7114,9 +7237,9 @@ function renderDock(){
     $('#evidenceTitle').hidden = !!open;
     $('#evidenceBack').hidden = !open;
     if(open){
+      // no place name on the cards or over the title (user request 2026-12-02: the small "Umbrella" said little)
       body.innerHTML = `<div class="evidence-page"><div class="evidence-detail" data-evidence="${open.ref}">
         <figure class="evidence-photo" aria-label="${esc(open.label)} ${open.item ? '소지품' : '현장 사진'}">${open.photo}</figure>
-        <span class="place">${esc(open.place)}</span>
         <h4>${esc(open.label)}<button class="replay-q" type="button" data-ev-play="${open.ref}" aria-label="다시 듣기">${playIcon}</button></h4>
         <p>${esc(open.en)}</p><p class="ko" hidden>${esc(open.ko)}</p>
         <span class="ev-btns">${open.item ? itemButtons(open.ref.slice(1)) : pinBtn(`ev:${open.ref}`)}<button class="pill sm" type="button" data-evidence-ko aria-pressed="false">해석</button>${ending?.step === 'confront' && !pairClaim() ? `<button class="pill sm green" type="button" data-present="${open.ref}">내밀기</button>` : ''}</span></div></div>`;
@@ -7124,7 +7247,7 @@ function renderDock(){
       evidenceOpen = null;
       const all = evidenceEntries();
       body.innerHTML = `<div class="evidence-page">${all.length ? all.map(entry =>
-        `<div class="ev-cell"><button class="ev-card" type="button" data-ev-open="${entry.ref}" data-evidence="${entry.ref}"><span class="evidence-photo" aria-hidden="true">${entry.photo}</span><span class="ev-title">${esc(entry.label)}</span><span class="place">${esc(entry.place)}</span></button>${entry.item ? '' : pinBtn(`ev:${entry.ref}`)}</div>`
+        `<div class="ev-cell"><button class="ev-card" type="button" data-ev-open="${entry.ref}" data-evidence="${entry.ref}"><span class="evidence-photo" aria-hidden="true">${entry.photo}</span><span class="ev-title">${esc(entry.label)}</span></button>${entry.item ? '' : pinBtn(`ev:${entry.ref}`)}</div>`
       ).join('') : '<div class="empty-note">아직 수집한 증거가 없어요.</div>'}</div>`;
     }
     body.scrollTop = 0;
@@ -7132,7 +7255,7 @@ function renderDock(){
     return;
   }
   if(S.view === 'memo'){
-    memoNew = 0; renderWho();
+    memoNew.clear(); renderWho();
     $('#listen').hidden = true; $('#memoTitle').hidden = false;
     body.innerHTML = memoHTML();
     body.scrollTop = 0;
@@ -7375,7 +7498,7 @@ function playGreeting(id){
   greetingCut = linesCut(lines.reduce((t, l) => t + (l.en || l).length * 95 + 2500, 1000), done);
 }
 // Lines said in turn in a conversation: theirs by them (key: their audio, as: another voice), the detective's (det) in
-// the detective's bubble. {name} is the player's detective name on screen; the voice says "the detective" (design).
+// the detective's bubble. {name} is Dalton on screen; the recorded voice says "the detective" (design).
 // Asking a question (it clears greetingTimer) or leaving the conversation cuts them off; onDone once all are said.
 function playLines(id, lines, onDone, i = 0){
   const line = lines[i];
@@ -7405,8 +7528,8 @@ function playLines(id, lines, onDone, i = 0){
     return rec ? detectiveSay(rec, heard, null, line.en) : readOut(line.en, heard);
   }
   if(!line.det) return theirs(line.en, line.key, line.as);
-  const name = detectiveName(), named = text => text.replace(' {name}', name ? ` ${name}` : '');
-  renderSay(detLine({ ...line, en:named(line.en), ko:named(line.ko) }));
+  const named = (text, who) => text.replace('{name}', who);   // Dalton is the detective (design/branding-dalton.md)
+  renderSay(detLine({ ...line, en:named(line.en, 'Dalton'), ko:named(line.ko, '달튼') }));
   // the next line waits for a tap on the screen once this one has been said
   detectiveSay(line.key, () => waitTap(() => {
     if(S.investigate || S.cur !== id) return;
@@ -8357,6 +8480,22 @@ function playThought(){
 }
 // The detective's lines over the place (where the scene and its bubble are hidden): a copy of the detective's bubble on
 // the picture, tapped on once said, then the next; onDone after the last.
+/* The stage's key expression marked in the detective's lines (user request 2026-12-02: the lines on things use the
+   case's learning words, and those words stand out): what the case's key grammar matches (GRAMMAR[keys].examples' match,
+   the same words the 이번 사건의 열쇠 cards teach), in a <mark class="kx"> */
+// stage by stage, starting with Case 01 (user: "우선 1스테이지부터")
+const KEY_MARK_CASES = ['missing-kite'];
+let keyRe;
+function keyHtml(text){
+  if(!KEY_MARK_CASES.includes(CASE_ID)) return esc(text);
+  if(keyRe === undefined){
+    const c = typeof CASES !== 'undefined' && CASES.find(c => c.id === CASE_ID);
+    const ms = (c?.keys || []).flatMap(k => (GRAMMAR[k]?.examples || []).map(e => e.match)).filter(Boolean);
+    keyRe = ms.length ? new RegExp(ms.map(m => `(?:${m})`).join('|'), 'gi') : null;
+  }
+  const t = esc(text);
+  return keyRe ? t.replace(keyRe, m => `<mark class="kx">${m}</mark>`) : t;
+}
 function placeLines(lines, onDone, n = 0){
   const line = lines[n]; if(!line) return onDone?.();
   renderSay(detLine(line));
@@ -9185,7 +9324,7 @@ function renderSay(line){
   // the detective (the player, never on screen) speaks from below, on honey paper with their face (user pick A)
   b.classList.toggle('det', !!line.det);
   // a line from below with someone else's face (face: the officer on the phone, violin case)
-  b.innerHTML = (line.det ? `<img class="say-face" src="${line.face ? faceSrc(line.face) : 'assets/ui/icons-v2/dalton.webp'}" alt="">` : '') + `<div class="bubble-copy"><span class="tag">${esc(line.name || spk(line.who).name)}</span><span class="say-en">${esc(line.en)}</span>` + (line.ko ? `<span class="say-ko" hidden>${esc(line.ko)}</span>` : '') + '</div>' + (line.det ? '' : '<i class="say-cue"></i>') +
+  b.innerHTML = (line.det ? `<img class="say-face" src="${line.face ? faceSrc(line.face) : 'assets/ui/icons-v2/dalton.webp'}" alt="">` : '') + `<div class="bubble-copy"><span class="tag">${esc(line.name || spk(line.who).name)}</span><span class="say-en">${line.det ? keyHtml(line.en) : esc(line.en)}</span>` + (line.ko ? `<span class="say-ko" hidden>${esc(line.ko)}</span>` : '') + '</div>' + (line.det ? '' : '<i class="say-cue"></i>') +
     (again || line.ko ? `<span class="say-foot">${again ? `<button class="play-btn" type="button" data-say-again aria-label="다시 듣기"></button>` : ''}${line.ko ? `<button class="pill sm" type="button" data-say-ko aria-pressed="false">해석</button>` : ''}</span>` : '');
   b.hidden = true; void b.offsetWidth; b.hidden = false;   // pop in again for each line
   fitTalkPhoto();
@@ -9613,7 +9752,7 @@ function callAnswer(){
   ending.answering = true; ending.line = null; ending.lineDone = null; renderAsk();
   const id = CULPRIT;
   const name = detectiveName(), line = CALL.answer(id);
-  renderSay({ ...line, name:name ? `Detective ${name}` : 'Detective', det:true });
+  renderSay({ ...line, name:'Detective Dalton', det:true });
   const go = () => { if(ending?.step === 'call'){ ending.i = 1; ending.ready = performance.now() + 600; endingSay(CALL.go(id)); } };
   detectiveSay(line.key, () => waitTap(go));
 }
@@ -9858,7 +9997,7 @@ function present(ref){
     if(!det) return next();
     const name = detectiveName();
     ending.line = null; renderAsk();
-    renderSay({ ...det, name:name ? `Detective ${name}` : 'Detective', det:true });
+    renderSay({ ...det, name:'Detective Dalton', det:true });
     detectiveSay(det.key, () => waitTap(next));
   }, 1300);
 }
@@ -9896,7 +10035,7 @@ function endingNext(){
    No questioning (user decision): after the board the detective goes to whoever has the other bag. The line on screen
    says what to do, the bag in 소지품 is handed over from the drawer (건네주기), the detective explains and they thank
    them; then the next bag, until each is back with its owner. */
-const detLine = line => { const name = detectiveName(); return { ...line, name:name ? `Detective ${name}` : 'Detective', det:true }; };
+const detLine = line => ({ ...line, name:'Detective Dalton', det:true });
 function startHandoff(){
   if(MT) showMontage(true);   // the finished sketch, big, while it is handed over
   ending = { step:'handoff', round:S.handoffRound || 0, returnPlace:S.place || cur().place };
@@ -10201,7 +10340,7 @@ function rvMarkNext(){
 // The case's photo on the review's file (CASES[].photo): { who, img, cx } the culprit's mugshot, { place, clue } a thing found.
 function reviewPhoto(c){
   const p = c.photo;
-  if(p?.who) return `<div class="rv-photo mug"><img class="who" src="${p.img}" alt="" style="--cx:${p.cx ?? 50}${p.w ? `;--w:${p.w}` : ''}${p.b != null ? `;--b:${p.b}` : ''}"><span class="plate"><b>${esc(spk(p.who).name.toUpperCase())}</b>ACORN HOLLOW · ${esc(c.no.replace(/\D/g, ''))}</span></div>`;
+  if(p?.who) return `<div class="rv-photo mug"><img class="who" src="${p.img}" alt="" style="--cx:${p.cx ?? 50}${p.w ? `;--w:${p.w}` : ''}${p.b != null ? `;--b:${p.b}` : ''}"><span class="plate"><b>${esc(spk(p.who).name.toUpperCase())}</b>FOREST POLICE · ${esc(c.no.replace(/\D/g, ''))}</span></div>`;
   if(p?.place) return `<div class="rv-photo">${evidencePhoto(placeOf(p.place), p.clue)}</div>`;
   // pos: the part of a tall picture to show in the short frame (the wanted poster's face, user request 2026-11-19)
   if(p?.img) return `<div class="rv-photo"><img src="${p.img}" alt=""${p.pos ? ` style="width:100%;height:100%;object-fit:cover;object-position:${p.pos}"` : ''}></div>`;
@@ -11295,7 +11434,7 @@ function renderScene(placeId = S.place){
 }
 // A small star of light over what can be looked at and has not been yet (user picks 2026-11-25, B then A: it comes and
 // goes by turns, the same for a clue and an ordinary thing, gone once looked at). Not on doors (their arrow), nor where
-// finding it is the puzzle (PACK.noGlints: the kites; a clue's noGlint: none now). Over the middle of the
+// finding it is the puzzle (PACK.noGlints; a clue's noGlint: none now; the kites sparkle until taken, PACK.keepGlints). Over the middle of the
 // spot's photo when it has one (the jam on the big window). S.looked: 'place-clue' of everything looked at.
 const lookedAt = (pl, i) => !!S.looked?.has(`${pl.id}-${i}`) || !!S.found[pl.id]?.has(i);
 function markLooked(pl, i){
@@ -11307,7 +11446,7 @@ function glint(pl, s){
   if(PACK?.noGlints || c.noGlint || c.go || s.door || pl.balance) return '';
   const at = (mid, size, from, span) => Math.min(88, Math.max(12, (mid / size * 100 - from) / span * 100));
   const ph = s.photo, x = ph ? at(ph.x + ph.w / 2, pl.artWidth || 900, s.x, s.w) : 50, y = ph ? at(ph.y + ph.h / 2, pl.artHeight || 600, s.y, s.h) : 50;
-  return `<svg class="spot-glint" viewBox="-12 -12 24 24" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${-((pl.spots.indexOf(s) * 1.37) % 4.8).toFixed(2)}s"><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z"/></svg>`;
+  return `<svg class="spot-glint${PACK?.keepGlints ? ' keep' : ''}" viewBox="-12 -12 24 24" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${-((pl.spots.indexOf(s) * 1.37) % 4.8).toFixed(2)}s"><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z"/></svg>`;
 }
 function tapFx(x, y, kind, text){
   const d = document.createElement('div');
@@ -11435,7 +11574,7 @@ function sayProp(clue, spot){
     b.className = 'bubble say det prop-say'; b.setAttribute('role', 'status');
     // by: someone in the picture says it (the twins case's brothers), under their name, without the detective's face
     b.classList.toggle('by', !!clue.by);
-    b.innerHTML = (clue.by ? `<div class="bubble-copy"><span class="tag">${esc(clue.by.name)}</span>` : `<img class="say-face" src="assets/ui/icons-v2/dalton.webp" alt=""><div class="bubble-copy">`) + `<span class="say-en">${esc(clue.en)}</span>` +
+    b.innerHTML = (clue.by ? `<div class="bubble-copy"><span class="tag">${esc(clue.by.name)}</span>` : `<img class="say-face" src="assets/ui/icons-v2/dalton.webp" alt=""><div class="bubble-copy">`) + `<span class="say-en">${clue.by ? esc(clue.en) : keyHtml(clue.en)}</span>` +
       (clue.ko ? `<span class="say-ko" hidden>${esc(clue.ko)}</span>` : '') + '</div><span class="say-foot">' +
       (clue.audio || PACK?.silent ? '<button class="play-btn" type="button" data-prop-again aria-label="다시 듣기"></button>' : '') +
       (clue.ko ? '<button class="pill sm" type="button" data-prop-ko aria-pressed="false">해석</button>' : '') + '</span>' +
@@ -11728,9 +11867,13 @@ function enterPlace(id, fromConversation = false){
   renderSceneHead(); renderScene(); updateAccuse();
   requestAnimationFrame(() => {
     if(!S.investigate || S.place !== id) return;
-    // someone just met here (revealDiscoveries) is put in the middle; else where the player left the place
+    // someone just met here (revealDiscoveries) is put in the middle; back from a conversation, where the player left
+    // the place; else the people here in the middle (user request 2026-12-02: on a wide screen they stood off to one
+    // side), and a place with nobody where it is set to open
     const fx = placeOf(id).focusX, room = artWrap.scrollWidth - artWrap.clientWidth;
-    artWrap.scrollLeft = placeOf(id).fixed ? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room)) : sceneFocus ? sceneLeftFor(sceneFocus) : sceneScroll[id] ?? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room));
+    const xs = peopleAt(id).map(p => positionOf(p).x);
+    const people = xs.length ? Math.min(Math.max($('#art').offsetWidth * (Math.min(...xs) + Math.max(...xs)) / 200 - artWrap.clientWidth / 2, 0), room) : null;
+    artWrap.scrollLeft = placeOf(id).fixed ? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room)) : sceneFocus ? sceneLeftFor(sceneFocus) : (fromConversation ? sceneScroll[id] : null) ?? people ?? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room));
     sceneFocus = null;
     if(!placeOf(id).fixed){
       const view = artWrap.getBoundingClientRect();
@@ -12032,8 +12175,8 @@ const NOTE5 = {
   people: t => NOTE5.page(t, 'people', '<span class="mini" style="background:#DCEBD9"><img src="assets/ui/icons-v2/duck.webp" alt=""></span><span>Mr. Duck의 진술</span>',
     `<div class="note-page checked"><div class="nblock"><span class="qlabel">${PIN()}Q. What did you see?</span><span class="question-state ok">✓ 확인됨</span><div class="nline">“I saw a <input class="blank ok" value="cat" size="5" tabindex="-1" readonly> on the <input class="blank ok" value="desk" size="5" tabindex="-1" readonly>.”</div></div></div>`),
   list: t => NOTE5.page(t, 'evidence', '증거 기록', `<div class="evidence-page">${[['Guitar', GUITAR], ['Cups', CUPS], ['Window', WINDOW]].map(([l, ph]) =>
-    `<div class="ev-cell"><button class="ev-card" type="button"><span class="evidence-photo" aria-hidden="true">${ph}</span><span class="ev-title">${l}</span><span class="place">Lake Cafe</span></button>${PIN()}</div>`).join('')}</div>`),
-  detail: t => NOTE5.page(t, 'evidence', '<button class="ev-back" type="button">‹ 증거 기록</button>', `<div class="evidence-page"><div class="evidence-detail"><figure class="evidence-photo">${GUITAR}</figure><span class="place">Lake Cafe</span>
+    `<div class="ev-cell"><button class="ev-card" type="button"><span class="evidence-photo" aria-hidden="true">${ph}</span><span class="ev-title">${l}</span></button>${PIN()}</div>`).join('')}</div>`),
+  detail: t => NOTE5.page(t, 'evidence', '<button class="ev-back" type="button">‹ 증거 기록</button>', `<div class="evidence-page"><div class="evidence-detail"><figure class="evidence-photo">${GUITAR}</figure>
     <h4>Guitar${PLAY}</h4><p>A guitar leans on the stage.</p><p class="ko" hidden>기타 한 대가 무대에 기대어 있다.</p><span class="ev-btns">${PIN()}<button class="pill sm" type="button" data-t5-ko aria-pressed="false">해석</button></span></div></div>`),
   memo: t => { NOTE5.page(t, 'memo', '<img src="assets/ui/icons/note.webp" alt="">내 메모', `<div class="memo-page"><div class="memo-pin" style="--r:-1.2deg"><span class="evidence-photo" aria-hidden="true">${GUITAR}</span><div><small>Lake Cafe</small>Guitar</div><button class="x" type="button">×</button></div><textarea class="memo-text" tabindex="-1" readonly></textarea></div>`); t.q('[data-cat="memo"] .badge')?.remove(); }
 };
@@ -12135,7 +12278,7 @@ const DEMOS = {
         <button class="pin" type="button" style="left:82%;top:47%"><span class="pin-label">Lake Cafe</span><span class="pin-people"><span class="mini" style="background:#DCEBD9"><img src="assets/ui/icons-v2/duck.webp" alt=""></span></span></button></div></div>
       <section class="dock" aria-hidden="true"><div class="note-cats">${CATS.map(([k, d]) => `<button class="ncat" type="button" data-cat="${k}" aria-pressed="${k === 'evidence'}"><span class="face"><span class="stamp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg></span></span></button>`).join('')}</div>
         <div class="note-edge"></div><div class="dock-head"><button class="ev-back" type="button">‹ 증거 기록</button></div>
-        <div class="dock-body"><div class="evidence-page"><div class="evidence-detail"><figure class="evidence-photo">${GUITAR}</figure><span class="place">Lake Cafe</span>
+        <div class="dock-body"><div class="evidence-page"><div class="evidence-detail"><figure class="evidence-photo">${GUITAR}</figure>
           <h4>Guitar${PLAY}</h4><p>A guitar leans on the stage.</p><span class="ev-btns">${PIN()}<button class="pill sm" type="button">해석</button></span></div></div></div></section>
       <div class="toast t4-toast" hidden>증거를 노트에 기록했어요.</div>`,
     setup(t){ t.cam('look', true); t.view(0, 280, true); },
@@ -12369,24 +12512,24 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- the detective ----------
-   The player is the detective (user request: a squirrel; the name is the player's own). Never seen in a conversation
-   or a place (first person): heard as the evidence sentences and a few lines of their own, seen only in the office —
-   when the app opens without a name (user request: two lines, then the player writes a name on the ID card and stamps
-   it), when a new case starts, and from 마이 to rename. Before the first tap the browser holds sound back: the line is
-   on screen, and the first tap says it instead of going on.
-   The name is only ever written (home plate, 내 기록), never spoken: no recording says it, NPCs say
-   "detective" (user decision), so renaming needs no new audio. */
+   The detective is Dalton the mouse; the player is Dalton's new assistant detective, who writes their own name on the
+   ID card (user decision 2026-12-02, design/branding-dalton.md). Dalton is seen in the office — when the app opens
+   without a name (two lines, then Dalton asks the assistant's name and the player stamps it on the card), when a new
+   case starts, and from 마이 to rename — and speaks the evidence sentences and a few lines in the cases. Before the
+   first tap the browser holds sound back: the line is on screen, and the first tap says it instead of going on.
+   The player's name is only ever written (ID card, 내 기록), never spoken: no recording says it, so renaming needs no
+   new audio. */
 const NAME_KEY = 'detective.detectiveName';
 const DETECTIVE = {
-  intro1:{ en:"Welcome to my office. I'm the detective of Acorn Hollow.", ko:'내 사무소에 온 걸 환영해. 나는 도토리 골짜기의 탐정이야.' },
-  intro2:{ en:'My ears are small, but they catch every word.', ko:'내 귀는 작지만, 어떤 말도 놓치지 않지.' },
-  askname:{ en:"Every detective needs a name. What's mine?", ko:'탐정에게는 이름이 필요해. 내 이름은 뭘까?' },
-  named:{ en:"I like it. Let's get to work!", ko:'마음에 들어. 이제 일하러 가자!' },
+  intro1:{ en:"Welcome to my office. I'm Dalton, the detective of the forest village.", ko:'내 사무소에 온 걸 환영해. 나는 숲속 마을의 탐정, 달튼이야.' },
+  intro2:{ en:'My big ears catch every word.', ko:'내 큰 귀는 어떤 말도 놓치지 않지.' },
+  askname:{ en:"You must be my new assistant. What's your name?", ko:'네가 새 조수구나. 이름이 뭐야?' },
+  named:{ en:"What a great name! Let's get to work!", ko:'멋진 이름이야! 이제 일하러 가자!' },
   // 홈, one for the moment (homeState())
   'home-going':{ en:"We left a case open. Let's finish it.", ko:'끝내지 못한 사건이 있어. 마무리하자.' },
   'home-new':{ en:"A new request just came in.\nLet's check the case board.", ko:'새로운 의뢰가 들어왔어.\n사건 보드를 살펴보자.' },
   'home-again':{ en:"Some words slipped past my ears. Let's check my notebook.", ko:'몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.' },
-  'home-quiet':{ en:'A quiet day in Acorn Hollow.', ko:'도토리 골짜기의 조용한 하루야.' },
+  'home-quiet':{ en:'A quiet day in the forest.', ko:'숲속의 조용한 하루야.' },
   // 홈, right after a case's review: the detective's line for that case (key clear-<case id>; user request 2026-11-18,
   // after the feedback mock-up: a finished case goes back to 홈, not the case cards, and the detective says it)
   'clear-missing-kite':{ en:"We found Toby's kite together!", ko:'토비의 연을 함께 찾았어!' },
@@ -12422,11 +12565,70 @@ let nameMemo = '';   // the name for this visit when the device keeps nothing
 const detectiveName = () => { try { return localStorage.getItem(NAME_KEY) || nameMemo; } catch(e){ return nameMemo; } };
 // letters of any language, digits, spaces and ' . - only; at most 12
 const cleanName = v => v.replace(/[^\p{L}\p{N} '.-]/gu, '').replace(/\s+/g, ' ').slice(0, 12);
-let office = null;   // { lines:[keys still to come, 'name' = the ID card], then, rename, key:the line on screen }
+let office = null;   // { lines:[keys still to come, 'pick' = choosing a character, 'name' = the ID card], then, rename, key:the line on screen }
+/* The player's own character (user decision 2026-12-02, design/branding-dalton.md 8-1): chosen in the first meeting
+   before the name, in a basic outfit. Four animals on one shared body (assets/characters/player/player-<id>, same
+   canvas and body position, so outfit pieces can be laid over any of them later). Where it shows besides the choosing
+   is not decided yet; outfits come later. */
+const PLAYER_KEY = 'detective.playerAnimal';
+const PLAYER_ANIMALS = [{ id:'rabbit', ko:'토끼' }, { id:'fox', ko:'여우' }, { id:'raccoon', ko:'너구리' }, { id:'squirrel', ko:'다람쥐' }];
+const playerAnimal = () => { try { return localStorage.getItem(PLAYER_KEY) || ''; } catch(e){ return ''; } };
+const playerSrc = id => `assets/characters/player/player-${id}.webp`;
+/* Outfits (user request 2026-12-02: 옷장 on home): pieces laid over the body, one per part. Each piece is cut once and
+   placed on each animal's head/body in % of the shared canvas (at: [left, top], w: width). Everyone starts in the
+   basic outfit; how pieces are earned is not decided yet, so the ones listed are open. */
+const OUTFIT_KEY = 'detective.playerOutfit';
+const WARDROBE = [
+  // drawn in this order, so a coat is under a bag and glasses under a hat (body pieces: the same place on every animal,
+  // their bodies are one; cut by scripts/cut-player-outfits.py from player-outfits-v1-higgsfield-original.png)
+  { part:'top', ko:'윗옷', items:[
+    { id:'trench', ko:'트렌치코트', src:'assets/characters/player/outfit/coat-trench.webp', w:73.553, at:[13.684, 47.826] },
+    // the user's own cutout of the coat drawn alone (player-outfits-flat-v1, user test 2026-12-02), sized onto the body
+    { id:'trench2', ko:'트렌치코트 2', src:'assets/characters/player/outfit/coat-trench-flat.webp', w:71.053, at:[14.474, 47.464] },
+    { id:'sweater', ko:'초록 니트', src:'assets/characters/player/outfit/top-sweater.webp', w:73.947, at:[13.158, 50.507] },
+    { id:'raincoat', ko:'노란 우비', src:'assets/characters/player/outfit/top-raincoat.webp', w:74.868, at:[13.026, 47.754] },
+  ] },
+  { part:'shoes', ko:'신발', items:[
+    { id:'rainboots', ko:'빨간 장화', src:'assets/characters/player/outfit/shoes-rainboots.webp', w:50.263, at:[25.0, 86.087] },
+    { id:'boots', ko:'갈색 부츠', src:'assets/characters/player/outfit/shoes-boots.webp', w:50.263, at:[25.132, 87.681] },
+    { id:'brown', ko:'갈색 구두', src:'assets/characters/player/outfit/shoes-brown.webp', w:50.132, at:[25.263, 90.942] },
+  ] },
+  { part:'bag', ko:'가방', items:[
+    { id:'satchel', ko:'가죽 가방', src:'assets/characters/player/outfit/bag-satchel.webp', w:50.132, at:[32.763, 51.667] },
+  ] },
+  { part:'glasses', ko:'안경', items:[
+    { id:'round', ko:'동그란 안경', src:'assets/characters/player/outfit/glasses-round.webp', w:64.079, at:[18.158, 32.319] },
+  ] },
+  { part:'hat', ko:'모자', items:[
+    { id:'deerstalker', ko:'탐정 모자', src:'assets/characters/player/hat-deerstalker.webp', w:35.79,
+      at:{ rabbit:[32.24, 13.99], fox:[31.84, 12.10], raccoon:[32.11, 12.17], squirrel:[33.95, 12.17] } },
+  ] },
+];
+const playerOutfit = () => { try { return JSON.parse(localStorage.getItem(OUTFIT_KEY)) || {}; } catch(e){ return {}; } };
+// the character in its outfit: the body and the worn pieces as one .doll (home, ID card, 옷장); nothing before one is chosen
+function playerDoll(id = playerAnimal(), outfit = playerOutfit()){
+  if(!id) return '';
+  // the head drawn again over the clothes (user report 2026-12-02: a coat drawn alone had its back collar over the chin):
+  // player-<id>-head is the body picture cut to the head (an ellipse fitted to its outline), laid after the body pieces
+  // and before glasses and hat
+  const head = `<img src="assets/characters/player/player-${id}-head.webp" alt="">`;
+  const parts = WARDROBE.map(p => {
+    const it = p.items.find(i => i.id === outfit[p.part]);
+    const at = it && (Array.isArray(it.at) ? it.at : it.at[id]);   // one place for all, or one per animal (the hat)
+    if(!at) return '';
+    const [l, t] = at;
+    return `<img src="${it.src}" alt="" style="left:${l}%;top:${t}%;width:${it.w}%">`;
+  });
+  // the head goes in before the glasses, only over clothes that reach up to it (a top or a bag)
+  if(outfit.top || outfit.bag) parts.splice(WARDROBE.findIndex(p => p.part === 'glasses'), 0, head);
+  return `<span class="doll"><img class="doll-body" src="${playerSrc(id)}" alt="">${parts.join('')}</span>`;
+}
+let pickAt = 0;
 function openOffice(lines, then, rename = false){
   office = { lines:[...lines], then, rename };
   $('#office').classList.remove('naming');
-  $('#idWrap').hidden = $('#officeGo').hidden = $('#officeSay').hidden = true;
+  $('#idWrap').hidden = $('#officeGo').hidden = $('#officeSay').hidden = $('#pickWrap').hidden = true;
+  $('#office').classList.remove('picking');
   $('#officeClose').hidden = !rename;   // renaming can be left as it was; the first meeting cannot
   $('#office').hidden = false;
   officeNext();
@@ -12435,6 +12637,7 @@ function officeNext(){
   const key = office.lines.shift();
   if(key === undefined) return closeOffice();
   if(key === 'name') return officeName();
+  if(key === 'pick') return officePick();
   officeLine(key);
 }
 function officeLine(key){
@@ -12449,6 +12652,45 @@ function officeLine(key){
   office.blocked = false;
   detectiveSay(key, () => say.classList.add('done'), () => { office.blocked = true; say.classList.add('done'); });
 }
+// choosing a character: one big at a time, < > (or a swipe, or the arrow keys) to turn, 이걸로 할게요 keeps it
+function officePick(){
+  office.key = null;
+  $('#officeSay').hidden = true;
+  $('#office').classList.add('picking');
+  pickAt = Math.max(0, PLAYER_ANIMALS.findIndex(a => a.id === playerAnimal()));
+  PLAYER_ANIMALS.forEach(a => { new Image().src = playerSrc(a.id); });
+  $('#pickDots').innerHTML = PLAYER_ANIMALS.map(() => '<i></i>').join('');
+  showPick(false);
+  $('#pickWrap').hidden = false;
+}
+function showPick(hop = true){
+  const a = PLAYER_ANIMALS[pickAt], img = $('#pickImg');
+  img.src = playerSrc(a.id);
+  img.alt = a.ko;   // no name on screen (user request 2026-12-02); said only to screen readers
+  $('#pickDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === pickAt));
+  if(hop){ img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); }
+}
+const turnPick = step => { pickAt = (pickAt + step + PLAYER_ANIMALS.length) % PLAYER_ANIMALS.length; showPick(); };
+$('#pickWrap').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if(b) turnPick(+b.dataset.pick); });
+let pickSwipe = null;
+$('#pickStage').addEventListener('pointerdown', e => { pickSwipe = e.clientX; });
+$('#pickStage').addEventListener('pointerup', e => {
+  if(pickSwipe == null) return;
+  const dx = e.clientX - pickSwipe; pickSwipe = null;
+  if(Math.abs(dx) > 40) turnPick(dx < 0 ? 1 : -1);
+});
+document.addEventListener('keydown', e => {
+  if($('#pickWrap').hidden || $('#office').hidden) return;
+  if(e.key === 'ArrowRight') turnPick(1);
+  if(e.key === 'ArrowLeft') turnPick(-1);
+});
+$('#pickOk').onclick = () => {
+  if(!office) return;
+  try { localStorage.setItem(PLAYER_KEY, PLAYER_ANIMALS[pickAt].id); } catch(e){}
+  $('#pickWrap').hidden = true;
+  $('#office').classList.remove('picking');
+  officeNext();
+};
 // the ID card: the first line is the name; 랜덤 이름 fills in ideas one by one, 확정하기 stamps it once there is a name
 function officeName(){
   const input = $('#idName');
@@ -12456,7 +12698,8 @@ function officeName(){
   $('#officeSay').hidden = true;
   $('#office').classList.add('naming');
   input.value = office.rename ? detectiveName() : ''; input.readOnly = false;
-  $('#idGuide').textContent = office.rename ? '새 이름을 정해 주세요' : '탐정의 이름을 지어 주세요';
+  $('#idPhoto').innerHTML = playerDoll();
+  $('#idGuide').textContent = office.rename ? '새 이름을 정해 주세요' : '견습 탐정의 이름을 적어 주세요';
   $('#idWrap').classList.remove('stamped');
   $('#idStamp').hidden = true; $('#idActions').hidden = false; $('#idWrap').hidden = false;
   updateStampButton();
@@ -12483,7 +12726,7 @@ function closeOffice(){
   then?.();
 }
 // the first meeting, when the app opens without a name (or a case is opened without one); renaming from 마이
-const meetDetective = then => openOffice(['intro1', 'intro2', 'askname', 'name'], then);
+const meetDetective = then => openOffice(['pick', 'intro1', 'intro2', 'askname', 'name'], then);   // the character first (user request 2026-12-02), then Dalton introduces himself
 const renameDetective = () => openOffice(['name'], null, true);
 $('#idName').addEventListener('input', e => {
   const value = cleanName(e.target.value);
@@ -12581,6 +12824,18 @@ $('#homeKoBtn').onclick = () => {
   ko.hidden = !ko.hidden; $('#homeKoBtn').setAttribute('aria-pressed', !ko.hidden);
   homeKoShift();
 };
+// On a short screen the bubble would reach up over the name plate and the streak: it comes down below them (8px
+// apart), even onto the detective's hat on a very short one (the buttons first)
+function homeSayClear(){
+  const say = $('#homeSay'), stage = say.offsetParent; if(say.hidden || !stage) return;
+  say.style.setProperty('--say-drop', '0px');
+  const at = stage.getBoundingClientRect().top, top = at + say.offsetTop;
+  const need = $('#home-home .oh-top').getBoundingClientRect().bottom + 8 - top;
+  const drop = Math.max(0, need);
+  if(drop) say.style.setProperty('--say-drop', `${drop}px`);
+}
+new ResizeObserver(homeSayClear).observe($('#homeSay'));
+new ResizeObserver(homeSayClear).observe($('#home-home'));
 // the bubble's bottom drops by the translation's height, so its top stays where it was
 function homeKoShift(){
   const ko = $('#homeKo');
@@ -13732,6 +13987,54 @@ const IRREGULAR_PAST = { came:'come', left:'leave', saw:'see', went:'go', took:'
   stood:'stand', knew:'know', thought:'think', felt:'feel', heard:'hear', kept:'keep', lost:'lose', met:'meet', paid:'pay', sold:'sell',
   sent:'send', spent:'spend', forgot:'forget', broke:'break', chose:'choose', fell:'fall', flew:'fly', ate:'eat', drank:'drink',
   drove:'drive', began:'begin', wore:'wear', won:'win', hid:'hide', held:'hold', did:'do', had:'have', put:'put', read:'read' };
+// The underlined words' own meaning, shown under them when a card is opened from them (user request 2026-12-02: the
+// words first and biggest, their meaning, then the grammar). Keyed by the words as GRAMMAR_LINES marks them; the
+// library case's in 존댓말 like its lines.
+const PHRASE_KO = {
+  'my bag':'내 가방', 'mine':'내 것', 'My bag':'내 가방',
+  'What is in your bag':'네 가방 안에 무엇이 있니?', 'Where did you go':'어디에 갔니?', 'I went':'나는 갔어',
+  'Who came':'누가 왔니?', 'came today':'오늘 왔어', 'Nobody left':'아무도 두고 가지 않았어',
+  'left a bag':'가방을 두고 갔어', 'Where are they':'그들은 어디에 있니?', 'Ben went home':'벤은 집에 갔어',
+  'Mine is red':'내 것은 빨간색이야', 'It\'s a bird kite':'새 모양 연이야', 'What color':'무슨 색',
+  'It is red and yellow':'빨간색과 노란색이야', 'It has two long tails':'긴 꼬리가 두 개 있어', 'No, I didn\'t':'아니, 안 그랬어',
+  'heard':'들었어', 'played':'(공놀이를) 했어', 'Did you go':'갔니?',
+  'saw':'봤어', 'ruined':'망쳤어', 'Each student':'학생마다',
+  'Some shapes':'몇몇 모양', 'a lot of':'많은', 'drove away':'차를 몰고 가 버렸어',
+  'Did anyone see':'누가 봤니?', 'saw it':'그걸 봤어', 'went out':'나갔어',
+  'he was with Ada':'에이다와 함께 있었어', 'What did the driver do':'운전자는 무엇을 했니?', 'held his head':'머리를 감싸 쥐었어',
+  'he was a meerkat':'미어캣이었어', 'Did you see':'봤니?', 'took my music box':'내 오르골을 가져갔어',
+  'shirt was blue':'셔츠는 파란색이었어', 'worked with me':'나랑 일했어', 'What did he do':'그는 무엇을 했니?',
+  'fixed a clock':'시계를 고쳤어', 'cut his finger':'손가락을 베었어', 'Did he leave':'그가 나갔니?',
+  'stayed with me':'나랑 같이 있었어', 'their umbrellas':'그들의 우산', 'Mine is dark blue':'내 것은 짙은 파란색이야',
+  'What pattern':'무슨 무늬', 'Mine has gold stars':'내 것에는 금색 별이 있어', 'Mine is dark blue inside':'내 것은 안쪽이 짙은 파란색이야',
+  'Mine is gold inside':'내 것은 안쪽이 금색이야', 'Mine is a small folding umbrella':'내 것은 작은 접이식 우산이야', 'Mine has no pattern':'내 것은 무늬가 없어',
+  'in its case':'케이스 안에', 'next to the left chair':'왼쪽 의자 옆에', 'There is a yellow moon sticker on my black case':'내 검은 케이스에 노란 달 스티커가 있어',
+  'next to the door':'문 옆에', 'I was':'나는 있었어', 'next to the music stand on the stage':'무대 위 악보대 옆에',
+  'fixed':'고쳤어', 'next to the ladder':'사다리 옆에', 'behind the curtain':'커튼 뒤에',
+  'came back':'돌아왔어', 'left':'두었어', 'What are you doing':'무엇을 하고 있니?',
+  'I\'m sorting decorations':'장식품을 정리하고 있어', 'I\'m helping Ella':'엘라를 돕고 있어', 'came':'왔어',
+  'They\'re working':'그들은 일하고 있어', 'I\'m taking decorations':'장식품을 가져가고 있어', 'needed':'필요했어',
+  'I\'m making snowflakes':'눈송이를 만들고 있어', 'I\'m helping Daisy':'데이지를 돕고 있어', 'Are you still wrapping':'아직 포장하고 있니?',
+  'I\'m not wrapping':'포장하고 있지 않아', 'wrapped':'포장했어', 'He\'s taking':'그는 가져가고 있어',
+  'stayed':'머물렀어', 'What are you wrapping':'무엇을 포장하고 있니?', 'I\'m wrapping toys':'장난감을 포장하고 있어',
+  'I\'m still wrapping':'아직 포장하고 있어', 'I\'m getting ready':'준비하고 있어', 'I\'m not delivering':'배달하고 있지 않아',
+  'What are you loading':'무엇을 싣고 있니?', 'I\'m loading some gifts':'선물을 싣고 있어', 'Are you wrapping':'포장하고 있니?',
+  'I\'m not wrapping gifts':'선물을 포장하고 있지 않아', 'was found':'발견되었어요', 'was lying':'누워 있었어요',
+  'at nine o\'clock':'9시에', 'Who found':'누가 발견했나요?', 'found him':'그를 발견했어요',
+  'between eight and nine':'8시와 9시 사이에', 'What did you see':'무엇을 봤나요?', 'at eight':'8시에',
+  'I went home':'저는 집에 갔어요', 'Did anyone visit':'누가 찾아왔나요?', 'at seven thirty':'7시 30분에',
+  'to borrow':'빌리려고', 'Did the professor have':'교수님에게 있었나요?', 'he wrote':'그가 썼어요',
+  'too sweet':'너무 단', 'I was at my bakery':'저는 제 빵집에 있었어요', 'from seven to ten':'7시부터 10시까지',
+  'was baking':'굽고 있었어요', 'Can anyone prove':'누가 증명할 수 있나요?', 'I was alone':'저는 혼자 있었어요',
+  'How did you know':'어떻게 알았나요?', 'He was':'그분은 ~이었어요', 'bought bread':'빵을 샀어요',
+  'I was at the Lake Cafe':'저는 호수 카페에 있었어요', 'from eight to nine thirty':'8시부터 9시 30분까지', 'saw me':'저를 봤어요',
+  'Ask Mr. Duck':'오리 아저씨에게 물어보세요', 'borrowed':'빌려 갔어요', 'never gave':'한 번도 주지 않았어요',
+  'I was on Moon Hill':'저는 달빛 언덕에 있었어요', 'from eight to ten':'8시부터 10시까지', 'Nobody was with me':'아무도 저와 함께 있지 않았어요',
+  'I saw':'저는 봤어요', 'at eight forty-five':'8시 45분에', 'taught':'가르쳐 주셨어요',
+  'I\'m going to miss':'보고 싶을 거예요', 'Was Ray here':'레이가 여기 있었나요?', 'No, never':'아니요, 한 번도요',
+  'watched':'지켜봤어요', 'at eight thirty':'8시 30분에', 'never saw':'끝내 보지 못했어요',
+  'What did you do':'무엇을 했나요?', 'waited':'기다렸어요', 'went home':'집에 갔어요'
+};
 const irregularIn = words => (words || '').toLowerCase().match(/[a-z]+/g)?.find(w => IRREGULAR_PAST[w]);
 function openGrammar(id, words){
   // from a word in a line, a grammar with forms opens on the form that word is (her bag → his / her, not the whole
@@ -13745,11 +14048,18 @@ function openGrammar(id, words){
   // from a word in a line: an irregular past names its verb in the title; the tapped words' own line(s) come first
   const verb = !ex && id === 'past-irr' ? irregularIn(words) : null;
   const mine = u => u.words === words || (verb && irregularIn(u.words) === verb);
-  const uses = words ? [...all.filter(mine), ...all.filter(u => !mine(u))] : all;
+  // three lines at most (user request 2026-12-02: a long card was too much), the tapped words' own first
+  const uses = (words ? [...all.filter(mine), ...all.filter(u => !mine(u))] : all).slice(0, 3);
+  const pattern = esc(ex ? ex.head : verb ? `${IRREGULAR_PAST[verb]} → ${verb}` : gr.pattern);
+  const explain = ex ? grammarExplain(ex.why || ex.ko, ex.more) : `<p class="gko">${esc(gr.ko)}</p>`;
+  // opened from words in a line: those words on top, biggest, with their meaning; the grammar under them, smaller
+  const head = words ? `<h2 class="gphrase" id="grammarTitle"><span>${esc(words)}</span></h2>
+    ${PHRASE_KO[words] ? `<p class="gphrase-ko">${esc(PHRASE_KO[words])}</p>` : ''}
+    <div class="gsub"><h3 class="gpattern">${pattern}</h3>${explain}</div>`
+    : `<h2 class="gpattern" id="grammarTitle">${pattern}</h2>${explain}`;
   $('#grammarCard').innerHTML = `<div class="gcard-head"><span class="eyebrow">문법 노트 · ${esc(gr.name)}</span><button class="close-button" type="button" data-gclose aria-label="문법 노트 닫기"></button></div>
-    <h2 class="gpattern" id="grammarTitle">${esc(ex ? ex.head : verb ? `${IRREGULAR_PAST[verb]} → ${verb}` : gr.pattern)}</h2>
-    ${ex ? grammarExplain(ex.why || ex.ko, ex.more) : `<p class="gko">${esc(gr.ko)}</p>`}
-    ${!uses.length && ex?.lines?.length ? `<div class="gex"><h3>예문</h3>${ex.lines.map(([en]) => `<div class="gline"><p>${markForm(en)}</p></div>`).join('')}</div>` : ''}
+    ${head}
+    ${!uses.length && ex?.lines?.length ? `<div class="gex"><h3>예문</h3>${ex.lines.slice(0, 3).map(([en]) => `<div class="gline"><p>${markForm(en)}</p></div>`).join('')}</div>` : ''}
     ${uses.length ? `<div class="gex"><h3>이 문법이 나온 문장</h3>${uses.map(use => {
       // 해석 (user request: the lines here had no Korean): the line's own Korean sentence, as in the review's grammar
       const { id, qid } = use, s = spk(id), { line, ko } = grammarLineParts(use);
@@ -13930,18 +14240,25 @@ function renderHomeOffice(){
   const streak = studyStreak(), name = detectiveName(), st = homeState();
   $('#homeStreak').hidden = !streak;
   $('#homeStreak').innerHTML = `${FLAME_ICON}${streak}일`;
-  $('#officePlate').textContent = name ? `Detective ${name}` : '탐정 사무소';
+  $('#officePlate').textContent = 'Detective Dalton';
   $('#homeGo').hidden = !st.button;
   $('#homeGo').textContent = st.button || '';
   $('#homeGo').dataset.note = st.go || '';
+  // the player's character in their corner, with a name tag (name · rank); none before one is chosen
+  const me = playerAnimal(), solvedN = solvedCases().length, rank = RANKS.filter(([n]) => solvedN >= n).pop();
+  $('#homeMe').hidden = $('#homeTag').hidden = $('#homeWard').hidden = !me;
+  if(me){ $('#homeMe').innerHTML = playerDoll(me); $('#homeTag').innerHTML = `${esc(name || 'Assistant')} <small>· ${rank[1]}</small>`; }
   // before a name the first meeting is about to open over 홈: nothing said yet
   if(!name || office){ $('#homeSay').hidden = true; return; }
   let clear = null;
   try { clear = sessionStorage.getItem(CLEAR_LINE_KEY); sessionStorage.removeItem(CLEAR_LINE_KEY); } catch {}
-  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; sayHome(homeShown); }
-  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; sayHome(st.key); }
+  // back from a case: Dalton says its line, then the view slides to the player's corner and the character hops
+  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; homeSpot('dalton', false); sayHome(homeShown); if(me) homeSpotLater('me', 2600, true); }
+  // a new moment (a new request, a case going on): Dalton's spot, where the thing to do is
+  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; if(st.go && !homeSpotT) homeSpot('dalton', false); sayHome(st.key); }   // (not over a slide still to come)
   else if(homeClosed) $('#homeSay').hidden = true;
   else showHomeLine(homeShown || st.key);
+  if(me) homeNudge();
 }
 function showHomeLine(key){
   $('#homeEn').textContent = DETECTIVE[key].en;
@@ -13969,23 +14286,102 @@ function popHomeSay(hop, bubble = true){
   if(bubble) say.classList.add('pop'); if(hop) det.classList.add('hop');
 }
 $('#officeDetective').addEventListener('animationend', e => e.target.closest('.oh-det').classList.remove('hop'));
-// the office pans sideways: it opens (or comes back into view) centred on the detective; a mouse drags it like a place
-// (touch scrolls natively) and a drag never counts as a tap on the picture
+// the office pans sideways between its two spots (Dalton's desk, the player's corner): touch scrolls natively and snaps
+// to a spot (scroll-snap), a mouse drags it and lets go onto the spot it was pulled toward; a drag never counts as a tap
 const homePan = $('#homePan');
-let homePanW = 0, homeDrag = null, homeDragged = false;
+let homePanW = 0, homePanH = 0, homeDrag = null, homeDragged = false, homeAt = 'dalton', homeSpotT = 0;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// where the pan stands with a spot in the middle (as far as the picture goes)
+const spotLeft = at => { const el = at === 'me' ? $('#snapMe') : $('#snapDalton'); return Math.max(0, Math.min(homePan.scrollWidth - homePan.clientWidth, el.offsetLeft - homePan.clientWidth / 2)); };
+function homeSpot(at, smooth = true, hopMe = false){
+  clearTimeout(homeSpotT); homeSpotT = 0;
+  if(at === 'me' && $('#homeMe').hidden) at = 'dalton';
+  homeAt = at;
+  if(!homePan.clientWidth) return;   // not on screen: placed when it shows (the ResizeObserver)
+  homePan.scrollTo({ left:spotLeft(at), behavior:smooth && !reduceMotion() ? 'smooth' : 'auto' });
+  if(hopMe){ const b = $('#homeMe'); setTimeout(() => { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }, smooth ? 650 : 0); }
+}
+const homeSpotLater = (at, ms, hopMe) => { clearTimeout(homeSpotT); homeSpotT = setTimeout(() => { homeSpotT = 0; if(!$('#home-home').hidden && !office) homeSpot(at, true, hopMe); }, ms); };
+// the first time 홈 shows with the player's character: the picture slides a little toward the corner and back, once,
+// so there is something to the side (no words)
+const HOME_NUDGE_KEY = 'detective.homeNudged';
+function homeNudge(){
+  try { if(localStorage.getItem(HOME_NUDGE_KEY)) return; localStorage.setItem(HOME_NUDGE_KEY, '1'); } catch { return; }
+  if(reduceMotion()) return;
+  setTimeout(() => {
+    if($('#home-home').hidden || office || homeAt !== 'dalton' || !homePan.clientWidth) return;
+    homePan.classList.add('free');
+    homePan.scrollTo({ left:spotLeft('dalton') + Math.min(70, homePan.clientWidth * .18), behavior:'smooth' });
+    setTimeout(() => { homePan.scrollTo({ left:spotLeft('dalton'), behavior:'smooth' }); setTimeout(() => homePan.classList.remove('free'), 500); }, 520);
+  }, 1200);
+}
 new ResizeObserver(() => {
-  if(homePan.clientWidth && homePan.clientWidth !== homePanW) homePan.scrollLeft = (homePan.scrollWidth - homePan.clientWidth) / 2;
-  homePanW = homePan.clientWidth;
+  // shown, or a new size (a new height makes the picture wider or narrower too): back on its spot
+  if(homePan.clientWidth && (homePan.clientWidth !== homePanW || homePan.clientHeight !== homePanH)) homePan.scrollLeft = spotLeft(homeAt);
+  homePanW = homePan.clientWidth; homePanH = homePan.clientHeight;
 }).observe(homePan);
-homePan.addEventListener('pointerdown', e => { homeDragged = false; if(e.pointerType === 'mouse' && e.button === 0) homeDrag = { x:e.clientX, s:homePan.scrollLeft, moved:false }; });
+// which spot a touch swipe settled on (scroll-snap puts it there)
+homePan.addEventListener('scroll', () => {
+  if(homeDrag || homePan.classList.contains('free')) return;
+  const mid = homePan.scrollLeft + homePan.clientWidth / 2;
+  homeAt = Math.abs(mid - $('#snapMe').offsetLeft) < Math.abs(mid - $('#snapDalton').offsetLeft) && !$('#homeMe').hidden ? 'me' : 'dalton';
+}, { passive:true });
+homePan.addEventListener('pointerdown', e => { homeDragged = false; clearTimeout(homeSpotT); homeSpotT = 0; if(e.pointerType === 'mouse' && e.button === 0) homeDrag = { x:e.clientX, s:homePan.scrollLeft, moved:false }; });
 window.addEventListener('pointermove', e => {
   if(!homeDrag) return;
   const dx = e.clientX - homeDrag.x;
-  if(Math.abs(dx) > 5) homeDrag.moved = true;
+  if(Math.abs(dx) > 5 && !homeDrag.moved){ homeDrag.moved = true; homePan.classList.add('free'); }
   if(homeDrag.moved) homePan.scrollLeft = homeDrag.s - dx;
 });
-window.addEventListener('pointerup', () => { if(homeDrag){ homeDragged = homeDrag.moved; homeDrag = null; } });
-homePan.addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ homePan.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false });
+window.addEventListener('pointerup', e => {
+  if(!homeDrag) return;
+  const d = homeDrag; homeDragged = d.moved; homeDrag = null;
+  if(!d.moved) return;
+  const dx = e.clientX - d.x;
+  homePan.classList.remove('free');
+  homeSpot(Math.abs(dx) > 40 ? (dx < 0 ? 'me' : 'dalton') : homeAt);
+});
+homePan.addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ e.preventDefault(); if(Math.abs(e.deltaY) > 4) homeSpot(e.deltaY > 0 ? 'me' : 'dalton'); } }, { passive:false });
+// a tap on the player's character: a hop
+$('#homeMe').onclick = () => { const b = $('#homeMe'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); };
+$('#homeMe').addEventListener('animationend', () => $('#homeMe').classList.remove('hop'));
+/* 옷장: opened from the wardrobe in the player's corner; a tab per part, a card per piece (the first is 없음 = the basic
+   outfit), each card showing the character's head wearing it. A tap puts it on and saves at once */
+// the tabs from head to feet (the drawing order is WARDROBE's)
+const WARD_TABS = ['hat', 'glasses', 'top', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k));
+let wardPart = WARD_TABS[0].part;
+function openWardrobe(){
+  if(!playerAnimal()) return;
+  wardPart = WARD_TABS[0].part;
+  renderWardrobe(false);
+  $('#wardrobe').hidden = false;
+}
+function renderWardrobe(hop = true){
+  const me = playerAnimal(), outfit = playerOutfit(), part = WARDROBE.find(p => p.part === wardPart);
+  $('#wardDoll').innerHTML = playerDoll(me, outfit);
+  if(hop){ const d = $('#wardDoll .doll'); d && d.classList.add('hop'); }
+  $('#wardTabs').innerHTML = WARD_TABS.map(p => `<button class="ward-tab${p.part === wardPart ? ' on' : ''}" type="button" role="tab" aria-selected="${p.part === wardPart}" data-ward-part="${p.part}">${p.ko}</button>`).join('');
+  $('#wardGrid').innerHTML = [{ id:'', ko:'없음' }, ...part.items].map(it => {
+    const on = (outfit[part.part] || '') === it.id;
+    return `<button class="ward-item${on ? ' on' : ''}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${playerDoll(me, { ...outfit, [part.part]:it.id })}</span><span class="lbl">${it.ko}</span></button>`;
+  }).join('');
+}
+function closeWardrobe(){
+  $('#wardrobe').hidden = true;
+  if(!$('#homeMe').hidden){ $('#homeMe').innerHTML = playerDoll(); const b = $('#homeMe'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
+}
+$('#homeWard').onclick = openWardrobe;
+$('#wardClose').onclick = closeWardrobe;
+$('#wardrobe').addEventListener('click', e => {
+  const tab = e.target.closest('[data-ward-part]'), item = e.target.closest('[data-ward-item]');
+  if(tab){ wardPart = tab.dataset.wardPart; renderWardrobe(false); return; }
+  if(item){
+    const outfit = playerOutfit();
+    if(item.dataset.wardItem) outfit[wardPart] = item.dataset.wardItem; else delete outfit[wardPart];
+    try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(outfit)); } catch(e){}
+    renderWardrobe();
+  }
+});
 homePan.addEventListener('click', e => { if(homeDragged){ homeDragged = false; e.stopPropagation(); e.preventDefault(); } }, true);
 function sayHome(key, pop = true){ const was = !$('#homeSay').hidden; homeClosed = false; showHomeLine(key); popHomeSay(true, pop || !was); detectiveSay(`audio/detective-${key}.mp3`); }   // 홈's lines are the app's, not a case's: never from a case folder
 $('#homeSayClose').onclick = () => { stopVoice(); homeClosed = true; closeHomeSay(); };
@@ -14137,7 +14533,7 @@ function studyReview(){
       <span class="tx"><span>${esc(c.no)}</span><b>${esc(c.title)}</b></span><span class="st-ghost">복습 보기 ›</span></button>`).join('')}</div>`;
 }
 // the rank on the ID card, by cases solved (M1)
-const RANKS = [[0, '견습 탐정', 'JUNIOR DETECTIVE'], [3, '탐정', 'DETECTIVE'], [6, '베테랑 탐정', 'SENIOR DETECTIVE'], [9, '수석 탐정', 'CHIEF DETECTIVE']];
+const RANKS = [[0, '견습 탐정', 'ASSISTANT DETECTIVE'], [3, '탐정', 'DETECTIVE'], [6, '베테랑 탐정', 'SENIOR DETECTIVE'], [9, '수석 탐정', 'CHIEF DETECTIVE']];
 function renderMe(){
   const stats = Object.values(caseStats()), ok = stats.reduce((n, s) => n + s.ok, 0), total = stats.reduce((n, s) => n + s.total, 0);
   const log = dayLog(), today = new Date(), monday = new Date(today);
@@ -14148,13 +14544,13 @@ function renderMe(){
   });
   const weekMin = week.reduce((n, d) => n + d.min, 0), top = Math.max(10, ...week.map(d => d.min)) * 1.3;   // headroom for the label over the tallest bar
   const solved = solvedCases().length, r = RANKS.filter(([n]) => solved >= n).pop(), next = RANKS.find(([n]) => n > solved), rank = RANKS.indexOf(r);
-  const name = esc(detectiveName() || 'Detective');
+  const name = esc(detectiveName() || 'Assistant');
   // the card made when the detective was named, stamped as it was then, lying straight (user request 2026-11-30); the
   // pencil after the name renames
-  const card = `<div class="id-card me-id" aria-label="탐정 사원증: ${name}, ${r[1]}">
-      <span class="id-photo" aria-hidden="true"></span>
-      <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="탐정 이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
-      <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">ACORN HOLLOW</span>
+  const card = `<div class="id-card me-id" aria-label="견습 탐정증: ${name}, ${r[1]}">
+      <span class="id-photo" aria-hidden="true">${playerDoll()}</span>
+      <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
+      <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">DALTON'S OFFICE</span>
       <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span></div>`;
   // the four ranks as badges (the one now bigger, the ones ahead faint)
   const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
@@ -14633,8 +15029,8 @@ const JA = {
   '수집한 증거와 기록은 그대로 남아요.':'集めた証拠と記録はそのまま残ります。', '철자 자물쇠':'スペルの錠前', '닫기':'閉じる', '단어 듣기':'単語を聞く',
   '열기':'開ける', '자물쇠를 모두 열었어요!':'錠前を全部開けました！', '사건판으로':'事件ボードへ', '한 번 더':'もう一回',
   '단어 짝맞추기':'単語の組み合わせ', '단서를 모두 이었어요!':'手がかりを全部つなぎました！', '철자 쓰기':'スペルを書く',
-  '철자를 모두 썼어요!':'スペルを全部書きました！', '자주 나와요':'よく出ます', '탐정 이름':'探偵の名前', '랜덤 이름':'ランダムな名前',
-  '확정하기':'決定する', '시작하기':'始める', '탐정 이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
+  '철자를 모두 썼어요!':'スペルを全部書きました！', '자주 나와요':'よく出ます', '내 이름':'わたしの名前', '랜덤 이름':'ランダムな名前',
+  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이걸로 할게요':'これにする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
   '음성을 재생하지 못했어요. 다시 듣기를 눌러 주세요.':'音声を再生できませんでした。「もう一度聞く」を押してください。',
   '인물':'人物', '메모':'メモ', '메모에 붙이기':'メモにはる', '떼기':'はがす', '내 생각':'わたしの考え', '빈칸':'空欄',
   '✓ 확인됨':'✓ 確認済み', '다시 확인':'もう一度確認', '계속':'続ける', '현장 사진':'現場の写真', '내밀기':'つきつける',
@@ -14676,7 +15072,7 @@ const JA = {
   '사건을 푼 뒤 복습의 문법 카드에서 책갈피':'事件を解いたあと、復習の文法カードでしおり', '사건을 푼 뒤 복습의 단어 옆 책갈피':'事件を解いたあと、復習の単語のとなりのしおり',
   '를 누르면 여기에 모여요.':'を押すと、ここに集まります。', '복습 보기 ›':'復習を見る ›',
   '견습 탐정':'見習い探偵', '베테랑 탐정':'ベテラン探偵', '수석 탐정':'首席探偵', '견습':'見習い', '베테랑':'ベテラン', '수석':'首席',
-  '탐정 이름 바꾸기':'探偵の名前を変える', '가장 높은 계급이에요':'いちばん上の階級です', '켜기':'オン', '끄기':'オフ', '보통':'ふつう',
+  '이름 바꾸기':'名前を変える', '가장 높은 계급이에요':'いちばん上の階級です', '켜기':'オン', '끄기':'オフ', '보통':'ふつう',
   '이번 주':'今週', '일 연속':'日連続', '내 기록':'わたしの記録', '모은 단어':'集めた単語', '받아 적은 문장':'書き取った文', '처음 확인 정답률':'最初の確認の正解率',
   '설정':'設定', '배경음':'BGM', '효과음':'効果音', '처음 듣기 속도':'最初に聞く速さ', '플레이 방법 다시 보기':'遊び方をもう一度見る',
   '언어':'言語', '설명 언어':'説明の言語', '숫자·시간':'数字・時間', '표현':'表現',
@@ -14684,7 +15080,7 @@ const JA = {
   '채울 빈칸이 없어요.':'うめる空欄がありません。', '모든 대화를 마쳤어요. 지도에서 장소를 골라 보세요.':'全部の会話を終えました。地図で場所を選んでください。',
   '이미 모든 증거를 모았어요.':'もう全部の証拠を集めました。', '이미 모든 소지품을 가지고 있어요.':'もう全部の持ち物を持っています。',
   '심문 중에는 쓸 수 없어요.':'尋問中は使えません。', '추리 질문에 모두 답했어요.':'推理の質問に全部答えました。',
-  '새 이름을 정해 주세요':'新しい名前を決めてください', '탐정의 이름을 지어 주세요':'探偵の名前をつけてください',
+  '새 이름을 정해 주세요':'新しい名前を決めてください', '견습 탐정의 이름을 적어 주세요':'見習い探偵の名前を書いてください',
   // 튜토리얼 (<b>로 나뉜 조각; 어순이 같아 조각마다 옮긴다)
   '말을 걸고 질문해요':'話しかけて質問しよう', '빈칸을 채워요':'空欄をうめよう', '기록 완료로 확인해요':'記録完了で確認しよう', '현장을 조사해요':'現場を調べよう',
   '노트를 펼쳐 봐요':'ノートを開いてみよう', '추리해요':'推理しよう', '사건을 마무리해요':'事件をしめくくろう',
@@ -14702,11 +15098,11 @@ const JA = {
   '를 골라 건네거나 내밀어요. 틀리면 다시 골라요.':'を選んで、渡したりつきつけたりします。まちがえたら選び直します。',
   '기타 한 대가 무대에 기대어 있다.':'ギターが1本、ステージに立てかけてある。', '로지에게 가기':'ロージーのところへ行く',
   // 탐정 사무소의 말 (탐정은 친구 말투)
-  '내 사무소에 온 걸 환영해. 나는 도토리 골짜기의 탐정이야.':'ぼくの事務所へようこそ。ぼくはどんぐり谷の探偵だよ。',
-  '내 귀는 작지만, 어떤 말도 놓치지 않지.':'ぼくの耳は小さいけど、どんな言葉も聞きのがさないよ。',
-  '탐정에게는 이름이 필요해. 내 이름은 뭘까?':'探偵には名前が必要だ。ぼくの名前は何だろう？', '마음에 들어. 이제 일하러 가자!':'気に入ったよ。さあ、仕事に行こう！',
+  '내 사무소에 온 걸 환영해. 나는 숲속 마을의 탐정, 달튼이야.':'ぼくの事務所へようこそ。ぼくは森の村の探偵、ダルトンだよ。',
+  '내 큰 귀는 어떤 말도 놓치지 않지.':'ぼくの大きな耳は、どんな言葉も聞きのがさないよ。',
+  '네가 새 조수구나. 이름이 뭐야?':'きみが新しい助手だね。名前は何？', '멋진 이름이야! 이제 일하러 가자!':'すてきな名前だね！さあ、仕事に行こう！',
   '끝내지 못한 사건이 있어. 마무리하자.':'まだ終わっていない事件がある。片づけよう。', '새로운 의뢰가 들어왔어. 사건 보드를 살펴보자.':'新しい依頼が来たよ。事件ボードを見てみよう。',
-  '몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.':'いくつかの言葉が耳からこぼれちゃった。手帳を確かめよう。', '도토리 골짜기의 조용한 하루야.':'どんぐり谷の静かな一日だ。',
+  '몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.':'いくつかの言葉が耳からこぼれちゃった。手帳を確かめよう。', '숲속의 조용한 하루야.':'森の静かな一日だ。',
   '토비의 연을 함께 찾았어!':'いっしょにトビーのたこを見つけたね！', '우리가 같이 범인 그림을 완성했어!':'いっしょに犯人の似顔絵を完成させたね！',
   '우산 주인을 함께 찾았어!':'いっしょにかさの持ち主を見つけたね！', '맞는 가방을 함께 찾았어!':'いっしょに正しいかばんを見つけたね！',
   '바이올린을 함께 찾았어!':'いっしょにバイオリンを見つけたね！', '도서관 사건을 함께 해결했어!':'いっしょに図書館の事件を解決したね！',
@@ -14746,7 +15142,7 @@ const JA = {
   '크리스마스 축제 창고에서 마을의 금별이 사라졌다. 선물 운반만 맡은 니코가 열린 보관함의 별을 선물 상자에 숨겨 썰매에 실었다. 코코가 건넨 털장갑 상자는 넷인데 썰매의 상자는 다섯이었고, 탐정이 무거운 상자 속 별 뒷면의 잎사귀 무늬를 확인했다. 니코는 금별을 팔면 큰돈이 될 줄 알았다고 인정했다.':
     'クリスマスのお祭りの倉庫から、村の金の星が消えた。プレゼント運びだけを任されていたニコが、開いていた保管箱の星をプレゼントの箱にかくし、そりにのせた。ココが渡した手ぶくろの箱は4つなのに、そりの箱は5つで、探偵は重い箱の中の星の裏にある葉っぱのもようを確かめた。ニコは金の星を売れば大金になると思ったとみとめた。',
   '크리스마스트리':'クリスマスツリー', '크리스마스':'クリスマス', '트리':'ツリー', '사라진 크리스마스':'消えたクリスマス', '트리의 별':'ツリーの星',
-  '숲속 탐정':'森の探偵',
+  '달튼 탐정사무소':'ダルトン探偵事務所',
   // grammar points cut before their English (grammarPoint) where the Japanese words end differently
   '시각만 at이에요. 요일·날짜는 on(on Monday), 달·아침·저녁은':'atは時刻だけです。曜日・日付はon（on Monday）、月・朝・夕方は',
   "be동사 뒤에 not: It isn't mine. 일반동사 앞에":"be動詞のあとにnot：It isn't mine. 一般動詞の前に"
@@ -14791,7 +15187,7 @@ const JA_RULES = [
   [/^· 문장 (\d+)$/, (n) => `· 文 ${n}`],
   [/^· (.+)$/, (w) => `· ${jaOne(w)}`],
   [/^(.+)의$/, (who) => `${jaOne(who)}の`],   // a tapped name with 's on the note (glossOf)
-  [/^탐정 사원증: (.+), (.+)$/, (name, rank) => `探偵の社員証: ${name}, ${jaOne(rank)}`],
+  [/^견습 탐정증: (.+), (.+)$/, (name, rank) => `見習い探偵証: ${name}, ${jaOne(rank)}`],
   [/^(.+)까지 사건 (\d+)개$/, (rank, n) => `${jaOne(rank)}まで、あと事件${n}件`],
   [/^(.)요일 (\d+)분$/, (d, n) => `${jaOne(d)}曜日 ${n}分`],
   [/^(\d+)분$/, (n) => `${n}分`],
@@ -14808,6 +15204,52 @@ const JA_RULES = [
 ];
 // ---- 사건 내용 (2단계): 만든 줄, 고칠 때는 이 안을 직접 고친다 ----
 Object.assign(JA, {
+  // 테스트 도구 보이기/숨기기 버튼
+  '테스트 도구 보이기':'テストツールを表示', '테스트 도구 숨기기':'テストツールを隠す',
+  // 문법 노트: 밑줄 친 표현의 뜻 (PHRASE_KO)
+  '내 가방':'わたしのかばん', '내 것':'わたしのもの', '네 가방 안에 무엇이 있니?':'きみのかばんの中に何が入ってる？',
+  '어디에 갔니?':'どこに行ったの？', '나는 갔어':'わたしは行った', '누가 왔니?':'だれが来たの？',
+  '오늘 왔어':'今日来た', '아무도 두고 가지 않았어':'だれも置いていかなかった', '가방을 두고 갔어':'かばんを置いていった',
+  '그들은 어디에 있니?':'みんなはどこにいるの？', '벤은 집에 갔어':'ベンは家に帰った', '내 것은 빨간색이야':'わたしのは赤だよ',
+  '새 모양 연이야':'鳥の形のたこだよ', '무슨 색':'何色', '빨간색과 노란색이야':'赤と黄色だよ',
+  '긴 꼬리가 두 개 있어':'長いしっぽが二本あるよ', '아니, 안 그랬어':'ううん、してないよ', '들었어':'聞いた',
+  '(공놀이를) 했어':'（ボール遊びを）した', '갔니?':'行ったの？', '봤어':'見た',
+  '망쳤어':'めちゃくちゃにした', '학생마다':'生徒ひとりひとり', '몇몇 모양':'いくつかの形',
+  '많은':'たくさんの', '차를 몰고 가 버렸어':'車で走り去った', '누가 봤니?':'だれか見た？',
+  '그걸 봤어':'それを見た', '나갔어':'出かけた', '에이다와 함께 있었어':'エイダといっしょにいた',
+  '운전자는 무엇을 했니?':'運転手は何をしたの？', '머리를 감싸 쥐었어':'頭をかかえた', '미어캣이었어':'ミーアキャットだった',
+  '봤니?':'見た？', '내 오르골을 가져갔어':'わたしのオルゴールを持っていった', '셔츠는 파란색이었어':'シャツは青だった',
+  '나랑 일했어':'わたしといっしょに働いた', '그는 무엇을 했니?':'彼は何をしたの？', '시계를 고쳤어':'時計を直した',
+  '손가락을 베었어':'指を切った', '그가 나갔니?':'彼は出かけたの？', '나랑 같이 있었어':'わたしといっしょにいた',
+  '그들의 우산':'その人たちのかさ', '내 것은 짙은 파란색이야':'わたしのはこい青だよ', '무슨 무늬':'どんな模様',
+  '내 것에는 금색 별이 있어':'わたしのには金色の星があるよ', '내 것은 안쪽이 짙은 파란색이야':'わたしのは内側がこい青だよ', '내 것은 안쪽이 금색이야':'わたしのは内側が金色だよ',
+  '내 것은 작은 접이식 우산이야':'わたしのは小さいおりたたみがさだよ', '내 것은 무늬가 없어':'わたしのは模様がないよ', '케이스 안에':'ケースの中に',
+  '왼쪽 의자 옆에':'左のいすのとなりに', '내 검은 케이스에 노란 달 스티커가 있어':'わたしの黒いケースに黄色い月のシールがあるよ', '문 옆에':'ドアのとなりに',
+  '나는 있었어':'わたしはいた', '무대 위 악보대 옆에':'ステージの上の譜面台のとなりに', '고쳤어':'直した',
+  '사다리 옆에':'はしごのとなりに', '커튼 뒤에':'カーテンの後ろに', '돌아왔어':'もどってきた',
+  '두었어':'置いた', '무엇을 하고 있니?':'何をしているの？', '장식품을 정리하고 있어':'かざりを整理しているよ',
+  '엘라를 돕고 있어':'エラを手伝っているよ', '왔어':'来た', '그들은 일하고 있어':'その人たちは働いているよ',
+  '장식품을 가져가고 있어':'かざりを運んでいるよ', '필요했어':'必要だった', '눈송이를 만들고 있어':'雪の結晶を作っているよ',
+  '데이지를 돕고 있어':'デイジーを手伝っているよ', '아직 포장하고 있니?':'まだ包んでいるの？', '포장하고 있지 않아':'包んでいないよ',
+  '포장했어':'包んだ', '그는 가져가고 있어':'彼は運んでいるよ', '머물렀어':'いた',
+  '무엇을 포장하고 있니?':'何を包んでいるの？', '장난감을 포장하고 있어':'おもちゃを包んでいるよ', '아직 포장하고 있어':'まだ包んでいるよ',
+  '준비하고 있어':'準備しているよ', '배달하고 있지 않아':'配達していないよ', '무엇을 싣고 있니?':'何を積んでいるの？',
+  '선물을 싣고 있어':'プレゼントを積んでいるよ', '포장하고 있니?':'包んでいるの？', '선물을 포장하고 있지 않아':'プレゼントを包んでいないよ',
+  '발견되었어요':'見つかりました', '누워 있었어요':'横たわっていました', '9시에':'9時に',
+  '누가 발견했나요?':'だれが見つけましたか？', '그를 발견했어요':'彼を見つけました', '8시와 9시 사이에':'8時と9時のあいだに',
+  '무엇을 봤나요?':'何を見ましたか？', '8시에':'8時に', '저는 집에 갔어요':'わたしは家に帰りました',
+  '누가 찾아왔나요?':'だれか来ましたか？', '7시 30분에':'7時30分に', '빌리려고':'借りるために',
+  '교수님에게 있었나요?':'教授には…がありましたか？', '그가 썼어요':'彼が書きました', '너무 단':'あますぎる',
+  '저는 제 빵집에 있었어요':'わたしは自分のパン屋にいました', '7시부터 10시까지':'7時から10時まで', '굽고 있었어요':'焼いていました',
+  '누가 증명할 수 있나요?':'だれか証明できますか？', '저는 혼자 있었어요':'わたしはひとりでいました', '어떻게 알았나요?':'どうして知っていたのですか？',
+  '그분은 ~이었어요':'その方は…でした', '빵을 샀어요':'パンを買いました', '저는 호수 카페에 있었어요':'わたしは湖のカフェにいました',
+  '8시부터 9시 30분까지':'8時から9時30分まで', '저를 봤어요':'わたしを見ました', '오리 아저씨에게 물어보세요':'アヒルさんに聞いてください',
+  '빌려 갔어요':'借りていきました', '한 번도 주지 않았어요':'一度も返しませんでした', '저는 달빛 언덕에 있었어요':'わたしは月の丘にいました',
+  '8시부터 10시까지':'8時から10時まで', '아무도 저와 함께 있지 않았어요':'だれもいっしょにいませんでした', '저는 봤어요':'わたしは見ました',
+  '8시 45분에':'8時45分に', '가르쳐 주셨어요':'教えてくれました', '보고 싶을 거예요':'さびしくなります',
+  '레이가 여기 있었나요?':'レイはここにいましたか？', '아니요, 한 번도요':'いいえ、一度も', '지켜봤어요':'見ていました',
+  '8시 30분에':'8時30分に', '끝내 보지 못했어요':'一度も会えませんでした', '무엇을 했나요?':'何をしましたか？',
+  '기다렸어요':'待ちました', '집에 갔어요':'家に帰りました',
   // 바이올린 사건 쉬운 판 (2026-12-01): 타라의 질문(누가), 고르는 말, 짧아진 결말
   "누가 내 바이올린을 가져갔어?":"だれがわたしのバイオリンを持っていったの？",
   "오웬이었어.":"オーウェンだったよ。",
@@ -15236,6 +15678,17 @@ Object.assign(JA, {
   "자원봉사자":"ボランティア",
   "안녕! 난 핍이야.":"こんにちは！ぼくはピップ。",
   "바이올린을 봤니?":"バイオリンを見た？",
+  "빨간색과 노란색 새 연이야. 긴 꼬리가 두 개 있어.":"赤と黄色の鳥のたこだ。長いしっぽが2本ある。",
+  "빨간색과 노란색 마름모 연이야. 긴 꼬리가 두 개 있어.":"赤と黄色のひし形のたこだ。長いしっぽが2本ある。",
+  "빨간색과 노란색 새 연이야. 짧은 꼬리가 두 개 있어.":"赤と黄色の鳥のたこだ。短いしっぽが2本ある。",
+  "파란색과 초록색 새 연이야. 긴 꼬리가 두 개 있어.":"青と緑の鳥のたこだ。長いしっぽが2本ある。",
+  "보라색과 분홍색 나비 연이야. 긴 꼬리가 두 개 있어.":"むらさきとピンクのちょうのたこだ。長いしっぽが2本ある。",
+  "주황색과 파란색 별 연이야. 긴 꼬리가 두 개 있어.":"オレンジと青の星のたこだ。長いしっぽが2本ある。",
+  "벤치가 길고 갈색이야.":"ベンチは長くて茶色だ。",
+  "가로등이 키가 커. 작은 유리 머리가 있어.":"街灯は背が高い。小さなガラスの頭がある。",
+  "이 식물은 커다란 초록 잎이 있어.":"この植物には大きな緑の葉がある。",
+  "울타리 끝이 뾰족해.":"さくの先がとがっている。",
+  "연주회장 안의 모두에게 물어보자.":"音楽ホールのみんなに聞いてみよう。",
   "누군지 봤니?":"だれだったか見た？",
   "바이올린이 없어졌어. 대회 전에 찾아줄 수 있어?":"バイオリンがなくなったの。コンクールの前に見つけてくれる？",
   "리허설에서 연주했어. 로비에 갔다 돌아왔더니 없어졌어.":"リハーサルでひいたの。ロビーに行ってもどってきたら、なくなっていたの。",
@@ -15243,10 +15696,13 @@ Object.assign(JA, {
   "내 검은 케이스에는 노란 달 스티커가 있어.":"わたしの黒いケースには、黄色い月のシールがあるの。",
   "대기실의 강아지, 무대 위의 염소, 무대 뒤의 두더지를 봤어. 이름은 몰라.":"控え室の子犬、ステージの上のヤギ、ステージ裏のモグラを見たわ。名前は知らない。",
   "난 줄곧 문 옆에 있었어.":"ぼくはずっとドアのそばにいたよ。",
+  "아니. 난 줄곧 문 옆에 있었어.":"ちがうよ。ぼくはずっとドアのそばにいたよ。",
   "내 차례를 기다렸어.":"自分の番を待っていたんだ。",
   "타라가 로비로 가기 전, 의자 옆에서 봤어.":"タラがロビーに行く前に、いすのそばで見たよ。",
   "무대 일을 돕는 모모가 검은 공구함을 들고 커튼 뒤로 갔어.":"ステージの仕事を手伝うモモが、黒い道具箱を持ってカーテンの後ろに行ったよ。",
   "무대 위 악보대 옆에 있었어.":"ステージの上の譜面台のそばにいたよ。",
+  "아니. 무대 위 악보대 옆에 있었어.":"ううん。ステージの上の譜面台のそばにいたよ。",
+  "아니. 사다리 옆 조명을 고쳤어. 리허설 뒤에 꺼졌거든.":"ううん。はしごのそばの照明を直したの。リハーサルのあとで消えちゃったから。",
   "대회 전에 마지막 부분을 한 번 더 연습하고 싶었어.":"コンクールの前に、最後の部分をもう一回練習したかったんだ。",
   "옆 가림막이 열려 있었어. 조명 옆 사다리가 보였어.":"横のついたてが開いていたんだ。照明のそばのはしごが見えたよ。",
   "모모는 조명 옆 사다리 위에 있었어. 나는 여전히 무대 위에 있었고.":"モモは照明のそばのはしごの上にいたよ。ぼくはずっとステージの上にいた。",
@@ -15669,9 +16125,9 @@ Object.assign(JA, {
   "조사실":"取調室",
 });
 JA_RULES.unshift(
-  [/^안녕! 나는 탐정(?: (.+?))?이야\. 파란 가방을 찾고 있어\.$/, (n) => "やあ！ぼくは探偵の{name}。青いかばんを探しているんだ。".replace(/の\{name\}/, n ? 'の' + n : '')],
-  [/^안녕, 난 탐정(?: (.+?))?이야\. 혹시 네가 벤이야\?$/, (n) => "やあ、ぼくは探偵の{name}。もしかして、きみがベン？".replace(/の\{name\}/, n ? 'の' + n : '')],
-  [/^만나서 반가워, 올리, 미아! 난 탐정인(?: (.+?))?이야\.$/, (n) => "会えてうれしいよ、オリー、ミア！ぼくは探偵の{name}。".replace(/の\{name\}/, n ? 'の' + n : '')],
+  [/^안녕! 나는 탐정(?: (.+?))?이야\. 파란 가방을 찾고 있어\.$/, (n) => "やあ！ぼくは探偵の{name}。青いかばんを探しているんだ。".replace(/の\{name\}/, 'のダルトン')],
+  [/^안녕, 난 탐정(?: (.+?))?이야\. 혹시 네가 벤이야\?$/, (n) => "やあ、ぼくは探偵の{name}。もしかして、きみがベン？".replace(/の\{name\}/, 'のダルトン')],
+  [/^만나서 반가워, 올리, 미아! 난 탐정인(?: (.+?))?이야\.$/, (n) => "会えてうれしいよ、オリー、ミア！ぼくは探偵の{name}。".replace(/の\{name\}/, 'のダルトン')],
   [/^여기 꽃 초콜릿 (.+?) 개야\.$/, (n) => "はい、花のチョコレート{n}個よ。".replace('{n}', JA_KO_N[n] ?? jaOne(n))],
   [/^분홍 하트 초콜릿 (.+?) 개야\.$/, (n) => "ピンクのハートのチョコレートが{n}個だ。".replace('{n}', JA_KO_N[n] ?? jaOne(n))],
   [/^꽃 초콜릿 (.+?) 개야\.$/, (n) => "花のチョコレートが{n}個だ。".replace('{n}', JA_KO_N[n] ?? jaOne(n))],

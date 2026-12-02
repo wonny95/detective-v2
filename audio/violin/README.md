@@ -140,7 +140,8 @@ MiniMax 프리셋 **Miles `e18664a7-…`**, 감정 없음(사용자 결정, 2026
 | `82b3aeb9` | Next to the chair, before Tara went to the lobby. | owen-o2.mp3 |
 | `cdd276cf` | Momo, the stage helper, carried a black toolbox behind the curtain. | owen-o9.mp3 |
 | `06a8da44` | My sleeves? OK. | owen-sleeves.mp3 |
-| `6a22da19` | No. Maybe Momo moved it. Momo went behind the curtain. | owen-o3.mp3 |
+| `6a22da19` | No. Maybe Momo moved it. Momo went behind the curtain. | owen-o3.mp3 | (2026-12-02부터 안 씀)
+| `b480fdf9` | No. I stayed next to the door the whole time. | owen-o13.mp3 |
 | `8917980d` | Then it was someone else. I stayed next to the door. | owen-o4.mp3 |
 | `85db216f` | My sleeve caught on the curtain hook. I hid the case behind the curtain. | owen-o6.mp3 |
 | `0e200956` | I only moved the case. I didn't break the violin. | owen-o11.mp3 |
@@ -207,3 +208,9 @@ Higgsfield MCP `text2speech_v2` · MiniMax, 감정 없음, 줄당 약 0.15크레
 - 쓰지 않게 된 녹음(경사 없음, 비교하기 없음): `badger-b1·b2·b3`, `detective-call`, `detective-call2`, `detective-contact-thought`, `detective-c3`, `detective-think-compare`. 사용자 결정으로 지우지 않고 둔다(2026-11-17).
 - 쓰지 않게 된 녹음(2026-11-17, 중간에 타라에게 바이올린을 보여 주는 장면을 없앰): `detective-r1`, `tara-r2`, `tara-r3`, `detective-r4`. 지우려면 사용자 승인. `tara-end2.mp3`는 새 대사 My poor strings... I'll get new strings before the contest.로 다시 만듦(Higgsfield 웹 Evie, 감정 sad, job `c6ef462c`, `emotion: sad` 확인, 0.3크레딧). 예전 판(I knew the strings were broken..., `40ee491d`)은 스크래치패드 `old-audio/tara-end2-knew-sad.mp3`.
 - 커튼 젖히는 소리 `curtain.mp3`: 사용자가 준 파일 `49603404-curtain-closing-323254.mp3`(약 1.2초)를 그대로 복사(2026-11-17). 준비실 커튼을 누르면 커튼이 열리며 재생되고, 그다음 탐정의 s1 줄이 나온다.
+
+## 2026-12-02 · "Did you see a violin?"로 통일
+
+- 오웬 o1·이보 i1·모모 m1 질문을 핍 p1과 같은 "Did you see a violin?"으로(사용자 결정). 탐정 질문 음성은 `detective-pip-p1.mp3`를 `detective-owen-o1`·`detective-ivo-i1`·`detective-momo-m1.mp3`로 복사(예전 "Where were you…/What did you do…" 음성은 `backup-after-rehearsal-q/`).
+- 대답: 오웬 o1 → `owen-o13.mp3`(같은 문장), 모모 `momo-m1b.mp3`(Barrett, job `43fd47b3`) "No. I fixed the light next to the ladder. It went out after rehearsal.", 이보 `ivo-i1b.mp3`(Jasper, job `630cd049`) "No. I was next to the music stand on the stage."
+- 타라 t4 뺌(사용자 결정 2026-12-02): 탐정 생각 `detective-think-ask.mp3` "Let's ask everyone in the music hall."(Grady, job `6222d38c`). `tara-t4.mp3`·`detective-tara-t4.mp3`는 안 씀(남김).
