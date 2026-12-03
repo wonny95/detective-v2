@@ -13,7 +13,9 @@
 - **소매 확인이 메인 풀이**(사용자 결정 2026-12-02): 커튼 아래 금색 단추를 주운 뒤 세 사람의 소매를 보는 것이 범인을 가리는 풀이다(오웬은 금색 단추 하나가 없음, 이보는 어두운 단추, 모모는 은색 단추). 세 사람 소매를 모두 봐야 타라가 묻는다. 시간 추리 줄기를 뺐다: 오웬 o9(모모가 공구함을 들고 커튼 뒤로), 이보 i2(조명이 다시 켜졌을 때), 모모 m3(커튼 뒤에 갔니?)·m4(무엇을 들고 갔니?), 핍 p2(누군지 봤니?). 핍의 대사는 그대로 둔다(핍이 단추까지 볼 수는 없음, 사용자 결정). 질문은 9개였다(2026-12-02 아래 절에서 8개로).
 - **질문 8개, 심문 반박은 오웬의 o1**(사용자 결정 2026-12-02, "1-B, 2"): 이보 i1 "Where were you after rehearsal?"을 뺐다(풀이에 안 쓰임, 이보는 소매 확인으로만 걸러짐; 이보는 인사와 소매 보기만). 질문: 타라 t0·t1·t2·t4, 오웬 o1, 모모 m1·m2, 핍 p1. 심문의 오웬 주장을 o3 "Maybe Momo moved it…" 대신 **o13 "No. I stayed next to the door the whole time."**(오웬 o1에서 들은 거짓말을 다시 함, 녹음 `audio/violin/owen-o13.mp3`, Miles) → 금색 단추나 오웬 소매 사진 → d2 "This matches the button on your sleeve. The other one is missing." → d2-question "Why was this button under the curtain?" → o6 자백.
 - **모두에게 같은 질문 "Did you see a violin?"**(사용자 결정 2026-12-02, 위 절 다음): 오웬 o1·이보 i1·모모 m1을 핍 p1과 같은 "Did you see a violin?"으로 바꾸고, 대답은 "No."로 시작한다. 오웬 "No. I stayed next to the door the whole time."(심문의 o13과 같은 문장), 이보 "No. I was next to the music stand on the stage."(이보 i1을 다시 넣음, 질문 9개), 모모 "No. I fixed the light next to the ladder. It went out after rehearsal." 노트 첫 줄은 "- <이름> did not see a violin", 빈칸은 그대로(19 → 23칸).
-- **타라는 다른 인물을 모른다**(사용자 결정 2026-12-02): 타라 t4 "Who did you see before you left?"를 뺐다. 타라에게는 t0 → t1 → t2만 묻고, t2 뒤 케이스 사진을 받으면 탐정이 **"Let's ask everyone in the music hall."**(연주회장 안의 모두에게 물어보자, 녹음 `detective-think-ask.mp3`)라고 생각하고 그때 오웬·이보·모모가 나타난다. 질문 8개(타라 3·오웬 1·이보 1·모모 2·핍 1), 빈칸 20칸.
+- **타라는 다른 인물을 모른다**(사용자 결정 2026-12-02): 타라 t4 "Who did you see before you left?"를 뺐다. 타라에게는 t0 → t1만 묻고, t1 뒤 케이스 사진을 받으면 탐정이 **"Let's ask everyone in the music hall."**(연주회장 안의 모두에게 물어보자, 녹음 `detective-think-ask.mp3`)라고 생각하고 그때 오웬·이보·모모가 나타난다. 질문 7개(타라 2·오웬 1·이보 1·모모 2·핍 1), 빈칸 17칸.
+- **타라 t2 뺌, 사진은 손에서 받는다**(사용자 결정 2026-12-02, 우산처럼): 타라 t2 "What does your case look like?"와 그 노트 줄(There is · yellow moon · on)을 뺐다. t1 채점 뒤 타라가 **Here's a photo of my case.**라고 하며 사진을 두 손에 들고 내민다(그림 `tara-give`). 빛나는 사진을 누르면 소지품 Photo from Tara로 들어가고, 탐정이 **There is a yellow moon sticker on this case.**라고 말한 뒤 think-ask(오웬·이보·모모 등장)가 나온다. 사진은 확대해서 살피지 않고 찍지도 않는다(사진 속 사진이므로).
+- **학습 표현 강조**(사용자 결정 2026-12-02, 1B·2·3): 탐정 말풍선·질문 버튼·노트 Q 줄에 위치 표현(in·on·under·next to·behind)과 There is·There are를 꿀색 칩으로(다른 인물 말풍선은 칩 없음). 표현이 없던 살펴보기 4줄을 바꿈: 거울 There is a big mirror on the wall. My hat looks fine. / 옆 가림막 The side curtain is open. There is a ladder behind it. / 현수막 There is a long banner over the stage. / 대걸레 양동이 There is a mop bucket next to the wall.
 - **새 녹음이 필요한 줄**(아직 없음, 브라우저 목소리로 나옴): 타라 "Who took my violin?", 탐정 "It was Owen." · "It was Momo." · "It was Ivo." · 위의 단추 줄 · "Let's go back to Tara."
 
 노트는 탐정이 들은 사실을 정리하는 짧은 메모다. NPC의 대답 전체를 따옴표로 옮기지 않는다. 빈칸의 ID·정답·순서는 유지하며, 대명사·장소 표현의 원형이 빈칸인 경우에만 화자를 명시하고 해당 표현을 짧게 인용한다. 실제 대답과 음성은 지문 보기에서 그대로 확인한다.
@@ -98,7 +100,7 @@
 | tara:t0 | **How can I help you?** / 무엇을 도와줄까?<br>타라: **My violin is missing. Can you find it before the contest?** / 바이올린이 없어졌어. 대회 전에 찾아줄 수 있어? | • Tara's violin is [missing]<br>• asked me to [find] it before the contest → 첫 질문 · 의뢰 기록 뒤 t5 해금  |
 | tara:t5 | **When did you notice your violin was missing?** / 언제 바이올린이 없어진 걸 알았니?<br>타라: **I played it at rehearsal. It was gone when I came back from the lobby.** / 리허설에서 연주했어. 로비에 갔다 돌아왔더니 없어졌어. | • Tara played it at [rehearsal]<br>• gone when she returned from the [lobby] → t0 채점 뒤 · 리허설과 로비 방문을 처음 알게 됨  |
 | tara:t1 | **Where did you leave it?** / 어디에 두었니?<br>타라: **I left it in its case, next to the left chair in the waiting room.** / 케이스에 넣어서 출연자 대기실 왼쪽 의자 옆에 두었어. | • Tara left it [in] its case<br>• [next to] the left chair in the [waiting room] → t5 채점 뒤 · 정답 기록 → 출연자 대기실 발견  |
-| tara:t2 | **What does your case look like?** / 케이스는 어떻게 생겼니?<br>타라: **There is a yellow moon sticker on my black case.** / 내 검은 케이스에는 노란 달 스티커가 있어. | • [There is] a [yellow moon] sticker [on] Tara's black case → t1 채점 뒤 · 타라 제공 케이스 사진  |
+| ~~tara:t2~~ (2026-12-02 뺌) | **What does your case look like?** / 케이스는 어떻게 생겼니?<br>타라: **There is a yellow moon sticker on my black case.** / 내 검은 케이스에는 노란 달 스티커가 있어. | • [There is] a [yellow moon] sticker [on] Tara's black case → t1 채점 뒤 · 타라 제공 케이스 사진  |
 | tara:t4 | **Who did you see before you left?** / 자리를 비우기 전에 누구를 봤니?<br>타라: **A dog in the waiting room, a goat on stage, a mole backstage. I don't know their names.** / 대기실의 강아지, 무대 위의 염소, 무대 뒤의 두더지를 봤어. 이름은 몰라. | • [dog]: waiting room<br>• [goat]: stage<br>• [mole]: backstage<br>• Tara does not know their names → t5 채점 뒤 · 친구들과 무대·준비실 발견  |
 
 | ID | 화자 | 영어 / 한국어 |
@@ -106,7 +108,7 @@
 | tara:photo-give | 타라 | **Here's a photo of my case.** / 내 케이스 사진이야. |
 | tara:photo | 탐정 | **There is a yellow moon sticker on this case.** / 이 케이스에는 노란 달 스티커가 있네. |
 
-타라 t2 뒤 타라가 케이스 사진을 건넨다. “Here's a photo of my case.”와 탐정의 사진 관찰 대사 동안 실제 사진을 화면에 보여 주고, 플레이어가 대사를 넘길 때까지 유지한다. 사진과 말풍선은 서로 가리지 않으며, 대화가 끝나거나 현장으로 나가면 사진 표시를 닫는다. 사진은 증거 사진이 아니라 **소지품**(Photo from Tara)으로 받는다(2026-11-17 사용자 결정: 심문에서 내밀지 않으므로 "사진은 심문 증거만" 규칙에 따라 촬영하지 않는다). 검은색과 노란 달은 타라의 물건을 확인하는 기준이다.
+(2026-12-02부터: t1 뒤 타라가 사진을 손에 들고 내밀고, 플레이어가 눌러 받는다. 위 결정 참고.) 타라 t2 뒤 타라가 케이스 사진을 건넨다. “Here's a photo of my case.”와 탐정의 사진 관찰 대사 동안 실제 사진을 화면에 보여 주고, 플레이어가 대사를 넘길 때까지 유지한다. 사진과 말풍선은 서로 가리지 않으며, 대화가 끝나거나 현장으로 나가면 사진 표시를 닫는다. 사진은 증거 사진이 아니라 **소지품**(Photo from Tara)으로 받는다(2026-11-17 사용자 결정: 심문에서 내밀지 않으므로 "사진은 심문 증거만" 규칙에 따라 촬영하지 않는다). 검은색과 노란 달은 타라의 물건을 확인하는 기준이다.
 
 ## 5. 장면 2 — 각자의 장소에서 만나는 세 친구
 
@@ -174,7 +176,7 @@
 
 ## 6. 장면 3 — 핍의 목격담과 준비실 조사
 
-조사 중 핍은 **옆 통로**(따로 그린 배경 `assets/places/violin/passage.jpg`)에 서 있다. 준비실에서는 왼쪽 문간 안쪽에 핍의 실루엣만 보이고, 모모 m2를 기록하면 그 문간에 화살표 버튼이 생겨 옆 통로로 간다. 옆 통로 오른쪽 문 너머로 준비실 커튼이 보여, 문 너머로 케이스만 봤다는 진술과 맞는다(2026-11-17 사용자 결정). 옆 통로에서 살펴볼 것: **There is a mop bucket by the wall.** / 벽 옆에 대걸레 양동이가 있어. · **A long scarf hangs on the hook.** / 긴 목도리가 고리에 걸려 있어.
+조사 중 핍은 **옆 통로**(따로 그린 배경 `assets/places/violin/passage.jpg`)에 서 있다. 준비실에서는 왼쪽 문간 안쪽에 핍의 실루엣만 보이고, 모모 m2를 기록하면 그 문간에 화살표 버튼이 생겨 옆 통로로 간다. 옆 통로 오른쪽 문 너머로 준비실 커튼이 보여, 문 너머로 케이스만 봤다는 진술과 맞는다(2026-11-17 사용자 결정). 옆 통로에서 살펴볼 것: **There is a mop bucket next to the wall.** / 벽 옆에 대걸레 양동이가 있어. · **A long scarf hangs on the hook.** / 긴 목도리가 고리에 걸려 있어.
 
 | ID | 화자 | 영어 / 한국어 |
 |---|---|---|
@@ -333,7 +335,7 @@
 
 | 구분·ID | 이름 | 조사 지점과 열리는 때 | 살펴볼 부분과 쓰임 |
 |---|---|---|---|
-| 소지품 · tara-photo | 타라가 건넨 케이스 사진(Photo from Tara) | 타라 t2 채점 뒤 받는 소지품 | 검은 케이스와 노란 달 스티커를 기록한다. 소지품 케이스의 실제 표식과 비교한다. |
+| 소지품 · tara-photo | 타라가 건넨 케이스 사진(Photo from Tara) | 타라 t1 채점 뒤 타라 손의 사진을 눌러 받는 소지품 | 검은 케이스와 노란 달 스티커를 기록한다. 소지품 케이스의 실제 표식과 비교한다. |
 
 - **대화 기록**. 타라 t0 의뢰와 t5·t1–t4, 총 6개 질문. 소지품을 보여 주는 파손 확인은 받아쓰기 없는 행동 선택지다.
 - **관찰할 소품**. 포스터·벤치 아래 안내지·탁자 위 프로그램. 선택 클릭 TTS만 나온다. 대회장 분위기로 고친 그림(2026-11-17 사용자 결정)의 진열장 **A gold trophy and some instruments are in the cabinet.** / 진열장에 금색 트로피와 악기들이 있어. · 액자 **There is a photo of an orchestra on the wall.** / 벽에 오케스트라 사진이 있어.
@@ -358,7 +360,7 @@
 타라 t4 채점 뒤 이보를 만난다. 추가 사진·소지품은 없다.
 
 - **대화 기록**. 이보 i1·i3·i4로 연습과 시야를 확인하고 핍 p1 뒤 i2로 동시점의 모모 위치를 확인한다.
-- **관찰할 소품**. 악보·작은 의자·열린 옆문. 문 너머 사다리·작업등만 보이며 커튼 뒤 바닥은 보이지 않는다. 고친 그림의 무대 위 그랜드 피아노 **A big black piano is on the stage.** / 무대 위에 커다란 검은 피아노가 있어. · 현수막 **A long banner hangs over the stage.** / 무대 위에 긴 현수막이 걸려 있어.
+- **관찰할 소품**. 악보·작은 의자·열린 옆문. 문 너머 사다리·작업등만 보이며 커튼 뒤 바닥은 보이지 않는다. 고친 그림의 무대 위 그랜드 피아노 **A big black piano is on the stage.** / 무대 위에 커다란 검은 피아노가 있어. · 현수막 **There is a long banner over the stage.** / 무대 위에 긴 현수막이 걸려 있어.
 - **조사 흐름**. 이보의 시야 → 준비실·핍 조사 → 이보 i2 재확인 → 로비의 타라에게 소지품 보여 주기
 
 ### 무대 옆 통로·준비실
@@ -399,7 +401,7 @@
 | TTS ID | 클릭 요소 | 영어 / 한국어 | 보이는 시점과 역할 |
 |---|---|---|---|
 | hall:f1 | 문 옆 의자 두 개와 빈 바닥 | **There are two chairs next to the door. The case isn't there.** / 문 옆에 의자가 두 개 있어. 케이스는 없네. | 대기실 방문 뒤 · 기존 hall:f1을 의자 클릭에 재사용 |
-| waiting:mirror | 벽의 전신거울 | **A big mirror. My hat looks fine.** / 커다란 거울이네. 모자는 잘 쓰고 있어. | 대기실 방문부터 |
+| waiting:mirror | 벽의 전신거울 | **There is a big mirror on the wall. My hat looks fine.** / 벽에 커다란 거울이 있어. 모자는 잘 쓰고 있어. | 대기실 방문부터 |
 | waiting:water | 탁자 위 물병 | **There is a water bottle on the table.** / 탁자 위에 물병이 있어. | 대기실 방문부터 · 소유자는 단정하지 않음 |
 
 #### 대회 무대
@@ -411,7 +413,7 @@
 |---|---|---|---|
 | stage:sheet-music | 악보대 위 펼친 악보 | **There is sheet music on the stand.** / 악보대에 악보가 있어. | 타라 t4 채점 뒤 무대 방문부터 |
 | stage:stool | 악보대 옆 작은 의자 | **There is a stool next to the music stand.** / 악보대 옆에 작은 의자가 있어. | 무대 방문부터 |
-| stage:door | 걷힌 옆 가림막 | **The side curtain is open. I can see a ladder.** / 옆 가림막이 열려 있어. 사다리가 보이네. | 무대 방문부터 · 현재 시야만 확인, 과거 알리바이는 진술로 판단 |
+| stage:door | 걷힌 옆 가림막 | **The side curtain is open. There is a ladder behind it.** / 옆 가림막이 열려 있어. 그 뒤에 사다리가 있어. | 무대 방문부터 · 현재 시야만 확인, 과거 알리바이는 진술로 판단 |
 
 #### 무대 옆 통로·준비실
 

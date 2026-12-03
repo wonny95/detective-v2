@@ -1400,11 +1400,17 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .map.map-board{width:max(100cqw, 100cqh * var(--map-ratio))}
 .pin.bld{transform:translate(-50%,-85%);border:0;background:none;box-shadow:none;padding:0;gap:0;white-space:normal}
 .pin.bld .pin-art{display:block;width:100%}
-.pin.bld .pin-art img{display:block;width:100%;filter:drop-shadow(0 0 2px rgba(60,40,20,.35)) drop-shadow(0 6px 0 rgba(40,60,25,.28))}
+.pin.bld .pin-art img.bld-img{display:block;width:100%;filter:drop-shadow(0 0 2px rgba(60,40,20,.35)) drop-shadow(0 6px 0 rgba(40,60,25,.28))}
 .pin.bld.badge .pin-art{aspect-ratio:1;border-radius:50%;background:#FFF8EC;padding:5px;box-sizing:border-box;box-shadow:0 5px 0 rgba(40,60,25,.25);position:relative}
 .pin.bld.badge .pin-art::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:8px solid transparent;border-top:13px solid #FFF8EC;border-bottom:0}
 .pin.bld.badge .pin-art i{display:block;width:100%;height:100%;border-radius:50%;background:center/cover no-repeat}
-.pin.bld .pin-label{margin-top:-4px;border:2px solid var(--ink);background:var(--paper);border-radius:var(--r-wobble);padding:3px 10px;white-space:nowrap;box-shadow:2px 2px 0 rgba(74,54,40,.25)}
+/* the name on a pastel sticky note, a different colour per place and tilted a little each way (user pick 2026-12-02,
+   design/map-label-options.html B): a slightly darker band at the top where it sticks, the bottom-right corner rounded */
+.pin.bld .pin-label{margin-top:-4px;padding:5px 12px 6px;white-space:nowrap;font-weight:700;color:var(--ink);background:#FBE38E;
+  border-radius:2px 2px 3px 14px;box-shadow:1px 3px 4px rgba(74,54,40,.22);transform:rotate(-2.5deg)}
+.pin.bld .pin-label::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:rgba(0,0,0,.06);border-radius:2px 2px 0 0}
+.pin.bld.tilt .pin-label{transform:rotate(2deg)}
+.pin.bld.pc1 .pin-label{background:#F7C6CF}.pin.bld.pc2 .pin-label{background:#BFE3C8}.pin.bld.pc3 .pin-label{background:#C6DAF3}
 .pin.bld.badge .pin-label{margin-top:10px}
 .pin.bld .pin-people{margin-top:3px}
 /* the name and the faces under the building as before, but drawn over its foot (user request 2026-11-30: 겹쳐도 된다,
@@ -1412,7 +1418,7 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .pin.bld .pin-label{margin-top:-9%;position:relative;z-index:1}
 .pin.bld.badge .pin-label{margin-top:-2px}
 .pin.bld .pin-people{position:relative;z-index:1}
-.pin.bld.here .pin-art img{animation:pin-glow 1.5s ease-in-out infinite}
+.pin.bld.here .pin-art img.bld-img{animation:pin-glow 1.5s ease-in-out infinite}
 .pin.bld.badge.here .pin-art{box-shadow:0 0 0 4px var(--honey),0 5px 0 rgba(40,60,25,.25)}
 @keyframes pin-glow{50%{filter:drop-shadow(0 0 9px #fff) drop-shadow(0 6px 0 rgba(40,60,25,.28))}}
 .pin.bld.fresh{animation-name:pin-pop-bld}
@@ -1421,15 +1427,17 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .pin.bld.fresh::after{display:none}
 .pin.bld.fresh .pin-art{animation:bld-pulse .7s ease-in-out 1.1s 5;transform-origin:50% 90%}
 @keyframes bld-pulse{50%{transform:scale(1.14)}}
-/* where the detective is: the detective stands by the building (user request) */
+/* where the detective is: the detective stands by the building (user request; Dalton alone, user decision 2026-12-02:
+   with the player's character too it looked too busy) */
 .pin.bld .pin-art{position:relative}
 .pin-det{position:absolute;right:-4%;bottom:4%;width:34%;max-width:64px;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite;pointer-events:none}
-.pin.bld .pin-art img.pin-det{width:34%;filter:drop-shadow(0 3px 0 rgba(40,60,25,.3));animation:pin-det-hop 1.4s ease-in-out infinite}
-.pin.bld.badge .pin-art img.pin-det{right:-18%;bottom:-4%;width:60%}
+.pin.bld.badge .pin-art .pin-det{right:-18%;bottom:-4%;width:60%}
 @keyframes pin-det-hop{50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.pin.bld.here .pin-art img,.pin.bld.fresh .pin-art,.pin-det{animation:none!important}.pin.bld.fresh .pin-art{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.pin.bld.here .pin-art img.bld-img,.pin.bld.fresh .pin-art,.pin-det{animation:none!important}.pin.bld.fresh .pin-art{transform:scale(1.08)}}
 .pin-people{display:flex;gap:2px}
 .pin-people .mini{width:24px;height:24px;border-width:1.5px}
+.pin.bld .pin-people{gap:3px;margin-top:4px}
+.pin.bld .pin-people .mini{width:28px;height:28px;border-width:2px}   /* a little bigger on a board map (user request 2026-12-02) */
 
 /* ---------- modals ---------- */
 .modal{position:absolute;inset:0;z-index:40;background:rgba(74,54,40,.38);display:grid;place-items:center;padding:16px}
@@ -4463,7 +4471,7 @@ UMBRELLA_CASE.places.forEach(pl => pl.clues.forEach((c, i) => c.audio = `audio/u
 // every question written down: what Tara's question (pick) waits for, with the case, the button and Owen's sleeves
 // the sleeves are the main solving (user decision 2026-12-02): the gold button from under the curtain, then everyone's
 // sleeves; the questions about when the light came back on and Momo's toolbox are gone
-const VIOLIN_DONE = ['tara:t2', 'owen:o1', 'ivo:i1', 'momo:m2', 'pip:p1', 'sleeves-owen-0', 'sleeves-ivo-0', 'sleeves-momo-0'];
+const VIOLIN_DONE = ['@tara-photo', 'owen:o1', 'ivo:i1', 'momo:m2', 'pip:p1', 'sleeves-owen-0', 'sleeves-ivo-0', 'sleeves-momo-0'];
 const VIOLIN_CASE = {
   start:'tara',
   noBoard:true,   // no deduction board (user decision 2026-12-01): telling Tara who it was is the solving
@@ -4476,33 +4484,35 @@ const VIOLIN_CASE = {
       questions:[
         { id:'t0', en:'How can I help you?', ko:'무엇을 도와줄까?' },
         // t5 "When did you notice…?" taken out (user decision 2026-12-01: an easier case, only what the solving uses)
-        { id:'t1', en:'Where did you leave it?', ko:'어디에 두었니?' },
-        { id:'t2', en:'What does your case look like?', ko:'케이스는 어떻게 생겼니?' }
+        { id:'t1', en:'Where did you leave it?', ko:'어디에 두었니?' }
+        // t2 "What does your case look like?" taken out (user decision 2026-12-02): she hands over her photo after t1
+        // and the detective says what is on it, as Ella's umbrella
         // t4 "Who did you see before you left?" taken out (user decision 2026-12-02: Tara knows nothing of the others;
-        // the detective thinks "Let's ask everyone in the music hall." and they appear after t2)
+        // the detective thinks "Let's ask everyone in the music hall." and they appear once her photo is taken)
       ],
       // design 3절: t0 → t5 → t1·t4, t1 → t2 (t3 "Where did you look?" taken out, user decision 2026-11-24: not needed
       // to solve; that the chairs are by the door is in the waiting room's picture and its chairs' line)
-      needs:{ t1:['tara:t0'], t2:['tara:t1'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
+      needs:{ t1:['tara:t0'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
       unlocks:{ t1:{ places:['waiting'] } },
       answers:{
         t0:'My violin is missing. Can you find it before the contest?',
-        t1:'I left it in its case, next to the left chair in the waiting room.',
-        t2:'There is a yellow moon sticker on my black case.'
+        t1:'I left it in its case, next to the left chair in the waiting room.'
       },
       notes:{
         t0:["- Tara's violin is {{a|missing}}","- asked me to {{b|find}} it before the contest"],
-        t1:["- Tara left it {{e|in}} its case","- {{f|next to}} the left chair in the {{g|waiting room}}"],
-        t2:["- {{n|There is}} a {{h|yellow moon}} sticker {{i|on}} Tara's black case"]
+        t1:["- Tara left it {{e|in}} its case","- {{f|next to}} the left chair in the {{g|waiting room}}"]
       },
-      bank:{ t0:['fine','leave','find','mixing','broken','missing'], t1:['next to','in','under','behind','lobby','on','waiting room'],
-        t2:['in','on','There are','under','yellow spoon','yellow star','They are','yellow moon','There is'] },
-      // design 4절: her photo of the case, handed over once t2 is written down: it goes into 소지품 (user decision
-      // 2026-11-17: the questioning never holds it up, so it is not an evidence photo)
-      after:{ t2:{ lines:[
-        { key:'photo-give', en:"Here's a photo of my case.", ko:'내 케이스 사진이야.', photo:'taraphoto-0' },
-        { det:true, key:'photo', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.', photo:'taraphoto-0' }
-      ], give:'tara-photo', thenThought:true } },   // then the detective's "Let's ask everyone…" (think-ask)
+      bank:{ t0:['fine','leave','find','mixing','broken','missing'], t1:['next to','in','under','behind','lobby','on','waiting room'], },
+      // her photo of the case, handed over once t1 is written down (user decision 2026-12-02, as Ella's umbrella): she holds it
+      // out on both paws (tara:give) until it is tapped, then it goes into 소지품 and the detective says what is on it;
+      // then the detective's "Let's ask everyone…" (think-ask). Not an evidence photo (user decision 2026-11-17)
+      after:{ t1:{ lines:[
+        { key:'photo-give', en:"Here's a photo of my case.", ko:'내 케이스 사진이야.', mood:'give' }
+      ], give:'tara-photo', thenThought:true,
+        // art: the photo cut out of tara-give.webp (her paws left as holes), at artBox; paws: hers on top
+        // (scripts/cut-tara-photo.py); said: the detective's line once it is taken
+        hold:{ mood:'give', box:[184, 354, 372, 529], art:'assets/characters/tara-give-photo.webp', paws:'assets/characters/tara-give-paws.webp', artBox:[188, 358, 368, 525],
+          said:{ det:true, key:'photo', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.' } } } },
       // no deduction board (user decision 2026-12-01, as cases 1-8): once everyone has been heard, the case and the button
       // found and Owen's sleeves seen, Tara asks who it was and the detective names one (the twins case's pick); the right
       // name starts Owen's questioning, a wrong one sends the player back to the backstage room first
@@ -4612,15 +4622,13 @@ const VIOLIN_CASE = {
   ],
   grammarLines:{
     'tara:t1':[['place-prep','in its case'], ['place-prep','next to the left chair']],
-    'tara:t2':[['place-prep','There is a yellow moon sticker on my black case']],
     'owen:o1':[['place-prep','next to the door']],
     'ivo:i1':[['be-past','I was'], ['place-prep','next to the music stand on the stage']],
     'momo:m1':[['past-reg','fixed'], ['place-prep','next to the ladder']],
     'pip:p1':[['place-prep','behind the curtain']]
   },
   answersKo:{
-    tara:{ t0:'바이올린이 없어졌어. 대회 전에 찾아줄 수 있어?', t1:'케이스에 넣어서 출연자 대기실 왼쪽 의자 옆에 두었어.',
-      t2:'내 검은 케이스에는 노란 달 스티커가 있어.' },
+    tara:{ t0:'바이올린이 없어졌어. 대회 전에 찾아줄 수 있어?', t1:'케이스에 넣어서 출연자 대기실 왼쪽 의자 옆에 두었어.' },
     owen:{ o1:'아니. 난 줄곧 문 옆에 있었어.' },
     ivo:{ i1:'아니. 무대 위 악보대 옆에 있었어.' },
     momo:{ m1:'아니. 사다리 옆 조명을 고쳤어. 리허설 뒤에 꺼졌거든.',
@@ -4630,7 +4638,7 @@ const VIOLIN_CASE = {
   // four rooms of the music hall (one building on the map); the detective's sentences from design 6·7·10절. A spot's
   // when/unless: conditions for it to be there; a clue's take: picked up into 소지품 after its lines (no photo)
   places:[
-    { id:'foyer', x:52, y:72, label:'Lobby', artWidth:1376, artHeight:1056, sizeRef:768,   // taller: one tall picture cut to band + floor (user request 2026-11-17)
+    { id:'foyer', x:39, y:73, label:'Lobby', artWidth:1376, artHeight:1056, sizeRef:768,   // taller: one tall picture cut to band + floor (user request 2026-11-17)
       clues:[
         { label:'Contest poster', prop:true, en:'There is a contest poster on the wall.', ko:'벽에 대회 포스터가 있어.' },
         { label:'Programs', prop:true, en:'There are programs on the table.', ko:'탁자 위에 안내지가 있어.' },
@@ -4643,10 +4651,10 @@ const VIOLIN_CASE = {
       ],
       spots:[ { clue:0, x:3, y:3, w:18, h:46 }, { clue:1, x:86, y:42, w:9, h:7 }, { clue:2, x:16, y:86, w:10, h:9 },
         { clue:3, x:30, y:24, w:15, h:28 }, { clue:4, x:71, y:36, w:12, h:22 }, { clue:5, x:73.5, y:27, w:7, h:7 } ] },
-    { id:'waiting', x:24, y:48, label:'Waiting Room', artWidth:1376, artHeight:768,
+    { id:'waiting', x:26, y:50, label:'Waiting Room', artWidth:1376, artHeight:768,
       clues:[
         { label:'Two chairs', prop:true, en:"There are two chairs next to the door. The case isn't there.", ko:'문 옆에 의자가 두 개 있어. 케이스는 없네.' },
-        { label:'Mirror', prop:true, en:'A big mirror. My hat looks fine.', ko:'커다란 거울이네. 모자는 잘 쓰고 있어.' },
+        { label:'Mirror', prop:true, en:'There is a big mirror on the wall. My hat looks fine.', ko:'벽에 커다란 거울이 있어. 모자는 잘 쓰고 있어.' },
         { label:'Water bottle', prop:true, en:'There is a water bottle on the table.', ko:'탁자 위에 물병이 있어.' },
         { label:'Small cutters', take:'wire-cutters', lines:[
           { key:'c1', en:'There is a pair of cutters under the right chair.', ko:'오른쪽 의자 아래에 니퍼가 있어.' },
@@ -4662,19 +4670,19 @@ const VIOLIN_CASE = {
         // no spot for the cutters (clue 3) any more: the strings are out of the story (user decision 2026-12-01); the clue
         // stays so the others keep their numbers (their recordings are by number)
         { clue:4, x:43, y:22, w:15, h:26 }, { clue:5, x:67, y:46, w:9, h:38 }, { clue:6, x:96, y:30, w:4, h:31 } ] },
-    { id:'stage', x:72, y:27, label:'Stage', artWidth:1376, artHeight:768,
+    { id:'stage', x:66, y:20, label:'Stage', artWidth:1376, artHeight:768,
       clues:[
         { label:'Sheet music', prop:true, en:'There is sheet music on the stand.', ko:'악보대에 악보가 있어.' },
         { label:'Stool', prop:true, en:'There is a stool next to the music stand.', ko:'악보대 옆에 작은 의자가 있어.' },
-        { label:'Side curtain', prop:true, en:'The side curtain is open. I can see a ladder.', ko:'옆 가림막이 열려 있어. 사다리가 보이네.' },
+        { label:'Side curtain', prop:true, en:'The side curtain is open. There is a ladder behind it.', ko:'옆 가림막이 열려 있어. 그 뒤에 사다리가 있어.' },
         // the restyled stage (user request 2026-11-17): only looked at
         { label:'Grand piano', prop:true, en:'A big black piano is on the stage.', ko:'무대 위에 커다란 검은 피아노가 있어.' },
-        { label:'Banner', prop:true, en:'A long banner hangs over the stage.', ko:'무대 위에 긴 현수막이 걸려 있어.' }
+        { label:'Banner', prop:true, en:'There is a long banner over the stage.', ko:'무대 위에 긴 현수막이 있어.' }
       ],
       spots:[ { clue:0, x:81, y:33, w:14, h:20 }, { clue:1, x:88, y:72, w:11, h:28 }, { clue:2, x:0, y:2, w:21, h:80 },   // side curtain: stops before the grand piano's keys
         { clue:3, x:22, y:28, w:27, h:58 }, { clue:4, x:44, y:0, w:38, h:12 } ] },
     // the curtain opens once Pip has told what he saw (design 6절); the case and the button lie in front of it until taken
-    { id:'backstage', x:30, y:17, label:'Backstage', artWidth:1376, artHeight:768,
+    { id:'backstage', x:29, y:22, label:'Backstage', artWidth:1376, artHeight:768,
       clues:[
         { label:'Ladder', prop:true, en:'The ladder is next to the light.', ko:'사다리가 조명 옆에 있어.' },
         { label:'Curtain', prop:true, en:'There is a long curtain here. I should ask more first.', ko:'긴 커튼이 있네. 먼저 더 물어봐야겠어.' },
@@ -4707,7 +4715,7 @@ const VIOLIN_CASE = {
     { id:'passage', doorOnly:true, label:'Side Passage', artWidth:1376, artHeight:768,
       clues:[
         { label:'Backstage door', go:'backstage' },
-        { label:'Mop bucket', prop:true, en:'There is a mop bucket by the wall.', ko:'벽 옆에 대걸레 양동이가 있어.' },
+        { label:'Mop bucket', prop:true, en:'There is a mop bucket next to the wall.', ko:'벽 옆에 대걸레 양동이가 있어.' },
         { label:'Scarf', prop:true, en:'A long scarf hangs on the hook.', ko:'긴 목도리가 고리에 걸려 있어.' },
         { label:'Concert photos', prop:true, en:'There are concert photos on the wall.', ko:'벽에 공연 사진들이 걸려 있어.' }
       ],
@@ -4721,7 +4729,9 @@ const VIOLIN_CASE = {
     // umbrella): Tara 1st (violin), Ivo 2nd (flute), Owen 3rd (cello); the detective says only what it is
     { id:'winners', inspect:true, fixed:true, back:'foyer', label:'Lobby', artWidth:1376, artHeight:768,
       enter:{ key:'winners', en:"These are last year's winners.", ko:'작년 수상자들이야.' },
-      clues:[ { label:'Notice board', prop:true, en:"These are last year's winners.", ko:'작년 수상자들이야.' } ],
+      // asEnter: a tap on the board says the opening line again in the same bubble (user request 2026-12-02: the second
+      // time it came in the small look bubble with ▶)
+      clues:[ { label:'Notice board', prop:true, asEnter:true, en:"These are last year's winners.", ko:'작년 수상자들이야.' } ],
       spots:[ { clue:0, x:35, y:7, w:30, h:80 } ] },
     // the black case found behind the curtain, close up (user decision 2026-11-17: as the umbrella, the screen full): shut,
     // taken from there (no photo). No 열기 since the strings left the story (user decision 2026-12-01: the open picture
@@ -4755,7 +4765,7 @@ const VIOLIN_CASE = {
   // decision 2026-11-07)
   thoughts:[
     // Tara has told all she knows (no t4, user decision 2026-12-02): the others in the hall are to be asked
-    { when:['tara:t2'], unlocks:{ people:['owen', 'ivo', 'momo'] }, line:{ key:'think-ask', en:"Let's ask everyone in the music hall.", ko:'연주회장 안의 모두에게 물어보자.' } },
+    { when:['@tara-photo'], unlocks:{ people:['owen', 'ivo', 'momo'] }, line:{ key:'think-ask', en:"Let's ask everyone in the music hall.", ko:'연주회장 안의 모두에게 물어보자.' } },
     { when:['@gold-button'], line:{ key:'think-sleeves', en:"I should look at everyone's sleeves.", ko:'다들 소매를 살펴봐야겠어.' } },
     // Tara's question is due (her pick): back to the lobby (as the twins' "Let's talk to Officer Terry.")
     { when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], line:{ key:'think-tara', en:"Let's go back to Tara.", ko:'타라에게 돌아가자.' } }
@@ -4779,13 +4789,17 @@ const VIOLIN_CASE = {
     // no longer found (the strings left the story, user decision 2026-12-01): kept for saves that already carry it
     'wire-cutters':{ label:'Small cutters', en:'There is a short piece of string on the blades.', ko:'날에 짧은 줄 조각이 붙어 있어.',
       img:'assets/places/violin/cutters.webp', w:302, h:460, crop:[-169, -10, 640, 480] },
-    // handed over by Tara after t2 (her photo's line)
+    // handed over by Tara after t1 (held out, tapped; the detective's line about it)
     'tara-photo':{ label:'Photo from Tara', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.',
       img:'assets/places/violin/tara-photo.jpg', w:1024, h:765, crop:[0, 0, 1024, 765] }
   },
   previewHandback:['violin-case'],
+  // Tara holding her case photo out (scripts/cut-tara-give.py; her face where it is in the plain sprite)
+  sprites:{ 'tara:give':{ src:'assets/characters/tara-give.webp', w:555, h:700, face:'60 14 350 350', anchor:258.5 / 555 } },
   // the whole case happens in the music hall (user request): its own map, the hall from above, instead of the village
-  map:'assets/places/violin/map-hall.webp',
+  // straight from above (user request 2026-12-02: a top-down map, carpet from the front door to the hall); the old
+  // three-quarter one is map-hall-iso-v1.webp
+  map:'assets/places/violin/map-hall.webp', mapRatio:1080 / 1935,
   // no deduction board (noBoard, user decision 2026-12-01): an empty one so the shared deduction code has something to read
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
@@ -6538,6 +6552,7 @@ const MOUTHS = {
   'fiona:sad':{closed:[214,212,53,23], open:[214,212,53,24]},
   // the violin case: the closed mouth as drawn; Pip's beak opens (its lower half drops)
   tara:{closed:[233,214,90,24], open:[233,214,90,36]},
+  'tara:give':{closed:[232,213,92,26], open:[232,213,92,37]},
   owen:{closed:[173,213,94,26], open:[173,213,94,37]},
   ivo:{closed:[191,259,75,20], open:[191,259,75,28]},
   momo:{closed:[162,211,96,32], open:[162,211,96,41]},
@@ -7828,14 +7843,18 @@ function dropHold(){
 }
 $('#heldItem').addEventListener('click', () => {
   if(!holdOut) return;
-  const { who, item, then, box } = holdOut;
+  const { who, item, then, box, beat } = holdOut;
   // where the umbrella is drawn in their hands (the button covers it, a few px around): its middle and its length; it
   // lies across the hands, tip to the left (the upright picture turned -90°)
-  const b = $('#heldItem').getBoundingClientRect(), from = { x:b.left + b.width / 2, y:b.top + b.height / 2, len:b.width * .95, rot:-90, thin:.5 };
+  // a held beat's thing (Tara's photo) flies as it is drawn in their paws, upright
+  const b = $('#heldItem').getBoundingClientRect(), from = beat ? { x:b.left + b.width / 2, y:b.top + b.height / 2, len:b.height, rot:0, src:holdOut.art, ratio:b.width / b.height }
+    : { x:b.left + b.width / 2, y:b.top + b.height / 2, len:b.width * .95, rot:-90, thin:.5 };
   holdOut = null; cancelAnimationFrame(holdFrame); $('#heldItem').hidden = true;
   if(!S.items.includes(item)){ S.items.push(item); saveGame(); gotItem(item, from); }
   checkThoughts();   // the umbrella taken last of all: the thought plays over the close look
   setMood(who, null); setGreeting(null);
+  // a held beat: the detective's line about it (said), then the thought it brings (thenThought)
+  if(beat){ renderAsk(); beats.push({ id:who, lines:beat.hold.said ? [beat.hold.said] : [], thenThought:beat.thenThought }); return setTimeout(playBeats, 900); }
   // the close look once the umbrella has landed in 소지품
   if(then && S.cur === who && !S.investigate){ inspectDue = true; setTimeout(() => { inspectDue = false; if(S.cur === who && !S.investigate && !greetingId){ openInspect(then); if(thoughts.length) setTimeout(playThought, 800); } }, 1500); }
   else renderAsk();
@@ -8504,13 +8523,13 @@ function playThought(){
 // stage by stage, starting with Case 01 (user: "우선 1스테이지부터")
 // (also the detective's question buttons and a note's unchecked "Q." line, user pick 2026-12-02: the flowerbed's Did is
 // only in its questions)
-const KEY_MARK_CASES = ['missing-kite', 'unclaimed-umbrella', 'honey-robber', 'flowerbed', 'valentine-chocolate', 'recipe-box', 'picnic-bag', 'twins'];
+const KEY_MARK_CASES = ['missing-kite', 'unclaimed-umbrella', 'honey-robber', 'flowerbed', 'valentine-chocolate', 'recipe-box', 'picnic-bag', 'twins', 'missing-violin'];
 // the cases whose other speakers' lines are marked too (user pick 2026-12-02: in the umbrella case every answer says
 // "Mine …", so Finn's, Tess's and Ruby's bubbles show it; the robbery's witnesses say "He has …" / "He was wearing …";
 // the flowerbed's "No, I didn't."; the kite case keeps to the detective)
 const KEY_MARK_ALL = ['unclaimed-umbrella', 'honey-robber', 'flowerbed', 'valentine-chocolate', 'recipe-box', 'picnic-bag', 'twins'];
 // marked beside the key card's own match: the short answer the did-q card teaches (its match is did alone)
-const KEY_MARK_MORE = { 'did-q':["\\bdidn't\\b"] };
+const KEY_MARK_MORE = { 'did-q':["\\bdidn't\\b"], 'place-prep':['\\bthere (?:is|are)\\b'] };
 let keyRe;
 function keyHtml(text, other){
   if(!KEY_MARK_CASES.includes(CASE_ID) || (other && !KEY_MARK_ALL.includes(CASE_ID))) return esc(text);
@@ -8578,6 +8597,12 @@ function playBeats(){
     // someone who leaves with it (gone): back to the place, without them
     if(isAway(beat.id) && S.cur === beat.id && !S.investigate && !ending) setTimeout(() => { if(S.cur === beat.id && !S.investigate) leaveTalk(); }, 500);
     if(!ending) renderSay(null);
+    // held out (beat.hold, Tara's photo, as Ella's umbrella): it stays in their paws until it is tapped (#heldItem),
+    // the questions away meanwhile; away from them by now, it comes as any give
+    if(beat.hold && beat.give && !S.items.includes(beat.give) && !S.handoffRound && S.cur === beat.id && !S.investigate && !ending){
+      holdOut = { who:beat.id, item:beat.give, ...beat.hold, beat };
+      setMood(beat.id, beat.hold.mood); setGreeting(beat.id); renderAsk(); placeHeld(); return;
+    }
     snap(beat.snap || []);
     let shown = (beat.snap || []).length ? 1400 : 0;
     if(beat.give && !S.items.includes(beat.give) && !S.handoffRound){
@@ -8763,10 +8788,10 @@ function flyToBag(id, from){
 // takes it, swings upright on a soft arc and drops into the 소지품 tab, which bounces.
 function flyFromHands(item, from, icon, bump){
   // the picture stands upright (the folded umbrella); a bag flies as its own picture (bagRatio: that picture's width / height)
-  const to = icon.getBoundingClientRect(), ratio = item.bagRatio || item.w / item.h;
+  const to = icon.getBoundingClientRect(), ratio = from.ratio || item.bagRatio || item.w / item.h;
   const h = from.len, w = h * ratio;
   const pic = document.createElement('img');
-  pic.src = item.bag || item.img; pic.alt = ''; pic.className = 'bag-fly';
+  pic.src = from.src || item.bag || item.img; pic.alt = ''; pic.className = 'bag-fly';
   Object.assign(pic.style, { left:`${from.x - w / 2}px`, top:`${from.y - h / 2}px`, width:`${w}px`, height:`${h}px` });
   document.body.append(pic);
   // thin: the drawn one in their hands is slimmer than the 소지품 picture; it starts as slim and fills out on the way
@@ -8824,11 +8849,13 @@ function renderPlaces(){
     const people = ids.flatMap(peopleAt);
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
+    // a board map's sticky note: its colour and tilt by the place's order (the same every time the map opens)
+    const n = PLACES.indexOf(pl);
+    b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') + ` pc${n % 4}` + (n % 2 ? ' tilt' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
     b.style.left = pl.x + '%'; b.style.top = pl.y + '%';
     if(art) b.style.width = art.w + '%';
     if(art) b.style.zIndex = Math.round(pl.y);   // the lower on the board, the nearer: a name over a building is not hidden behind the one above
-    b.innerHTML = (art ? `<span class="pin-art">${art.badge ? `<i style="background-image:url(${art.badge})"></i>` : `<img src="${art.src}" alt="" draggable="false">`}${ids.includes(S.place) ? '<img class="pin-det" src="assets/characters/dalton-lens.webp" alt="" draggable="false">' : ''}</span>` : '') +
+    b.innerHTML = (art ? `<span class="pin-art">${art.badge ? `<i style="background-image:url(${art.badge})"></i>` : `<img class="bld-img" src="${art.src}" alt="" draggable="false">`}${ids.includes(S.place) ? '<img class="pin-det" src="assets/characters/dalton-lens.webp" alt="" draggable="false">' : ''}</span>` : '') +
       `<span class="pin-label">${esc(pl.mapLabel || pl.label)}</span>` +
       (people.length ? `<span class="pin-people">${people.flatMap(id => (spk(id).faces || [id]).map(face =>
         `<span class="mini" style="background:${spk(id).bg}">${miniSVG(face)}</span>`)).join('')}</span>` : '');
@@ -11741,6 +11768,7 @@ function examine(i, spot){
   markLooked(pl, i);
   if(pl.clues[i].take) return takeFromPlace(pl, i);
   if(pl.clues[i].prop){
+    if(pl.clues[i].asEnter && pl.enter){ stopVoice(); closePropSay(); return placeLines([pl.enter]); }
     sayProp(pl.clues[i], spot); if(pl.clues[i].peek) peekAt(pl.clues[i].peek);
     // seen: a thing only looked at, still counted as seen for what it opens (when/needs/ready). Photos are the
     // questioning's evidence only (user decision): no photo, nothing in the evidence notebook. The scene redraws (what it
@@ -15769,6 +15797,9 @@ Object.assign(JA, {
   "악보대에 악보가 있어.":"譜面台に楽譜がある。",
   "악보대 옆에 작은 의자가 있어.":"譜面台のそばに小さないすがある。",
   "옆 가림막이 열려 있어. 사다리가 보이네.":"横のついたてが開いている。はしごが見えるね。",
+  "옆 가림막이 열려 있어. 그 뒤에 사다리가 있어.":"横のついたてが開いている。その後ろにはしごがある。",
+  "벽에 커다란 거울이 있어. 모자는 잘 쓰고 있어.":"壁に大きな鏡がある。帽子はちゃんとかぶれているね。",
+  "무대 위에 긴 현수막이 있어.":"ステージの上に長いたれ幕がある。",
   "무대 위에 커다란 검은 피아노가 있어.":"ステージの上に大きな黒いピアノがある。",
   "무대 위에 긴 현수막이 걸려 있어.":"ステージの上に長いたれ幕がかかっている。",
   "사다리가 조명 옆에 있어.":"はしごが照明のそばにある。",

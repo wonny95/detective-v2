@@ -52,6 +52,8 @@ S={'badger':('sgt-badger-higgsfield.png',538,643,156,64,'smile',7,612),
    'finn':('finn-higgsfield.png',209,155,175,35,'smile',4.5,145),
    # the violin case (2026-11-08); search tops just under the nose, so the line from it stays
    'tara':('tara-higgsfield.png',277,220,80,14,'smile',3.5,212),
+   # Tara holding her case photo out (2026-12-02): her face where it is in the plain picture
+   'tara-give':('tara-give.png',277,220,80,14,'smile',3.5,212),
    'owen':('owen-higgsfield.png',219,214,82,18,'smile',3,213),
    'ivo':('ivo-higgsfield.png',228,260,63,13,'smile',3,259),
    'momo':('momo-higgsfield.png',210,213,85,22,'smile',4,211),
@@ -67,7 +69,7 @@ if sys.argv[1:]: S={k:v for k,v in S.items() if k in sys.argv[1:]}
 NEAR=('mia-ollie','finn')   # mouths whose curled ends break off; the others are one line, and the box would also take in fur texture
 # only cover within the recorded box (a few px around): on these pictures the crayon texture links the mouth to the
 # cheeks and whiskers
-LIMIT=('toby','bruno','holly','mae','nora','mia','mia-ollie','tess','ruby','ella','ella-give','finn','tara','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
+LIMIT=('toby','bruno','holly','mae','nora','mia','mia-ollie','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
 DARK={'mia':50}   # how much darker than the fur around a mark must be (default 22); Mia's white muzzle has crayon grain
 KEEP={'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinking':(248,252,288,276),
       'detective-point':(245,250,284,274),'detective-lens':(160,270,196,295),'detective-wave':(251,250,291,276),
@@ -77,7 +79,7 @@ KEEP={'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinki
 # smile), only the open one is new
 # the violin case's too (the ferret's wavy line, the fox's and the goat's mouth under the nose, Owen's wobbly and sad
 # mouths)
-AS_DRAWN=('toby','bruno','holly','mae','tess','ruby','ella','ella-give','finn','tara','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
+AS_DRAWN=('toby','bruno','holly','mae','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
 SRC_LINE=6   # line weight of the closed mouths in the sheet (px)
 L=lambda im: im.convert('L')
 

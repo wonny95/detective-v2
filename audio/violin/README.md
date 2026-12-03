@@ -214,3 +214,14 @@ Higgsfield MCP `text2speech_v2` · MiniMax, 감정 없음, 줄당 약 0.15크레
 - 오웬 o1·이보 i1·모모 m1 질문을 핍 p1과 같은 "Did you see a violin?"으로(사용자 결정). 탐정 질문 음성은 `detective-pip-p1.mp3`를 `detective-owen-o1`·`detective-ivo-i1`·`detective-momo-m1.mp3`로 복사(예전 "Where were you…/What did you do…" 음성은 `backup-after-rehearsal-q/`).
 - 대답: 오웬 o1 → `owen-o13.mp3`(같은 문장), 모모 `momo-m1b.mp3`(Barrett, job `43fd47b3`) "No. I fixed the light next to the ladder. It went out after rehearsal.", 이보 `ivo-i1b.mp3`(Jasper, job `630cd049`) "No. I was next to the music stand on the stage."
 - 타라 t4 뺌(사용자 결정 2026-12-02): 탐정 생각 `detective-think-ask.mp3` "Let's ask everyone in the music hall."(Grady, job `6222d38c`). `tara-t4.mp3`·`detective-tara-t4.mp3`는 안 씀(남김).
+
+## 2026-12-02 · 9스테이지 학습 표현(위치 표현) 살펴보기 4줄
+
+탐정 Grady(MiniMax `e2a2d2e6…`). 예전 녹음은 `backup-props-v1/`.
+
+| job | 문장 | 파일 |
+|---|---|---|
+| `a70db518` | There is a big mirror on the wall. My hat looks fine. | detective-waiting-1.mp3 |
+| `2ad20cf5` | The side curtain is open. There is a ladder behind it. | detective-stage-2.mp3 |
+| `4ec10088` | There is a long banner over the stage. | detective-stage-4.mp3 |
+| `eaa4a9bc` | There is a mop bucket next to the wall. | detective-passage-1.mp3 |

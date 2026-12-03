@@ -11,14 +11,60 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-02 · Claude · (이 커밋) · 8스테이지(쌍둥이): What did 강조
+## 2026-12-03 · Claude · (이 커밋) · 건물 지도 이름표를 색깔 포스트잇으로, 얼굴 28px(0크레딧)
+
+- 사용자 결정: 시안 `design/map-label-options.html` 중 B(색깔 포스트잇), 현재 위치는 달튼만, 인물 아이콘은 시안(32px)보다 작게 → 28px(예전 24px). `.pin.bld .pin-label`을 파스텔 포스트잇으로(장소 순서로 `pc0`–`pc3` 노랑·분홍·연두·하늘, 하나 건너 `tilt`), `renderPlaces()`가 클래스를 붙임.
+- 확인: 구문 검사 통과. **못 함**: 5177 화면 확인(사용자가 커밋을 먼저 요청), 5176 반영 안 함. 시안 파일은 커밋하지 않음(지울지 사용자 확인).
+- **다음**: 5177 `?case=twins&preview=map`에서 포스트잇 이름표·얼굴 크기 화면 확인 → 5176 반영 → 시안 파일 정리 여부 묻기
+
+## 2026-12-02 19:40 · Claude · (이 커밋) · 쌍둥이 지도 건물 깔끔하게(그림 약 2크레딧)
+
+- 사용자 요청: 쌍둥이 지도 건물이 쥐 파먹은 듯 → Higgsfield 1장(job `aa312b53`, 같은 화풍)으로 세 건물을 다시 그려 오림(`scripts/cut-twins-map-buildings.py`, 출처 `assets/places/README.md`). 예전 스티커는 `map-<id>-v1.webp`.
+- 사용자 요청으로 지도 현재 위치에 달튼과 플레이어 캐릭터를 함께 세워 봤다가, 사용자 결정으로 되돌림("너무 복잡해 보인다", 달튼만). 남은 변경: 건물 그림에 `bld-img` 클래스(반짝임·크기 규칙이 건물에만 걸림).
+- 확인(5177 `?case=twins&preview=map`): 새 건물 셋 깔끔한 흰 테두리, 수리점 옆에 달튼만. 콘솔 오류 없음, 구문 검사 통과. 5176 반영.
+- 시안 `design/map-label-options.html`(장소 이름 포스트잇 A–D, 얼굴 32·40px)을 5179로 보여 줌. 사용자가 고르지 않음(달튼만 남기자는 답).
+- **다음**: 사용자 지시 대기(포스트잇 이름·큰 얼굴 시안은 보류, 시안 파일 지울지 확인)
+
+## 2026-12-02 19:00 · Claude · (이 커밋) · 바이올린 지도를 탑뷰로(그림 약 16크레딧)
+
+- 사용자 요청: 완전히 위에서 본 지도 한 장 → 사용자 피드백으로 여러 번 고침(색 진함 → 연한 일러스트, 가구 너무 적음 → 방마다 몇 개, 직사각형 → 튀어나오고 들어간 건물, 벽 안쪽 면·입체 → 평평하게, 카펫은 정문에서 연주회장까지 한 줄 → 정문을 연주회장 문 아래로 옮김). 최종 job `e62241ce`, 과정은 `assets/places/README.md`.
+- `map-hall.webp` 교체(1080×1935, `mapRatio:1080 / 1935`), 핀 로비 39,73·대기실 26,50·무대 66,20·준비실 29,22. 예전 지도는 `map-hall-iso-v1.webp`로 남김.
+- 확인(5177 `?case=violin&preview=map`): 지도에 새 그림, 핀 네 개가 각 방 위에 뜸(무대 핀은 피아노 옆). 콘솔 오류 없음, 구문 검사 통과. 5176 반영.
+- 남은 점(사용자 확인 전): 가구 몇 개는 아직 살짝 비스듬한 모양, 로비 왼쪽에도 의자·물병 탁자가 있음.
+- **다음**: 사용자 지시 대기
+
+## 2026-12-02 18:25 · Claude · (이 커밋) · 9스테이지(바이올린): 위치 표현 강조, There is/are 칩, 살펴보기 4줄(MiniMax 4줄)
+
+- 사용자 결정(1B·2·3): `KEY_MARK_CASES`에 `missing-violin`(`KEY_MARK_ALL`에는 넣지 않음: 탐정 말풍선·질문 버튼·노트 Q 줄만). `KEY_MARK_MORE['place-prep']`에 `there (?:is|are)`(이 열쇠를 쓰는 사건은 바이올린뿐).
+- 살펴보기 4줄을 위치 표현으로 바꾸고 다시 녹음(Grady, 약 1.2크레딧): 대기실 거울 `detective-waiting-1`(a70db518), 무대 옆 가림막 `detective-stage-2`(2ad20cf5), 현수막 `detective-stage-4`(4ec10088), 옆 통로 대걸레 양동이 `detective-passage-1`(eaa4a9bc). 예전 파일은 `audio/violin/backup-props-v1/`. 한국어·일본어 해석, 설계서, `audio/violin/README.md` 반영.
+- 확인(5177 새 탭 `?case=violin&preview=place`): 로비 살펴보기 말풍선 HTML에 `<mark class="kx">There are</mark> … <mark class="kx">on</mark>`, `<mark class="kx">under</mark>` 칩. 콘솔 오류 없음, 구문 검사 통과. 5176 반영. 못 함: 바뀐 4줄의 화면 확인(같은 코드), 질문 버튼·노트 Q 줄 칩 화면.
+- **다음**: 사용자 지시 대기(10·11스테이지 강조는 보류)
+
+## 2026-12-02 17:40 · Claude · (이 커밋) · 바이올린: 타라 t2 뺌, 사진은 타라 손에서 받기(그림 1.5크레딧)
+
+- 사용자 결정(제안 표 1·2·4·5·6번, 3번은 확대 분석 없이 원래 탐정 대사만): 타라 t2 "What does your case look like?"와 노트 빈칸 3칸·보기·문법 표시·해석을 뺌(질문 7개, 빈칸 17칸). t1 채점 뒤 타라가 "Here's a photo of my case."라고 하며 사진을 두 손에 든 모습(`tara:give`)으로 바뀌고, 빛나는 사진을 누르면 소지품 Photo from Tara → 탐정 "There is a yellow moon sticker on this case." → think-ask(오웬·이보·모모 등장). 대화 속 사진 띄우기는 없앰.
+- 엔진: `PEOPLE[].after`의 beat에 `hold`(엘라 우산의 `hold`와 같은 모양 + `said`)를 더함. 대사가 끝나면 `holdOut`으로 들고 서 있고(질문 숨김), 누르면 소지품·`said` 줄·`thenThought`. 그 사이 대화를 떠나면 받지 않은 것으로 남아 다시 말을 걸면 다시 내민다(`talkTo`의 미수령 give 재생). 손에서 날아가는 그림은 들고 있던 사진 그대로(`flyFromHands`의 `from.src`·`ratio`).
+- 조건: `VIOLIN_DONE`과 think-ask의 `tara:t2` → `@tara-photo`(예전 저장에서 t2를 마친 경우도 사진을 갖고 있어 그대로 이어짐).
+- 그림: `tara-give`(job `ede5335d`) 누끼·사진·발·입(`scripts/cut-tara-give.py`, `cut-tara-photo.py`, `make-npc-mouths.py tara-give`). 설계서 `design/case-04-missing-violin.md` 반영.
+- 확인(5177 `?case=violin&preview=talk`): t0·t1 받아 적기 → 사진 든 타라와 대사 → 빛나는 사진 누르기 → 소지품 Photo from Tara, 탐정 달 스티커 줄 → think-ask → 로비로 줌아웃. 질문 수 0/2, 콘솔 오류 없음, 구문 검사 통과. 5176 반영. **못 함**: 사진을 받기 전에 대화를 떠났다 돌아오는 경우(테스트 탭을 사용자가 쓰기 시작해 중단, 코드상 다시 내밂), 마지막 범인 고르기까지 이어서.
+- 테스트 중 백그라운드 탭에서는 음성이 끝나지 않아 질문 버튼이 안 눌리는 것처럼 보였음(앞으로 띄우거나 JS click으로 진행).
+- **다음**: 사용자 지시 대기(안 쓰는 첫 시도 그림 `tara-give-higgsfield-original.png` 휴지통 여부 확인)
+
+## 2026-12-02 16:58 · Claude · (이 커밋) · 바이올린 우승자 판을 다시 눌러도 같은 말풍선(0크레딧)
+
+- 사용자 요청: 로비 게시판 확대(`winners`)에서 처음엔 들어올 때 대사(이름·▼ 있는 말풍선), 판을 누르면 살펴보기 말풍선(▶ 있는 작은 말풍선)으로 달라짐 → 몇 번을 눌러도 처음 모양으로. 단서에 `asEnter:true`를 달아, 누르면 `placeLines([pl.enter])`로 같은 대사를 같은 말풍선으로 다시 말함(살펴보기 처리 `prop` 분기).
+- 확인(5177 새 탭 `?case=violin&preview=place`): 게시판 열기 → 판 누르기 2번 더, 매번 이름·▼ 말풍선, 콘솔 오류 없음, 구문 검사 통과. 5176 반영.
+- 그림(진행 중): 타라가 사진을 건네는 모습. 1차(job `ba36dd3b`, 타라와 사진 따로, 사용자: 이상함) → 2차(job `ede5335d`, 사진을 두 손에 쥐고 정면으로 내밈) `assets/characters/tara-give-v2-higgsfield-original.png`, 각 1.5크레딧쯤. 사용자 확인 대기.
+- **다음**: (아래 17:40 항목에서 이어 함)
+
+## 2026-12-02 · Claude · be0ca32 · 8스테이지(쌍둥이): What did 강조
 
 - 사용자 결정(제안 표 1번만; 밴 사탕 "What did they do with all this?"는 안 함): `twins`를 `KEY_MARK_CASES`·`KEY_MARK_ALL`에. 질문 버튼·노트 확인 전 Q 줄의 "What did the driver do?"(아이리스)·"What did he do with you?"(에이다)에 칩(What did에만, 카드 match). 배경 대사는 그대로.
 - 확인: 노드로 `keyHtml` 결과 확인(What did에 칩, 에반 "It wasn't me…"에는 없음). 5177 `?case=twins&preview=map`에서 아이리스 대화는 미리보기 상태에서 열리지 않아 화면으로는 못 봄(질문 버튼 칩 화면은 4스테이지에서 확인한 같은 코드). 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영.
 - 9스테이지(바이올린) 제안 표를 보여 줌(1A 모든 말풍선 / 1B 탐정만(추천, in·on 칩이 너무 많아짐) / 2 거울 "There is a big mirror on the wall." / 3 나머지 그대로). 사용자 결정: 9·10·11스테이지는 나중에.
 - **다음**: 사용자 지시 대기(9–11스테이지 학습 표현 강조는 보류, 다시 할 때 바이올린 제안 표부터)
 
-## 2026-12-02 · Claude · (이 커밋) · 7스테이지(소풍 가방): 소유 표현 강조, his·her 살펴보기 2줄(MiniMax 2줄)
+## 2026-12-02 · Claude · be0ca32 · 7스테이지(소풍 가방): 소유 표현 강조, his·her 살펴보기 2줄(MiniMax 2줄)
 
 - 사용자 결정(제안 표 1·2·3):
   1. `picnic-bag`을 `KEY_MARK_CASES`·`KEY_MARK_ALL`에: 로지 "my bag … mine", 올리·미아 "Mine … my gloves", 탐정 "Is this your bag?", "your bag back" 등, 질문 버튼·노트 글에도 칩.
@@ -28,7 +74,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인(5177 `?case=picnic&preview=place`, 430×900): 바구니 말풍선 her 칩 화면 확인. 선반·대화 칩은 화면으로 보지 않음. 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영.
 - **다음**: 8스테이지(같은 얼굴의 운전자) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 6스테이지(시크릿 레시피): -teen/-ty 강조, 레인지 대사(MiniMax 1줄)
+## 2026-12-02 · Claude · be0ca32 · 6스테이지(시크릿 레시피): -teen/-ty 강조, 레인지 대사(MiniMax 1줄)
 
 - 사용자 결정(제안 표 1·2, 2는 다시 골라 C):
   1. `recipe-box`를 `KEY_MARK_CASES`·`KEY_MARK_ALL`에. 결말 탐정 줄 "Pages forty, sixteen, thirty, eighteen and ninety."에 칩(수지의 쪽지 읽기는 소리만이라 칩 없음).
@@ -36,14 +82,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인(5177 `?case=recipe&preview=place`, 430×900): 레인지 말풍선 fifteen 칩 화면 확인. 결말 줄은 화면으로 보지 않음. 인라인 스크립트 구문 검사 통과(처음엔 줄 끝 주석이 audio를 가려 구문 오류 → 주석을 위로 옮겨 고침). 확인용(5176) 반영.
 - **다음**: 7스테이지(바뀐 소풍 가방) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 발렌타인 포장: 상자 눌러도 안 닫힘, 선물 상자 안쪽 베이지
+## 2026-12-02 · Claude · be0ca32 · 발렌타인 포장: 상자 눌러도 안 닫힘, 선물 상자 안쪽 베이지
 
 - 사용자 요청("여백을 터치할 때만 화면이 닫히게, 지금은 초콜릿 상자를 터치해도 닫힘"): 포장 확대(`packing`)에서 선물 상자(`.pk-box`)·큰 상자(새 class `pk-big`)·초콜릿(`.pk-choc`)을 누르면 아무 일 없음, 그 밖의 흐린 교실을 누를 때만 닫힘(`#art` click).
 - 사용자 요청("상단 박스 이미지, 초콜릿 색과 구분이 안 됨, 안쪽을 베이지로"): `gift-open.webp`의 갈색 안쪽(분홍 테두리 안)을 스크립트로 베이지로 칠함, 그림자는 따뜻한 황갈색·밝은 곳은 크림색으로 음영 유지(`scripts/recolor-valentine-gift-beige.py`, 0크레딧). 원본은 `assets/places/valentine/gift-open-brown-v1.webp`. 닫힌 상자 `gift-closed.webp`는 그대로.
 - 확인(5177 `?case=valentine&preview=pack`, 430×900): 선물 상자·큰 상자 안 빈 곳·큰 상자 테두리를 눌러도 그대로, 위쪽 여백을 누르면 교실로. 베이지 상자에 분홍·갈색 하트를 끌어 넣어 구분이 잘 됨, 끌기 뒤에도 안 닫힘. 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영.
 - **다음**: 6스테이지(시크릿 레시피) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 5스테이지(발렌타인): 수량 표현 강조, 열쇠 카드에서 a few 뺌
+## 2026-12-02 · Claude · be0ca32 · 5스테이지(발렌타인): 수량 표현 강조, 열쇠 카드에서 a few 뺌
 
 - 사용자 결정(제안 표 1번만, 칠판 any·연필꽂이 a few 살펴보기는 안 함): `valentine-chocolate`를 `KEY_MARK_CASES`·`KEY_MARK_ALL`에. 살펴보기 "a lot of books"·"some flowers"·"a lot of gift boxes", 페니 "Some shapes…", 수지 "a lot of…", 탐정 보고 "too many … not enough", 페니 "enough"에 칩.
 - 사용자 질문("5스테이지에 a few 표현이 안 나와?")으로 확인: a few는 수지 s2에만 있었는데 s2를 2026-11-30에 뺐음(지금은 s1 노트 빈칸의 오답 보기에만). 사용자 결정 "예습에서 a few 삭제": `GRAMMAR.quantity` 두 번째 예를 "a lot of / a few" → "a lot of"만(뜻·설명·더 알기·예문을 사건에서 들리는 문장으로: I made a lot of pink heart chocolates / There are a lot of books on the shelf / There are a lot of gift boxes on the shelf), pattern에서 a few 뺌. 일본어 2줄 추가. s1 보기의 a few, 단어 뜻 사전의 a few는 그대로. 설계서 `design/case-valentine-chocolate.md` 열쇠 표현·새 문법 카드 줄에 반영(설계서의 s2 설명은 예전 그대로 남아 있음).
@@ -51,7 +97,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - any도 사건 안에서 들리지 않음(some만 나옴) → 사용자 결정 "카드에서 빼기": 세 번째 예를 "some / any" → "some"만(예문: Some shapes look wrong / There are some flowers by the window / Some boxes have no flower, 모두 사건 속 문장), pattern에서 any 뺌. 일본어 7줄 추가, 설계서 반영. 구문 검사 통과, 확인용(5176) 반영. 카드 화면은 보지 못함(위와 같은 이유).
 - **다음**: 6스테이지(시크릿 레시피) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 4스테이지(화단): Did·didn't 강조를 질문·노트까지, 물뿌리개 대사(MiniMax 1줄)
+## 2026-12-02 · Claude · be0ca32 · 4스테이지(화단): Did·didn't 강조를 질문·노트까지, 물뿌리개 대사(MiniMax 1줄)
 
 - 사용자 결정(제안 표 1·2·3):
   1. 강조를 탐정 질문 버튼(`renderAsk`의 질문·행동 버튼)과 노트의 확인 전 "Q." 줄(`blockHTML`)에도. 강조 사건 모두에 적용(1–3스테이지 질문에도 is·has·yours 등). 확인된 질문의 Q 줄은 예전처럼 문법 버튼(`markGrammar`).
@@ -60,7 +106,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인(5177 `?case=flowerbed&preview=talk`·`place`, 430×900): 질문 버튼 "**Did** you see anyone?", 노트 "Q. **Did** you see anyone?"와 "- No, I **didn't**.", 물뿌리개 말풍선의 Did 칩 화면 확인. 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영. 다른 사건의 질문 버튼 칩은 화면으로 보지 않음.
 - **다음**: 5스테이지(발렌타인 초콜릿) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 3스테이지(꿀 가게 강도): has 살펴보기 3곳 + 강조(MiniMax 3줄)
+## 2026-12-02 · Claude · be0ca32 · 3스테이지(꿀 가게 강도): has 살펴보기 3곳 + 강조(MiniMax 3줄)
 
 - 사용자 결정(제안 표 1–4, 5번 도서관 창은 뺌):
   1. `KEY_MARK_CASES`·`KEY_MARK_ALL`에 `honey-robber`: 탐정과 목격자(브루노·토비·베티, 몽타주 대사 `mtSay`도 `renderSay`를 씀) 말풍선의 has·was wearing에 칩. 탐정 질문 "What was he wearing?"은 was와 wearing 사이에 he가 있어 문법 match(`was wearing`)에 걸리지 않음(그대로 둠).
@@ -69,14 +115,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인(5177 `?case=montage&preview=place`, 430×900): 세 곳 말풍선 위치·꼬리·has 칩 화면 확인, 인물과 겹치지 않음. 목격자 칩은 같은 `renderSay`라 화면으로는 따로 보지 않음. 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영.
 - **다음**: 4스테이지(화단) 배경 대사 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 2스테이지(우산): mine·yours 강조, 친구들 말풍선까지
+## 2026-12-02 · Claude · be0ca32 · 2스테이지(우산): mine·yours 강조, 친구들 말풍선까지
 
 - 사용자 결정(제안 표 6번만, 나머지 배경 대사 제안 1–5는 "이상함, 다시 생각"): 강조 사건 목록 `KEY_MARK_CASES`에 우산 사건을 넣고, 새 `KEY_MARK_ALL`(우산 사건만)이면 탐정이 아닌 말풍선(핀·테스·루비·엘라, 그리고 `clue.by` 살펴보기 말풍선)에도 열쇠 표현 칩. `keyHtml(text, other)`. 연 사건은 그대로 탐정 말만.
 - 확인(5177 `?case=umbrella&preview=talk`): 엘라 질문 둘 → 테스 인사에서 탐정 "Is it **yours**?"와 테스 "I can't find **mine**." 칩 화면 확인. 연 사건 친구 말에는 칩이 붙지 않음을 노드로 확인. 인라인 스크립트 구문 검사 통과. 확인용(5176) 반영.
 - 배경 대사 다시 제안(A 그대로 둠 / B 엘라와 주고받기) → 사용자 결정 "A": 회관 살펴보기 5곳(시계·창문·게시판·화분·포스터)은 그대로. mine·yours는 대화에서만 자연스러워 혼잣말 한 줄에는 넣지 않음.
 - **다음**: 3스테이지(꿀 가게 강도, 열쇠 has-wearing) 배경 대사에 학습 표현 넣기 제안 표
 
-## 2026-12-02 · Claude · (이 커밋) · 학습 표현 강조를 D안(꿀색 칩)으로
+## 2026-12-02 · Claude · be0ca32 · 학습 표현 강조를 D안(꿀색 칩)으로
 
 - 사용자 요청("말풍선으로 나오던건 그대로 말풍선으로 나와야지"): 시안 `design/key-highlight-options.html`을 게임 말풍선 모양(종이 테두리·꼬리·얼굴·재생/해석 버튼; 가로등 살펴보기 말풍선 + 연 줍기 탐정 말풍선)으로 다시 그림.
 - 사용자 결정 "D안": `mark.kx`를 형광펜(A) → 꿀색 둥근 칩(`#F7D98A`, 굵게, 안쪽 여백 6px, 모서리 8px)으로.
@@ -780,7 +826,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인: 문법 검사만 했고, 화면에서는 보지 않았다(보기 데이터만 바뀜).
 - **다음**: 사용자 지시 대기
 
-## 2026-11-30 · Claude · (이 커밋)
+## 2026-11-30 · Claude · be0ca32
 - 사용자 요청(8번 같은 얼굴의 운전자 루프 점검 C1~C3): 질문이 한꺼번에 뜨지 않고 하나씩 뜨게 했다.
   - 테리: t0 → t1 → t2 (`needs:{ t2:['badger:t1'] }`).
   - 아이리스: i1을 첫 질문으로 하고 i2는 그다음에 뜬다 (`openingQuestion:'i1'`).
@@ -908,7 +954,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 ## 2026-11-30 · Claude · d456be5 · 작업 기록 정리
 - 사용자 요청: 이어받으며 파일을 확인하다 찾은 기록 문제를 고침.
   - CHANGELOG 머리의 "항목 형식" 코드 블록이 깨져 11-27 항목 7개가 블록 안에 들어가 있던 것을 바로잡음(형식 예시를 머리로, 항목은 블록 밖으로).
-  - 커밋된 항목에 남은 `(미커밋)` 표시를 실제 커밋으로 바꿈: 주방 소품 4개는 bc12258, 손글씨 공책·할머니의 유산·돋보기와 도토리·짝맞추기 두 항목은 6cd5a10.
+  - 커밋된 항목에 남은 `(이 커밋)` 표시를 실제 커밋으로 바꿈: 주방 소품 4개는 bc12258, 손글씨 공책·할머니의 유산·돋보기와 도토리·짝맞추기 두 항목은 6cd5a10.
   - 11-30 커밋 fd6d6f3에 CHANGELOG 항목이 없어 커밋 메시지·설계서·녹음 README의 바뀐 내용으로 아래 항목을 다시 씀.
   - fd6d6f3에서 파일 맨 앞에 BOM이 새로 붙은 5개(`HANDOFF.md`, `assets/places/recipe/README.md`, `audio/recipe/README.md`, `design/case-flowerbed-ball.md`, `design/case-recipe-box.md`)에서 BOM을 뺌. 원래 BOM이 있던 `audio/valentine/README.md`·`design/case-valentine-chocolate.md`는 그대로.
   - HANDOFF 0절의 인계 사건 목록(4개)을 AGENTS.md와 맞춤.
@@ -2988,7 +3034,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 사용자 지시 대기. 우선 A2의 물건 설명 중 추리 버튼 숨김, A7의 현장 비교 다시 듣기 필요 여부를 정한다. 이번에 화면을 보지 않은 A11의 나머지 이동 버튼 등은 추가 확인 대상으로 남긴다.
 
 ## 2026-11-17 13:10 · Claude · 83abf87 Codex 임시 개발 권한
-- 사용자 결정(Claude 사용량 절약): `AGENTS.md` 분업 절에 **임시 예외**를 넣음. 사용자가 시키는 동안 Codex도 개발 폴더(`main`)에서 개발 파일을 고친다. 동시 작업 금지, 개발 규칙(CHANGELOG `(이 커밋)`·작업자 Codex·새 탭 확인·구문 검사) 그대로, Higgsfield 녹음·그림은 Claude Code에 넘김. 끝내라고 하면 Claude Code가 그 단락을 지운다.
+- 사용자 결정(Claude 사용량 절약): `AGENTS.md` 분업 절에 **임시 예외**를 넣음. 사용자가 시키는 동안 Codex도 개발 폴더(`main`)에서 개발 파일을 고친다. 동시 작업 금지, 개발 규칙(CHANGELOG `be0ca32`·작업자 Codex·새 탭 확인·구문 검사) 그대로, Higgsfield 녹음·그림은 Claude Code에 넘김. 끝내라고 하면 Claude Code가 그 단락을 지운다.
 - 코드 변경 없음.
 - **다음**(Codex든 Claude든 이어받는 쪽): 사용자 지시가 우선. 지시가 없으면 아래 순서로 제안한다.
   1. A2 보완: 물건 설명 말풍선(`.bubble.say.det.prop-say`)이 장소 위에 떠 있을 때도 `#accuseFoot`(추리하기)를 숨긴다. 지금 CSS는 `.art-stage:has(.think-place) #accuseFoot{visibility:hidden}`뿐이다. 우산 Village Hall에서 Clock을 눌러 확인한다.
@@ -3819,7 +3865,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 
 ## 2026-11-13 · Claude · b76ffb2 작업 규칙: 커밋은 하루 마무리 때만
 
-- 사용자 결정(이 컴퓨터에 커밋하지 않고 남아 있던 변경을 사용자 요청으로 커밋): 작업 하나가 끝나면 확인 + CHANGELOG `(이 커밋)` 항목만, HANDOFF 갱신과 `main` 커밋은 하루를 마무리하거나 커밋하라고 할 때(또는 "깃허브에 올려줘" 전에) 한 번. `AGENTS.md` 마무리 절차, `.claude/skills/wrap-up/SKILL.md`.
+- 사용자 결정(이 컴퓨터에 커밋하지 않고 남아 있던 변경을 사용자 요청으로 커밋): 작업 하나가 끝나면 확인 + CHANGELOG `be0ca32` 항목만, HANDOFF 갱신과 `main` 커밋은 하루를 마무리하거나 커밋하라고 할 때(또는 "깃허브에 올려줘" 전에) 한 번. `AGENTS.md` 마무리 절차, `.claude/skills/wrap-up/SKILL.md`.
 - GitHub에서 받은 `main` 13커밋·`story`와 충돌 없이 합침. 추적 안 된 삭제 후보 11개(11-12 항목에 적은 것)는 그대로 둠.
 - **다음**: 천막의 인수증 사진, 추리 5번, O 배지, 9번 카드를 게임 화면에서 확인(이전 항목의 "다음").
 
