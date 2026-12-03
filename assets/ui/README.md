@@ -208,3 +208,12 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `me-icons-higgsfield-original.png` (1024×1024, job `ac53bb50-c23a-4619-93d1-93c02d067cec`, 같은 모델, 1.5크레딧): 3×3 아이콘 → `me/folder`·`bookmark`·`pencil`·`clock`·`music`·`speaker`·`turtle`·`rabbit`·`check.webp`, 128×128.
 - 둘 다 화풍 참조: 아이콘 v2 시트(job `782fc121-…`) + 메뉴 아이콘 2 시트(job `cd4840ad-…`), 마젠타 바탕. 자르기 `scripts/cut-me-icons.py`.
 - `me-parts-higgsfield-original.png` (1024×1024, job `7a549fbe-96c6-4dc2-a742-890ad65da8d8`, 같은 모델·참조·마젠타 바탕, 1.5크레딧, 사용자 요청: 그래프·버튼도 일러스트 느낌): 빈 홈 / 꿀색 채움 막대 / 칩 2색 / 그래프 막대 3개 / 갈색 말풍선 / 연필 바닥선 → 반 크기로 `me/groove`·`fill`·`chip`·`bar`·`bar-today`·`tip`·`baseline.webp`(호박색 칩과 옅은 막대는 안 씀). 9조각 늘이기로 마이의 스위치·진행 막대·요일 그래프에 씀. 자르기 `scripts/cut-me-parts.py`.
+
+## 일러스트 UI 부품 (2026-12-03, Claude)
+
+- `ui-parts-v2-higgsfield-original.png` (nano_banana 16:9 2K, 2크레딧, 참고: 닫기 X 버튼·종이 패널·라벨·도토리 카드, 마젠타 바탕): `scripts/cut-ui-parts.py` → `parts/back`·`btn-cream`·`btn-green`·`btn-honey`·`title`·`tape`·`sticky`·`streak.webp`. v1(`ui-parts-v1-…`, 카페 배경 참고, 2크레딧)은 배경이 섞여 안 씀.
+- `parts/disc.webp`: back의 `<`를 cv2 inpaint로 지운 빈 원판(돋보기 힌트·철자 쓰기 돋보기·Q 머리표).
+- `parts/panel-wide.webp` (1073×384): 사용자 라벨 시트 `paper-labels-higgsfield-original.png`(job `b824d795`)의 넓은 종이 카드를 원본 크기로 자름. 팝업·철자 쓰기 판. `parts/panel-top.webp` (1039×300): 그 양옆·아래 테두리를 자른 것(`scripts/cut-drawer-panel.py`), 서랍 판.
+- `panel-paper-higgsfield-original.png`(job `68f66e93`): 예전 세로 종이 판 원본. 지금은 안 씀.
+- `arrows-v1-higgsfield-original.png` (2크레딧, 닫기 X 버튼 참고): 화살표 8종 시트. `scripts/cut-arrows.py`로 꼬리 화살표만 `arrows/arrow-tail.webp`(장소 좌우 이동·문 화살표).
+- `bag-open-higgsfield-original.png` (nano_banana_2_1 4:3 2k, 2크레딧, job `f5f23ed3-d575-4774-9fda-5efaafbba3e3`): 열린 탐정 가방 시험. 되돌려서 안 씀(원본만 보관).

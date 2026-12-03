@@ -58,7 +58,7 @@
 
 #### penny:t0 · 이상한 상자
 - **질문** · How can I help you? / 무엇을 도와줄까?
-- **대답** · I ordered chocolates for my students. But something is wrong with the box. / 학생들에게 줄 초콜릿을 주문했어. 그런데 상자가 뭔가 이상해.
+- **대답** · I ordered chocolates for my students. But something is wrong with the chocolates. / 학생들에게 줄 초콜릿을 주문했어. 그런데 초콜릿이 뭔가 이상해.
 - **노트** · I ordered {{chocolates}} for my {{students}}. / Something is {{wrong}} with the box.
 
 #### penny:t1 · 주문한 것
@@ -69,7 +69,7 @@
 - 선택지에 thirty를 둔다(-teen과 -ty).
 
 #### penny:t2 · 무엇이 이상한지
-- **질문** · What's wrong with the box? / 상자가 뭐가 이상해?
+- **질문** · What's wrong with the chocolates? / 초콜릿이 뭐가 이상해?
 - **대답** · I'm not sure. Some shapes look wrong. I packed all the squares, but I didn't have time to pack the others. / 잘 모르겠어. 모양이 좀 이상해 보여. 네모는 다 넣었는데, 나머지는 포장할 시간이 없었어.
 - **노트** · {{Some}} shapes look wrong. / I packed all the {{squares}}, but I didn't have time to pack the {{others}}.
 - 어느 모양이 많고 모자란지는 말하지 않는다(점검 1A).

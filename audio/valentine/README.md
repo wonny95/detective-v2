@@ -9,7 +9,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | 파일 | job |
 |---|---|
 | `penny-hello.mp3` | `dbbd4b61-030a-4db6-b530-2dc8bfe65c5a` |
-| `penny-t0.mp3` | `c1d5d042-8e05-4478-b8e3-24c21a8a5ddc` |
+| `penny-t0.mp3` | `cb2a1d25-4726-48db-9659-adfeb58cd8fe` (2026-12-03 "…wrong with the chocolates."로 다시; 그 전 "…with the box." `c1d5d042`) |
 | `penny-t1.mp3` | `6e4ce60b-bff7-4f14-9a5c-5e59c2220e02` |
 | `penny-t2.mp3` | `0a239008-bd81-41ab-be07-bc05bab83499` |
 | `penny-t3.mp3` | `306ec685-bb96-431c-b7af-a151efd65b34` |
@@ -24,7 +24,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `suzy-here-flowers-2.mp3` | `ae7a9165-f116-42b1-ade0-d93d999a4a0b` |
 | `suzy-here-flowers-3.mp3` | `9e5408e6-e100-482e-918c-50c468f284bc` |
 | `detective-penny-t1.mp3` | `9f299d0a-7d66-4c9a-8acf-a77edc72426b` |
-| `detective-penny-t2.mp3` | `3ffc03a6-70a7-4333-ad99-06e98bc61620` |
+| `detective-penny-t2.mp3` | `458978be-4035-49d3-9081-47308c89b7d5` (2026-12-03 "What's wrong with the chocolates?"로 다시; 그 전 "…the box?" `3ffc03a6`) |
 | `detective-penny-t3.mp3` | `c8436159-f70f-44bb-8f71-e3d195569fb9` |
 | `detective-suzy-s1.mp3` | `6000672f-14cc-4532-a1b3-bc1703b0935e` |
 | `detective-suzy-s2.mp3` | `318193d9-cfb7-4cdf-9207-f118218cf23d` |
