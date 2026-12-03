@@ -2299,9 +2299,10 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .oh-me[hidden]{display:none}
 .oh-me .doll{width:100%;height:100%}
 .oh-me.hop .doll{animation:det-hop .5s ease-out}
-.oh-tag{position:absolute;left:71%;bottom:calc(25.5% - 30px);transform:translateX(-50%);padding:3px 12px;border-radius:12px;background:var(--paper);font-family:var(--f-display);font-size:13px;color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:none}
+/* name tags under Dalton and the player, the same as the people in a place (.scene-npc span; user request 2026-12-03) */
+.oh-tag{position:absolute;left:71%;bottom:calc(25.5% - 18px);transform:translateX(-50%);padding:2px 8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--f-hand);font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
 .oh-tag[hidden]{display:none}
-.oh-tag small{font-size:11px;color:var(--ink-soft)}
+.oh-tag-det{left:28%;bottom:calc(25% - 18px)}
 .oh-spot[hidden]{display:none}
 /* the stage's key expression in the detective's lines (keyHtml): bold with a honey highlighter under it */
 mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border-radius:8px}
@@ -2674,6 +2675,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <button class="oh-spot" type="button" data-go="cases" style="left:25.5%;top:28%;width:12.5%;height:17%" aria-label="사건 게시판"></button>
         <button class="oh-spot" type="button" data-go="study" style="left:38.5%;top:52%;width:11.5%;height:25%" aria-label="책장"></button>
         <button class="oh-det det" type="button" id="officeDetective" aria-label="탐정"></button>
+        <span class="oh-tag oh-tag-det" id="homeDetTag" aria-hidden="true">Dalton</span>
         <button class="oh-spot" type="button" id="homeWard" hidden style="left:55%;top:36%;width:10.5%;height:36%" aria-label="옷장"></button>
         <button class="oh-me" type="button" id="homeMe" hidden aria-label="내 캐릭터"></button>
         <span class="oh-tag" id="homeTag" hidden></span>
@@ -14462,10 +14464,10 @@ function renderHomeOffice(){
   $('#homeGo').hidden = !st.button;
   $('#homeGo').textContent = st.button || '';
   $('#homeGo').dataset.note = st.go || '';
-  // the player's character in their corner, with a name tag (name · rank); none before one is chosen
-  const me = playerAnimal(), solvedN = solvedCases().length, rank = RANKS.filter(([n]) => solvedN >= n).pop();
+  // the player's character in their corner, with a name tag like everyone's (just the name); none before one is chosen
+  const me = playerAnimal();
   $('#homeMe').hidden = $('#homeTag').hidden = $('#homeWard').hidden = !me;
-  if(me){ $('#homeMe').innerHTML = playerDoll(me); $('#homeTag').innerHTML = `${esc(name || 'Assistant')} <small>· ${rank[1]}</small>`; }
+  if(me){ $('#homeMe').innerHTML = playerDoll(me); $('#homeTag').textContent = name || 'Assistant'; }
   // before a name the first meeting is about to open over 홈: nothing said yet
   if(!name || office){ $('#homeSay').hidden = true; return; }
   let clear = null;
