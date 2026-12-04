@@ -2090,16 +2090,17 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-seg button[aria-selected="true"]{color:var(--ink);font-family:var(--f-display);border-image:url(assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 12px 12.4px stretch}
 .sx-listhead{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px;font-size:13px;color:var(--ink-soft)}
 .sx-tog{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
-.sx-tog i{width:36px;height:22px;border-radius:11px;background:#E5DAC4;border:2px solid var(--ink);position:relative;transition:background .15s}
-.sx-tog i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);transition:left .15s}
-.sx-tog[aria-pressed="true"] i{background:#E8B44A}.sx-tog[aria-pressed="true"] i::after{left:16px}
+/* the toggle and bookmark are drawn parts (user pick 2026-12-04: option 1 of each, assets/ui/study, scripts/cut-study-toggle-bookmark.py) */
+.sx-tog i{width:52px;height:20px;background:url(assets/ui/study/toggle-off.webp) center/contain no-repeat}
+.sx-tog[aria-pressed="true"] i{background-image:url(assets/ui/study/toggle-on.webp)}
 .sx-wl{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 8px 6px 12px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}
 .sx-wl.new{opacity:.75}
 .sx-wbtn{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;padding:4px 0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .sx-wbtn b{font-family:var(--f-display);font-size:17px;white-space:nowrap}.sx-wbtn span{font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sx-wbtn span.hid{color:transparent;background:#E5DAC4;border-radius:4px;min-width:48px}.sx-wbtn span.hid.peek{color:var(--ink-soft);background:none}
 .sx-lvl{display:flex;gap:2px;flex:none}.sx-lvl i{width:6px;height:14px;border-radius:2px;background:#E5DAC4}.sx-lvl i.f{background:#E0A526}.sx-lvl i.g{background:#5E9A48}
-.sx-star{flex:none;width:32px;height:32px;padding:0;border:0;background:none;font-size:18px;color:#C99A2E;cursor:pointer}
+.sx-star{flex:none;width:32px;height:32px;padding:0;border:0;background:url(assets/ui/study/bookmark-off.webp) center/auto 22px no-repeat;cursor:pointer}
+.sx-star[aria-pressed="true"]{background-image:url(assets/ui/study/bookmark-on.webp)}
 .sx-left{margin:6px 4px 0;font-size:13px;color:var(--ink-soft)}
 /* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
 /* 틀린 문장 다시 듣기: the name, then ▶ 문장 해석 together on the right (as 다시 듣기 · 해석 in a bubble), the question under
@@ -15037,7 +15038,7 @@ function sxFinish(){
 }
 // ── screens ──
 const sxBars = lv => `<span class="sx-lvl" aria-label="${lv === undefined ? '아직 안 배움' : lv >= 5 ? '외움' : `레벨 ${lv}`}">${[1, 2, 3, 4, 5].map(n => `<i class="${lv >= 5 ? 'g' : lv >= n ? 'f' : ''}"></i>`).join('')}</span>`;
-const sxStar = k => `<button class="sx-star" type="button" data-sx-star="${esc(k)}" aria-pressed="${starred().includes(k)}" aria-label="저장">${starred().includes(k) ? '★' : '☆'}</button>`;
+const sxStar = k => `<button class="sx-star" type="button" data-sx-star="${esc(k)}" aria-pressed="${starred().includes(k)}" aria-label="저장"></button>`;
 function studyMain(){
   const pool = studyPool(), srs = srsAll(), t = studyToday(), goal = studyGoal();
   const fresh = newWords(pool, srs), due = dueWords(pool, srs), missed = missedLines().reduce((n, g) => n + g.rows.length, 0);
@@ -15128,11 +15129,11 @@ function studyWordBook(){
   const learned = pool.filter(w => srs[w.key]), extra = pool.filter(w => !srs[w.key] && star.includes(w.key));
   const lists = { all:[...learned, ...extra], learning:learned.filter(w => srs[w.key].lv < 5), done:learned.filter(w => srs[w.key].lv >= 5), star:pool.filter(w => star.includes(w.key)) };
   const list = lists[wbTab], left = pool.length - learned.length - extra.length;
-  const tabs = [['all', '전체'], ['learning', '학습 중'], ['done', '외움'], ['star', '☆ 저장']];
+  const tabs = [['all', '전체'], ['learning', '학습 중'], ['done', '외움'], ['star', '저장']];
   return stHead('단어장', pool.length) + `<div class="sx-seg" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" data-wb="${id}" aria-selected="${id === wbTab}">${label}</button>`).join('')}</div>
     <div class="sx-listhead"><span>${list.length}개 · 최근 순</span><button class="sx-tog" type="button" data-sx="hide" aria-pressed="${wbHide}"><i></i>뜻 가리기</button></div>
     ${list.length ? list.map(w => `<div class="sx-wl${srs[w.key] ? '' : ' new'}"><button class="sx-wbtn" type="button" data-sx-say="${esc(w.key)}"><b>${esc(w.word)}</b><span class="${wbHide ? 'hid' : ''}">${esc(WORDS[w.key][1])}</span></button>${sxBars(srs[w.key]?.lv)}${sxStar(w.key)}</div>`).join('')
-      : studyEmpty(wbTab === 'star' ? '저장한 단어가 없어요.' : wbTab === 'done' ? '아직 외운 단어가 없어요.' : '아직 배운 단어가 없어요.', wbTab === 'star' ? '단어 옆 ☆를 누르면 여기에 모여요.' : '학습하기로 새 단어를 배워 보세요.')}
+      : studyEmpty(wbTab === 'star' ? '저장한 단어가 없어요.' : wbTab === 'done' ? '아직 외운 단어가 없어요.' : '아직 배운 단어가 없어요.', wbTab === 'star' ? '단어 옆 책갈피를 누르면 여기에 모여요.' : '학습하기로 새 단어를 배워 보세요.')}
     ${left > 0 && wbTab === 'all' ? `<p class="sx-left">아직 안 배운 단어 ${left}개 · 학습하기에서 나와요</p>` : ''}`;
 }
 $('#home-study').addEventListener('click', e => {
