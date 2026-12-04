@@ -56,18 +56,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px dashed var(--berry);outline-offset:2px}
 .hidden-svg{position:absolute;width:0;height:0}
 
-.app{position:relative;width:100%;max-width:var(--app-w, 430px);height:100%;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:var(--paper)}
-@media (min-width:520px){
-  body{align-items:center;padding-block:16px}
-  .app{height:min(900px,calc(100% - 8px));border:0;border-radius:38px 42px 36px 44px/44px 36px 42px 38px;box-shadow:none}
-}
-/* the page zoomed to the screen's height (큰 화면, FIT in the script): the frame fills it, the test tools keep their size */
-html.fit-zoom body{padding-block:8px}
-html.fit-zoom .app{height:calc(100% - 16px)}
+.app{position:relative;width:100%;max-width:var(--app-w, none);height:100%;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:var(--paper)}
+/* the frame fills the screen on every size, no margin and no rounded corners (user request 2026-12-04: 초록 배경 없이
+   꽉 차게); the page zoomed to the screen's height (큰 화면, FIT in the script), the test tools keep their size */
 html.fit-zoom .devtools{zoom:calc(1 / var(--fit-z, 1))}
-/* the frame as wide as the screen (a tablet held upright): no margin, no rounded corners */
-html.fit-full body{padding:0}
-html.fit-full .app{height:100%;border-radius:0}
 .main{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;overflow:clip}
 
 /* ---------- stage ---------- */
@@ -100,6 +92,8 @@ html.fit-full .app{height:100%;border-radius:0}
 .art > svg.over-floor{overflow:visible}
 .art:has(> svg.over-floor) > .art-floor{z-index:-1}
 .art-wrap .art{height:calc(100% * var(--art-share, 1))}
+/* a place picture narrower than a wide screen stands in the middle, its ground colour on both sides (until wider pictures come) */
+.art-wrap .art{margin-inline:auto}
 .stage-area .spot,.stage-area .scene-npc span{display:none}
 .stage-area .scene-npc{pointer-events:none}
 .stage-area .scene-npc.edge-cut{visibility:hidden}
@@ -506,16 +500,18 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* ---------- docked notebook (Note) ---------- */
 /* Note = a notebook the detective pulls up from the bottom (sketch 3) */
 /* The case-file picture (assets/ui/casefile-panel.webp: navy folder with one cream sheet, header strip
-   at the top, paper clip top right) is scaled to the panel width, so the padding and the header height
-   are % of the width (padding % always refers to width): sheet top 7.9%, header strip 13.6%, sheet
-   from 6.5% to 93.8%. */
-.dock{position:absolute;left:6px;right:6px;bottom:-4px;height:65%;z-index:11;container-type:inline-size;display:flex;flex-direction:column;box-sizing:border-box;padding:7.9% 9% 0 9.5%;transform:translateY(calc(100% + 48px));transition:transform .55s cubic-bezier(.2,.9,.3,1.05),height .5s cubic-bezier(.3,.9,.3,1)}
+   at the top) is laid as 9 pieces (border-image: corners kept, the cover's edges and the cream stretch; user request
+   2026-12-04, it blurred on wide screens). --k is 1% of the dock's width up to a 420px dock (phones look as before);
+   past that the frame, tabs and header keep their phone size and only the paper grows. Picture px x --f = screen px:
+   cover 50px each side, the top 172px down to the header line; sheet top 7.9k, header strip 13.6k. */
+.dock{--k:min(1cqw,4.2px);--f:calc(var(--k) * 100 / 728);position:absolute;left:6px;right:6px;bottom:-4px;height:65%;z-index:11;container-type:inline-size;display:flex;flex-direction:column;box-sizing:border-box;padding:min(7.9%,33.2px) min(9%,37.8px) 0 min(9.5%,39.9px);transform:translateY(calc(100% + 48px));transition:transform .55s cubic-bezier(.2,.9,.3,1.05),height .5s cubic-bezier(.3,.9,.3,1)}
 /* the picture is a ::before layer so the index tabs (z-index -1) can sit behind it and peek over the folder */
-.dock::before{content:"";position:absolute;inset:0;z-index:0;background:url(assets/ui/casefile-panel.webp) top center/100% auto no-repeat;pointer-events:none}
+.dock::before{content:"";position:absolute;inset:0;z-index:0;border-style:solid;border-color:transparent;border-width:calc(172 * var(--f)) calc(50 * var(--f)) 0;
+  border-image:url(assets/ui/casefile-panel.webp) 172 50 0 fill / calc(172 * var(--f)) calc(50 * var(--f)) 0 stretch;pointer-events:none}
 .dock-head,.dock-body{position:relative;z-index:1}
 .app.notes-open .dock{transform:translateY(0)}
 .app.investigate .dock{height:80%}
-.dock-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;aspect-ratio:81.5 / 13.6;padding:0 2px}
+.dock-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;height:calc(13.6 * var(--k));padding:0 2px}
 .dock-head h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:18px;display:flex;align-items:center;gap:6px}
 .dock-head h2 svg{width:24px;height:24px}
 .dock-head h2[hidden]{display:none}
@@ -545,7 +541,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
    Layers inside the dock: picture < closed tabs < .note-edge < open tab < head and body. The PNG masks the tab's face and
    is multiplied over its colour, keeping the pencil outline; the button carries the shadow. The foot is at 9.5% of the
    dock's width (margin %): the picture's pencil line runs at 6.7–7.6%, the strip from 5.5% to 11.5%. */
-.note-cats{position:absolute;bottom:100%;margin-bottom:-9.5%;left:7%;display:flex;gap:5px;align-items:flex-end;transition:opacity .25s}
+.note-cats{position:absolute;bottom:100%;margin-bottom:calc(-9.5 * var(--k));left:calc(7 * var(--k));display:flex;gap:5px;align-items:flex-end;transition:opacity .25s}
 .app.record-lock .note-cats{opacity:0;pointer-events:none}
 .ncat{--tab:url(assets/ui/tab-1.webp);position:relative;flex:none;display:block;width:58px;height:44px;padding:0;border:0;background:none;filter:drop-shadow(0 1px 1.2px rgba(30,24,20,.3))}
 .ncat:nth-child(2){--tab:url(assets/ui/tab-2.webp)}
@@ -562,9 +558,10 @@ button.chip:disabled{cursor:default;box-shadow:none}
   -webkit-mask:var(--tab) top/100% 112% no-repeat,linear-gradient(#000 calc(100% - 5px),transparent);-webkit-mask-composite:source-in;
   mask:var(--tab) top/100% 112% no-repeat,linear-gradient(#000 calc(100% - 5px),transparent);mask-composite:intersect}
 .ncat[aria-pressed="true"] .face::before{background-position:top;background-size:100% 112%;
-  -webkit-mask:linear-gradient(#000 calc(100% - 2.2cqw),transparent 0);mask:linear-gradient(#000 calc(100% - 2.2cqw),transparent 0)}
+  -webkit-mask:linear-gradient(#000 calc(100% - 2.2 * var(--k)),transparent 0);mask:linear-gradient(#000 calc(100% - 2.2 * var(--k)),transparent 0)}
 .ncat[aria-pressed="true"] .stamp{color:#34506E;opacity:.92;transform:rotate(-6deg)}
-.note-edge{position:absolute;left:0;right:0;top:0;margin-top:5.4945%;aspect-ratio:728 / 44;background:url(assets/ui/casefile-paper-edge.webp) 0 0/100% 100% no-repeat;
+.note-edge{position:absolute;left:0;right:0;top:0;margin-top:calc(40 * var(--f));box-sizing:border-box;height:calc(44 * var(--f));border:solid transparent;border-width:0 calc(50 * var(--f));
+  border-image:url(assets/ui/casefile-paper-edge.webp) 0 50 fill / 0 calc(50 * var(--f)) stretch;
   filter:drop-shadow(0 -.5px .8px rgba(40,28,18,.22));pointer-events:none}
 .ncat .badge{position:absolute;top:3px;right:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--berry);color:#fff;font-size:10px;line-height:16px;text-align:center;animation:ncat-pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ncat-pop{from{transform:scale(0)}}
@@ -645,6 +642,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
 #review .mcard.review,#caseKey .mcard.review{position:relative;max-width:none;max-height:none;height:100%;box-sizing:border-box;overflow:hidden;border:0;border-radius:0;box-shadow:none;padding:16px 16px 18px;gap:14px}
 /* the review keeps wider side margins than the case key (user request: 16px was too narrow) */
 #review .mcard.review{padding:20px 24px 18px}
+/* a wide screen: the review and the case key keep a readable column in the middle (their paper fills the screen) */
+#review .mcard.review,#caseKey .mcard.review{padding-inline:max(24px,calc((100% - 760px) / 2))}
 /* which step: dots above the button, like the case key's pages (user decision); × (복습 보기 only) in the corner */
 .rv-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin-bottom:-4px}
 .rv-dots i{width:8px;height:8px;border-radius:50%;background:rgba(74,54,40,.22);transition:background .2s,transform .2s}
@@ -1508,6 +1507,11 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
    are the same picture through a filter. Movement uses translate / rotate / scale, so the resting transforms stay. */
 #home-cases{background:#F3E7CF}
 .case-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:row dense;padding:6px 0 22px}
+/* a wider screen: more folders to a row at about a phone's folder size, not two big ones, at most four (user request
+   2026-12-04); a landscape screen is short, so smaller folders there (more than one row shows). The page's column stops
+   at four folders' width (#home-cases): a wider screen only gets more margin */
+@media (min-width:600px){.case-files{--cf-min:190px;grid-template-columns:repeat(auto-fill,minmax(max(var(--cf-min),calc((100% - 48px) / 4)),1fr));gap:16px}}
+@media (min-width:600px) and (min-aspect-ratio:4/3){.case-files{--cf-min:150px}}
 .cf{position:relative;display:block;box-sizing:border-box;width:100%;aspect-ratio:161/240;min-height:236px;padding:0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
   -webkit-tap-highlight-color:transparent;transition:translate .26s cubic-bezier(.3,1.5,.5,1),rotate .26s,scale .2s,opacity .3s}
 .cf-fl{position:absolute;inset:0;background:url(assets/ui/case-folder-front.webp) 0 100%/100% 90.5% no-repeat,url(assets/ui/case-folder-paper.webp) 50% 80%/90% 90% no-repeat,url(assets/ui/case-folder-back.webp) 0 0/100% 100%;transition:filter .7s}
@@ -1751,7 +1755,7 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
    (assets/ui/match/, scripts/cut-match-pins.py); the picked note's pin gets the thread wound round it, the thread
    follows the finger and leaves from under the pin. The words come first: big type, small pins at the inner ends. */
 .mg-top .sg-track{flex:1}
-.mg-cols{position:absolute;inset:10px 6px;display:flex;justify-content:space-between}
+.mg-cols{position:absolute;inset:10px 22px;display:flex;justify-content:space-between}   /* cork showing beside the notes (user request 2026-12-04: 6px felt cramped) */
 .mg-col{width:44%;display:flex;flex-direction:column;justify-content:space-around}
 .mg-board{touch-action:none}
 .mg-note{position:relative;min-height:58px;box-sizing:border-box;border:0;border-radius:3px;background:#FFFDF6;color:#3A2A1E;
@@ -1797,6 +1801,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
    in the hasp's staple (picture 449,692); the chest runs out of the frame. The staple lies over the shackle.
    On the last word it zooms out and the chest opens (light only) */
 .sg-card:has(> .sg-scene){padding:0}
+/* word matching on a wide screen: the board (and its progress bar) stays 680px, in the middle (user request 2026-12-04:
+   stretched notes and far-apart columns were hard to read) */
+#matchGame .sg-card{padding-inline:max(16px,calc((100% - 680px) / 2))}
 .sg-scene{position:relative;isolation:isolate;background:linear-gradient(#F0E4CD 50%,#BC8246 50%);flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 16px 22px;overflow:hidden}
 .sg-scene .sg-top,.sg-scene .sg-track{position:relative;z-index:3}
 /* the word's button and meaning ride on the lock's brass body, above the letter window (they leave with the lock) */
@@ -1893,6 +1900,9 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 /* home: the screens outside a case (홈 · 사건 · 학습 · 마이), each scrolling above the app menu */
 .home-page{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:18px;padding:28px 16px 20px}
 .home-page[hidden]{display:none}
+/* on a wide screen the list pages keep a readable column in the middle (the page's paper fills the screen) */
+#home-study,#home-me{padding-inline:max(16px,calc((100% - 760px) / 2))}
+#home-cases{padding-inline:max(16px,calc((100% - 880px) / 2))}
 .cases .nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 /* 지도 · 노트 · 소지품 in every case, always in the same places (user decision 2026-11-25: a menu that changed from case to
    case was confusing); a button the case does not use is faint and says so when tapped (.unused) */
@@ -2009,12 +2019,17 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
    only accent. */
 #home-me{background:#F3E7CF;gap:0}
 #home-me .cases-head{margin-bottom:10px}
-.id-card.me-id{margin:2px auto 22px;animation:none;transform:none;width:min(100%,330px)}
-.me-name{position:absolute;left:47.5%;top:37.1%;max-width:44%;transform:translateY(-100%);padding-bottom:2px;display:flex;align-items:center;gap:4px;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink);white-space:nowrap}
+.id-card.me-id{margin:2px auto 22px;animation:none;transform:none;width:min(100%,460px)}
+/* 꾸미기 on the card itself, under the two lines and left of the stamp (user request 2026-12-04; was a row under the
+   card), small and honey like the pencil so the card still reads as a card; 마이's card only */
+.me-dress{position:absolute;left:var(--tx);top:68%;padding:calc(.9 * var(--u)) calc(3.6 * var(--u));border:0;border-radius:999px;background:rgba(242,207,115,.55);font-family:var(--f-hand);font-weight:700;font-size:14px;line-height:1.2;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-dress:active{transform:scale(.95)}
+.me-name{position:absolute;left:var(--tx);top:38%;width:calc(100% - var(--tx) - 10 * var(--u));box-sizing:border-box;background:url(assets/ui/idcard/underline.webp) left bottom/100% calc(1.6 * var(--u)) no-repeat;transform:translateY(-100%);padding-bottom:calc(1.8 * var(--u));display:flex;align-items:center;gap:4px;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;white-space:nowrap}
 .me-name > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .me-edit{flex:none;width:28px;height:28px;padding:3px;border:0;border-radius:50%;background:rgba(242,207,115,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .me-edit img{display:block;width:100%;height:100%}
 .me-edit:active{transform:scale(.92)}
+.id-photo .doll.hop{animation:det-hop .5s ease-out}
 .me-card{position:relative;margin:0 0 22px;padding:8px 8px 6px;border:12px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 12px stretch;filter:drop-shadow(1px 3px 3px rgba(90,60,30,.16))}
 .me-card::before{content:"";position:absolute;left:-14px;top:-22px;width:58px;height:19px;background:url(assets/ui/casekey/tape.webp) center/100% 100% no-repeat;transform:rotate(-8deg);opacity:.9;pointer-events:none}
 .me-card.r::before{left:auto;right:-14px;transform:rotate(7deg)}
@@ -2045,6 +2060,8 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .me-chart .bar.show .tip{visibility:visible}
 .me-days{display:grid;grid-template-columns:repeat(7,1fr);gap:0 15px;padding:0 4px;margin-top:6px;text-align:center;font-size:11px;color:var(--ink-soft)}
 .me-days .today{color:var(--ink);font-weight:700}
+/* on a wide screen the week stays about a phone wide, in the middle (user request 2026-12-04: the bars had grown huge) */
+.me-chart,.me-days{max-width:360px;margin-inline:auto}
 .me-nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .me-nums div + div{border-left:1.5px dashed #DCC9A6}
 .me-nums b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1}
@@ -2227,17 +2244,27 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .id-wrap.stamped .id-guide{visibility:hidden}
 /* Center the card and its buttons in the space above the preview keyboard. */
 .office:has(.vkb:not([hidden])) .id-wrap{top:0;bottom:336px;justify-content:safe center;padding-block:16px;box-sizing:border-box}
-/* the ID card picture (assets/ui/detective-id-card.webp); boxes in % of the picture: photo, three lines, stamp circle */
-.id-card{position:relative;flex-shrink:0;width:min(90%,350px);aspect-ratio:1143/747;background:url(assets/ui/detective-id-card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 6px rgba(30,20,10,.35));transform:rotate(-2deg);animation:id-in .4s cubic-bezier(.2,1.2,.4,1) both}
+/* the ID card (2026-12-04, user request: it stretches, and its background is the player's choice): the frame is
+   assets/ui/idcard/idcard-frame.webp (2286×1494, scripts/cut-idcard.py) as 9 slices whose corners keep the acorn and
+   the stamp circle; --u is 1/100 of the card's width, stopping at 4.6px so a wide card keeps phone-size corners. Inside:
+   the card's own cream (the frame picture's inside, filled by the user), the photo box on the left with the picked background (--id-bg) and the whole character in it, the three
+   underlined lines on the right. The box and the line are the first card's own (detective-id-card.webp, cut by
+   scripts/cut-idcard.py: photo-box.webp as 9 slices, underline.webp stretched; user request 2026-12-04: keep them, not a
+   polaroid). The background is the photo's only ("프레임 안의 배경을 바꾸는 것"), not the card's */
+.id-card{--u:min(1cqw,4.6px);--ph:calc((100cqh - 26 * var(--u)) * .74);--tx:calc(14 * var(--u) + var(--ph));position:relative;flex-shrink:0;container-type:size;width:min(90%,350px);aspect-ratio:3/2;color:var(--ink);filter:drop-shadow(0 6px 6px rgba(30,20,10,.35));transform:rotate(-2deg);animation:id-in .4s cubic-bezier(.2,1.2,.4,1) both}
+.id-card::after{content:"";position:absolute;inset:0;z-index:1;border-style:solid;border-color:transparent;border-width:calc(14.87 * var(--u)) calc(23.45 * var(--u)) calc(23.8 * var(--u)) calc(14.44 * var(--u));border-image:url(assets/ui/idcard/idcard-frame.webp) 340 536 544 330 fill / calc(14.87 * var(--u)) calc(23.45 * var(--u)) calc(23.8 * var(--u)) calc(14.44 * var(--u)) stretch;pointer-events:none}
+.id-card > *{z-index:2}
 @keyframes id-in{from{opacity:0;transform:translateY(60px) rotate(-6deg)}}
-.id-photo{position:absolute;left:11.3%;top:24.9%;width:29.6%;height:50.6%;overflow:hidden;container-type:size}
-.id-photo .doll{position:absolute;left:-12.5%;width:125%;top:calc((100cqh - 226.97cqw) * .17)}   /* the player's chosen character, head and shoulders (user request 2026-12-02); empty if none was chosen */
-.id-name{position:absolute;left:47.5%;top:37.1%;width:42.5%;box-sizing:border-box;margin:0;padding:0 0 2px;transform:translateY(-100%);border:0;border-radius:0;background:transparent;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink);caret-color:transparent;outline:none}
+.id-photo{position:absolute;left:calc(10 * var(--u));top:calc(13 * var(--u));width:var(--ph);height:calc(100cqh - 26 * var(--u));box-sizing:border-box;border:calc(1.7 * var(--u)) solid transparent;border-image:url(assets/ui/idcard/photo-box.webp) 20 / calc(1.7 * var(--u)) stretch}
+/* inside the box's lines: the picked background, the character standing in it */
+.id-pic{position:absolute;inset:calc(-.6 * var(--u));overflow:hidden;background:#F6EBD3 var(--id-bg, url(assets/ui/idcard/bg-paper.webp)) center/cover no-repeat;display:flex;justify-content:center;align-items:center;z-index:-1}
+.id-pic .doll{height:90%;flex:none}   /* the box a little shorter than the card, still upright (not square), the character in its middle (user request 2026-12-04) */   /* the player's chosen character, all of it (user request 2026-12-04; was head and shoulders); empty if none was chosen */
+.id-name{position:absolute;left:var(--tx);top:38%;width:calc(100% - var(--tx) - 10 * var(--u));box-sizing:border-box;margin:0;padding:0 0 4px;transform:translateY(-100%);border:0;border-radius:0;background:url(assets/ui/idcard/underline.webp) left bottom/100% calc(1.6 * var(--u)) no-repeat;font-family:var(--f-hand);font-weight:700;font-size:22px;line-height:1.15;color:inherit;caret-color:transparent;outline:none}
 .id-name:focus-visible{outline:none}
-.id-line{position:absolute;left:47.5%;transform:translateY(-100%);padding-bottom:3px;font-family:var(--f-display);font-size:11px;letter-spacing:.06em;color:var(--ink);opacity:.75}
-.id-title{top:49.8%}
-.id-town{top:62.5%}
-.id-stamp{position:absolute;left:85.1%;top:77.5%;width:15%;aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;border:3px solid #B9473A;border-radius:50%;opacity:.88;transform:translate(-50%,-50%) rotate(-14deg);animation:id-stamp .4s cubic-bezier(.2,1.6,.4,1) both}
+.id-line{position:absolute;left:var(--tx);width:calc(100% - var(--tx) - 10 * var(--u));box-sizing:border-box;white-space:nowrap;transform:translateY(-100%);padding-bottom:calc(1.8 * var(--u));line-height:1.1;background:url(assets/ui/idcard/underline.webp) left bottom/100% calc(1.6 * var(--u)) no-repeat;font-family:var(--f-display);font-size:11px;letter-spacing:.06em;opacity:.8}
+.id-title{top:50%}
+.id-town{top:60%}   /* rows and their lines close (user request 2026-12-04: the gaps were too wide) */
+.id-stamp{position:absolute;left:calc(100% - 15.14 * var(--u));top:calc(100% - 15.05 * var(--u));width:calc(12.6 * var(--u));aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;border:3px solid #B9473A;border-radius:50%;opacity:.88;transform:translate(-50%,-50%) rotate(-14deg);animation:id-stamp .4s cubic-bezier(.2,1.6,.4,1) both}
 .id-stamp[hidden]{display:none}
 .id-stamp img{width:64%;filter:sepia(1) saturate(4) hue-rotate(-30deg) brightness(.75)}
 @keyframes id-stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}}
@@ -2282,9 +2309,10 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
    desk on the left (28%) and the player's corner on the right (71%: wardrobe, keepsake shelf); a phone shows one, both
    at the size they had. Dragged only (no buttons): a swipe settles on a spot (scroll-snap; a mouse drag picks by
    direction), and the game moves it itself (homeSpot) */
-.oh-pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-user-select:none;user-select:none;scroll-snap-type:x mandatory}
-.oh-pan.free{scroll-snap-type:none}
-.oh-snap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:center;pointer-events:none}
+/* 2026-12-04 (user decision): the player's character and the wardrobe went to 마이; 홈 is Dalton alone talking to the
+   player, one view centred on him (no panning; the right of the picture shows only on a wide screen) */
+.oh-pan{position:absolute;inset:0;overflow:hidden;scrollbar-width:none;-webkit-user-select:none;user-select:none}
+.oh-snap{position:absolute;top:0;width:1px;height:1px;pointer-events:none}
 .oh-pan img{-webkit-user-drag:none}
 .oh-pan::-webkit-scrollbar{display:none}
 .oh-stage{--oh-h:max(100cqh,calc(100cqw * 1536 / 2752));position:relative;top:calc((100cqh - var(--oh-h)) * .62);width:calc(var(--oh-h) * 2752 / 1536);height:var(--oh-h);background:url(assets/places/detective-office-home.webp) center/100% 100% no-repeat}
@@ -2293,13 +2321,7 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 /* the box keeps the pose's own shape (--ar): a button sized only by its child's % height collapses and squeezes it */
 .oh-det{position:absolute;left:28%;bottom:25%;height:32%;aspect-ratio:var(--ar,627/700);padding:0;border:0;background:none;transform:translateX(calc(var(--ax,.5) * -100%));cursor:pointer}
 .oh-det:active{transform:translateX(calc(var(--ax,.5) * -100%)) translateY(1px)}
-/* the player's character on the rug of their corner, about Dalton's size (user request 2026-12-02: its drawing has room
-   above the head, so the box is taller than his; feet on his line); its name tag below */
-.oh-me{position:absolute;left:71%;bottom:25.5%;height:36%;aspect-ratio:760/1380;padding:0;border:0;background:none;transform:translateX(-50%);cursor:pointer}
-.oh-me[hidden]{display:none}
-.oh-me .doll{width:100%;height:100%}
-.oh-me.hop .doll{animation:det-hop .5s ease-out}
-/* name tags under Dalton and the player, the same as the people in a place (.scene-npc span; user request 2026-12-03) */
+/* name tags under Dalton and the player, the same as the people in a place (.scene-npc span; user request 2026-12-03; the tape paper comes with theirs below, user request 2026-12-04) */
 .oh-tag{position:absolute;left:71%;bottom:calc(25.5% - 18px);transform:translateX(-50%);padding:2px 8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--f-hand);font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
 .oh-tag[hidden]{display:none}
 .oh-tag-det{left:28%;bottom:calc(25% - 18px)}
@@ -2315,14 +2337,19 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
    below it a tab per part and the pieces as cards; a tap puts it on at once */
 .ward{padding:0;place-items:stretch}
 .ward-card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--paper)}
-.ward-stage{position:relative;flex:1;min-height:0;background:#6B4A30 url(assets/places/detective-office-home.webp) 61% 70%/auto 135% no-repeat;overflow:hidden}
+/* 꾸미기: the stage is what matters here, the picked background (all of it) and the character in the outfit, big (user
+   request 2026-12-04: not the office, not the card, no photo box) */
+.ward-stage{position:relative;flex:1;min-height:0;background:#E9DAC0 var(--id-bg, url(assets/ui/idcard/bg-paper.webp)) center/cover no-repeat;overflow:hidden}
 .ward-title{position:absolute;top:16px;left:16px;margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.4;color:var(--ink)}
 .ward-close{position:absolute;z-index:2;top:16px;right:16px}
 /* centred by its box, not a transform: the hop animates transform and would push it off the middle */
-#wardDoll{position:absolute;left:0;right:0;top:0;bottom:4%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
-.ward-stage .doll{height:84%}
+#wardDoll{position:absolute;left:0;right:0;top:62px;bottom:34px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.ward-stage .doll{height:100%}
+.ward-item .sw{width:100%;flex:1;border-radius:8px;background:center/cover no-repeat}
 .ward-stage .doll.hop{animation:det-hop .5s ease-out}
 .ward-sheet{flex:none;margin-top:-18px;position:relative;border-radius:18px 18px 0 0;background:var(--paper);padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+/* on a wide screen the tabs and cards stay a phone wide, in the middle (they had grown to fill it and pushed the card off) */
+.ward-sheet{padding-inline:max(16px,calc((100% - 520px) / 2))}
 .ward-tabs{display:flex;gap:6px;margin-bottom:12px}
 .ward-tab{flex:1;min-width:0;max-width:96px;padding:6px 0;border:0;border-radius:10px;background:var(--paper-2);font-family:var(--f-display);font-size:14px;color:var(--ink-soft);cursor:pointer}
 .ward-tab.on{background:var(--honey);color:var(--ink)}
@@ -2336,8 +2363,10 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .ward-item .ic[data-part=shoes] .doll{left:-15%;width:130%;top:-142cqw}
 .ward-tabs{overflow-x:auto;scrollbar-width:none}
 .ward-item .lbl{max-width:100%;font-family:var(--f-display);font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* the bubble is centred over Dalton (not the wide picture): an anchor a screen wide around him, kept inside the picture */
-.oh-say-at{position:absolute;top:0;bottom:0;left:max(0px,calc(28% - 50cqw));width:100cqw;pointer-events:none}
+/* the bubble is centred over Dalton (not the wide picture, not the screen): an anchor centred on him, a screen wide or as
+   wide as the picture leaves on his left, whichever is less (user request 2026-12-04: it sat in the middle of a wide
+   screen, away from him) */
+.oh-say-at{position:absolute;top:0;bottom:0;left:calc(28% - min(28%, 50cqw));width:calc(min(28%, 50cqw) * 2);pointer-events:none}
 .oh-say-at > .oh-say{pointer-events:auto}
 /* the line above the cork board (user request: raised off the board), its tail down toward the detective; when 해석
    opens it grows downward, its top staying put (user request: growing upward ran it under the name plate on a phone;
@@ -2444,7 +2473,7 @@ html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%)
 /* question buttons: the hand-drawn cream button stretched to the line (user request 2026-12-03) */
 .q{border:2px solid transparent;border-radius:0;background:none;padding:11px 18px;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 18px 18.6px stretch}
 .q:active{transform:translateY(1px);filter:brightness(.95)}
-.scene-npc span,.spot-name{border:0;border-radius:0;padding:4px 14px;background:url(assets/ui/parts/tape.webp) center/100% 100% no-repeat}
+.scene-npc span,.spot-name,.oh-tag{border:0;border-radius:0;padding:4px 14px;background:url(assets/ui/parts/tape.webp) center/100% 100% no-repeat}
 /* !important: the older .pin.bld.pc1–3 colour rules are more specific and showed under the curled corner */
 .pin.bld .pin-label{background:none!important;box-shadow:none;border-radius:0;padding:6px 14px 8px}
 .pin.bld .pin-label::before{display:none}
@@ -2471,6 +2500,18 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* a wider screen: the speech bubbles grow a little, not to the screen's width (user request 2026-12-04) */
+@media (min-width:600px){
+  .bubble{width:min(88%,520px)}
+  .bubble.say.det.prop-say{max-width:min(380px,calc(100% - 20px))}
+  .office-say{width:min(88%,480px)}
+  .oh-say{max-width:min(88cqw,560px)}
+  .deduce-q{width:min(calc(100% - 24px),640px);box-sizing:border-box;margin-inline:auto}
+}
+/* and the question buttons (520, as the bubble) and the notebook (640: blanks and word cards) stop there too, in the
+   middle (user request 2026-12-04; phones as before) */
+.ask-panel{padding-inline:max(16px,calc((100% - 520px) / 2))}
+.dock{left:max(6px,calc((100% - 640px) / 2));right:max(6px,calc((100% - 640px) / 2))}
 </style>
 </head>
 <body>
@@ -2671,14 +2712,11 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <section class="cases" id="caseList" aria-label="홈">
     <div class="home-page" id="home-home">
       <div class="oh-pan" id="homePan"><div class="oh-stage">
-        <span class="oh-snap" id="snapDalton" style="left:28%"></span><span class="oh-snap" id="snapMe" style="left:71%"></span>
+        <span class="oh-snap" id="snapDalton" style="left:28%"></span>
         <button class="oh-spot" type="button" data-go="cases" style="left:25.5%;top:28%;width:12.5%;height:17%" aria-label="사건 게시판"></button>
         <button class="oh-spot" type="button" data-go="study" style="left:38.5%;top:52%;width:11.5%;height:25%" aria-label="책장"></button>
         <button class="oh-det det" type="button" id="officeDetective" aria-label="탐정"></button>
         <span class="oh-tag oh-tag-det" id="homeDetTag" aria-hidden="true">Dalton</span>
-        <button class="oh-spot" type="button" id="homeWard" hidden style="left:55%;top:36%;width:10.5%;height:36%" aria-label="옷장"></button>
-        <button class="oh-me" type="button" id="homeMe" hidden aria-label="내 캐릭터"></button>
-        <span class="oh-tag" id="homeTag" hidden></span>
         <div class="oh-say-at"><div class="oh-say" id="homeSay" hidden aria-live="polite">
           <button class="close-button oh-close" type="button" id="homeSayClose" aria-label="말풍선 닫기"></button>
           <p id="homeEn"></p><p class="office-ko" id="homeKo" hidden></p>
@@ -2790,7 +2828,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <!-- 옷장: the player's character and the outfit pieces they can put on (openWardrobe) -->
   <div class="modal ward" id="wardrobe" hidden>
     <div class="ward-card" role="dialog" aria-labelledby="wardTitle">
-      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">옷장</h2><button class="close-button ward-close" type="button" id="wardClose" aria-label="옷장 닫기"></button><span id="wardDoll"></span></div>
+      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">꾸미기</h2><button class="close-button ward-close" type="button" id="wardClose" aria-label="꾸미기 닫기"></button><span id="wardDoll"></span></div>
       <div class="ward-sheet"><div class="ward-tabs" id="wardTabs" role="tablist"></div><div class="ward-grid" id="wardGrid"></div></div>
     </div>
   </div>
@@ -2855,9 +2893,8 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 (() => {
 /* ---------- 큰 화면 (tablets, computers) ----------
    On a screen wider than a phone the game grows to the screen's height (user request 2026-12-01: 태블릿에서 크게) and
-   the frame widens to fill the screen, up to 4:5 (user request 2026-12-02: 초록 배경 없이 꽉 차게; the places are
-   wide pictures seen through the frame, so a wider frame shows more of them). A screen wider than that (a computer, a
-   tablet on its side) keeps the ground on both sides. The whole page is zoomed (CSS zoom on <html>); the browser then reports positions
+   the frame fills the whole screen (user request 2026-12-04: no ground on either side, even on a computer or a tablet
+   on its side; a place picture narrower than the frame leaves its ground colour until wider pictures are made). The whole page is zoomed (CSS zoom on <html>); the browser then reports positions
    (getBoundingClientRect, pointer clientX/Y, elementFromPoint, getScreenCTM, innerWidth/innerHeight, visualViewport) in
    zoomed pixels while CSS lengths stay unzoomed, so those are divided back here: every position the game works out stays
    in the same units as without zoom. Phones (narrower than 600) and screens not tall enough keep zoom 1. The test tools
@@ -2871,16 +2908,15 @@ const FIT = (() => {
   const tools = () => [...document.querySelectorAll('.devtools')].some(d => getComputedStyle(d).display !== 'none');
   const asked = +new URLSearchParams(location.search).get('fit');   // ?fit=1.3: that zoom (testing)
   // (?fit=1 keeps zoom 1: the AI test browser's own clicks miss on a zoomed page)
-  // the widest frame a place picture still covers: at most 4:5, and on a short screen less (a place picture is about
-  // 1.25 times as wide as the scene above the buttons, the frame's height less about 250)
-  const widest = H => Math.min(H * 0.8, (H - 250) * 1.25);
   const measure = () => {
     const w = realW.call(window), h = realH.call(window), room = tools() ? 360 : 0;
     if(w < 600) return { z:1, fw:0 };   // a phone: the frame is the screen
     let z = asked >= 1 && asked <= 3 ? asked : Math.min(h / 860, (w - room - 40) / 430);
     z = z < 1.05 ? 1 : Math.round(z * 1000) / 1000;
     const W = w / z, H = h / z;
-    const fw = Math.floor(Math.max(Math.min(430, W), Math.min(W - room, widest(H))));
+    // the frame fills the screen (user request 2026-12-04: no ground left around it, no rounded corners), beside the test
+    // tools when they show; a place picture narrower than that leaves its own ground colour (pictures to come)
+    const fw = Math.floor(Math.max(Math.min(430, W), W - room));
     return { z, fw, full: fw >= W - 1 };
   };
   // true when the zoom or the frame's width changed
@@ -3284,9 +3320,11 @@ const PICNIC_CASE = {
 // KITE_K, at: tree / bed / ground, cover: what hides it (px; the leaves cut out of the trees, the flowers round the kite in the
 // flower bed, bedSlot), the leaves cleared and the flowers parted by a tap in the close look.
 // The kite on the ground has no cover and no close look: a tap in the park takes it.
-const KITE_K = 110 / 238;
+const KITE_K = 110 / 238 * .88;   // .88: the redrawn wide park (2026-12-04) is drawn that much smaller
 // the park's band (2026-12-01, the redrawn 9:16 park: scripts/cut-kite-places.py), as the other tall bands
-const KITE_H = 1056;
+// redrawn wide (user request 2026-12-04: a 16:9 screen filled, one picture, no seams; scripts/cut-kite-park-v6.py):
+// park px are the picture's own px, KITE_W x KITE_H
+const KITE_H = 1190, KITE_W = 2752;
 // the kites redrawn as made kites (user request 2026-12-01: the feathered birds and the fish looked alive): 1 Toby's
 // red-and-yellow bird, 2 red-and-yellow diamond, 3 red-and-yellow bird with short tails, 4 blue-and-green bird,
 // 5 butterfly, 6 orange-and-blue star. KITE_PICS: the flat ones (kite2-<n>), KITE_MESSY: the crumpled ones in the park
@@ -3298,22 +3336,22 @@ const KITE_MESSY = { 1:[231, 561], 2:[186, 561], 3:[211, 363], 4:[272, 559], 5:[
 // flowers round it, drawn over it); a tap in the close look turns the bed to the parted one (bed-parted.webp, the
 // planter's board bed-board.webp over the kite's foot), and it stands back once the kite is taken (bedArt). BED_PIC: the
 // pieces' box in park px; the cover (the tap) is the flowers round the kite.
-const BED_PIC = { x:400, y:640, w:600, h:168 };
+const BED_PIC = { x:1150, y:740, w:490, h:220 };
 // (the kite lies on its side behind the flowers, user request 2026-12-01: cx is the middle it lies across, x its top
 // as for the others; r -90 turns it with the tails to the right)
-const bedSlot = k => ({ ...k, part:true, cover:[{ x:(k.cx ?? k.x) - 95, y:690, w:190, h:95 }] });
+const bedSlot = k => ({ ...k, part:true, cover:[{ x:(k.cx ?? k.x) - 85, y:845, w:170, h:90 }] });
 // The trees' kites the same way (user request 2026-12-01: the trees as the bed, the leaves parting a little instead of
 // drawn clumps swept away; the middle tree one Higgsfield picture, the left and right ones another, scripts/cut-kite-tree.py):
 // the kite hangs in the crown under the park's own leaves (tree-<t>-front.webp, so only its tails show), a tap turns the
 // crown to the parted one (tree-<t>-parted.webp, the leaves over it with the gap open: tree-<t>-front-parted.webp).
 // TREE_PICS: their box, and the cover (the tap: round the kite's body; FRONT in the script).
 const TREE_PICS = {
-  left:{ x:0, y:80, w:427, h:427, cover:{ x:142, y:134, w:160, h:160 } },
-  mid:{ x:420, y:80, w:380, h:427, cover:{ x:532, y:192, w:160, h:160 } },
-  right:{ x:936, y:80, w:427, h:427, cover:{ x:1079, y:154, w:160, h:160 } }
+  left:{ x:35, y:40, w:400, h:400, cover:{ x:135, y:195, w:140, h:140 } },
+  mid:{ x:1220, y:190, w:400, h:400, cover:{ x:1350, y:285, w:140, h:140 } },
+  right:{ x:2352, y:30, w:400, h:400, cover:{ x:2507, y:160, w:140, h:140 } }
 };
 const treeSlot = k => { const T = TREE_PICS[k.tree];
-  return { ...k, part:true, pics:{ box:T, parted:`tree-${k.tree}-parted`, front:`tree-${k.tree}-front`, over:`tree-${k.tree}-front-parted`, cls:'tree-front' }, cover:[T.cover] }; };
+  return { ...k, part:true, pics:{ box:T, parted:`tree6-${k.tree}-parted`, front:`tree6-${k.tree}-front`, over:`tree6-${k.tree}-front-parted`, cls:'tree-front' }, cover:[T.cover] }; };
 // The kite under a ball on the lawn (user idea 2026-11-18: a park, so a ball on it): the soccer ball (assets/props,
 // scripts/cut-balls.py) lies on the kite's body, its tails out; a tap in the close look rolls the ball off (dx, dy: up
 // the lawn and a little aside, so it stays on the narrow phone screen; turning as it goes, a bounce at the end) and it
@@ -3326,12 +3364,12 @@ const ballSlot = k => { const b = k.ball, box = (x, y) => ({ x:x - b.d / 2, y:y 
 // Toby's kite (1) never the one in plain sight on the path. ?kites=421365 picks one (for testing).
 // (every kite's body is in the top of its picture, so the leaves, the flowers and the ball hide any of them)
 const KITE_PLACES = [
-  { at:'tree', tree:'left', x:220, y:180, r:-8, cover:[] },
-  { at:'tree', tree:'mid', x:610, y:238, r:6, cover:[] },
-  { at:'bed', x:640, cx:705, y:684, s:.6, r:-68, cover:[] },
-  { at:'ball', x:700, y:1050, r:84, s:1.8, zoom:2, ball:{ cx:650, cy:1048, d:84, dx:16, dy:-96 }, cover:[] },
-  { at:'ground', x:780, y:860, r:-80, s:1.5, cover:[] },
-  { at:'tree', tree:'right', x:1157, y:200, r:-6, cover:[] }
+  { at:'tree', tree:'left', x:205, y:225, r:-8, cover:[] },
+  { at:'tree', tree:'mid', x:1420, y:312, r:6, cover:[] },
+  { at:'bed', x:1352, cx:1412, y:838, s:.72, r:-68, cover:[] },
+  { at:'ball', x:1050, y:1184, r:84, s:1.8, zoom:2, ball:{ cx:1006, cy:1182, d:74, dx:14, dy:-85 }, cover:[] },
+  { at:'ground', x:1950, y:1005, r:-80, s:1.5, cover:[] },
+  { at:'tree', tree:'right', x:2577, y:192, r:-6, cover:[] }
 ];
 const KITE_ORDER_OLD = [4, 2, 1, 3, 6, 5];
 const KITE_ORDER = (() => {
@@ -3371,16 +3409,16 @@ const kiteView = k => { const w = 1376 / kiteZoom(k), h = 768 / kiteZoom(k), b =
   const x = cx - w / 2, y = k.at === 'tree' ? k.y - 70 : b.y + b.h / 2 - h / 2;
   // (the ball's may go down onto the floor under the picture: its big kite lies across the edge, the close look draws
   // the floor too)
-  return { x:Math.min(Math.max(x, 0), 1376 - w), y:Math.min(Math.max(y, 0), (k.ball ? KITE_H + 300 : KITE_H) - h), w, h }; };
+  return { x:Math.min(Math.max(x, 0), KITE_W - w), y:Math.min(Math.max(y, 0), (k.ball ? KITE_H + 300 : KITE_H) - h), w, h }; };
 // a box in the park picture as a spot (% of the picture), or as a spot of the close look (view)
-const kiteSpot = (b, v = { x:0, y:0, w:1376, h:KITE_H }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
+const kiteSpot = (b, v = { x:0, y:0, w:KITE_W, h:KITE_H }) => ({ x:(b.x - v.x) / v.w * 100, y:(b.y - v.y) / v.h * 100, w:b.w / v.w * 100, h:b.h / v.h * 100 });
 // what the detective says of each kite (only what it looks like); 1 is Toby's, each other differs in one thing
-// the park's things to look at (user decision 2026-12-02): a box in park px (1376 wide, the band)
+// the park's things to look at (user decision 2026-12-02): a box in park px (KITE_W wide, the band)
 const KITE_PROPS = [
-  { id:'bench', label:'Bench', en:'The bench is long and brown.', ko:'벤치가 길고 갈색이야.', box:{ x:1172, y:620, w:204, h:200 } },
-  { id:'lamp', label:'Lamp', en:'The lamp is tall. It has a little glass top.', ko:'가로등이 키가 커. 작은 유리 머리가 있어.', box:{ x:958, y:290, w:72, h:330 } },
-  { id:'plant', label:'Plant', en:'This plant has big green leaves.', ko:'이 식물은 커다란 초록 잎이 있어.', box:{ x:0, y:560, w:270, h:225 } },
-  { id:'fence', label:'Fence', en:'The fence has pointy tops.', ko:'울타리 끝이 뾰족해.', box:{ x:455, y:598, w:500, h:52 } }
+  { id:'bench', label:'Bench', en:'The bench is long and brown.', ko:'벤치가 길고 갈색이야.', box:{ x:1765, y:780, w:520, h:185 } },
+  { id:'lamp', label:'Lamp', en:'The lamp is tall. It has a little glass top.', ko:'가로등이 키가 커. 작은 유리 머리가 있어.', box:{ x:1610, y:500, w:62, h:440 } },
+  { id:'plant', label:'Plant', en:'This plant has big green leaves.', ko:'이 식물은 커다란 초록 잎이 있어.', box:{ x:215, y:720, w:385, h:220 } },
+  { id:'fence', label:'Fence', en:'The fence has pointy tops.', ko:'울타리 끝이 뾰족해.', box:{ x:1180, y:770, w:430, h:70 } }
 ];
 const KITE_LOOKS = {
   // "It is … / It has …", the case's own words (user decision 2026-12-02: the detective's lines on things use the
@@ -3411,7 +3449,7 @@ const KITE_CASE = {
       // b0 re-recorded 2026-11-18 ("It fell somewhere in the park.", Bram happy, Higgsfield web); the old one is toby-b0-trees.mp3
       audio:Object.fromEntries(['hello', 'b0', 'b1', 'b2', 'b3', 'give', 'end1', 'end2', 'no-one', 'no-short', 'no-color', 'no-bird'].map(key => [key, `audio/kite/toby-${key}.mp3`])),
       hello:[
-        { key:'hello', en:"Oh, Detective! I'm Toby. I need your help.", ko:'아, 탐정! 난 토비야. 네 도움이 필요해.' }
+        { key:'hello', mood:'sad', en:"Oh, Detective! I'm Toby. I need your help.", ko:'아, 탐정! 난 토비야. 네 도움이 필요해.' }
       ],
       questions:[
         { id:'b0', en:"Hi, Toby. What's wrong?", ko:'안녕, 토비. 무슨 일이야?' },
@@ -3419,7 +3457,8 @@ const KITE_CASE = {
         { id:'b2', en:'What color is it?', ko:'무슨 색이야?' },
         { id:'b3', en:'Does it have a tail?', ko:'꼬리가 있어?' }
       ],
-      needs:{ b2:['toby:b1'], b3:['toby:b2'] },   // one at a time, in order (user request 2026-11-30, UX check U1)
+      needs:{ b2:['toby:b1'], b3:['toby:b2'] },
+      moods:{ b0:'sad' },   // his face while answering (ask(): any other question, his own face again)   // one at a time, in order (user request 2026-11-30, UX check U1)
       // the kites from the trees, shown to him (once all he said is written down and a kite is in 소지품): the hand-over
       // (ending) starts, where one is picked from 소지품
       actions:[
@@ -3459,7 +3498,7 @@ const KITE_CASE = {
   places:[
     // the park: a tree or the flower bed with a kite opens its close look (the kite's tail shows under the leaves or
     // flowers); the kite on the path is taken right there
-    { id:'park', x:50, y:50, label:'Park', artWidth:1376, artHeight:KITE_H, sizeRef:768,
+    { id:'park', x:50, y:50, label:'Park', artWidth:KITE_W, artHeight:KITE_H, sizeRef:768, floorShow:.08,
       clues:[...KITE_SLOTS.map(k => k.at === 'ground' ? { label:'Kite', take:`kite-${k.n}`, lines:[ { key:`kite-${k.n}`, ...KITE_LOOKS[k.n] } ] }
         : { label:k.at === 'bed' ? 'Flower bed' : k.ball ? 'Ball' : 'Tree', inspect:`look-${k.n}` }),
         // the park's own things, only looked at, said with is / has (user decision 2026-12-02)
@@ -3494,7 +3533,7 @@ const KITE_CASE = {
       line:{ key:'think-give', en:"We found all the kites! Let's give Toby his kite.", ko:'연을 다 찾았어! 토비에게 연을 건네 보자.' } }
   ],
   needed:[],
-  positions:{ toby:{ x:24, floor:94, height:40 } },
+  positions:{ toby:{ x:25.4, floor:90.8, height:31 } },   // on the path's lower edge in the redrawn wide park
   // the kites taken from the trees: the title never says whose (as every case), the picture the whole kite cut out
   // and nothing round it (user request 2026-11-18: as the umbrella, big in 소지품 and handed over as itself)
   items:Object.fromEntries(KITE_SLOTS.map(k => { const [w, h] = KITE_PICS[k.n];
@@ -3514,7 +3553,7 @@ const KITE_CASE = {
         'kite-5':{ key:'no-bird', en:'No. My kite is a bird.', ko:'아니. 내 연은 새 모양이야.' },
         'kite-6':{ key:'no-bird', en:'No. My kite is a bird.', ko:'아니. 내 연은 새 모양이야.' }
       },
-      lines:[ { key:'end1', en:"Yes! That's my kite!", ko:'응! 그게 내 연이야!' },
+      lines:[ { key:'end1', mood:'happy', en:"Yes! That's my kite!", ko:'응! 그게 내 연이야!' },
         { key:'end2', en:'Thank you so much, Detective!', ko:'정말 고마워, 탐정!' } ] }
   ] }
 };
@@ -6552,6 +6591,10 @@ const SPRITES = {
   betty:{src:'assets/characters/betty-higgsfield.webp', w:445, h:680, face:'52 -5 340 340', anchor:.5},
   bruno:{src:'assets/characters/bruno-higgsfield.webp', w:452, h:700, face:'51 14 350 350', anchor:.5},   // the robbery case's honey shop owner (scripts/cut-bruno.py)
   toby:{src:'assets/characters/toby-higgsfield.webp', w:393, h:700, face:'21 14 350 350', anchor:.5},
+  // the kite case's Toby (user request 2026-12-04, scripts/cut-toby-moods.py): sad with the reel and its broken string
+  // (hello and b0), happy hugging his kite once it is back (end1 on)
+  'toby:sad':{src:'assets/characters/toby-sad.webp', w:340, h:700, anchor:.5},
+  'toby:happy':{src:'assets/characters/toby-happy.webp', w:344, h:700, anchor:.49},
   // the flowerbed case (scripts/cut-flowerbed.py): Ollie alone (the picnic sheet has him with Mia), Gus with his soccer ball
   ollie:{src:'assets/characters/ollie-higgsfield.webp', w:514, h:700, face:'151 14 322 322', anchor:.5},
   // Gus's faces (scripts/cut-gus-moods.py): sneezing with the flower, sorry when he owns up; `height` keeps the ball the base size
@@ -6641,6 +6684,7 @@ const MOUTHS = {
   duck:{closed:[140,160,166,99], open:[140,160,166,117]},
   betty:{closed:[183,205,82,29], open:[183,205,82,34]},
   toby:{closed:[168,240,59,22], open:[168,240,59,22]},
+  'toby:sad':{closed:[150,242,42,20], open:[150,242,42,20]},   // (toby:happy keeps its drawn open smile, no talking mouth)
   bruno:{closed:[185,201,83,31], open:[185,201,83,34]},
   // Ben's mouth stays as drawn (his front teeth); the open one is cut from a Higgsfield edit of his face (the chin drops)
   ben:{closed:[236,222,160,70], open:[272,249,92,70]},
@@ -7814,6 +7858,7 @@ function ask(qid){
   // the detective asks the question aloud first, then the answer (user request: an answer right after the tap felt
   // abrupt). 다시 듣기 during the question goes straight to the answer; leaving the talk drops it.
   const who = S.cur;
+  if(cur().moods) setMood(who, cur().moods[qid] || null);   // a face for an answer (Toby sad telling of his kite)
   const turn = speechTurn + 1;   // detectiveSay starts a new turn; 다시 듣기 or leaving starts another
   detectiveSay(askAudio(who, qid), () => setTimeout(() => {
     if(turn === speechTurn && S.cur === who && !S.investigate && per(who).recording === qid) speak(cur().answers[qid], qid, who);
@@ -10304,7 +10349,7 @@ function handoffLine(){
   };
   // gather: the flag that brings the round's later visitors (from) as the camera pulls back
   const gather = () => { if(line.gather) S.flags.add(line.gather); turn(); };
-  const say = () => { turn(); line.det ? sayHandoff(line) : endingSay({ who:round.to, ...line }); };
+  const say = () => { turn(); line.det ? sayHandoff(line) : endingSay({ who:round.to, ...line }, line.mood); };   // (mood: Toby's happy face with his kite)
   if(line.wide !== undefined && ending.wide === undefined){
     ending.wide = line.wide;
     // with a peek (user request: the camera runs up the lit tree to its star): no bubble or button meanwhile, up to the
@@ -11234,7 +11279,7 @@ const PIP_SHADOW = '<image href="assets/places/violin/pip-silhouette.webp" x="57
 let kiteMoving = null;
 const kiteGone = k => S.flags.has(`took:kite-${k.n}`) || S.items.includes(`kite-${k.n}`);
 // (the trees the same, with their own pictures: k.pics)
-const BED_PICS = { box:BED_PIC, parted:'bed-parted', front:'bed-front', over:'bed-board', cls:'bed-front' };
+const BED_PICS = { box:BED_PIC, parted:'bed6-parted', front:'bed6-front', over:'bed6-board', cls:'bed-front' };
 const bedArt = k => { const gone = kiteGone(k), parted = !gone && S.flags.has(`cover-${k.n}-0`), P = k.pics || BED_PICS, B = P.box;
   const moving = kiteMoving?.n === k.n && Date.now() < kiteMoving.until ? kiteMoving.way : '';
   const pic = (name, cls = '', cover = '') => `<image ${cover}class="${cls}" href="assets/places/kite/${name}.webp" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}"/>`;
@@ -11326,7 +11371,7 @@ const ART = {
   // the kite case's park (the full-size band, park-hi.webp, so the close looks stay sharp) and its six hidden kites
   // the robbery case's street by the honey shop (scripts/cut-montage-places.py)
   shop: () => `<image href="assets/places/montage/shop.webp" width="1376" height="768"/>`,
-  park: () => `<image href="assets/places/kite/park-hi.webp" width="1376" height="${KITE_H}"/>` + kitesArt(),
+  park: () => `<image href="assets/places/kite/park-v6-bed.webp" width="${KITE_W}" height="${KITE_H}"/>` + kitesArt(),
   toynest: () => `<image href="assets/places/umbrella/toynest.webp" width="1376" height="768"/>
     <text x="1013" y="234" text-anchor="middle" font-size="40" font-weight="700" fill="#FFF8E6" stroke="#5E4630" stroke-width="1.5" paint-order="stroke" font-family="Georgia,serif" transform="rotate(1 1013 220)">Toy Nest</text>`,
   windmill: () => `<image href="assets/places/umbrella/windmill.webp" width="1376" height="768"/>`,
@@ -11422,7 +11467,7 @@ const ART = {
 // the kite case's close looks: the park around one kite, KITE_ZOOM times larger (kiteView)
 KITE_SLOTS.forEach(k => { const v = kiteView(k);
   // kite-look: in the close look the covers sway a little (user request 2026-11-18), not in the park itself
-  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${kiteZoom(k)}) translate(${-v.x} ${-v.y})"><image href="assets/places/kite/park-floor.jpg" y="${KITE_H}" width="1376" height="585"/>${ART.park()}</g>`; });
+  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${kiteZoom(k)}) translate(${-v.x} ${-v.y})"><image href="assets/places/kite/park-v6-floor.jpg" y="${KITE_H}" width="${KITE_W}" height="560"/>${ART.park()}</g>`; });
 // Floor below each picture's bottom edge (Higgsfield outpaint, cut at the seam). Only the
 // conversation camera shows it, behind the question buttons; investigation keeps the original frame.
 // The picture's continuation above its top edge, shown only in the conversation and ending camera: the lit square's
@@ -11452,7 +11497,7 @@ const ART_FLOOR = {
   lobby:   { src:'assets/places/picnic-storyboard/lobby-floor.webp', h:531, overlap:110 },
   // the umbrella case: one tall picture each, as Betty's home
   hall:    { src:'assets/places/umbrella/hall-floor.jpg', h:975 },
-  park:    { src:'assets/places/kite/park-floor.jpg', h:585 },
+  park:    { src:'assets/places/kite/park-v6-floor.jpg', h:560 },
   shop:    { src:'assets/places/montage/shop-floor.jpg', h:900 },
   toynest: { src:'assets/places/umbrella/toynest-floor.jpg', h:1015 },
   windmill:{ src:'assets/places/umbrella/windmill-floor.jpg', h:1025 },
@@ -11596,7 +11641,8 @@ function renderScene(placeId = S.place){
   art.dataset.scene = signature;
   const floor = ART_FLOOR[pl.id], artHeight = pl.artHeight || 600;
   // the place view shows up to 30% of the floor extension under the picture, so the feet are not on the edge
-  art.style.setProperty('--art-share', artHeight / (artHeight + (floor ? Math.min(floor.h, artHeight * .3) : 0)));
+  // (floorShow: a place's own share; the wide park shows less floor so a wide screen is filled, user request 2026-12-04)
+  art.style.setProperty('--art-share', artHeight / (artHeight + (floor ? Math.min(floor.h, artHeight * (pl.floorShow ?? .3)) : 0)));
   // (the kite case's park: the big kite under the ball lies across the picture's lower edge onto the floor under it,
   // user request 2026-12-01: lower and bigger, so it is drawn over the floor: over-floor)
   art.innerHTML = `<svg${KITE && pl.id === 'park' ? ' class="over-floor"' : ''} viewBox="0 0 ${pl.artWidth || 900} ${pl.artHeight || 600}" aria-hidden="true">${ART[pl.id]()}</svg>` +
@@ -12767,6 +12813,15 @@ const playerSrc = id => `assets/characters/player/player-${id}.webp`;
    placed on each animal's head/body in % of the shared canvas (at: [left, top], w: width). Everyone starts in the
    basic outfit; how pieces are earned is not decided yet, so the ones listed are open. */
 const OUTFIT_KEY = 'detective.playerOutfit';
+// the ID card's background, picked in the wardrobe's 신분증 tab (user request 2026-12-04; all open for now)
+const ID_BG_KEY = 'detective.idBg';
+const ID_BGS = [{ id:'paper', ko:'종이' }, { id:'honey', ko:'꿀 줄무늬' }, { id:'leaves', ko:'나뭇잎' }, { id:'stars', ko:'별밤' }, { id:'park', ko:'공원' }, { id:'wood', ko:'나무결' }];
+const idBg = () => { let id = null; try { id = localStorage.getItem(ID_BG_KEY); } catch(e){} return ID_BGS.find(b => b.id === id) || ID_BGS[0]; };
+const idBgStyle = (b = idBg()) => `--id-bg:url(assets/ui/idcard/bg-${b.id}.webp)`;
+// put the picked background on a card element
+function dressIdCard(el, b = idBg()){ el.style.cssText += ';' + idBgStyle(b); }
+// the photo on the card: the character standing in the window over the picked background
+const idPic = doll => `<span class="id-pic">${doll}</span>`;
 const WARDROBE = [
   // drawn in this order, so a coat is under a bag and glasses under a hat (body pieces: the same place on every animal,
   // their bodies are one; cut by scripts/cut-player-outfits.py from player-outfits-v1-higgsfield-original.png)
@@ -12886,7 +12941,7 @@ function officeName(){
   $('#officeSay').hidden = true;
   $('#office').classList.add('naming');
   input.value = office.rename ? detectiveName() : ''; input.readOnly = false;
-  $('#idPhoto').innerHTML = playerDoll();
+  $('#idPhoto').innerHTML = idPic(playerDoll()); dressIdCard($('#idWrap .id-card'));
   $('#idGuide').textContent = office.rename ? '새 이름을 정해 주세요' : '견습 탐정의 이름을 적어 주세요';
   $('#idWrap').classList.remove('stamped');
   $('#idStamp').hidden = true; $('#idActions').hidden = false; $('#idWrap').hidden = false;
@@ -14464,21 +14519,16 @@ function renderHomeOffice(){
   $('#homeGo').hidden = !st.button;
   $('#homeGo').textContent = st.button || '';
   $('#homeGo').dataset.note = st.go || '';
-  // the player's character in their corner, with a name tag like everyone's (just the name); none before one is chosen
-  const me = playerAnimal();
-  $('#homeMe').hidden = $('#homeTag').hidden = $('#homeWard').hidden = !me;
-  if(me){ $('#homeMe').innerHTML = playerDoll(me); $('#homeTag').textContent = name || 'Assistant'; }
   // before a name the first meeting is about to open over 홈: nothing said yet
   if(!name || office){ $('#homeSay').hidden = true; return; }
   let clear = null;
   try { clear = sessionStorage.getItem(CLEAR_LINE_KEY); sessionStorage.removeItem(CLEAR_LINE_KEY); } catch {}
   // back from a case: Dalton says its line, then the view slides to the player's corner and the character hops
-  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; homeSpot('dalton', false); sayHome(homeShown); if(me) homeSpotLater('me', 2600, true); }
+  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; homeSpot(); sayHome(homeShown); }
   // a new moment (a new request, a case going on): Dalton's spot, where the thing to do is
-  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; if(st.go && !homeSpotT) homeSpot('dalton', false); sayHome(st.key); }   // (not over a slide still to come)
+  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; homeSpot(); sayHome(st.key); }
   else if(homeClosed) $('#homeSay').hidden = true;
   else showHomeLine(homeShown || st.key);
-  if(me) homeNudge();
 }
 function showHomeLine(key){
   $('#homeEn').textContent = DETECTIVE[key].en;
@@ -14506,69 +14556,14 @@ function popHomeSay(hop, bubble = true){
   if(bubble) say.classList.add('pop'); if(hop) det.classList.add('hop');
 }
 $('#officeDetective').addEventListener('animationend', e => e.target.closest('.oh-det').classList.remove('hop'));
-// the office pans sideways between its two spots (Dalton's desk, the player's corner): touch scrolls natively and snaps
-// to a spot (scroll-snap), a mouse drags it and lets go onto the spot it was pulled toward; a drag never counts as a tap
+// the office stands centred on Dalton (as far as the picture goes), placed again when it shows or changes size
 const homePan = $('#homePan');
-let homePanW = 0, homePanH = 0, homeDrag = null, homeDragged = false, homeAt = 'dalton', homeSpotT = 0;
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-// where the pan stands with a spot in the middle (as far as the picture goes)
-const spotLeft = at => { const el = at === 'me' ? $('#snapMe') : $('#snapDalton'); return Math.max(0, Math.min(homePan.scrollWidth - homePan.clientWidth, el.offsetLeft - homePan.clientWidth / 2)); };
-function homeSpot(at, smooth = true, hopMe = false){
-  clearTimeout(homeSpotT); homeSpotT = 0;
-  if(at === 'me' && $('#homeMe').hidden) at = 'dalton';
-  homeAt = at;
-  if(!homePan.clientWidth) return;   // not on screen: placed when it shows (the ResizeObserver)
-  homePan.scrollTo({ left:spotLeft(at), behavior:smooth && !reduceMotion() ? 'smooth' : 'auto' });
-  if(hopMe){ const b = $('#homeMe'); setTimeout(() => { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }, smooth ? 650 : 0); }
-}
-const homeSpotLater = (at, ms, hopMe) => { clearTimeout(homeSpotT); homeSpotT = setTimeout(() => { homeSpotT = 0; if(!$('#home-home').hidden && !office) homeSpot(at, true, hopMe); }, ms); };
-// the first time 홈 shows with the player's character: the picture slides a little toward the corner and back, once,
-// so there is something to the side (no words)
-const HOME_NUDGE_KEY = 'detective.homeNudged';
-function homeNudge(){
-  try { if(localStorage.getItem(HOME_NUDGE_KEY)) return; localStorage.setItem(HOME_NUDGE_KEY, '1'); } catch { return; }
-  if(reduceMotion()) return;
-  setTimeout(() => {
-    if($('#home-home').hidden || office || homeAt !== 'dalton' || !homePan.clientWidth) return;
-    homePan.classList.add('free');
-    homePan.scrollTo({ left:spotLeft('dalton') + Math.min(70, homePan.clientWidth * .18), behavior:'smooth' });
-    setTimeout(() => { homePan.scrollTo({ left:spotLeft('dalton'), behavior:'smooth' }); setTimeout(() => homePan.classList.remove('free'), 500); }, 520);
-  }, 1200);
-}
-new ResizeObserver(() => {
-  // shown, or a new size (a new height makes the picture wider or narrower too): back on its spot
-  if(homePan.clientWidth && (homePan.clientWidth !== homePanW || homePan.clientHeight !== homePanH)) homePan.scrollLeft = spotLeft(homeAt);
-  homePanW = homePan.clientWidth; homePanH = homePan.clientHeight;
-}).observe(homePan);
-// which spot a touch swipe settled on (scroll-snap puts it there)
-homePan.addEventListener('scroll', () => {
-  if(homeDrag || homePan.classList.contains('free')) return;
-  const mid = homePan.scrollLeft + homePan.clientWidth / 2;
-  homeAt = Math.abs(mid - $('#snapMe').offsetLeft) < Math.abs(mid - $('#snapDalton').offsetLeft) && !$('#homeMe').hidden ? 'me' : 'dalton';
-}, { passive:true });
-homePan.addEventListener('pointerdown', e => { homeDragged = false; clearTimeout(homeSpotT); homeSpotT = 0; if(e.pointerType === 'mouse' && e.button === 0) homeDrag = { x:e.clientX, s:homePan.scrollLeft, moved:false }; });
-window.addEventListener('pointermove', e => {
-  if(!homeDrag) return;
-  const dx = e.clientX - homeDrag.x;
-  if(Math.abs(dx) > 5 && !homeDrag.moved){ homeDrag.moved = true; homePan.classList.add('free'); }
-  if(homeDrag.moved) homePan.scrollLeft = homeDrag.s - dx;
-});
-window.addEventListener('pointerup', e => {
-  if(!homeDrag) return;
-  const d = homeDrag; homeDragged = d.moved; homeDrag = null;
-  if(!d.moved) return;
-  const dx = e.clientX - d.x;
-  homePan.classList.remove('free');
-  homeSpot(Math.abs(dx) > 40 ? (dx < 0 ? 'me' : 'dalton') : homeAt);
-});
-homePan.addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ e.preventDefault(); if(Math.abs(e.deltaY) > 4) homeSpot(e.deltaY > 0 ? 'me' : 'dalton'); } }, { passive:false });
-// a tap on the player's character: a hop
-$('#homeMe').onclick = () => { const b = $('#homeMe'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); };
-$('#homeMe').addEventListener('animationend', () => $('#homeMe').classList.remove('hop'));
-/* 옷장: opened from the wardrobe in the player's corner; a tab per part, a card per piece (the first is 없음 = the basic
+const homeSpot = () => { if(homePan.clientWidth) homePan.scrollLeft = Math.max(0, Math.min(homePan.scrollWidth - homePan.clientWidth, $('#snapDalton').offsetLeft - homePan.clientWidth / 2)); };
+new ResizeObserver(homeSpot).observe(homePan);
+/* 옷장: opened from 마이's character card (moved from 홈, user decision 2026-12-04); a tab per part, a card per piece (the first is 없음 = the basic
    outfit), each card showing the character's head wearing it. A tap puts it on and saves at once */
 // the tabs from head to feet (the drawing order is WARDROBE's)
-const WARD_TABS = ['hat', 'glasses', 'top', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k));
+const WARD_TABS = [{ part:'card', ko:'배경' }, ...['hat', 'glasses', 'top', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k))];   // the first: the background in the card's photo
 let wardPart = WARD_TABS[0].part;
 function openWardrobe(){
   if(!playerAnimal()) return;
@@ -14578,9 +14573,17 @@ function openWardrobe(){
 }
 function renderWardrobe(hop = true){
   const me = playerAnimal(), outfit = playerOutfit(), part = WARDROBE.find(p => p.part === wardPart);
+  const card = wardPart === 'card';
+  // 꾸미기 (user request 2026-12-04): the stage is the picked background, the character in front, whatever the tab
   $('#wardDoll').innerHTML = playerDoll(me, outfit);
+  $('#wardrobe .ward-stage').style.cssText = idBgStyle();
   if(hop){ const d = $('#wardDoll .doll'); d && d.classList.add('hop'); }
   $('#wardTabs').innerHTML = WARD_TABS.map(p => `<button class="ward-tab${p.part === wardPart ? ' on' : ''}" type="button" role="tab" aria-selected="${p.part === wardPart}" data-ward-part="${p.part}">${p.ko}</button>`).join('');
+  if(card){
+    $('#wardGrid').innerHTML = ID_BGS.map(b => { const on = b.id === idBg().id;
+      return `<button class="ward-item${on ? ' on' : ''}" type="button" aria-pressed="${on}" data-ward-bg="${b.id}"><span class="sw" style="background-image:url(assets/ui/idcard/bg-${b.id}.webp)"></span><span class="lbl">${b.ko}</span></button>`; }).join('');
+    return;
+  }
   $('#wardGrid').innerHTML = [{ id:'', ko:'없음' }, ...part.items].map(it => {
     const on = (outfit[part.part] || '') === it.id;
     return `<button class="ward-item${on ? ' on' : ''}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${playerDoll(me, { ...outfit, [part.part]:it.id })}</span><span class="lbl">${it.ko}</span></button>`;
@@ -14588,12 +14591,14 @@ function renderWardrobe(hop = true){
 }
 function closeWardrobe(){
   $('#wardrobe').hidden = true;
-  if(!$('#homeMe').hidden){ $('#homeMe').innerHTML = playerDoll(); const b = $('#homeMe'); b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
+  // 마이 shows the new outfit (its scroll kept), the character hopping in it
+  const page = $('#home-me');
+  if(!page.hidden){ const top = page.scrollTop; renderMe(); page.scrollTop = top; const d = page.querySelector('.me-id .doll'); d && d.classList.add('hop'); }
 }
-$('#homeWard').onclick = openWardrobe;
 $('#wardClose').onclick = closeWardrobe;
 $('#wardrobe').addEventListener('click', e => {
-  const tab = e.target.closest('[data-ward-part]'), item = e.target.closest('[data-ward-item]');
+  const tab = e.target.closest('[data-ward-part]'), item = e.target.closest('[data-ward-item]'), bg = e.target.closest('[data-ward-bg]');
+  if(bg){ try { localStorage.setItem(ID_BG_KEY, bg.dataset.wardBg); } catch(e){} renderWardrobe(false); return; }
   if(tab){ wardPart = tab.dataset.wardPart; renderWardrobe(false); return; }
   if(item){
     const outfit = playerOutfit();
@@ -14602,7 +14607,6 @@ $('#wardrobe').addEventListener('click', e => {
     renderWardrobe();
   }
 });
-homePan.addEventListener('click', e => { if(homeDragged){ homeDragged = false; e.stopPropagation(); e.preventDefault(); } }, true);
 function sayHome(key, pop = true){ const was = !$('#homeSay').hidden; homeClosed = false; showHomeLine(key); popHomeSay(true, pop || !was); detectiveSay(`audio/detective-${key}.mp3`); }   // 홈's lines are the app's, not a case's: never from a case folder
 $('#homeSayClose').onclick = () => { stopVoice(); homeClosed = true; closeHomeSay(); };
 // 학습: one page with 단어 / 문법 / 복습 at the top
@@ -14767,10 +14771,12 @@ function renderMe(){
   const name = esc(detectiveName() || 'Assistant');
   // the card made when the detective was named, stamped as it was then, lying straight (user request 2026-11-30); the
   // pencil after the name renames
-  const card = `<div class="id-card me-id" aria-label="견습 탐정증: ${name}, ${r[1]}">
-      <span class="id-photo" aria-hidden="true">${playerDoll()}</span>
+  const bg = idBg();
+  const card = `<div class="id-card me-id" style="${idBgStyle(bg)}" aria-label="견습 탐정증: ${name}, ${r[1]}">
+      <span class="id-photo" aria-hidden="true">${idPic(playerAnimal() ? playerDoll() : '')}</span>
       <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
       <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">DALTON'S OFFICE</span>
+      <button class="me-dress" type="button" data-ward>꾸미기</button>
       <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span></div>`;
   // the four ranks as badges (the one now bigger, the ones ahead faint)
   const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
@@ -14868,6 +14874,7 @@ $('#caseList').addEventListener('click', e => {
   }
   if(e.target.closest('[data-howto]')) openTutorial(false);
   if(e.target.closest('[data-rename]')) renameDetective();
+  if(e.target.closest('[data-ward]')) openWardrobe();
   const bar = e.target.closest('.me-chart .bar');
   if(bar) bar.parentElement.querySelectorAll('.bar').forEach(b => b.classList.toggle('show', b === bar));
   const set = e.target.closest('[data-set]');

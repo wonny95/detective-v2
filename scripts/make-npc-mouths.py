@@ -62,14 +62,16 @@ S={'badger':('sgt-badger-higgsfield.png',538,643,156,64,'smile',7,612),
    # the Christmas case (2026-11-12, user request: talking mouths, no new picture: the same sheet): Daisy (sheep) and
    # May (koala) keep their drawn closed mouth, the open one is the sheet's open smile; Nico's beak in beak_mouth()
    'holly':('holly-talk.png',231,220,54,13,'smile',3,216),
-   'mae':('mae-talk.png',205,241,66,16,'smile',3,238)}
+   'mae':('mae-talk.png',205,241,66,16,'smile',3,238),
+   # Toby sad with the broken reel (kite case, 2026-12-04, scripts/cut-toby-moods.py): his drawn frown stays closed
+   'toby-sad':('toby-sad.png',170,244,30,10,'sad',3,242)}
    # the twin hit-and-run case: each face's own drawn mouth, in face_sheet_mouths()
 import sys
 if sys.argv[1:]: S={k:v for k,v in S.items() if k in sys.argv[1:]}
 NEAR=('mia-ollie','finn')   # mouths whose curled ends break off; the others are one line, and the box would also take in fur texture
 # only cover within the recorded box (a few px around): on these pictures the crayon texture links the mouth to the
 # cheeks and whiskers
-LIMIT=('toby','bruno','holly','mae','nora','mia','mia-ollie','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
+LIMIT=('toby','toby-sad','bruno','holly','mae','nora','mia','mia-ollie','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
 DARK={'mia':50}   # how much darker than the fur around a mark must be (default 22); Mia's white muzzle has crayon grain
 KEEP={'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinking':(248,252,288,276),
       'detective-point':(245,250,284,274),'detective-lens':(160,270,196,295),'detective-wave':(251,250,291,276),
@@ -79,7 +81,7 @@ KEEP={'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinki
 # smile), only the open one is new
 # the violin case's too (the ferret's wavy line, the fox's and the goat's mouth under the nose, Owen's wobbly and sad
 # mouths)
-AS_DRAWN=('toby','bruno','holly','mae','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
+AS_DRAWN=('toby','toby-sad','bruno','holly','mae','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
 SRC_LINE=6   # line weight of the closed mouths in the sheet (px)
 L=lambda im: im.convert('L')
 

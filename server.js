@@ -93,6 +93,20 @@ http.createServer((req, res) => {
       html = html.includes('</body>') ? html.replace('</body>', back + reload + '\n</body>') : html + back + reload;
       data = Buffer.from(html);
     }
+    // the length, and a part when asked (Range): without them a sound the browser had only half buffered could not be read
+    // on (the note's correct chime stayed silent, "data source error", 2026-12-04)
+    headers['Accept-Ranges'] = 'bytes';
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && ext !== '.html') {
+      let start = range[1] === '' ? data.length - +range[2] : +range[1];
+      let end = range[1] !== '' && range[2] !== '' ? Math.min(+range[2], data.length - 1) : data.length - 1;
+      if (!(start >= 0 && start <= end)) { res.writeHead(416, { 'Content-Range': `bytes */${data.length}` }).end(); return; }
+      headers['Content-Range'] = `bytes ${start}-${end}/${data.length}`;
+      headers['Content-Length'] = end - start + 1;
+      res.writeHead(206, headers).end(data.subarray(start, end + 1));
+      return;
+    }
+    headers['Content-Length'] = data.length;
     res.writeHead(200, headers).end(data);
   });
 }).listen(PORT, () => console.log(`Detective ${REVIEW ? 'review (no auto reload)' : TEST ? 'test' : DESIGN ? 'design (mockups)' : 'dev'} server: http://localhost:${PORT}`));

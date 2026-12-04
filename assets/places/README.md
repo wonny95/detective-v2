@@ -169,3 +169,8 @@ Use case: illustration-story. Create ONE empty background illustration for the w
 ## 화단 사건 옆집 마당 (Claude 제작, 2026-11-23)
 - 사용자 제안(용의자들이 다른 배경에서 공놀이): Nano Banana 2.1 3:4 2K, job `97d6b7b4-3f6a-4837-b26b-7da31d48a96a`, 정원 그림 참조 → `flowerbed/yard-higgsfield-original.png`(1792×2400). `scripts/cut-flowerbed-yard.py`: 1376 폭으로 줄여 위 360부터 768을 `yard.webp`, 아래 잔디를 뒤집어 이은 `yard-floor.jpg`(900).
 
+
+## 1스테이지 공원 16:9 (Claude 제작, 2026-12-04)
+- 사용자 요청: 늘이기(outpaint)가 아니라 제미나이 2K로 새로 그린 넓은 공원, 양옆 나무 연을 바깥으로. Nano Banana 2.1 16:9 2K, 2크레딧, job `b5548faf` → `kite/park-v6-wide-higgsfield-original.png`. `scripts/cut-kite-park-v6.py`: 밴드 `park-v6.webp`(2752×1190, 위 150부터), 바닥 `park-v6-floor.jpg`(560, 잔디를 뒤집어 이음).
+- 나무 조각 시트 `kite/tree6-higgsfield-original.png`(job `2a982403`), 화단 시트 `kite/bed6-higgsfield-original.png`(job `2806b4b5`), 각 2크레딧. `scripts/cut-kite-v6-pieces.py`가 새 밴드에 맞춰 `tree6-<left|mid|right>-parted|front|front-parted.webp`, `bed6-parted|front|board.webp`, 화단 자리를 바꾼 `park-v6-bed.webp`.
+- 쓰지 않는 시도(지울지 승인 대기, 커밋하지 않음): `kite/park-wide-*`(outpaint 판), `kite/tree-outer-*-higgsfield-original.png`, `scripts/cut-kite-park-wide.py`.

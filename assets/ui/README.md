@@ -217,3 +217,8 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `panel-paper-higgsfield-original.png`(job `68f66e93`): 예전 세로 종이 판 원본. 지금은 안 씀.
 - `arrows-v1-higgsfield-original.png` (2크레딧, 닫기 X 버튼 참고): 화살표 8종 시트. `scripts/cut-arrows.py`로 꼬리 화살표만 `arrows/arrow-tail.webp`(장소 좌우 이동·문 화살표).
 - `bag-open-higgsfield-original.png` (nano_banana_2_1 4:3 2k, 2크레딧, job `f5f23ed3-d575-4774-9fda-5efaafbba3e3`): 열린 탐정 가방 시험. 되돌려서 안 씀(원본만 보관).
+
+## 신분증 (2026-12-04)
+- `idcard/idcard-frame-higgsfield-original.png`(3:2 2K, 2크레딧, job `93fa7d71`, 참조 `ff14130a`·`b824d795`): 9조각용 빈 창 신분증 테두리(왼쪽 위 도토리, 오른쪽 아래 도장 동그라미). Claude 제작. `idcard/idcard-frame-filled-user.png`: 사용자가 그 안쪽을 채운 그림(다운로드 폴더에서 가져옴). `scripts/cut-idcard.py` → `idcard/idcard-frame.webp`(2286×1494, 바깥 투명; 9조각 340 536 544 330).
+- `idcard/idcard-bgs-higgsfield-original.png`(3:2 2K, 2크레딧, job `ce98a557`, 참조 `68f66e93`): 사진 배경 6종 시트 → `idcard/bg-paper|honey|leaves|stars|park|wood.webp`(둥근 모서리 안쪽으로 잘라 720 이하).
+- `idcard/photo-box.webp`(356×396, 9조각 20)·`idcard/underline.webp`(500×22): 예전 신분증 `detective-id-card.webp`의 사진 칸 선과 밑줄을 선만 남겨 자른 것(사용자 요청: 그대로 유지).
