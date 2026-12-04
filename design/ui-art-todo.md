@@ -16,9 +16,9 @@
 | # | 부품 | 어디에 | 지금 모습 | 바라는 모습 | 상태 | 추가한 날 |
 |---|---|---|---|---|---|---|
 | 2 | 꾸미기 가격표·잠김 표시 | 꾸미기 아이템 칸 오른쪽 위(`.ward-item .price`), 안 산 아이템(`.ward-item.locked`) | 손그림 크림 판(`btn-cream`, 2026-12-04 시안 A) + 도토리 아이콘 + 숫자, 아이템 그림을 흐리게 | 손그림 꼬리표(가격표) 안에 도토리와 숫자 자리. 잠김은 흐리게 대신 손그림 표시가 필요하면 함께 | 대기 | 2026-12-04 |
-| 3 | "모순!" 도장 | 심문에서 맞는 증거를 내밀었을 때 내민 사진·진술 위에 찍히는 도장 (`.presented .contra`, `scriptPresent()`·`present()`) | CSS 글자: 표시 글꼴 34px "모순!" + 빨간(#B8433F) 5px 둥근 네모 테두리 + 반투명 크림 바탕, 찍히는 애니메이션(`contra`). 일본어 화면은 "矛盾！" | 빨간 인주로 꾹 찍은 손그림 도장 자국(가장자리가 번지고 군데군데 비는 잉크, 살짝 기울어짐). 글자를 그림에 넣으면 한국어 "모순!"·일본어 "矛盾！" 2장이 필요하고, 글자 없는 도장 틀만 그리면 글자는 게임 글꼴로 얹어 한 장으로 끝남 — 만들 때 어느 쪽인지 정하기. 빨강은 베리 핑크가 아닌 인주 빨강 | 대기 | 2026-12-04 |
 
 ## 다 만든 것
 
 - **메모 핀 버튼 (꺼짐/켜짐)** — 2026-12-04. 처음 시트(`assets/ui/sheet-v3/ui-parts-v3-higgsfield-original.png`, 397559b4)의 입체 압정은 어색해서 버리고, 평면 압정으로 다시 그림(`assets/ui/pin/pin-flat-higgsfield-original.png`, edd8fd9a). 잘라서 `assets/ui/pin/pin-off.webp`·`pin-on.webp`(`scripts/cut-pin-buttons.py`), `.nb-pin`에 적용.
+- **"모순!" 도장** — 2026-12-04. 영어 CONTRADICTION! 시안을 v3 시트(3개)와 흰 바탕 시트(`assets/ui/stamp/contra-stamps-v2-higgsfield-original.png`, 340ff5d0, 6개)로 뽑고 사용자가 v2의 2번 타원 도장을 고름. 잘라서 `assets/ui/stamp/contra.webp`(`scripts/cut-contra-stamp.py`, 안쪽에 옅은 크림 바탕), `.presented .contra`에 적용. 한국어·일본어 화면 모두 같은 영어 도장.
 - 참고: 같은 v3 시트에 가격표 3개, 자물쇠 1개, CONTRADICTION! 도장 3개(네모·원·별)가 있음. 도장은 잉크가 반투명이라 마젠타가 비쳐 그대로 자르기 어려움 — 쓸 때 흰 바탕으로 다시 그리기 검토.
