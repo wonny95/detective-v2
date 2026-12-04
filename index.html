@@ -7107,7 +7107,8 @@ function focusCamera(fromRect, glide = false, ms){
   edgeShot = { left, width, scale, worldWidth, subject, all:!!(wide || peek) };
   markEdgeCut();
 }
-// someone else cut by the shot's edge (an arm, half a face) is left out of it; whoever is all in or all out stays.
+// someone else cut by the shot's edge (an arm, half a face) is left out of it; whoever is all in or all out stays
+// (in the ending; in a plain conversation everyone else is left out).
 // Also run when the scene is drawn again under the same shot (an item handed over redraws everyone: user saw Ruby's tail
 // at the edge after Ella gave the umbrella)
 let edgeShot = null;
@@ -7119,7 +7120,9 @@ function markEdgeCut(){
     const shift = +(el.style.transform.match(/translateX\(-([\d.]+)%\)/)?.[1] ?? 50) / 100;
     const x0 = left + (el.offsetLeft - shift * el.offsetWidth) * k, x1 = x0 + el.offsetWidth * k;
     const seen = Math.max(0, Math.min(width, x1) - Math.max(0, x0)) / Math.max(1, x1 - x0);
-    el.classList.toggle('edge-cut', !all && el.dataset.talk !== subject && seen > 0 && seen < .85);
+    // in a conversation (no ending) only the one being talked to shows (user request 2026-12-04: Officer Terry stood beside
+    // Mrs. Mole while she was asked); in the ending (the questioning, the handing over) others stay unless cut by the edge
+    el.classList.toggle('edge-cut', !all && el.dataset.talk !== subject && (!ending ? true : seen > 0 && seen < .85));
   });
 }
 function renderStage(fromRect){
