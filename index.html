@@ -1170,7 +1170,6 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .pill.sm{--bw:12px}
 .pill.big,.tab{--bw:20px}
 .pill.big{--btn:url(assets/ui/parts/btn-honey.webp)}
-.cf-start .cf-cost,.ck-foot .cf-cost{width:22px;height:22px;margin-right:2px}
 .cf-start.shake{animation:sg-shake .4s}
 .pill.green,.dock-foot .finish{--btn:url(assets/ui/parts/btn-green.webp)}
 .pill.hint,.tab[aria-expanded="true"]{--btn:url(assets/ui/parts/btn-honey.webp)}
@@ -2342,6 +2341,11 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .ward-stage{position:relative;flex:1;min-height:0;background:#E9DAC0 var(--id-bg, url(assets/ui/idcard/bg-paper.webp)) center/cover no-repeat;overflow:hidden}
 .ward-title{position:absolute;top:16px;left:16px;margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.4;color:var(--ink)}
 .ward-close{position:absolute;z-index:2;top:16px;right:16px}
+.ward-bank{position:absolute;z-index:2;top:22px;right:70px;margin:0}
+/* a piece not bought yet: faded, its price in acorns at the bottom (user decision 2026-12-04) */
+.ward-item.locked .ic,.ward-item.locked .sw{opacity:.45}
+.ward-item .price{position:absolute;top:4px;right:4px;display:inline-flex;align-items:center;gap:1px;padding:0 6px 0 2px;height:20px;border:1.5px solid var(--ink);border-radius:10px;background:#FFFDF7;font-family:var(--f-display);font-size:12px;color:var(--ink)}
+.ward-item .price img{width:15px;height:15px;object-fit:contain}
 /* centred by its box, not a transform: the hop animates transform and would push it off the middle */
 #wardDoll{position:absolute;left:0;right:0;top:62px;bottom:34px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .ward-stage .doll{height:100%}
@@ -2828,8 +2832,19 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <!-- 옷장: the player's character and the outfit pieces they can put on (openWardrobe) -->
   <div class="modal ward" id="wardrobe" hidden>
     <div class="ward-card" role="dialog" aria-labelledby="wardTitle">
-      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">꾸미기</h2><button class="close-button ward-close" type="button" id="wardClose" aria-label="꾸미기 닫기"></button><span id="wardDoll"></span></div>
+      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">꾸미기</h2><span class="acorn-bank ward-bank" role="img"><img src="assets/ui/icons-v2/acorn.webp" alt=""><b>0</b></span><button class="close-button ward-close" type="button" id="wardClose" aria-label="꾸미기 닫기"></button><span id="wardDoll"></span></div>
       <div class="ward-sheet"><div class="ward-tabs" id="wardTabs" role="tablist"></div><div class="ward-grid" id="wardGrid"></div></div>
+    </div>
+  </div>
+  <!-- 꾸미기's shop: a piece not owned yet, bought with acorns -->
+  <div class="modal" id="wardBuy" hidden>
+    <div class="mcard accused" role="alertdialog" aria-labelledby="wardBuyText">
+      <p class="accused-text" id="wardBuyText"></p>
+      <p class="leave-sub" id="wardBuySub"></p>
+      <div class="accused-foot">
+        <button class="pill big cream" type="button" data-buy-no>그만두기</button>
+        <button class="pill big" type="button" data-buy-yes>사기</button>
+      </div>
     </div>
   </div>
 
@@ -2884,7 +2899,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <button class="devbtn" type="button" id="devSafe">미니게임: 철자 자물쇠</button>
   <button class="devbtn" type="button" id="devMatch">미니게임: 짝맞추기</button>
   <button class="devbtn" type="button" id="devSpell">미니게임: 철자 쓰기</button>
-  <button class="devbtn" type="button" id="devCost">도토리 비용 켜기</button>
+  <button class="devbtn" type="button" id="devCost">도토리 +10</button>
 </div>
 <div class="devtools devpreview" id="devPreview" aria-label="미리보기"></div>
 <button class="devbtn devtoggle" type="button" id="devToggle" aria-pressed="false">테스트 도구 숨기기</button>
@@ -13113,22 +13128,9 @@ function homeKoShift(){
    this device; the case in progress lives in memory only until saving is added. */
 // testing stage (user decision): every playable case is open in the list; false brings the order back
 const ALL_CASES_OPEN = true;
-/* Acorns open new cases (user decision 2026-11-27): a case not played before takes CASE_COST acorns from the jar when
-   its 수사 시작 is pressed; Case 01 is free, and so is a case already paid for, solved or in progress. Solving a case
-   the first time gives SOLVE_REWARD; the word games give their acorns as before. While every case is open for
-   testing the cost is off; the test button outside the phone (도토리 비용) turns it on for this device. */
-// user 2026-11-27: one acorn a new case (was 3), so solving one pays for the next
-const CASE_COST = 1, SOLVE_REWARD = 1, PAID_KEY = 'detective.casesPaid', COST_TEST_KEY = 'detective.testCaseCost';
-const caseCostOn = () => !ALL_CASES_OPEN || !!readJSON(COST_TEST_KEY, false);
-function caseNeedsAcorns(id){
-  if(!caseCostOn()) return false;
-  const i = CASES.findIndex(c => c.id === id);
-  return i > 0 && !readJSON(PAID_KEY, []).includes(id) && !solvedCases().includes(id) && !caseGoing(id);
-}
-function payForCase(id){
-  setAcornBank(acornBank() - CASE_COST);
-  try { localStorage.setItem(PAID_KEY, JSON.stringify([...new Set([...readJSON(PAID_KEY, []), id])])); } catch {}
-}
+/* Acorns are for dressing up only (user decision 2026-12-04, was a case's entry fee): solving a case the first time
+   gives SOLVE_REWARD, the word games give theirs; they are spent in 꾸미기 (WEAR_PRICE). Cases open with no acorns. */
+const SOLVE_REWARD = 5;
 const CASES = [
   // v2 (user decision 2026-11-18): the umbrella case first, made easy (one way of solving per case: listen and give it back)
   // the kite case first (user request 2026-11-18): the easiest, one person and one place; the umbrella second
@@ -13426,7 +13428,7 @@ async function openFolder(card){
     <div class="cfp-folder"><div class="cfp-tab"><span class="case-no">${c.no}</span><h2>${esc(c.title)}</h2></div></div><span class="cfp-frame" aria-hidden="true"></span>
     <button class="pill cf-back" type="button" data-cf-back>‹ 목록</button>
     <div class="cf-scroll"><div class="cf-paper">${done ? caseStarsHTML(c) : ''}${caseKeysHTML(c)}</div></div>
-    <div class="cf-foot"><button class="pill big cf-start" type="button" data-cf-start>${caseNeedsAcorns(c.id) ? `<img class="cf-cost" src="assets/ui/icons-v2/acorn.webp" alt="">${CASE_COST}개로 수사 시작` : done ? '다시 수사하기' : caseGoing(c.id) ? '이어서 수사' : '수사 시작'}</button></div></div>`;
+    <div class="cf-foot"><button class="pill big cf-start" type="button" data-cf-start>${done ? '다시 수사하기' : caseGoing(c.id) ? '이어서 수사' : '수사 시작'}</button></div></div>`;
   // the folder and its paper scroll up over the picture to a band, then stay; the words show only inside the paper and the
   // paper's foot stays under the screen's bottom edge
   const sheet = pg.querySelector('.cf-sheet'), sc = pg.querySelector('.cf-scroll');
@@ -13476,11 +13478,6 @@ async function openFolder(card){
     const ko = e.target.closest('[data-ck-ko]');
     if(ko){ ko.setAttribute('aria-pressed', ko.closest('li').classList.toggle('ko-on')); return; }
     if(e.target.closest('[data-cf-start]')){
-      if(caseNeedsAcorns(c.id)){
-        // not enough acorns: the button shakes and says how to get them (the word games on the case board)
-        if(acornBank() < CASE_COST){ replayAnim(e.target.closest('[data-cf-start]'), 'shake', 600); return toast(`도토리가 ${CASE_COST}개 필요해요. 지금 ${acornBank()}개 · 훈련 게임으로 모아요.`); }
-        payForCase(c.id);
-      }
       busy = true; stopVoice(); startCase(true, c.id);   // its key is on this page: no key page before the case
       // another case's page takes over by itself; else (its key over the list, the case, the first meeting) the paper goes
       if(c.id === CASE_ID || !detectiveName()) setTimeout(close, 500);
@@ -13589,10 +13586,8 @@ function setAcornBank(n){ try { localStorage.setItem(ACORN_BANK_KEY, JSON.string
 // empty below 3, half full below 15, then full
 const jarPic = n => `assets/ui/acorn-jar-${n < 3 ? 0 : n < 15 ? 1 : 2}.webp`;
 function renderAcornBank(){
-  const el = $('#acornBank'); if(!el) return;
   const n = acornBank();
-  el.querySelector('b').textContent = n;
-  el.setAttribute('aria-label', `도토리 저금통 ${n}개`);
+  document.querySelectorAll('.acorn-bank').forEach(el => { el.querySelector('b').textContent = n; el.setAttribute('aria-label', `도토리 ${n}개`); });
 }
 // a word game's done card opens with the chime of a line written down right
 function doneChime(){ const c = $('#correctChime'); c.currentTime = 0; c.play().catch(() => {}); }
@@ -14001,11 +13996,8 @@ $('#matchGame').addEventListener('click', e => {
 $('#devSafe').onclick = () => openSafeGame(null);
 $('#devMatch').onclick = () => openMatchGame(null);
 $('#devSpell').onclick = () => openSpellGame(null);
-// the case cost while every case is open for testing: on/off for this device (CASE_COST)
-function devCostLabel(){ $('#devCost').textContent = readJSON(COST_TEST_KEY, false) ? '도토리 비용 끄기' : '도토리 비용 켜기'; }
-$('#devCost').onclick = () => { try { localStorage.setItem(COST_TEST_KEY, JSON.stringify(!readJSON(COST_TEST_KEY, false))); } catch {} devCostLabel();
-  toast(caseCostOn() ? `새 사건을 열 때 도토리 ${CASE_COST}개가 들어요` : '도토리 비용을 껐어요'); };
-devCostLabel();
+// a handful of acorns for trying 꾸미기's shop on this device
+$('#devCost').onclick = () => { setAcornBank(acornBank() + 10); toast(`도토리 ${acornBank()}개`); };
 function openCaseList(tab = 'cases'){
   if(PACK){ saveGame(); saveOff = true; location.href = location.pathname + (tab === 'cases' ? '#cases' : ''); return; }
   stopVoice(); hideBubble(); openSheet(null); homeTab = tab; renderHome(); $('#caseList').hidden = false;
@@ -14040,13 +14032,8 @@ $('#caseCards').addEventListener('click', e => {
 function pickCase(card){
   const c = CASES.find(x => x.id === card.dataset.case);
   if(!c || !keyForms(c.keys).length) return openFolder(card);
-  const label = caseNeedsAcorns(c.id) ? `<img class="cf-cost" src="assets/ui/icons-v2/acorn.webp" alt="">${CASE_COST}개로 수사 시작`
-    : card.classList.contains('solved') ? '다시 수사하기' : caseGoing(c.id) ? '이어서 수사' : '수사 시작';
-  openCaseKey(c.keys, () => { stopVoice(); startCase(true, c.id); }, { label, check:btn => {
-    if(!caseNeedsAcorns(c.id)) return true;
-    // not enough acorns: the button shakes and says how to get them (the word games on the case board)
-    if(acornBank() < CASE_COST){ replayAnim(btn, 'shake', 600); toast(`도토리가 ${CASE_COST}개 필요해요. 지금 ${acornBank()}개 · 훈련 게임으로 모아요.`); return false; }
-    payForCase(c.id); return true; } });
+  const label = card.classList.contains('solved') ? '다시 수사하기' : caseGoing(c.id) ? '이어서 수사' : '수사 시작';
+  openCaseKey(c.keys, () => { stopVoice(); startCase(true, c.id); }, { label });
 }
 
 /* ---------- save ----------
@@ -14591,8 +14578,58 @@ let wardPart = WARD_TABS[0].part;
 function openWardrobe(){
   if(!playerAnimal()) return;
   wardPart = WARD_TABS[0].part;
-  renderWardrobe(false);
+  renderWardrobe(false); renderAcornBank();
   $('#wardrobe').hidden = false;
+}
+/* 꾸미기's shop (user decision 2026-12-04): acorns buy pieces and card backgrounds. A few are owned from the start (the
+   detective's basic look), 없음 is always there; the rest have a price. Owned: 'part:id' kept on this device; the first time,
+   whatever is worn already (and the card background picked) counts as owned */
+const OWNED_KEY = 'detective.owned';
+const FREE_WEAR = ['card:paper', 'top:trench', 'shoes:brown', 'hat:deerstalker'];
+const WEAR_PRICE = { card:3, glasses:4, shoes:4, top:6, bag:6, hat:8, 'card:park':5, 'card:stars':5 };
+const wearPrice = (part, id) => WEAR_PRICE[`${part}:${id}`] ?? WEAR_PRICE[part];
+function ownedWear(){
+  let list = readJSON(OWNED_KEY, null);
+  if(!Array.isArray(list)){
+    const worn = Object.entries(playerOutfit()).map(([part, id]) => `${part}:${id}`);
+    let bg = null; try { bg = localStorage.getItem(ID_BG_KEY); } catch(e){}
+    list = [...worn, ...(bg ? [`card:${bg}`] : [])];
+    try { localStorage.setItem(OWNED_KEY, JSON.stringify(list)); } catch(e){}
+  }
+  return new Set([...FREE_WEAR, ...list]);
+}
+const ownsWear = (part, id) => !id || ownedWear().has(`${part}:${id}`);
+const priceTag = n => `<span class="price"><img src="assets/ui/icons-v2/acorn.webp" alt="">${n}</span>`;
+let wardBuying = null;   // { part, id, ko, price }
+function askBuy(part, id, ko){
+  const price = wearPrice(part, id);
+  if(acornBank() < price){
+    replayAnim(document.querySelector(`[data-ward-item="${id}"], [data-ward-bg="${id}"]`), 'shake', 600);
+    return toast(`도토리가 ${price}개 필요해요. 지금 ${acornBank()}개예요.`);
+  }
+  wardBuying = { part, id, ko, price };
+  const last = ko.charCodeAt(ko.length - 1), batchim = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 > 0;
+  $('#wardBuyText').textContent = `${ko}${batchim ? '을' : '를'} 살까요?`;
+  $('#wardBuySub').textContent = `도토리 ${price}개를 써요. 지금 ${acornBank()}개 있어요.`;
+  $('#wardBuy').hidden = false;
+}
+$('#wardBuy').addEventListener('click', e => {
+  if(e.target.closest('[data-buy-no]')){ wardBuying = null; $('#wardBuy').hidden = true; return; }
+  if(!e.target.closest('[data-buy-yes]') || !wardBuying) return;
+  const { part, id, price } = wardBuying; wardBuying = null; $('#wardBuy').hidden = true;
+  if(acornBank() < price) return;
+  setAcornBank(acornBank() - price);
+  try { localStorage.setItem(OWNED_KEY, JSON.stringify([...ownedWear(), `${part}:${id}`])); } catch(e){}
+  playSfx('#closeClick');
+  wearIt(part, id);
+});
+// put on a piece (or the card background) that is owned
+function wearIt(part, id){
+  if(part === 'card'){ try { localStorage.setItem(ID_BG_KEY, id); } catch(e){} return renderWardrobe(false); }
+  const outfit = playerOutfit();
+  if(id) outfit[part] = id; else delete outfit[part];
+  try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(outfit)); } catch(e){}
+  renderWardrobe();
 }
 function renderWardrobe(hop = true){
   const me = playerAnimal(), outfit = playerOutfit(), part = WARDROBE.find(p => p.part === wardPart);
@@ -14604,12 +14641,13 @@ function renderWardrobe(hop = true){
   $('#wardTabs').innerHTML = WARD_TABS.map(p => `<button class="ward-tab${p.part === wardPart ? ' on' : ''}" type="button" role="tab" aria-selected="${p.part === wardPart}" data-ward-part="${p.part}">${p.ko}</button>`).join('');
   if(card){
     $('#wardGrid').innerHTML = ID_BGS.map(b => { const on = b.id === idBg().id;
-      return `<button class="ward-item${on ? ' on' : ''}" type="button" aria-pressed="${on}" data-ward-bg="${b.id}"><span class="sw" style="background-image:url(assets/ui/idcard/bg-${b.id}.webp)"></span><span class="lbl">${b.ko}</span></button>`; }).join('');
+      const own = ownsWear('card', b.id);
+      return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-bg="${b.id}"><span class="sw" style="background-image:url(assets/ui/idcard/bg-${b.id}.webp)"></span><span class="lbl">${b.ko}</span>${own ? '' : priceTag(wearPrice('card', b.id))}</button>`; }).join('');
     return;
   }
   $('#wardGrid').innerHTML = [{ id:'', ko:'없음' }, ...part.items].map(it => {
-    const on = (outfit[part.part] || '') === it.id;
-    return `<button class="ward-item${on ? ' on' : ''}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${playerDoll(me, { ...outfit, [part.part]:it.id })}</span><span class="lbl">${it.ko}</span></button>`;
+    const on = (outfit[part.part] || '') === it.id, own = ownsWear(part.part, it.id);
+    return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${playerDoll(me, { ...outfit, [part.part]:it.id })}</span><span class="lbl">${it.ko}</span>${own ? '' : priceTag(wearPrice(part.part, it.id))}</button>`;
   }).join('');
 }
 function closeWardrobe(){
@@ -14621,13 +14659,12 @@ function closeWardrobe(){
 $('#wardClose').onclick = closeWardrobe;
 $('#wardrobe').addEventListener('click', e => {
   const tab = e.target.closest('[data-ward-part]'), item = e.target.closest('[data-ward-item]'), bg = e.target.closest('[data-ward-bg]');
-  if(bg){ try { localStorage.setItem(ID_BG_KEY, bg.dataset.wardBg); } catch(e){} renderWardrobe(false); return; }
+  if(bg){ const id = bg.dataset.wardBg; if(!ownsWear('card', id)) return askBuy('card', id, ID_BGS.find(b => b.id === id).ko); return wearIt('card', id); }
   if(tab){ wardPart = tab.dataset.wardPart; renderWardrobe(false); return; }
   if(item){
-    const outfit = playerOutfit();
-    if(item.dataset.wardItem) outfit[wardPart] = item.dataset.wardItem; else delete outfit[wardPart];
-    try { localStorage.setItem(OUTFIT_KEY, JSON.stringify(outfit)); } catch(e){}
-    renderWardrobe();
+    const id = item.dataset.wardItem;
+    if(!ownsWear(wardPart, id)) return askBuy(wardPart, id, WARDROBE.find(p => p.part === wardPart).items.find(x => x.id === id).ko);
+    wearIt(wardPart, id);
   }
 });
 function sayHome(key, pop = true){ const was = !$('#homeSay').hidden; homeClosed = false; showHomeLine(key); popHomeSay(true, pop || !was); detectiveSay(`audio/detective-${key}.mp3`); }   // 홈's lines are the app's, not a case's: never from a case folder
@@ -15422,8 +15459,10 @@ const JA_RULES = [
   [/^(.+)에게 물어보기$/, (who) => `${jaOne(who)}に聞いてみる`],
   [/^심문 증거 (\d+)개 중 (\d+)개$/, (a, b) => `尋問の証拠 ${a}個中${b}個`],
   [/^(\d+)개로 수사 시작$/, (n) => `${n}個で捜査開始`],
-  [/^도토리가 (\d+)개 필요해요\. 지금 (\d+)개 · 훈련 게임으로 모아요\.$/, (a, b) => `どんぐりが${a}個必要です。いまは${b}個・トレーニングゲームで集めよう。`],
-  [/^도토리 저금통 (\d+)개$/, (n) => `どんぐり貯金箱 ${n}個`],
+  [/^도토리가 (\d+)개 필요해요\. 지금 (\d+)개예요\.$/, (a, b) => `どんぐりが${a}個必要です。いまは${b}個です。`],
+  [/^도토리 (\d+)개를 써요\. 지금 (\d+)개 있어요\.$/, (a, b) => `どんぐりを${a}個使います。いまは${b}個あります。`],
+  [/^(.+?)[을를] 살까요\?$/, (what) => `${jaOne(what)}を買いますか？`],
+  [/^도토리 (\d+)개$/, (n) => `どんぐり ${n}個`],
   [/^저금통 (\d+)개$/, (n) => `貯金箱 ${n}個`],
   [/^메모 (.+)$/, (m) => `メモ  ${m}`],
   [/^(\d+)번째 글자$/, (n) => `${n}文字目`],
@@ -15509,6 +15548,8 @@ Object.assign(JA, {
   "이보였어.":"イーヴォだったよ。",
   "커튼 아래에 금색 단추가 있었어. 오웬의 소매에는 단추가 하나 없어.":"カーテンの下に金色のボタンがあった。オーウェンのそでにはボタンが1つない。",
   "타라에게 돌아가자.":"タラのところにもどろう。",
+  "그만두기":"やめる",
+  "사기":"買う",
   "응. 여우 피오나야.":"うん。キツネのフィオナだよ。",
   "응. 너구리 레이야.":"うん。アライグマのレイだよ。",
   "응. 토끼 로지야.":"うん。ウサギのロージーだよ。",
