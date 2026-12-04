@@ -1,0 +1,15 @@
+- [v2 GitHub separate](v2-github-separate.md) — origin is wonny95/detective-v2; old wonny95/detective is a frozen backup
+- [Always Korean](wrapup-korean.md) — every reply, table, status line and wrap_up box in Korean (user repeated it 3 times)
+- [Tall place backgrounds](tall-place-backgrounds.md) — new place pictures are 9:16 tall (from 2026-12-01, was 3:4), cut into band + floor
+- [Listening-test core loop](listening-test-core-loop.md) — 중1 듣기평가 is the main goal; loop = listen → find → assemble → clue → deduce
+- [Infer, don't reveal](infer-not-reveal.md) — answers come from clues the player links (carpenter ↔ hammer), not a look that shows them
+- [Use generated art as made](use-generated-art-as-made.md) — don't paint over an approved Higgsfield picture by script without asking
+- [Mockup server](design-server.md) — show UI mockups on detective-design (5179) in a new tab, never in the review/test tab
+- [Check test port](check-test-port.md) — curl ports before testing; test is 5177 again (2026-11-30), 5178 was stale
+- [Keep UI simple](ui-keep-simple.md) — no added icons/tacks/stamps in mockups unless asked; user called it 복잡하게
+- [Confirm generated art](confirm-generated-art.md) — show each new Higgsfield picture and get an OK before applying it to the game
+- [5176 without asking](review-update-no-ask.md) — after 5177 checks pass, update the review copy right away; don't ask
+- [Illustrated UI, not CSS](ui-illustrated-not-css.md) — popups/buttons/tags as Higgsfield art; no berry pink (AI-app colour)
+- [UI art references](ui-art-references.md) — Higgsfield ids of the close-X button and paper panels to reference for new UI
+- [Player has no voice](player-no-voice.md) — my character never gets recordings; reactions are silent (hop, short text)
+- [Memory in repo](memory-repo-copy.md) — memories mirrored in .claude/memory/; change both and commit
