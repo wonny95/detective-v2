@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 — 검색 · 단어사전 기획</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+:root{--ink:#333;--soft:#888;--line:#bbb;--fill:#eee;--key:#E8B44A}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:32px 28px 60px}
+h1{margin:0 0 6px;font-size:24px}
+h2{margin:44px 0 6px;font-size:19px;padding-top:14px;border-top:2px solid #ddd}
+h2 small{font-size:13px;color:var(--soft);font-weight:400}
+p.lead{margin:0 0 6px;line-height:1.65;max-width:1000px}
+ul.rules{margin:6px 0 0;padding-left:18px;line-height:1.7;max-width:1000px}
+
+/* flow map */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 18px;margin-top:16px;align-items:start}
+.fbox{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.fbox b{display:block;font-size:14px;margin-bottom:2px}
+.fbox.new{border-color:var(--key);background:#FFF6E2}
+.fbox.keep{border-style:dashed;color:#555}
+.fcol{display:flex;flex-direction:column;gap:10px}
+.arr{font-size:12px;color:var(--soft);text-align:center}
+
+/* screens */
+.screens{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;align-items:flex-start}
+.scr{width:300px}
+.scr h3{margin:0 0 6px;font-size:15px}
+.scr h3 code{font-size:12px;color:var(--soft);font-weight:400}
+.ph{position:relative;width:300px;height:600px;border:2px solid var(--ink);border-radius:26px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.ph.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:1}
+.top{display:flex;align-items:center;gap:8px;padding:14px 14px 8px}
+.ttl{border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-weight:700}
+.x{margin-left:auto;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.body{flex:1;overflow:hidden;padding:0 14px;display:flex;flex-direction:column;gap:8px}
+.nav{flex:none;height:46px;border-top:2px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--soft)}
+.nav b{color:var(--ink)}
+.box{border:2px solid var(--ink);border-radius:10px;padding:8px 10px}
+.box.key{border-color:var(--key);background:#FFF6E2}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.sk{height:9px;border-radius:5px;background:var(--fill)}
+.sk.s{width:40%}.sk.m{width:65%}.sk.l{width:90%}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;white-space:nowrap;background:#fff}
+.btn.key{background:var(--key);border-color:#B98A2A}
+.btn.big{display:block;text-align:center;padding:9px 0;font-size:14px}
+.play{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px}
+.play.big{width:56px;height:56px;font-size:18px;margin:0 auto}
+.seg{display:flex;gap:4px}
+.seg span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:4px 0;font-size:12.5px;font-weight:700}
+.seg span.on{background:var(--key);border-color:#B98A2A}
+.lab{font-size:11.5px;color:var(--soft)}
+.w{font-weight:700;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
+.chip.ok{background:#DDF0D2;border-color:#5E9A48}
+.chip.no{background:#F6DCD2;border-color:#B4583A}
+.choice{border:2px solid var(--ink);border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.prog{height:8px;border-radius:5px;background:var(--fill);overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:var(--key)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:#fff;border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 2px}
+.blank{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);text-align:center;font-weight:700}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 16px;border-top:2px solid #5E9A48;background:#EEF7E8;display:flex;flex-direction:column;gap:8px}
+.fb.bad{border-color:#B4583A;background:#FBEEE8}
+.n{position:absolute;z-index:3;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.rel{position:relative}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;line-height:1.45}
+td{border-top:1px solid #ddd;padding:5px 4px;vertical-align:top}
+td:first-child{width:22px;font-weight:700;color:#C0392B}
+td:nth-child(2){width:84px;font-weight:700}
+.note{margin-top:6px;font-size:12px;color:#555;line-height:1.5}
+.dots{font-size:10px;letter-spacing:1px;color:#B98A2A;white-space:nowrap}
+.dots.done{color:#5E9A48}
+.due{font-size:10.5px;font-weight:700;color:#fff;background:#C0392B;border-radius:999px;padding:0 6px}
+.ph-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:2px;border:1.5px solid #999;color:#666}
+.ph-tag.p1{border-color:#B98A2A;color:#8A6418;background:#FFF6E2}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;border:1.5px solid var(--ink)}
+.bar3 i{display:block}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--soft)}
+.legend b{color:var(--ink)}
+.flt{display:flex;gap:4px;flex-wrap:wrap}
+.flt span{font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
+.flt span.on{background:var(--key);border-color:#B98A2A}
+.big-word{font-size:30px;font-weight:700;text-align:center}
+.slot{display:inline-grid;place-items:center;width:30px;height:38px;border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:18px}
+.slot.f{background:#FFF6E2}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keys span{border:2px solid var(--ink);border-radius:8px;text-align:center;padding:7px 0;font-weight:700}
+.ear{display:flex;gap:10px;justify-content:center}
+.ear .play{width:56px;height:56px;font-size:16px}
+.ear div{text-align:center}
+.modal{position:absolute;left:24px;right:24px;top:40%;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.mini-ph{height:auto;padding-bottom:12px}
+.graph{display:flex;align-items:flex-end;gap:6px;height:70px;padding:0 4px}
+.graph i{flex:1;background:var(--fill);border:1.5px solid var(--ink);border-radius:4px 4px 0 0}
+.graph i.t{background:var(--key)}
+</style>
+</head>
+<body>
+<main>
+<style>
+.plan{max-width:1000px}
+.plan table td:first-child,.plan table td:nth-child(2){width:auto;color:inherit;font-weight:400}
+.plan table td:first-child{white-space:nowrap}
+.plan table th{text-align:left;font-size:12px;color:var(--soft);padding:4px;border-bottom:2px solid #ddd}
+.q{margin:6px 0;padding:8px 12px;border:2px solid var(--key);border-radius:10px;background:#FFF6E2;line-height:1.55;max-width:1000px}
+.srch{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--soft)}
+.srch.on{border-color:var(--key);background:#FFF6E2;color:var(--ink);font-weight:700}
+.srch .ic{flex:none;width:14px;height:14px;border:2px solid currentColor;border-radius:50%;position:relative}
+.srch .ic::after{content:"";position:absolute;width:6px;height:2px;background:currentColor;right:-6px;bottom:-3px;transform:rotate(45deg)}
+.srch .cl{margin-left:auto;font-size:12px;color:var(--soft)}
+.ghd{font-size:11.5px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between;margin-top:2px}
+.li{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1.5px dashed var(--line);font-size:13px}
+.li .w{font-size:14px}
+.li .m{color:#555;font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li.lock{color:#aaa}
+.li.lock .w{color:#aaa;letter-spacing:2px}
+.lk{flex:none;font-size:10.5px;border:1.5px solid #bbb;border-radius:999px;padding:0 7px;color:#999}
+.hit{background:#FFE59A;border-radius:3px;padding:0 1px}
+.letter{font-weight:700;font-size:13px;background:var(--fill);border-radius:6px;padding:1px 8px;margin-top:2px}
+.az{position:absolute;right:4px;top:150px;bottom:60px;display:flex;flex-direction:column;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--soft);text-align:center;width:12px}
+.az b{color:var(--ink);background:var(--key);border-radius:3px}
+.open{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.quote{border-left:3px solid var(--line);padding-left:7px;color:#555;font-size:11.5px}
+.recent{display:flex;flex-direction:column}
+.recent span{display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1.5px dashed var(--line);font-size:13px}
+.recent span i{font-style:normal;color:var(--soft)}
+.kb{margin-top:auto;height:120px;border-top:2px solid var(--line);background:#F1F1F1;display:grid;place-items:center;color:var(--soft);font-size:12px}
+.cg{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-top:4px}
+.mini{height:6px;width:70px;border-radius:4px;background:var(--fill);overflow:hidden}
+.li.rel,.flt.rel{padding-left:18px}
+.mini i{display:block;height:100%;background:var(--key)}
+</style>
+
+<h1>학습 — 검색 · 단어사전 기획 <small style="font-size:14px;color:var(--soft);font-weight:400">— 학습 시스템 기획서(<code>study-system-plan.html</code>)에 더하는 안</small></h1>
+<p class="lead">와이어프레임 표기는 학습 탭 와이어프레임과 같아요: 회색 상자 = 내용 자리, <b style="color:#B98A2A">노란 칸</b> = 새로 생기는 것, 빨간 번호 = 누르는 곳. 실제 화면은 종이(읽는 것) + 크림 버튼(누르는 것) 조합으로 그려요.</p>
+
+<div class="plan">
+<h2>1. 목표와 원칙</h2>
+<ul class="rules">
+  <li><b>검색</b>: "그 단어 뭐였지?", "'빌려주다'가 영어로 뭐였지?"를 바로 찾는다. 영어로도 한글 뜻으로도 찾고, 단어뿐 아니라 사건에서 들은 문장·문법 카드까지 한 번에 찾는다.</li>
+  <li><b>단어사전</b>: 게임에 나오는 단어를 ABC 순으로 모은 한 권의 책. 만난 단어는 사전 카드(A)로 펼쳐 보고, 아직 못 만난 단어는 잠겨 있어 <b>모으는 재미</b>(271개 중 몇 개 모았는지)가 생긴다.</li>
+  <li><b>밖의 인터넷 사전과 연결하지 않는다</b>(네이버 더보기 삭제 결정과 같게). 기기 안의 데이터만 쓰니 오프라인에서도 되고 광고·어려운 뜻풀이가 섞이지 않는다.</li>
+  <li><b>답을 미리 보여 주지 않는다</b>: 아직 안 푼 사건의 단어·문장은 검색에 나오지 않고, 사전에서도 뜻·소리·철자를 숨긴다. 사건에서 직접 듣고 찾아야 하는 말이기 때문이다.</li>
+  <li><b>칸을 늘리지 않는다</b>: 검색은 학습 탭 맨 위 한 줄, 사전은 단어 칸 안의 보기 전환으로 넣는다(학습 탭은 지금처럼 네 칸).</li>
+</ul>
+
+<h2>2. 어디에 두나</h2>
+<table>
+  <tr><th>무엇</th><th>자리</th><th>왜</th></tr>
+  <tr><td><b>검색 칸</b></td><td>학습 탭 제목 바로 아래 한 줄(늘 보임). 누르면 검색 화면이 열림</td><td>무엇을 찾든 학습 탭에서 시작하게. 단어 칸에만 두면 문장·문법 검색이 어색함</td></tr>
+  <tr><td><b>단어사전</b></td><td>단어 칸 위의 보기 전환 <b>[내 단어 | 사전]</b></td><td>'내 단어'는 공부하는 목록(복습 단계·거르기, 카드 모두 펼침), '사전'은 전체 모음(한 줄씩 접힘, ABC). 같은 단어 카드를 쓰니 따로 칸을 둘 필요가 없음</td></tr>
+</table>
+
+<h2>3. 검색 동작</h2>
+<table>
+  <tr><th>입력 예</th><th>찾는 것</th><th>결과</th></tr>
+  <tr><td><code>len</code></td><td>단어 앞부분 일치가 먼저, 그다음 중간 일치. 변화형도(lent → lend의 카드)</td><td>단어 lend · lent, 문장 "She <span class="hit">len</span>t her bag…"</td></tr>
+  <tr><td><code>빌려</code></td><td>한글 뜻 일치</td><td>lend(빌려주다) · borrow(빌리다)</td></tr>
+  <tr><td><code>library</code></td><td>단어 + 그 단어가 들어간 문장 + 사건 이름</td><td>단어 1 · 문장 3 · 그 단어가 나온 사건</td></tr>
+  <tr><td><code>lentt</code></td><td>결과가 없으면 한 글자 다른 단어를 제안</td><td>"혹시 <b>lent</b>?"</td></tr>
+  <tr><td><code>elephant</code></td><td>게임에 없는 말</td><td>"아직 사건에 나오지 않은 말이에요"(밖의 사전으로 보내지 않음)</td></tr>
+</table>
+<ul class="rules">
+  <li><b>결과 묶음 순서</b>: 단어 → 문장 → 문법 → 사건. 묶음마다 개수, 4개 넘으면 '더 보기'.</li>
+  <li>글자를 칠 때마다 결과가 바로 바뀐다. 대소문자·띄어쓰기·하이픈은 무시하고, 맞은 글자는 노랗게 표시.</li>
+  <li><b>단어 결과를 누르면</b> 그 자리에서 사전 카드(A)로 펼침(한 번에 하나). 재생 버튼은 단어 발음. <b>문장 결과</b>는 재생 버튼 + 사건 이름, 누르면 그 사건의 복습 화면으로.</li>
+  <li><b>잠긴 결과</b>: 못 만난 단어가 맞으면 맨 아래에 "🔒 아직 못 만난 단어 1개"만(철자·뜻은 안 보임).</li>
+  <li><b>빈 검색 화면</b>: 최근 검색 5개(하나씩 ✕, 전체 지우기) + 오늘 복습할 단어 칩.</li>
+  <li><b>키보드</b>: 한글로도 찾아야 하니 기기 키보드를 씀(이름 짓기의 게임 키보드는 영어만).</li>
+</ul>
+
+<h2>4. 단어사전 동작</h2>
+<ul class="rules">
+  <li><b>머리</b>: "모은 단어 54 / 271" 진행 막대. 정렬 <b>[ABC | 사건별 | 종류별]</b>(종류 = 단어 · 숫자·시간 · 장소, 지금 WORDS의 묶음).</li>
+  <li><b>ABC</b>: 글자 머리띠(A, B …) + 오른쪽 세로 A–Z 막대(누르면 그 글자로 이동).</li>
+  <li><b>한 줄</b>: 단어 · 짧은 뜻 · 재생 · 단계 점. 누르면 사전 카드(A)로 펼침, 다시 누르면 접힘. 단어가 많아 기본은 접힘(내 단어 보기는 지금처럼 모두 펼침).</li>
+  <li><b>잠긴 단어</b>: 첫 글자 + 글자 수만(<code>l · · · ·</code>), 뜻·소리 없음, "'사라진 연'에서 만나요"처럼 사건 이름. 아직 안 열린 사건이면 "다음 사건에서".</li>
+  <li><b>열리는 때</b>: 그 단어가 나오는 사건을 해결하면 열림(기획서 정할 것 ①의 '자동으로 모두'와 같은 때). 열리는 순간 결과 화면에 "사전에 새 단어 6개".</li>
+  <li><b>사건별</b>: 사건마다 "6 / 8 모음" 작은 막대, 펼치면 그 사건의 단어 줄.</li>
+</ul>
+
+<h2>5. 데이터</h2>
+<table>
+  <tr><th>무엇</th><th>지금</th><th>더할 것</th></tr>
+  <tr><td>단어</td><td><code>WORDS</code> 271개: [종류, 짧은 뜻]</td><td><code>DICT[key] = { ipa, forms, senses:[[품사, 뜻]] }</code> — 기획서 1단계의 '단어 사전형 데이터'와 같은 것. Claude가 초안, 사용자 확인</td></tr>
+  <tr><td>들은 문장</td><td>사건 대사·노트 줄, 단어 → 문장 연결 표</td><td>그대로 씀(사전 카드의 '사건에서 들은 문장'과 문장 검색)</td></tr>
+  <tr><td>어느 사건 단어</td><td><code>PACK_WORDS</code>(사건 → 단어)</td><td>거꾸로 단어 → 사건 표를 페이지 열 때 만듦(잠긴 단어의 사건 이름)</td></tr>
+  <tr><td>검색 색인</td><td>—</td><td>페이지 열 때 한 번: 단어·변화형·뜻·문장을 작은 글자로 모음(수백 줄이라 가벼움)</td></tr>
+  <tr><td>발음</td><td>단어 발음 녹음, 없으면 기기 TTS(<code>ttsSay</code>)</td><td>그대로. 크레딧 0</td></tr>
+  <tr><td>저장</td><td>—</td><td><code>detective.searchRecent</code>(최근 검색 5개). 모은 단어는 해결한 사건에서 계산(따로 저장 안 함)</td></tr>
+</table>
+
+<h2>6. 만드는 순서</h2>
+<ol class="rules">
+  <li><b>1단계</b>(학습 탭 뼈대와 함께): 사전 데이터 <code>DICT</code>. 화면은 아직 없음.</li>
+  <li><b>2단계</b>: 단어 칸의 [내 단어 | 사전] · ABC 정렬과 A–Z 막대 · 잠긴 단어 · 검색 칸(단어·뜻만).</li>
+  <li><b>3단계</b>: 문장·문법·사건 검색 · "혹시 ~?" 제안 · 최근 검색 · 사건별·종류별 정렬.</li>
+</ol>
+</div>
+
+<h2>7. 화면</h2>
+<div class="screens">
+
+  <div class="scr">
+    <h3>S1. 학습 탭 + 검색 칸 <span class="ph-tag">2단계</span></h3>
+    <div class="ph">
+      <div class="top"><b style="font-size:17px">학습</b></div>
+      <div class="body">
+        <div class="rel"><span class="n" style="left:-8px;top:-8px">1</span><div class="srch"><span class="ic"></span>단어 · 뜻 · 문장 찾기</div></div>
+        <div class="box key"><div class="row"><div class="grow"><b>오늘의 연습</b><div class="lab">복습 6 · 새 단어 5 · 약 4분</div></div><span class="btn key">시작 ▶</span></div></div>
+        <div class="seg"><span class="on">단어</span><span>문장</span><span>문법</span><span>사건</span></div>
+        <div class="rel"><span class="n" style="left:-8px;top:-8px">2</span><div class="seg"><span class="on" style="flex:1">내 단어</span><span style="flex:1;background:#FFF6E2;border-color:var(--key)">사전</span></div></div>
+        <div class="box"><div class="row"><span class="w">lent</span><span class="lab">[lent]</span><span class="play">▶</span></div><div class="sk l" style="margin-top:6px"></div><div class="sk m" style="margin-top:5px"></div></div>
+        <div class="box"><div class="row"><span class="w">practice</span><span class="play">▶</span></div><div class="sk l" style="margin-top:6px"></div></div>
+      </div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table><tr><td>1</td><td>검색 칸</td><td>S2 검색 화면(키보드가 바로 올라옴)</td></tr><tr><td>2</td><td>사전</td><td>S5 단어사전. '내 단어'는 지금의 사전 카드 목록</td></tr></table>
+  </div>
+
+  <div class="scr">
+    <h3>S2. 검색 — 빈 화면 <span class="ph-tag">3단계</span></h3>
+    <div class="ph">
+      <div class="top" style="gap:6px"><div class="srch on" style="flex:1"><span class="ic"></span><span style="font-weight:400;color:var(--soft)">|</span></div><span class="lab">취소</span></div>
+      <div class="body">
+        <div class="ghd"><span>최근 검색</span><span class="rel" style="padding-right:18px">전체 지우기<span class="n" style="right:-4px;top:-3px">2</span></span></div>
+        <div class="recent rel" style="padding-left:16px"><span class="n" style="left:-6px;top:6px">1</span><span>lend <i>✕</i></span><span>도서관 <i>✕</i></span><span>shooting star <i>✕</i></span></div>
+        <div class="ghd" style="margin-top:6px"><span>오늘 복습할 단어</span></div>
+        <div class="chips rel"><span class="n" style="left:-8px;top:-8px">3</span><span class="chip">lent</span><span class="chip">owl</span><span class="chip">telescope</span><span class="chip">alone</span></div>
+      </div>
+      <div class="kb">기기 키보드 (한글 · 영어)</div>
+    </div>
+    <table><tr><td>1</td><td>최근 검색</td><td>그 말로 다시 검색. ✕는 하나만 지움</td></tr><tr><td>2</td><td>전체 지우기</td><td>최근 검색을 모두 지움(확인 없이, 되돌릴 일 적음)</td></tr><tr><td>3</td><td>복습 칩</td><td>그 단어로 검색 → S3처럼 카드가 펼쳐진 결과</td></tr></table>
+  </div>
+
+  <div class="scr">
+    <h3>S3. 검색 결과 <span class="ph-tag">2–3단계</span></h3>
+    <div class="ph">
+      <div class="top" style="gap:6px"><div class="srch on" style="flex:1"><span class="ic"></span>len<span class="cl">✕</span></div><span class="lab">취소</span></div>
+      <div class="body">
+        <div class="ghd"><span>단어 2</span></div>
+        <div class="open rel"><span class="n" style="left:-8px;top:-8px">1</span>
+          <div class="row"><span class="w"><span class="hit">len</span>t</span><span class="lab">[lent] · lend의 과거</span><span class="play" style="margin-left:auto">▶</span></div>
+          <div>1. 빌려주었다</div>
+          <div class="quote">She <span class="hit">len</span>t her bag to Owen.</div>
+          <div class="lab" style="border-top:1.5px dashed var(--line);padding-top:4px"><span class="dots">●●○○○</span> · 다음 복습 12/07 · ☆</div>
+        </div>
+        <div class="li"><span class="w"><span class="hit">len</span>d</span><span class="m">빌려주다</span><span class="play">▶</span></div>
+        <div class="ghd" style="margin-top:4px"><span>문장 3</span><span class="rel" style="padding-right:18px">더 보기<span class="n" style="right:-4px;top:-3px">3</span></span></div>
+        <div class="li rel"><span class="n" style="left:-8px;top:2px">2</span><span class="play">▶</span><span class="m">"I <span class="hit">len</span>t it to Penny." · 사라진 연</span></div>
+        <div class="li"><span class="play">▶</span><span class="m">"Can you <span class="hit">len</span>d me…" · 주인 없는 우산</span></div>
+        <div class="li lock rel"><span class="n" style="left:-8px;top:2px">4</span>🔒 <span class="m" style="color:#aaa">아직 못 만난 단어 1개</span></div>
+      </div>
+    </div>
+    <table><tr><td>1</td><td>단어 줄</td><td>누르면 그 자리에서 사전 카드(A)로 펼침/접힘. ▶는 발음</td></tr><tr><td>2</td><td>문장 줄</td><td>▶ 재생. 줄을 누르면 그 사건의 복습 화면</td></tr><tr><td>3</td><td>더 보기</td><td>그 묶음만 모두 보기</td></tr><tr><td>4</td><td>잠긴 결과</td><td>누를 수 없음(개수만 알려 줌)</td></tr></table>
+  </div>
+
+  <div class="scr">
+    <h3>S4. 결과 없음 <span class="ph-tag">3단계</span></h3>
+    <div class="ph">
+      <div class="top" style="gap:6px"><div class="srch on" style="flex:1"><span class="ic"></span>lentt<span class="cl">✕</span></div><span class="lab">취소</span></div>
+      <div class="body" style="justify-content:center;align-items:center;text-align:center;gap:12px">
+        <div class="lab" style="font-size:13px">'lentt'와 맞는 말이 없어요</div>
+        <div class="rel"><span class="n" style="left:-14px;top:-8px">1</span><span class="btn key">혹시 lent?</span></div>
+        <div class="lab" style="max-width:220px;line-height:1.5">게임에 없는 말이면:<br>"아직 사건에 나오지 않은 말이에요"</div>
+      </div>
+    </div>
+    <table><tr><td>1</td><td>혹시 ~?</td><td>그 말로 다시 검색(한 글자 다른 단어 중 하나, 내 단어 먼저)</td></tr></table>
+  </div>
+
+  <div class="scr">
+    <h3>S5. 단어사전 — ABC <span class="ph-tag">2단계</span></h3>
+    <div class="ph">
+      <div class="top"><b style="font-size:17px">학습</b></div>
+      <div class="body" style="padding-right:22px">
+        <div class="seg"><span style="flex:1">내 단어</span><span class="on" style="flex:1">사전</span></div>
+        <div class="row"><span class="lab" style="white-space:nowrap">모은 단어 <b style="color:var(--ink)">54</b> / 271</span><div class="prog"><i style="width:20%"></i></div></div>
+        <div class="flt rel"><span class="n" style="left:-8px;top:-8px">1</span><span class="on">ABC</span><span>사건별</span><span>종류별</span></div>
+        <div class="letter">A</div>
+        <div class="li"><span class="w">alone</span><span class="m">혼자</span><span class="dots">●●●○○</span><span class="play">▶</span></div>
+        <div class="li lock rel"><span class="n" style="left:-8px;top:2px">3</span><span class="w">a · · · ·</span><span class="m"></span><span class="lk">사라진 연</span></div>
+        <div class="li"><span class="w">angry</span><span class="m">화가 난</span><span class="dots">●○○○○</span><span class="play">▶</span></div>
+        <div class="letter">B</div>
+        <div class="li rel"><span class="n" style="left:-8px;top:2px">2</span><span class="w">bakery</span><span class="m">빵집</span><span class="dots done">●●●●●</span><span class="play">▶</span></div>
+        <div class="li"><span class="w">blueberry pies</span><span class="m">블루베리 파이</span><span class="dots">●●○○○</span><span class="play">▶</span></div>
+        <div class="li lock"><span class="w">b · · · · ·</span><span class="m"></span><span class="lk">다음 사건에서</span></div>
+      </div>
+      <div class="az rel"><span class="n" style="left:-4px;top:-24px">4</span><b>A</b><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>S</span><span>T</span><span>W</span></div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table><tr><td>1</td><td>정렬</td><td>ABC · 사건별(S6) · 종류별(단어 / 숫자·시간 / 장소)</td></tr><tr><td>2</td><td>단어 줄</td><td>누르면 그 자리에서 사전 카드(A)로 펼침, 다시 누르면 접힘. ▶는 발음</td></tr><tr><td>3</td><td>잠긴 줄</td><td>첫 글자 + 글자 수와 사건 이름만. 누르면 "이 사건을 해결하면 열려요"와 사건으로 가기</td></tr><tr><td>4</td><td>A–Z 막대</td><td>그 글자로 이동(문지르면 따라감)</td></tr></table>
+  </div>
+
+  <div class="scr">
+    <h3>S6. 단어사전 — 사건별 <span class="ph-tag">3단계</span></h3>
+    <div class="ph">
+      <div class="top"><b style="font-size:17px">학습</b></div>
+      <div class="body">
+        <div class="seg"><span style="flex:1">내 단어</span><span class="on" style="flex:1">사전</span></div>
+        <div class="flt"><span>ABC</span><span class="on">사건별</span><span>종류별</span></div>
+        <div class="box rel"><span class="n" style="left:-8px;top:-8px">1</span><div class="cg"><span>▾ 사라진 연</span><span class="row" style="gap:6px"><span class="lab">8 / 8</span><span class="mini"><i style="width:100%"></i></span></span></div>
+          <div class="li"><span class="w">kite</span><span class="m">연</span><span class="play">▶</span></div>
+          <div class="li"><span class="w">lent</span><span class="m">빌려주었다</span><span class="play">▶</span></div>
+          <div class="li" style="border:0"><span class="lab">… 6개 더</span></div>
+        </div>
+        <div class="box"><div class="cg"><span>▸ 꿀 가게 강도</span><span class="row" style="gap:6px"><span class="lab">5 / 9</span><span class="mini"><i style="width:55%"></i></span></span></div></div>
+        <div class="box rel" style="color:#aaa"><span class="n" style="left:-8px;top:-8px">2</span><div class="cg"><span>🔒 바뀐 소풍 가방</span><span class="lab">0 / 7</span></div></div>
+      </div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table><tr><td>1</td><td>사건 묶음</td><td>펼침/접힘. 다 모은 사건은 막대가 가득</td></tr><tr><td>2</td><td>안 푼 사건</td><td>단어 수만. 누르면 그 사건으로(사건 탭)</td></tr></table>
+  </div>
+</div>
+
+<h2>8. 정할 것 <small>(기획서 ①–⑤에 이어서)</small></h2>
+<div class="q"><b>⑥</b> 사전에 넣을 단어: <b>게임에 나오는 단어만</b>(지금 271개, 사건이 늘면 같이 늘어남 — 추천) / 중1 기본 어휘 전부(약 800개, 뜻 데이터 작업이 크고 사건에서 못 들은 단어가 많아짐).</div>
+<div class="q"><b>⑦</b> 못 만난 단어를 사전에서 어떻게: <b>첫 글자 + 글자 수 + 사건 이름</b>(추천) / 줄 자체를 숨기고 개수만 / 철자까지 공개(뜻·소리만 숨김 — 듣기 문제의 답이 미리 보일 수 있음).</div>
+<div class="q"><b>⑧</b> 검색 키보드: <b>기기 키보드</b>(한글 뜻 검색 가능 — 추천) / 게임 키보드(모양은 통일되지만 영어만).</div>
+<div class="q"><b>⑨</b> 사전 자리: <b>단어 칸 안 [내 단어 | 사전] 전환</b>(추천) / 학습 탭에 다섯 번째 칸 '사전'.</div>
+
+<p class="note" style="margin-top:24px">화면 속 예문·사건 이름은 자리 보기용 예시예요.</p>
+</main>
+</body>
+</html>
