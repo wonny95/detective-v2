@@ -2353,22 +2353,27 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .ward-bank{position:absolute;z-index:2;top:22px;right:70px;margin:0}
 /* a piece not bought yet: faded, its price in acorns at the bottom (user decision 2026-12-04) */
 .ward-item.locked .ic,.ward-item.locked .sw{opacity:.45}
-.ward-item .price{position:absolute;top:4px;right:4px;display:inline-flex;align-items:center;gap:1px;padding:0 6px 0 2px;height:20px;border:1.5px solid var(--ink);border-radius:10px;background:#FFFDF7;font-family:var(--f-display);font-size:12px;color:var(--ink)}
+.ward-item .price{position:absolute;top:-3px;right:-3px;display:inline-flex;align-items:center;gap:1px;padding:0 7px 0 3px;height:22px;border:2px solid transparent;font-family:var(--f-display);font-size:12px;color:var(--ink);
+  border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 9px 9.3px stretch}
 .ward-item .price img{width:15px;height:15px;object-fit:contain}
 /* centred by its box, not a transform: the hop animates transform and would push it off the middle */
 #wardDoll{position:absolute;left:0;right:0;top:62px;bottom:34px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .ward-stage .doll{height:100%}
-.ward-item .sw{width:100%;flex:1;border-radius:8px;background:center/cover no-repeat}
+.ward-item .sw{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:8px;background:center/cover no-repeat}
 .ward-stage .doll.hop{animation:det-hop .5s ease-out}
 .ward-sheet{flex:none;margin-top:-18px;position:relative;border-radius:18px 18px 0 0;background:var(--paper);padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
 /* on a wide screen the tabs and cards stay a phone wide, in the middle (they had grown to fill it and pushed the card off) */
 .ward-sheet{padding-inline:max(16px,calc((100% - 520px) / 2))}
 .ward-tabs{display:flex;gap:6px;margin-bottom:12px}
-.ward-tab{flex:1;min-width:0;max-width:96px;padding:6px 0;border:0;border-radius:10px;background:var(--paper-2);font-family:var(--f-display);font-size:14px;color:var(--ink-soft);cursor:pointer}
-.ward-tab.on{background:var(--honey);color:var(--ink)}
+.ward-tab{flex:1;min-width:0;max-width:96px;padding:5px 0;border:2px solid transparent;background:none;font-family:var(--f-display);font-size:14px;color:var(--ink-soft);cursor:pointer;
+  border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 12px 12.4px stretch}
+.ward-tab.on{color:var(--ink);border-image-source:url(assets/ui/parts/btn-honey.webp)}
 .ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ward-item{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;cursor:pointer}
-.ward-item.on{border-color:var(--berry);background:#FFF6F0}
+/* drawn cream plates (user pick A 2026-12-04): the item on a plate, its name under it; the one worn on honey */
+.ward-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:pointer}
+.ward-item .plate{width:100%;aspect-ratio:1;display:grid;place-items:center;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 16px 16.5px stretch}
+.ward-item.on .plate{border-image-source:url(assets/ui/parts/btn-honey.webp)}
+.ward-item.on .lbl{color:var(--ink)}
 .ward-item .ic{position:relative;width:72%;aspect-ratio:1;overflow:hidden}
 /* the piece alone, no character under it (user ask 2026-12-04); 없음 is an empty card */
 .ward-item .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -14656,12 +14661,12 @@ function renderWardrobe(hop = true){
   if(card){
     $('#wardGrid').innerHTML = ID_BGS.map(b => { const on = b.id === idBg().id;
       const own = ownsWear('card', b.id);
-      return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-bg="${b.id}"><span class="sw" style="background-image:url(assets/ui/idcard/bg-${b.id}.webp)"></span><span class="lbl">${b.ko}</span>${own ? '' : priceTag(wearPrice('card', b.id))}</button>`; }).join('');
+      return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-bg="${b.id}"><span class="plate"><span class="sw" style="background-image:url(assets/ui/idcard/bg-${b.id}.webp)"></span></span><span class="lbl">${b.ko}</span>${own ? '' : priceTag(wearPrice('card', b.id))}</button>`; }).join('');
     return;
   }
   $('#wardGrid').innerHTML = [{ id:'', ko:'없음' }, ...part.items].map(it => {
     const on = (outfit[part.part] || '') === it.id, own = ownsWear(part.part, it.id);
-    return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${it.src ? `<img src="${it.src}" alt="">` : ''}</span><span class="lbl">${it.ko}</span>${own ? '' : priceTag(wearPrice(part.part, it.id))}</button>`;
+    return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="plate"><span class="ic" data-part="${part.part}">${it.src ? `<img src="${it.src}" alt="">` : ''}</span></span><span class="lbl">${it.ko}</span>${own ? '' : priceTag(wearPrice(part.part, it.id))}</button>`;
   }).join('');
 }
 function closeWardrobe(){
