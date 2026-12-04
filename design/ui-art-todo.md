@@ -20,5 +20,6 @@
 ## 다 만든 것
 
 - **메모 핀 버튼 (꺼짐/켜짐)** — 2026-12-04. 처음 시트(`assets/ui/sheet-v3/ui-parts-v3-higgsfield-original.png`, 397559b4)의 입체 압정은 어색해서 버리고, 평면 압정으로 다시 그림(`assets/ui/pin/pin-flat-higgsfield-original.png`, edd8fd9a). 잘라서 `assets/ui/pin/pin-off.webp`·`pin-on.webp`(`scripts/cut-pin-buttons.py`), `.nb-pin`에 적용.
+  - 같은 날 고침: 침을 짧게, 손잡이를 크게, OFF 손잡이를 회색으로, 누르면 돌아가게(사용자 요청). 원판과 압정을 따로 다시 그림(`pin-parts-v2-higgsfield-original.png`, 10e62b24; 첫 시도 10819628은 압정이 원판에 붙어 버림). ON 압정은 사용자 요청으로 스크립트로 진하게. `disc-off/on.webp`, `tack-off/on.webp`(`scripts/cut-pin-parts.py`). 이전 `pin-off/on.webp`와 `cut-pin-buttons.py`는 더 안 씀.
 - **"모순!" 도장** — 2026-12-04. 영어 CONTRADICTION! 시안을 v3 시트(3개)와 흰 바탕 시트(`assets/ui/stamp/contra-stamps-v2-higgsfield-original.png`, 340ff5d0, 6개)로 뽑고 사용자가 v2의 2번 타원 도장을 고름. 잘라서 `assets/ui/stamp/contra.webp`(`scripts/cut-contra-stamp.py`, 안쪽에 옅은 크림 바탕), `.presented .contra`에 적용. 한국어·일본어 화면 모두 같은 영어 도장.
 - 참고: 같은 v3 시트에 가격표 3개, 자물쇠 1개, CONTRADICTION! 도장 3개(네모·원·별)가 있음. 도장은 잉크가 반투명이라 마젠타가 비쳐 그대로 자르기 어려움 — 쓸 때 흰 바탕으로 다시 그리기 검토.
