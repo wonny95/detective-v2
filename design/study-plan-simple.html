@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 탭 간단안 (기획 + 화면)</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+:root{--ink:#4A3628;--soft:#7D6A58;--line:#DDD6C8;--key:#E8B44A;--keybg:#FFF5DC}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F3EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14.5px;line-height:1.65}
+main{max-width:1040px;margin:0 auto;padding:32px 28px 80px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--soft);margin:0 0 14px}
+h2{margin:34px 0 8px;font-size:20px;padding-top:12px;border-top:2px solid var(--line)}
+h2 .no{display:inline-block;min-width:28px;color:#B98A2A}
+p{margin:6px 0}ul{margin:6px 0;padding-left:20px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;background:#fff;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#EFE9DC}
+.box{background:var(--keybg);border:1.5px solid var(--key);border-radius:12px;padding:12px 16px;margin:10px 0}
+.small{font-size:12.5px;color:var(--soft)}
+.cols{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}
+.cols > div{flex:1;min-width:300px}
+
+/* the phone, drawn with the game's own parts */
+.phone{width:340px;flex:none;background:#F2E6D0;border-radius:30px;padding:22px 18px 0;box-shadow:0 4px 18px rgba(0,0,0,.14);overflow:hidden}
+.ph-title{font-weight:700;font-size:24px;margin:0 2px 14px}
+.today{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border:3px solid transparent;border-image:url(../assets/ui/parts/panel-wide.webp) 80 fill / 34px stretch}
+.today b{display:block;font-size:17px}
+.today small{font-size:12.5px;color:var(--soft)}
+.go{margin-left:auto;flex:none;padding:8px 14px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 15px 15.5px stretch;font:inherit;font-size:15px;background:none;color:var(--ink)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 8px}
+.sec h3{margin:0;font-size:17px}.sec h3 small{font-size:13px;color:var(--soft);font-weight:400;margin-left:4px}
+.sec .tog{font-size:12.5px;color:var(--soft)}
+.word{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;margin-bottom:7px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}
+.word b{font-size:16px}.word span{font-size:13px;color:var(--soft)}
+.word .play{margin-left:auto;flex:none;width:30px;height:30px;background:url(../assets/ui/icons/play.webp) 58% 50%/46% auto no-repeat,url(../assets/ui/buttons/round-cream.webp) center/100% no-repeat}
+.more{display:block;text-align:center;font-size:13px;color:var(--soft);margin:2px 0 0}
+.sent{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}
+.sent b{font-size:15px}.sent small{display:block;font-size:12.5px;color:var(--soft)}
+.sent .arrow{margin-left:auto;font-size:18px;color:var(--soft)}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);margin:22px -18px 0;padding:10px 0 14px;background:#F4EAD4;border-top:2.4px solid var(--ink);text-align:center;font-size:12px;color:var(--soft)}
+.nav .on{color:var(--ink);font-weight:700}
+.cap{font-size:12.5px;color:var(--soft);text-align:center;margin:8px 0 0;width:340px}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-right:4px;vertical-align:1px}
+</style>
+</head>
+<body>
+<main>
+<h1>학습 탭 간단안</h1>
+<p class="sub">2026-12-04 사용자: "학습기획이 너무 복잡해" → 한 화면에 칸 셋. 이 문서가 학습 탭의 기준이고, 예전 기획서·와이어프레임·사전 기획은 참고용으로만 둔다.</p>
+
+<div class="cols">
+<div>
+<h2 style="margin-top:0;border-top:0;padding-top:0"><span class="no">1</span>원칙</h2>
+<ul>
+  <li><b>누를 것은 "시작" 하나.</b> 무엇을 복습할지는 게임이 정한다. 플레이어가 고르는 탭·필터·목록 전환은 없다.</li>
+  <li><b>재료는 사건에서만.</b> 해결한 사건의 단어와 틀린 문장이 알아서 연습에 들어간다.</li>
+  <li><b>듣기가 중심.</b> 모든 문제는 소리를 먼저 들려준다(중1 듣기평가).</li>
+  <li><b>매일 짧게.</b> 한 번에 10문제, 2–3분.</li>
+</ul>
+
+<h2><span class="no">2</span>화면: 칸 셋</h2>
+<table>
+  <tr><th>칸</th><th>보여 주는 것</th></tr>
+  <tr><td><span class="n">1</span><b>오늘의 연습</b></td><td>오늘 할 문제 수와 걸리는 시간, [시작]. 다 했으면 "오늘 연습 끝! 내일 복습 6개".</td></tr>
+  <tr><td><span class="n">2</span><b>내 단어장</b></td><td>☆ 저장한 단어만, 최근 저장한 순. 단어 · 뜻 · ▶ 발음. 누르면 지금의 단어 카드(뜻·들은 문장). 처음 5개만 보이고 "더 보기". 오른쪽 위 "뜻 가리기" 하나.</td></tr>
+  <tr><td><span class="n">3</span><b>틀린 문장</b></td><td>지금 있는 "틀린 문장 다시 듣기" 그대로(사건별, 문장 수).</td></tr>
+</table>
+<p class="small">☆ 저장은 지금처럼 복습 단어 목록·단어 카드·연습 결과에서 누른다.</p>
+</div>
+
+<div>
+<div class="phone">
+  <div class="ph-title">학습</div>
+  <div class="today"><div><b>오늘의 연습</b><small>10문제 · 약 3분</small></div><button class="go" type="button">시작 ▸</button></div>
+  <div class="sec"><h3>내 단어장<small>8</small></h3><span class="tog">뜻 가리기 ○</span></div>
+  <div class="word"><b>violin</b><span>바이올린</span><i class="play"></i></div>
+  <div class="word"><b>backstage</b><span>무대 뒤</span><i class="play"></i></div>
+  <div class="word"><b>lent</b><span>빌려줬다</span><i class="play"></i></div>
+  <span class="more">더 보기 (5개 더)</span>
+  <div class="sec"><h3>틀린 문장<small>3</small></h3></div>
+  <div class="sent"><div><b>틀린 문장 다시 듣기</b><small>사라진 바이올린 2 · 주인 없는 우산 1</small></div><span class="arrow">›</span></div>
+  <div class="nav"><span>홈</span><span>사건</span><span class="on">학습</span><span>마이</span></div>
+</div>
+<p class="cap">학습 탭 한 화면 (게임의 손그림 부품으로 그림)</p>
+</div>
+</div>
+
+<h2><span class="no">3</span>오늘의 연습</h2>
+<table>
+  <tr><th>순서</th><th>무엇</th><th>몇 개</th></tr>
+  <tr><td>1</td><td>복습할 단어 (복습 날짜가 된 것, 오래 밀린 것부터)</td><td>최대 6</td></tr>
+  <tr><td>2</td><td>틀린 문장</td><td>최대 2</td></tr>
+  <tr><td>3</td><td>새 단어 (해결한 사건의 단어, ☆ 저장한 것 먼저)</td><td>나머지 (보통 5)</td></tr>
+</table>
+<ul>
+  <li><b>문제는 두 가지뿐</b>: 단어는 <b>듣고 뜻 고르기</b>(▶ → 뜻 4개 중 하나), 문장은 <b>빈칸 다시 채우기</b>(녹음 + 노트와 같은 보기).</li>
+  <li><b>복습 간격</b>은 화면에 안 보인다: 맞히면 1 → 3 → 7 → 14 → 30일 뒤, 틀리면 다음 날 다시. 단계 점·진행 막대·"학습 중/익힘" 숫자는 보여 주지 않는다.</li>
+  <li>틀린 문제는 연습 끝에 한 번 더. 결과 화면: 맞힌 수, 연속 기록, ☆ 저장 버튼이 달린 오늘의 단어.</li>
+  <li>할 게 없으면 "오늘 할 복습이 없어요"와 [한 번 더 연습].</li>
+</ul>
+
+<h2><span class="no">4</span>보상</h2>
+<ul>
+  <li>오늘의 연습을 끝내면 연속 기록이 오르고(홈 불꽃), 하루 처음 한 번 도토리 +2.</li>
+</ul>
+
+<h2><span class="no">5</span>빼는 것과 그 자리</h2>
+<table>
+  <tr><th>예전 기획</th><th>간단안</th></tr>
+  <tr><td>단어 · 문장 · 문법 · 사건 탭 줄</td><td>없앰. 문법은 사건 열쇠(예습)와 복습에, 사건별 내용은 사건 목록의 복습 보기에 이미 있다.</td></tr>
+  <tr><td>[학습한 단어 | 저장한 단어] 전환</td><td>저장한 단어(내 단어장)만. 학습한 단어는 연습이 알아서 돌리고 목록으로 보여 주지 않는다. <b>예전 결정을 되돌림</b>(사용자 확인 2026-12-04).</td></tr>
+  <tr><td>진행 막대, 전체/학습 중/익힘, 사건별 칩</td><td>없앰.</td></tr>
+  <tr><td>저장한 단어로 연습 ▶</td><td>없앰. 저장한 단어는 오늘의 연습에 먼저 나온다.</td></tr>
+  <tr><td>문제 유형 사다리 5단계</td><td>1단계는 두 가지만(3절). 나머지는 연습이 자리 잡은 뒤에 다시 본다.</td></tr>
+  <tr><td>사전 · 검색</td><td>나중에. 지금은 만들지 않는다.</td></tr>
+  <tr><td>하루 새 단어 수 설정(3·5·8)</td><td>없앰. 고정.</td></tr>
+</table>
+
+<h2><span class="no">6</span>만드는 순서</h2>
+<ol>
+  <li>학습 탭을 칸 셋으로 바꾸기(내 단어장은 지금 책갈피 단어를 그대로 씀).</li>
+  <li>복습 기록 저장(단어마다 다음 복습 날짜) + 오늘의 연습(두 가지 문제) + 결과 화면.</li>
+  <li>연속 기록·도토리 연결.</li>
+</ol>
+<p class="small">크레딧 0: 녹음은 사건 녹음과 단어 발음을 그대로 쓰고, 그림은 지금 손그림 부품(크림 판·꿀색 판·둥근 재생 버튼).</p>
+
+<h2><span class="no">7</span>정할 것</h2>
+<div class="box">위 내용은 모두 기본값으로 정해 두었다. 바꾸고 싶은 것만 말하면 된다: 복습 간격(1·3·7·14·30일), 한 번에 10문제, 문제 두 가지, 도토리 +2.</div>
+</main>
+</body>
+</html>
