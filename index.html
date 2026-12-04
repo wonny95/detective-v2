@@ -404,6 +404,12 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .scard .say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-family:var(--f-hand);font-weight:700;font-size:12.5px;line-height:18px}
 .scard[aria-pressed="true"]{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 0 3px var(--berry),3px 8px 10px rgba(74,54,40,.25)}
 .say-face{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:#FFF8E9 center/88% no-repeat}
+/* statements as a list of written lines (user pick B 2026-12-04): each line on a cream plate with the face, the picked one honey */
+.drawer-strip:has(.sline){flex-direction:column;gap:7px;overflow-x:hidden;overflow-y:auto;max-height:min(232px,34vh);padding:12px 16px 12px;scroll-snap-type:none;cursor:auto}
+.sline{flex:none;display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;text-align:left;color:var(--ink);background:none;
+  font-family:var(--f-body);font-size:15px;line-height:1.35;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 13px 13.4px stretch}
+.sline[aria-pressed="true"]{border-image-source:url(assets/ui/parts/btn-honey.webp)}
+.sline .say-face{border-color:var(--line, #E3D5B8)}
 .drawer-pick .who-says{font-family:var(--f-display)}
 /* 소지품 opened from the bottom menu: the picked thing larger above its sentence */
 .weigh-beam{animation:weigh-swing .5s cubic-bezier(.3,1.4,.5,1)}
@@ -9720,6 +9726,12 @@ const sayOk = ref => { const [id, qid] = ref.split(':'); return S.per[id]?.quest
 // not the one being questioned (her own words are what is being tested) nor Sgt. Badger (his are the case briefing), user
 // request
 const statements = () => PEOPLE_ORDER.flatMap(id => S.per[id] && id !== accusedId && !spk(id).partner ? qs(spk(id)).map(q => `${id}:${q.id}`).filter(sayOk) : []);
+// the lines of one statement as written in the note: memo lines one by one, a note written as one sentence stays whole
+const sayLines = (id, qid) => spk(id).notes[qid].some(memoLine) ? writtenLines(id, qid) : [writtenText(id, qid)];
+// which line of a statement was picked (ref → line index): it alone lights up and is the one held up
+let drawerLines = {};
+const heldLine = (id, qid) => { const at = drawerLines[`${id}:${qid}`]; return at === undefined ? writtenText(id, qid) : sayLines(id, qid)[at]; };
+const lineOn = (card, refs) => [].concat(refs).includes(card.dataset.pick) && (card.dataset.line === undefined || +card.dataset.line === (drawerLines[card.dataset.pick] ?? 0));
 const sayFace = id => `<i class="say-face" style="background-image:url(${faceSrc(id)});background-color:${spk(id).bg}"></i>`;
 function drawerStripHTML(){
   if(drawerTab === 'item'){
@@ -9731,8 +9743,10 @@ function drawerStripHTML(){
     const ids = sayWhos();
     if(!ids.includes(drawerWho)) drawerWho = ids[0];
     const all = statements().filter(ref => ids.length < 2 || ref.split(':')[0] === drawerWho);
+    // one written line, one card in a list down the drawer (user pick B 2026-12-04, design/statement-ui-options.html: the
+    // old slips cut the English off after 4 small lines); any line of the right answer is that statement
     return all.length ? all.map(ref => { const [id, qid] = ref.split(':');
-      return `<button class="scard" type="button" data-pick="${ref}" aria-pressed="false"><span class="who">${sayFace(id)}<span>${esc(spk(id).name)}</span></span><span class="say">${esc(writtenText(id, qid))}</span></button>`; }).join('')
+      return sayLines(id, qid).map((line, i) => `<button class="sline" type="button" data-pick="${ref}" data-line="${i}" aria-pressed="false">${sayFace(id)}<span>${esc(line)}</span></button>`).join(''); }).join('')
       : '<p class="empty-note">아직 확인한 진술이 없어요.</p>';
   }
   return S.evidence.length ? [...S.evidence].reverse().map(record => {
@@ -9764,12 +9778,12 @@ function renderSlots(){
   box.innerHTML = pair.accept.map((_, i) => { const ref = drawerSlots[i];
     return `<button class="dslot${ref ? ' full' : ''}" type="button" data-slot="${i}" aria-label="${ref ? `${i + 1}번 칸 비우기` : `${i + 1}번 칸`}">${ref ? slotFace(ref) : i + 1}</button>`; }).join('') +
     `<button class="pill big green" type="button" data-present-pair${drawerSlots.length < pair.accept.length ? ' disabled' : ''}>내밀기</button>`;
-  $('#drawerStrip').querySelectorAll('[data-pick]').forEach(card => card.setAttribute('aria-pressed', drawerSlots.includes(card.dataset.pick)));
+  $('#drawerStrip').querySelectorAll('[data-pick]').forEach(card => card.setAttribute('aria-pressed', lineOn(card, drawerSlots)));
 }
 function openDrawer(tab = 'photo', browse = false, keepSlots = false){
   stopDrawerAnimations();
   drawerPick = null; drawerTab = tab; drawerBrowse = browse;
-  if(!keepSlots) drawerSlots = [];
+  if(!keepSlots){ drawerSlots = []; drawerLines = {}; }
   // handing a bag over and the bottom menu's 소지품 show 소지품 alone; the questioning has no 소지품
   const handing = ending?.step === 'handoff';
   $('#drawer').querySelectorAll('[data-drawer-tab]').forEach(b => {
@@ -9803,7 +9817,7 @@ function pickEvidence(ref){
   const fromHeight = drawer.getBoundingClientRect().height;
   stopDrawerAnimations();
   drawerPick = ref;
-  $('#drawerStrip').querySelectorAll('[data-pick]').forEach(card => card.setAttribute('aria-pressed', card.dataset.pick === ref));
+  $('#drawerStrip').querySelectorAll('[data-pick]').forEach(card => card.setAttribute('aria-pressed', lineOn(card, ref)));
   // two together: the card goes into the next empty place (out again if it is in one; a full pair swaps the last)
   const pair = !drawerBrowse && pairClaim();
   if(pair){
@@ -9814,8 +9828,7 @@ function pickEvidence(ref){
   }
   if(isSayRef(ref)){
     // a statement: who said it and what they said (their own recording again), then 내밀기
-    const [id, qid] = ref.split(':');
-    detail.innerHTML = `<p><b class="who-says">${esc(spk(id).name)}:</b> “${esc(spk(id).answers[qid])}”</p>${drawerTools(ref, ANSWERS_KO[id]?.[qid])}`;
+    detail.innerHTML = drawerBrowse || pairClaim() ? '' : `<button class="pill big" type="button" data-present="${ref}">내밀기</button>`;
   } else if(isItemRef(ref)){
     const entry = evidenceEntry(ref), id = ref.slice(1);
     // the big picture only when it shows more than the card: the inside of a thing opened (user request 2026-11-16: the
@@ -9826,7 +9839,7 @@ function pickEvidence(ref){
     const record = S.evidence.find(item => evRef(item) === ref), clue = placeOf(record.placeId).clues[record.clueIndex];
     detail.innerHTML = `<p>${esc(clue.en)}</p>${drawerTools(ref, clue.ko, !clue.audio)}`;
   }
-  detail.hidden = false;
+  detail.hidden = !detail.innerHTML;   // a statement picked for two together has nothing under it
   detail.scrollTop = 0;
   const toHeight = drawer.getBoundingClientRect().height;
   // 소지품: the thing itself big over the scene (its whole picture, item.big or the card's crop)
@@ -9879,7 +9892,7 @@ function playPick(ref){
   addEventListener('pointerup', () => { if(start){ start = null; strip.classList.remove('dragging'); } });
   strip.addEventListener('click', e => { if(dragged){ e.stopPropagation(); dragged = false; } }, true);
   strip.addEventListener('wheel', e => {
-    if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    if(Math.abs(e.deltaY) <= Math.abs(e.deltaX) || strip.querySelector('.sline')) return;
     strip.scrollLeft += e.deltaY; e.preventDefault();
   }, { passive:false });
 })($('#drawerStrip'));
@@ -9902,7 +9915,7 @@ $('#drawer').addEventListener('click', e => {
   // close look itself opens, not its picture (user request 2026-11-24); 〈 goes back to where the detective was
   const look = drawerBrowse && !ending && isItemRef(card?.dataset.pick) && itemLook(card.dataset.pick.slice(1));
   if(look){ closeDrawer(); if(S.place !== look || !S.investigate) openInspect(look, lookFrom()); return; }
-  if(card) return pickEvidence(card.dataset.pick);
+  if(card){ if(card.dataset.line !== undefined) drawerLines[card.dataset.pick] = +card.dataset.line; return pickEvidence(card.dataset.pick); }
   const give = e.target.closest('[data-present]');
   if(give){ closeDrawer(); present(give.dataset.present); }
   // 소지품's own buttons (itemButtons): open or shut it, hold the two up together, use it here
@@ -10118,7 +10131,7 @@ function scriptAsk(){
 function presentFigure(ref){
   if(!isSayRef(ref)) return `<figure>${evidenceEntry(ref)?.photo || ''}</figure>`;
   const [id, qid] = ref.split(':');
-  return `<figure class="say"><span class="who">${sayFace(id)}${esc(spk(id).name)}</span><p>${esc(writtenText(id, qid))}</p></figure>`;
+  return `<figure class="say"><span class="who">${sayFace(id)}${esc(spk(id).name)}</span><p>${esc(heldLine(id, qid))}</p></figure>`;
 }
 // a claim answered only by two held up together (together: every one of accept, nothing else, in any order)
 const pairClaim = () => ending?.script && ending.step === 'confront' && ENDING.script[ending.si]?.together ? ENDING.script[ending.si] : null;
@@ -10217,7 +10230,7 @@ function present(ref){
   let figure;
   if(isSayRef(ref)){
     const [id, qid] = ref.split(':');
-    figure = `<figure class="say"><span class="who">${sayFace(id)}${esc(spk(id).name)}</span><p>${esc(writtenText(id, qid))}</p></figure>`;
+    figure = `<figure class="say"><span class="who">${sayFace(id)}${esc(spk(id).name)}</span><p>${esc(heldLine(id, qid))}</p></figure>`;
   } else figure = `<figure>${S.evidence.find(r => `${r.placeId}-${r.clueIndex}` === ref).photo}</figure>`;
   shot.innerHTML = figure + (right ? '<span class="contra">모순!</span>' : '');
   $('.scene').appendChild(shot);
