@@ -2369,11 +2369,9 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ward-item{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;cursor:pointer}
 .ward-item.on{border-color:var(--berry);background:#FFF6F0}
-.ward-item .ic{position:relative;width:72%;aspect-ratio:1;overflow:hidden;container-type:size}
-.ward-item .ic .doll{position:absolute;left:-25%;width:150%;top:-30cqw}
-/* each card framed on its part: the head (hat, glasses), the body (top, bag), the feet */
-.ward-item .ic:is([data-part=top],[data-part=bag]) .doll{left:-15%;width:130%;top:-96cqw}
-.ward-item .ic[data-part=shoes] .doll{left:-15%;width:130%;top:-142cqw}
+.ward-item .ic{position:relative;width:72%;aspect-ratio:1;overflow:hidden}
+/* the piece alone, no character under it (user ask 2026-12-04); 없음 is an empty card */
+.ward-item .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ward-tabs{overflow-x:auto;scrollbar-width:none}
 .ward-item .lbl{max-width:100%;font-family:var(--f-display);font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the bubble is centred over Dalton (not the wide picture, not the screen): an anchor centred on him, a screen wide or as
@@ -14663,7 +14661,7 @@ function renderWardrobe(hop = true){
   }
   $('#wardGrid').innerHTML = [{ id:'', ko:'없음' }, ...part.items].map(it => {
     const on = (outfit[part.part] || '') === it.id, own = ownsWear(part.part, it.id);
-    return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${playerDoll(me, { ...outfit, [part.part]:it.id })}</span><span class="lbl">${it.ko}</span>${own ? '' : priceTag(wearPrice(part.part, it.id))}</button>`;
+    return `<button class="ward-item${on ? ' on' : ''}${own ? '' : ' locked'}" type="button" aria-pressed="${on}" data-ward-item="${it.id}"><span class="ic" data-part="${part.part}">${it.src ? `<img src="${it.src}" alt="">` : ''}</span><span class="lbl">${it.ko}</span>${own ? '' : priceTag(wearPrice(part.part, it.id))}</button>`;
   }).join('');
 }
 function closeWardrobe(){
