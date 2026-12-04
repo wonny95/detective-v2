@@ -5706,7 +5706,7 @@ Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-che
 const PACK = KITE ? KITE_CASE : MONTAGE_ON ? MONTAGE_CASE : PICNIC ? PICNIC_CASE : UMBRELLA ? UMBRELLA_CASE : VIOLIN ? VIOLIN_CASE : CHRISTMAS ? CHRISTMAS_CASE : FLOWERBED ? FLOWERBED_CASE : TWINS ? TWINS_CASE : VALENTINE ? VALENTINE_CASE : RECIPE ? RECIPE_CASE : null;
 // the button once every conversation is done: the deduction board, or in a case without one that has handoffGo (the
 // picnic case, user decision 2026-11-24) the hand-over itself, under that label
-const ACCUSE_ON = !PACK?.noBoard || !!PACK.handoffGo, ACCUSE_LABEL = PACK?.noBoard ? PACK.handoffGo : '추리하기';
+const ACCUSE_ON = !!PACK && (!PACK.noBoard || !!PACK.handoffGo), ACCUSE_LABEL = PACK?.noBoard ? PACK.handoffGo : '추리하기';
 // a case can have its own map picture (PACK.map), 9:16 as the village map or PACK.mapRatio (width / height)
 // the library case (no PACK) has its own board map too (user decision 2026-12-03): the lake cafe by the lake at the upper
 // left as in the picnic case, Moon Hill at the lower right
@@ -5715,6 +5715,10 @@ if(MAP_OF.map) document.querySelector('.map-art').src = MAP_OF.map;
 if(MAP_OF.mapRatio) document.querySelector('#map').style.setProperty('--map-ratio', MAP_OF.mapRatio);
 // a board map (twins) is drawn about as wide as the screen, not 160% (user: a scroll is fine)
 if(MAP_OF.mapBoard) document.querySelector('#map').classList.add('map-board');
+// the library case (no PACK): what Terry's pick waits for besides every talk (the stopped clock and the photos the
+// questioning asks for), and the detective's thought once it is all there (no deduction board, user decision 2026-12-04)
+const LIB_READY = ['library-0', 'bakery-0', 'bakery-1', 'library-2', 'library-1'];
+const LIB_THOUGHTS = [ { when:['all-talked', ...LIB_READY], line:{ key:'think-terry', en:"Let's go back to Officer Terry.", ko:'테리 경관에게 돌아가자.' } } ];
 const PEOPLE = PACK ? PACK.people : {
   // the partner — met first, at the crime scene
   badger: { id:'badger', name:'Officer Terry', ko:'테리 경관', job:'동료 경찰', place:'library', partner:true,
@@ -5731,6 +5735,23 @@ const PEOPLE = PACK ? PACK.people : {
     unlocks:{ b1:{ places:['library'] }, b2:{ people:['mole'] } },
     // what to do next, only heard (user decision 2026-11-24: it was the question b3, written down, but no clue)
     after:{ done:{ lines:[ { key:'b3', en:'Look around the library carefully. When you know who did it, come and tell me.', ko:'도서관을 꼼꼼히 둘러보세요. 누가 범인인지 알게 되면 저에게 알려 주세요.' } ] } },
+    // no deduction board (user decision 2026-12-04, as cases 1-9): once everyone is heard and the clues for the
+    // questioning are found (LIB_READY), Terry asks who did it and the detective names one; Fiona starts her questioning,
+    // a wrong name sends the player off to look again (the bakery) before Terry asks again
+    pick:{ when:['all-talked', ...LIB_READY], back:'bakery',
+      ask:{ key:'call1', en:'Detective! Did you find out who did it?', ko:'탐정님! 범인을 알아내셨나요?' },
+      again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
+    actions:[
+      { id:'fiona', when:['!pick-open'], guess:'right', say:false, en:'Yes. It was Fiona Fox.', ko:'응. 여우 피오나야.', ending:'interview', lines:[
+        { det:true, key:'call-fiona', en:'Yes. It was Fiona Fox.', ko:'응. 여우 피오나야.' },
+        { key:'call2-fiona', en:"Fiona Fox? Then let's bring her to the station.", ko:'여우 피오나요? 그럼 파출소로 데려가요.' } ] },
+      { id:'ray', when:['!pick-open'], guess:'wrong', say:false, en:'Yes. It was Ray Raccoon.', ko:'응. 너구리 레이야.', lines:[
+        { det:true, key:'call-ray', en:'Yes. It was Ray Raccoon.', ko:'응. 너구리 레이야.' },
+        { det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } ] },
+      { id:'rosie', when:['!pick-open'], guess:'wrong', say:false, en:'Yes. It was Rosie Rabbit.', ko:'응. 토끼 로지야.', lines:[
+        { det:true, key:'call-rosie', en:'Yes. It was Rosie Rabbit.', ko:'응. 토끼 로지야.' },
+        { det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } ] }
+    ],
     answers:{
       b1:"This is the Old Library. Professor Hoot was found here at nine o'clock tonight. He was lying on the floor.",
       b2:"Mrs. Mole, the librarian, found him. We think it happened between eight and nine. She is still inside, so please talk to her."
@@ -6827,6 +6848,7 @@ const availableQuestions = speaker => {
 // A condition in a case's data (needs, when, unless, ready): a photo 'place-clue', a statement written down right
 // 'person:question', a thing carried '@item', something done '!flag', someone met (greeting heard) 'met:person'
 function cond(c){
+  if(c === 'all-talked') return allConversationsDone();   // the library case's pick
   if(c.includes('|')) return c.split('|').some(cond);   // either (the kite case: any kite in 소지품)
   if(c.startsWith('@')) return S.items.includes(c.slice(1));
   if(c.startsWith('!')) return S.flags.has(c.slice(1));
@@ -7904,7 +7926,8 @@ function doAction(aid){
     if(a.take && !S.items.includes(a.take) && !S.handoffRound){ S.items.push(a.take); saveGame(); setTimeout(() => gotItem(a.take), 300); }
     // the owner's yes (ending, v2 umbrella case): the hand-over starts right here
     // (the flowerbed case: Gus's action starts the questioning, ENDING.script; startScript goes on to the hand-over once owned up)
-    if(a.ending){ openSheet(null); return ENDING.script ? startScript() : startHandoff(); }
+    // the library case: naming Fiona takes her straight to the interview room
+    if(a.ending){ openSheet(null); if(a.ending === 'interview'){ accusedId = CULPRIT; return startEnding(); } return ENDING.script ? startScript() : startHandoff(); }
     if(a.inspect && S.cur === who && !S.investigate) openInspect(a.inspect);
     else { renderAsk(); if(thoughts.length) playThought(); }
   };
@@ -8737,7 +8760,7 @@ function placeLines(lines, onDone, n = 0){
 // the thoughts due now (PACK.thoughts: each once, when its conditions are met and not its unless, and, with missing, one of
 // those is not), queued for playThought
 function checkThoughts(){
-  (PACK?.thoughts || []).forEach((t, n) => {
+  ((PACK ? PACK.thoughts : LIB_THOUGHTS) || []).forEach((t, n) => {
     if((S.thought ||= []).includes(n) || t.off || !t.when.every(cond) || (t.unless || []).some(cond) || t.missing?.every(cond)) return;
     S.thought.push(n); if(t.first) thoughts.unshift(t); else thoughts.push(t);
   });
@@ -9233,7 +9256,7 @@ function accuse(){
   stopVoice(); openSheet(null); setNotes(false); startHandoff();
 }
 function openDeduce(){
-  if(!allConversationsDone() || PACK?.noBoard) return;
+  if(!allConversationsDone() || !PACK || PACK.noBoard) return;
   openSheet(null); setNotes(false);
   $('#deduce').hidden = false; $('#app').classList.add('deducing');
   const st = deduceState(); deduceShown = null; deduceWait = false; deduceKoCards.clear(); deduceRelease(false);
@@ -15067,7 +15090,7 @@ $('#devReset').onclick = () => {
 // 심문 they all came at once at the sleigh, where the questioning waits)
 const previewCase = () => {
   $('#devDone').click(); $('#devEvidence').click();
-  (PACK?.thoughts || []).forEach((t, n) => { if(!t.off && t.when.every(cond) && !(t.unless || []).some(cond) && !(S.thought ||= []).includes(n)) S.thought.push(n); });
+  ((PACK ? PACK.thoughts : LIB_THOUGHTS) || []).forEach((t, n) => { if(!t.off && t.when.every(cond) && !(t.unless || []).some(cond) && !(S.thought ||= []).includes(n)) S.thought.push(n); });
   thoughts.length = 0;
 };
 // the Valentine case's boxes as the packing leaves them: five full, three without a flower, the big box empty
@@ -15095,14 +15118,16 @@ const PREVIEW_OF = {
   // no 지도: one place, the hall (ONE_PLACE, user request 2026-12-01)
   'unclaimed-umbrella':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['inspect', '우산 조사'],
     ['handoff', '루비에게 전달'], ['handback', '엘라에게 보고'], ['review', '복습']],
-  case01:[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['deduce', '추리 보드'],
-    ['call', '경찰에게 알리기'], ['interview', '심문'], ['confession', '자백'], ['review', '복습']]
+  case01:[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['tellTerry', '범인 말하기'],
+    ['interview', '심문'], ['confession', '자백'], ['review', '복습']]
 };
 // what each part does on this case's page (handback: the second hand-over, with what the detective carries by then)
 const PREVIEW_RUN = {
   home:() => {},
   station:() => { previewCase(); enterPlace('station', true); },
   // the violin case: everything done, in the lobby where Tara asks who took it (her pick, no deduction board)
+  // the library case: everything done, in the library where Terry asks who did it (his pick, no deduction board)
+  tellTerry:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('library', true); },
   tellTara:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('foyer', true); },
   tell:() => { previewCase(); [0, 1].forEach(i => S.found.station.add(i)); S.found.van.add(0); S.found.workshop.add(0); checkThoughts(); thoughts.length = 0; enterPlace('outside', true); },
   // the key as the player sees it now: in the case's folder on the case cards (user report 2026-11-30: the old key page
@@ -15484,6 +15509,11 @@ Object.assign(JA, {
   "이보였어.":"イーヴォだったよ。",
   "커튼 아래에 금색 단추가 있었어. 오웬의 소매에는 단추가 하나 없어.":"カーテンの下に金色のボタンがあった。オーウェンのそでにはボタンが1つない。",
   "타라에게 돌아가자.":"タラのところにもどろう。",
+  "응. 여우 피오나야.":"うん。キツネのフィオナだよ。",
+  "응. 너구리 레이야.":"うん。アライグマのレイだよ。",
+  "응. 토끼 로지야.":"うん。ウサギのロージーだよ。",
+  "여우 피오나요? 그럼 파출소로 데려가요.":"キツネのフィオナですか？じゃあ、交番に連れていきましょう。",
+  "테리 경관에게 돌아가자.":"テリー巡査のところにもどろう。",
   "오웬이 네 케이스를 커튼 뒤에 숨겼어.":"オーウェンがきみのケースをカーテンの後ろにかくしたんだ。",
   "오늘 밤 8시~10시에 어디 있었나요?":"今夜8時から10時まで、どこにいましたか？",
   "그걸 증명해 줄 사람이 있나요?":"それを証明してくれる人はいますか？",

@@ -11,6 +11,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-04 · Claude · (이 커밋) · 도서관(10스테이지) 추리 보드 빼고 테리에게 범인 말하기
+- 사용자 결정("추리보드 빼줘"): 보드와 심문이 같은 걸 두 번 증명해서, 1–9스테이지처럼 범인을 고르고 심문으로 감. 단순화 나머지(질문 18→12, 심문 반박 5→3)는 아직 안 함(사용자 확인 대기).
+- 엔진: PACK 없는 도서관용 `LIB_READY`(시계·안내문·탄 파이·주황 털·보라 잼 사진)·`LIB_THOUGHTS`("Let's go back to Officer Terry."), cond `'all-talked'`(= `allConversationsDone()`), `checkThoughts`가 PACK이 없으면 `LIB_THOUGHTS`를 씀. 테리 `pick`(ask `call1`, back `bakery`)·actions 피오나(`ending:'interview'` → `startEnding()`)/레이/로지(틀림 → think-miss). doAction의 `a.ending === 'interview'`. `ACCUSE_ON`은 PACK이 있을 때만, `openDeduce()`는 PACK 없으면 안 열림. 미리보기 `추리 보드`·`경찰에게 알리기` → `범인 말하기`(`tellTerry`). 일본어 5줄 더함. `audio/detective-think-miss.mp3`는 바이올린 것 복사.
+- 녹음: `detective-call-ray`·`-rosie`·`think-terry` 3줄 MiniMax Grady 요청(job `62b378d7`·`29ae6b4e`·`1e0aa2cf`, 약 0.45크레딧) — 커밋 때까지 Higgsfield 대기열에 있어 아직 브라우저 음성.
+- 확인(5177 `?case=case01&preview=tellTerry`): 추리하기 버튼 없음, 테리 call1 재생 → 선택지 3개 → 레이: 탐정 줄 → think-miss / 피오나: call-fiona → call2-fiona → 조사실 interview-open. 인라인 스크립트 구문 검사 통과. 생각 줄은 테스트 버튼이 생각 검사를 부르지 않아 처음부터 플레이로는 못 봄(같은 엔진을 바이올린이 씀).
+- **다음**: 녹음 3줄 받아 넣기 → 사용자에게 단순화 나머지(질문 6개 빼기, 반박 5→3) 진행 여부 확인.
+
 ## 2026-12-04 · Claude · (이 커밋) · 바이올린 쉬운 판 새 줄 6개 녹음(약 0.9크레딧)
 - 사용자 요청("녹음 만들어"): 브라우저 음성으로 나오던 6줄을 MiniMax로 녹음. 타라 Evie `tara-who`, 탐정 Grady `detective-tara-act-owen`·`-momo`·`-ivo`·`detective-because`·`detective-think-tara`(job id는 `audio/violin/README.md` 끝). 타라 녹음 목록에 `who`를 더함(탐정 줄은 파일 이름 규칙으로 바로 연결됨).
 - 확인: 5177 `?case=violin&preview=tellTara`에서 타라 who → It was Owen. → because가 새 녹음으로 재생, 6개 파일 모두 200, 콘솔 오류 없음. Momo/Ivo 고르기와 think-tara는 파일이 열리는 것만 봄(같은 이름 규칙). 5176 반영.
