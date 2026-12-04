@@ -638,6 +638,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
    to the sentence, and the person's face stays in view above. 다시 듣기 and the speed stay in the notebook's head
    (no strip on the keyboard, user decision: its buttons sat right above the keys); return moves on and finishes */
 .app.typing .dock{bottom:var(--kb,0px);height:min(65%,calc(100% - var(--kb,0px) - 235px));transition:bottom .25s,height .25s}
+/* the folder picture keeps the height it had before the keyboard (--frame-h, from fitKeyboard) and runs on behind the keys:
+   squeezed into the shorter notebook its stretched blue sides crinkled (user report 2026-12-04) */
+.app.typing .dock::before{bottom:auto;height:var(--frame-h,100%)}
 .app.typing .bank,.app.typing .dock-foot{display:none}
 .app.notes-open.note-full .note-scrim{background:rgba(43,30,20,.68);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .app.note-full .chip,.app.note-full .bubble{visibility:hidden}
@@ -8906,6 +8909,7 @@ function fitKeyboard(){
   kb.hidden = ownKeyboard || !typing;
   const bottom = $('.dock').parentElement.getBoundingClientRect().bottom;
   const hidden = !typing ? 0 : !kb.hidden ? Math.round(bottom - kb.getBoundingClientRect().top) : vv ? Math.round(bottom - (vv.offsetTop + vv.height)) : 0;
+  if(!$('#app').classList.contains('typing')) $('.dock').style.setProperty('--frame-h', `${$('.dock').offsetHeight}px`);   // the picture's height before it lifts
   $('#app').classList.toggle('typing', hidden > 120);
   $('#app').style.setProperty('--kb', `${Math.max(0, hidden)}px`);
   writeState();
