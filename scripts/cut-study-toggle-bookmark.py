@@ -47,7 +47,21 @@ def save(a, name):
 
 
 save(trim(keyed((48, 96, 368, 226))), 'toggle-off.webp')
-save(trim(keyed((48, 266, 368, 394))), 'toggle-on.webp')
+
+
+def no_dot(a, cx=158, cy=58, r=20, shift=40):
+    """The drawn dot on the ON track (user request 2026-12-05: 점 가려줘): painted over with the track a little to its
+    left on the same rows, the edge blended over a few px."""
+    a = a.copy()
+    ys, xs = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    d = np.hypot(xs - cx, ys - cy)
+    w = np.clip((r - d) / 4, 0, 1)[..., None]
+    src = np.roll(a, shift, axis=1).astype(float)
+    a[..., :3] = (a[..., :3] * (1 - w) + src[..., :3] * w).astype(np.uint8)
+    return a
+
+
+save(no_dot(trim(keyed((48, 266, 368, 394)))), 'toggle-on.webp')
 
 TARGET = 190   # px tall after shortening (was about 330)
 for name, box in (('bookmark-off.webp', (46, 524, 198, 862)), ('bookmark-on.webp', (214, 524, 366, 862))):

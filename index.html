@@ -3574,7 +3574,8 @@ const KITE_PROPS = [
   { id:'bench', label:'Bench', en:'The bench is long and brown.', ko:'벤치가 길고 갈색이야.', box:{ x:1765, y:780, w:520, h:185 } },
   { id:'lamp', label:'Lamp', en:'The lamp is tall. It has a little glass top.', ko:'가로등이 키가 커. 작은 유리 머리가 있어.', box:{ x:1610, y:500, w:62, h:440 } },
   { id:'plant', label:'Plant', en:'This plant has big green leaves.', ko:'이 식물은 커다란 초록 잎이 있어.', box:{ x:215, y:720, w:385, h:220 } },
-  { id:'fence', label:'Fence', en:'The fence has pointy tops.', ko:'울타리 끝이 뾰족해.', box:{ x:1180, y:770, w:430, h:70 } }
+  // its sparkle at the fence's left end, away from the flower bed's in front of it (user request 2026-12-05)
+  { id:'fence', label:'Fence', en:'The fence has pointy tops.', ko:'울타리 끝이 뾰족해.', box:{ x:1180, y:770, w:430, h:70 }, glint:[14, 40] }
 ];
 const KITE_LOOKS = {
   // "It is … / It has …", the case's own words (user decision 2026-12-02: the detective's lines on things use the
@@ -3614,7 +3615,9 @@ const KITE_CASE = {
         { id:'b3', en:'Does it have a tail?', ko:'꼬리가 있어?' }
       ],
       needs:{ b2:['toby:b1'], b3:['toby:b2'] },
-      moods:{ b0:'sad' },   // his face while answering (ask(): any other question, his own face again)   // one at a time, in order (user request 2026-11-30, UX check U1)
+      // his face while answering: sad for every question, his kite still lost (user report 2026-12-05: his own face came
+      // back at b1); happy only once his kite is handed back (the ending's mood)
+      moods:{ b0:'sad', b1:'sad', b2:'sad', b3:'sad' },   // one at a time, in order (user request 2026-11-30, UX check U1)
       // the kites from the trees, shown to him (once all he said is written down and a kite is in 소지품): the hand-over
       // (ending) starts, where one is picked from 소지품
       actions:[
@@ -3660,7 +3663,7 @@ const KITE_CASE = {
         // the park's own things, only looked at, said with is / has (user decision 2026-12-02)
         ...KITE_PROPS.map(p => ({ label:p.label, prop:true, en:p.en, ko:p.ko, audio:`audio/kite/detective-prop-${p.id}.mp3` }))],
       spots:[...KITE_SLOTS.map((k, i) => ({ clue:i, unless:[`!took:kite-${k.n}`], ...kiteSpot(kiteArea(k)) })),
-        ...KITE_PROPS.map((p, i) => ({ clue:KITE_SLOTS.length + i, ...kiteSpot(p.box) }))] },
+        ...KITE_PROPS.map((p, i) => ({ clue:KITE_SLOTS.length + i, glint:p.glint, ...kiteSpot(p.box) }))] },
     // the close looks: each clump of leaves or flowers cleared by a tap (take '!flag', left for play in 미리보기), then
     // the kite to take
     ...KITE_SLOTS.filter(k => k.cover.length).map(k => { const v = kiteView(k), covers = k.cover.map((c, i) => `cover-${k.n}-${i}`);
@@ -11864,7 +11867,8 @@ function glint(pl, s){
   const c = pl.clues[s.clue];
   if(PACK?.noGlints || c.noGlint || c.go || s.door || pl.balance) return '';
   const at = (mid, size, from, span) => Math.min(88, Math.max(12, (mid / size * 100 - from) / span * 100));
-  const ph = s.photo, x = ph ? at(ph.x + ph.w / 2, pl.artWidth || 900, s.x, s.w) : 50, y = ph ? at(ph.y + ph.h / 2, pl.artHeight || 600, s.y, s.h) : 50;
+  // (s.glint: [x, y] % of the spot, where it would sit on another one's sparkle: the kite park's fence)
+  const ph = s.photo, x = s.glint ? s.glint[0] : ph ? at(ph.x + ph.w / 2, pl.artWidth || 900, s.x, s.w) : 50, y = s.glint ? s.glint[1] : ph ? at(ph.y + ph.h / 2, pl.artHeight || 600, s.y, s.h) : 50;
   return `<svg class="spot-glint${PACK?.keepGlints ? ' keep' : ''}" viewBox="-12 -12 24 24" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:${-((pl.spots.indexOf(s) * 1.37) % 4.8).toFixed(2)}s"><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z"/></svg>`;
 }
 function tapFx(x, y, kind, text){
