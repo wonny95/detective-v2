@@ -1034,11 +1034,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
   border-image:var(--btn) 60 62 62 62 fill / var(--bw) calc(var(--bw) * 1.03) stretch;font-family:var(--f-display);font-weight:400;font-size:15px;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inv-head h2:empty{display:none}
 /* the evidence the interrogation needs, found so far (user decision: option A, only that evidence,
-   not every clue): magnifier + n / N on the cream paper chip; it gives a little bump when it goes up and turns honey when
-   all are found; it opens the notebook's evidence page (evidenceNeed, renderSceneHead) */
+   not every clue): two speech bubbles + n / N on the cream paper chip (photos and statements); it gives a little bump when
+   it goes up and turns honey when all are found; a tap shows a toast saying what it counts (evidenceNeed, renderSceneHead) */
 .ev-count{pointer-events:auto;margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex:none;min-height:36px;padding:0 11px 0 6px;border:2px solid transparent;background:none;
   border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-size:16px;line-height:1;color:var(--ink);white-space:nowrap}
-.ev-count img{width:24px;height:24px}
+.ev-count img{width:auto;height:24px}
 .ev-count small{font-size:12px;color:var(--ink-soft)}
 .ev-count.all{border-image-source:url(assets/ui/parts/btn-honey.webp)}
 .ev-count.all small{color:var(--ink)}
@@ -12182,17 +12182,15 @@ function enterPlace(id, fromConversation = false){
     }
   });
 }
-// The interrogation's evidence found so far: a step of ENDING.confront counts once any photo it accepts is found; a
-// step answered by photos held up together (together) counts each of them.
-// Only steps a photo answers (user decision: a statement comes anyway, every talk has to be finished): the library's
-// Mrs. Bear step is left out, 4. The picnic case has no interrogation, so no chip.
+// The interrogation's evidence found so far: a step of ENDING.confront counts once anything it accepts is had; a step
+// answered by several held up together (together) counts each of them. Photos and statements both (user decision
+// 2026-12-04, with the speech-bubble icon): a statement is had once its question is written down right (sayOk), so the
+// library counts 5 with Mrs. Bear's step. The picnic case has no interrogation, so no chip.
 function evidenceNeed(){
   if(!ENDING.confront || PACK?.hideEvidenceCount) return { got:0, of:0 };
-  const steps = ENDING.confront.filter(step => step.accept.some(key => !isSayRef(key)));
   // a thing held up (@item, the flowerbed's flower) counts once it is in 소지품
-  const found = key => { if(isSayRef(key)) return false; if(key.startsWith('@')) return S.items.includes(key.slice(1)); const at = key.lastIndexOf('-'); return !!S.found[key.slice(0, at)]?.has(+key.slice(at + 1)); };
-  const photos = step => step.accept.filter(key => !isSayRef(key));
-  return steps.reduce((n, step) => step.together ? { got:n.got + photos(step).filter(found).length, of:n.of + photos(step).length }
+  const found = key => { if(isSayRef(key)) return sayOk(key); if(key.startsWith('@')) return S.items.includes(key.slice(1)); const at = key.lastIndexOf('-'); return !!S.found[key.slice(0, at)]?.has(+key.slice(at + 1)); };
+  return ENDING.confront.reduce((n, step) => step.together ? { got:n.got + step.accept.filter(found).length, of:n.of + step.accept.length }
     : { got:n.got + +step.accept.some(found), of:n.of + 1 }, { got:0, of:0 });
 }
 let evShown = null;
@@ -12202,7 +12200,9 @@ function renderSceneHead(){
   $('#foldFoot').hidden = !(S.investigate && pl?.inspect && pl.spots.some(s => s.folded || s.open));
   // flip: one word both ways (the toy star), or [shut, open] (the violin case: 열기, 닫기)
   $('#foldBtn').textContent = Array.isArray(pl?.flip) ? pl.flip[+S.unfolded] : pl?.flip || (S.unfolded ? '접기' : '펼치기');
-  chip.innerHTML = `<img src="assets/ui/icons-v2/camera.webp" alt="">${got} <small>/ ${of}</small>`;   // camera, not the magnifier: the magnifier is the hint (user ask 2026-12-04)
+  // two speech bubbles, what the questioning sets against each other (user pick 2026-12-04, design/evidence-icon-options.html;
+  // cut from the user's Higgsfield sheet by scripts/cut-evidence-icons.py)
+  chip.innerHTML = `<img src="assets/ui/evidence-icon/bubble-two.webp" alt="">${got} <small>/ ${of}</small>`;
   chip.setAttribute('aria-label', `심문 증거 ${of}개 중 ${got}개`);
   chip.classList.toggle('all', got === of);
   chip.hidden = !of;
@@ -12210,7 +12210,9 @@ function renderSceneHead(){
   if(evShown !== null && got > evShown){ chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); }
   evShown = got;
 }
-$('#evCount').addEventListener('click', () => { S.view = 'evidence'; evidenceOpen = null; setNotes(true); renderDock(); });
+// a tap says what the count is (user decision 2026-12-04: a toast, not the notebook); never which ones are left
+$('#evCount').addEventListener('click', () => { const { got, of } = evidenceNeed();
+  toast(got >= of ? '용의자 심문에 필요한 증거를 모두 찾았어요!' : `용의자 심문에 필요한 증거를 ${got}개 찾았어요. (${got}/${of})`); });
 
 /* ---------- 단서 찾기 힌트 ----------
    Only where to look, never what it is or what it means. What is still needed comes from the case's own data when it
@@ -15323,7 +15325,7 @@ const JA = {
   // 버튼·제목·탭
   '돋보기 힌트':'虫めがねヒント', '뒤로':'もどる', '대화 장면':'会話の場面', '몽타주 닫기':'似顔絵を閉じる', '몽타주':'似顔絵',
   '이전 모습':'前の姿', '다음 모습':'次の姿', '이 모습이에요':'この姿です', '쪽지 닫기':'メモを閉じる', '확인':'確認',
-  '심문 진행':'尋問を進める', '현장 조사':'現場調査', '추리하기':'推理する', '펼치기':'ひらく', '왼쪽 방':'左の部屋', '오른쪽 방':'右の部屋',
+  '용의자 심문에 필요한 증거를 모두 찾았어요!':'容疑者の尋問に必要な証拠を全部見つけました！', '심문 진행':'尋問を進める', '현장 조사':'現場調査', '추리하기':'推理する', '펼치기':'ひらく', '왼쪽 방':'左の部屋', '오른쪽 방':'右の部屋',
   '← 옆으로 밀어서 둘러보기 →':'← 横にスライドして見回す →', '증거 서랍':'証拠の引き出し', '증거 서랍 닫기':'証拠の引き出しを閉じる',
   '증거':'証拠', '사진':'写真', '진술':'証言', '소지품':'持ち物', '추리':'推理', '다시 듣기':'もう一度聞く', '해석':'和訳', '가':'あ',
   '경찰에게 알리기':'警察に知らせる', '노트':'ノート', '노트 페이지':'ノートのページ', '증거 기록':'証拠の記録', '내 메모':'わたしのメモ',
@@ -15477,6 +15479,7 @@ const JA_RULES = [
   [/^(.+)와 대화$/, (who) => `${jaOne(who)}と話す`],
   [/^(.+)에게 물어보기$/, (who) => `${jaOne(who)}に聞いてみる`],
   [/^심문 증거 (\d+)개 중 (\d+)개$/, (a, b) => `尋問の証拠 ${a}個中${b}個`],
+  [/^용의자 심문에 필요한 증거를 (\d+)개 찾았어요\. \((\d+)\/(\d+)\)$/, (n, a, b) => `容疑者の尋問に必要な証拠を${n}個見つけました。(${a}/${b})`],
   [/^(\d+)개로 수사 시작$/, (n) => `${n}個で捜査開始`],
   [/^도토리가 (\d+)개 필요해요\. 지금 (\d+)개예요\.$/, (a, b) => `どんぐりが${a}個必要です。いまは${b}個です。`],
   [/^도토리 (\d+)개를 써요\. 지금 (\d+)개 있어요\.$/, (a, b) => `どんぐりを${a}個使います。いまは${b}個あります。`],
