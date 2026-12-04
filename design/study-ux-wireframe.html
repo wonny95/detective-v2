@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 탭 와이어프레임 시안 (학습 시스템 기획 기준)</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+:root{--ink:#333;--soft:#888;--line:#bbb;--fill:#eee;--key:#E8B44A}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:32px 28px 60px}
+h1{margin:0 0 6px;font-size:24px}
+h2{margin:44px 0 6px;font-size:19px;padding-top:14px;border-top:2px solid #ddd}
+h2 small{font-size:13px;color:var(--soft);font-weight:400}
+p.lead{margin:0 0 6px;line-height:1.65;max-width:1000px}
+ul.rules{margin:6px 0 0;padding-left:18px;line-height:1.7;max-width:1000px}
+
+/* flow map */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 18px;margin-top:16px;align-items:start}
+.fbox{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.fbox b{display:block;font-size:14px;margin-bottom:2px}
+.fbox.new{border-color:var(--key);background:#FFF6E2}
+.fbox.keep{border-style:dashed;color:#555}
+.fcol{display:flex;flex-direction:column;gap:10px}
+.arr{font-size:12px;color:var(--soft);text-align:center}
+
+/* screens */
+.screens{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;align-items:flex-start}
+.scr{width:300px}
+.scr h3{margin:0 0 6px;font-size:15px}
+.scr h3 code{font-size:12px;color:var(--soft);font-weight:400}
+.ph{position:relative;width:300px;height:600px;border:2px solid var(--ink);border-radius:26px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.ph.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:1}
+.top{display:flex;align-items:center;gap:8px;padding:14px 14px 8px}
+.ttl{border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-weight:700}
+.x{margin-left:auto;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.body{flex:1;overflow:hidden;padding:0 14px;display:flex;flex-direction:column;gap:8px}
+.nav{flex:none;height:46px;border-top:2px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--soft)}
+.nav b{color:var(--ink)}
+.box{border:2px solid var(--ink);border-radius:10px;padding:8px 10px}
+.box.key{border-color:var(--key);background:#FFF6E2}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.sk{height:9px;border-radius:5px;background:var(--fill)}
+.sk.s{width:40%}.sk.m{width:65%}.sk.l{width:90%}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;white-space:nowrap;background:#fff}
+.btn.key{background:var(--key);border-color:#B98A2A}
+.btn.big{display:block;text-align:center;padding:9px 0;font-size:14px}
+.play{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px}
+.play.big{width:56px;height:56px;font-size:18px;margin:0 auto}
+.seg{display:flex;gap:4px}
+.seg span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:4px 0;font-size:12.5px;font-weight:700}
+.seg span.on{background:var(--key);border-color:#B98A2A}
+.lab{font-size:11.5px;color:var(--soft)}
+.w{font-weight:700;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
+.chip.ok{background:#DDF0D2;border-color:#5E9A48}
+.chip.no{background:#F6DCD2;border-color:#B4583A}
+.choice{border:2px solid var(--ink);border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.prog{height:8px;border-radius:5px;background:var(--fill);overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:var(--key)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;background:#fff;border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 2px}
+.blank{display:inline-block;min-width:54px;border-bottom:2px solid var(--ink);text-align:center;font-weight:700}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 16px;border-top:2px solid #5E9A48;background:#EEF7E8;display:flex;flex-direction:column;gap:8px}
+.fb.bad{border-color:#B4583A;background:#FBEEE8}
+.n{position:absolute;z-index:3;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.rel{position:relative}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;line-height:1.45}
+td{border-top:1px solid #ddd;padding:5px 4px;vertical-align:top}
+td:first-child{width:22px;font-weight:700;color:#C0392B}
+td:nth-child(2){width:84px;font-weight:700}
+.note{margin-top:6px;font-size:12px;color:#555;line-height:1.5}
+.dots{font-size:10px;letter-spacing:1px;color:#B98A2A;white-space:nowrap}
+.dots.done{color:#5E9A48}
+.due{font-size:10.5px;font-weight:700;color:#fff;background:#C0392B;border-radius:999px;padding:0 6px}
+.ph-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:2px;border:1.5px solid #999;color:#666}
+.ph-tag.p1{border-color:#B98A2A;color:#8A6418;background:#FFF6E2}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;border:1.5px solid var(--ink)}
+.bar3 i{display:block}
+.legend{display:flex;gap:10px;font-size:11px;color:var(--soft)}
+.legend b{color:var(--ink)}
+.flt{display:flex;gap:4px;flex-wrap:wrap}
+.flt span{font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px}
+.flt span.on{background:var(--key);border-color:#B98A2A}
+.big-word{font-size:30px;font-weight:700;text-align:center}
+.slot{display:inline-grid;place-items:center;width:30px;height:38px;border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:18px}
+.slot.f{background:#FFF6E2}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keys span{border:2px solid var(--ink);border-radius:8px;text-align:center;padding:7px 0;font-weight:700}
+.ear{display:flex;gap:10px;justify-content:center}
+.ear .play{width:56px;height:56px;font-size:16px}
+.ear div{text-align:center}
+.modal{position:absolute;left:24px;right:24px;top:40%;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.mini-ph{height:auto;padding-bottom:12px}
+.graph{display:flex;align-items:flex-end;gap:6px;height:70px;padding:0 4px}
+.graph i{flex:1;background:var(--fill);border:1.5px solid var(--ink);border-radius:4px 4px 0 0}
+.graph i.t{background:var(--key)}
+</style>
+</head>
+<body>
+<main>
+<h1>학습 탭 와이어프레임 <small style="font-size:14px;color:var(--soft);font-weight:400">— 학습 시스템 기획서(<code>study-system-plan.html</code>) 기준</small></h1>
+<p class="lead">회색 상자 = 내용 자리, <b style="color:#B98A2A">노란 칸</b> = 새로 생기는 것, 빨간 번호 = 누르는 곳(아래 표에 누르면 무엇이 나오는지). 화면 제목 옆 <span class="ph-tag p1">1단계</span> <span class="ph-tag">2단계</span> <span class="ph-tag">3단계</span>는 기획서 12절의 만드는 순서. 실제 화면은 지금 앱의 크림 판·손그림 버튼으로 그려요.</p>
+<p class="lead">기획서의 '정할 것'은 아직 추천안으로 그렸어요: ① 해결한 사건 단어는 자동으로 모두 + 책갈피는 '자주 보기' ② 복습 간격 1·3·7·14·30일 ③ 하루 새 단어 5개(3·5·8 중 고름) ④ 1단계 유형은 듣고 뜻 고르기 + 빈칸 다시 채우기 ⑤ 하루 목표를 끝내면 도토리 +2.</p>
+
+<h2>1. 화면 지도</h2>
+<div class="flow">
+  <div class="fcol"><div class="fbox"><b>L. 학습 탭</b>오늘의 연습 카드 + 단어·문장·문법·사건</div><div class="arr">↓ ⋯</div><div class="fbox new"><b>L2. 하루 목표 시트</b>새 단어 3·5·8</div></div>
+  <div class="fcol">
+    <div class="fbox new"><b>P. 오늘의 연습</b>복습 차례 → 틀린 문장 → 새 단어 (10문제 안팎)</div>
+    <div class="arr">새 단어는 먼저 ↓</div>
+    <div class="fbox new"><b>P0. 새 단어 카드</b>듣기 + 뜻 → 바로 문제</div>
+    <div class="arr">↓ 단계에 맞는 유형</div>
+    <div class="fbox new"><b>P1–P5. 문제</b>듣고 뜻 · 뜻 보고 소리 · 문장 빈칸 · 비슷한 소리 · 철자</div>
+    <div class="arr">↓ 한 문제마다</div>
+    <div class="fbox new"><b>P6. 바로 확인 띠</b></div>
+    <div class="arr">↓ 끝나면 (틀린 것 한 번 더)</div>
+    <div class="fbox new"><b>P7. 결과</b>단계 오름 · 새로 익힘 · 연속 기록 · 내일 복습</div>
+  </div>
+  <div class="fcol"><div class="fbox"><b>B. 단어 칸</b>진도 막대 · 거르기 · 단계 점</div><div class="arr">↓ 단어</div><div class="fbox new"><b>B1. 단어 사전 시트</b>뜻·변화형·들은 문장 · 단계 · 다음 복습 · 자주 보기</div></div>
+  <div class="fcol"><div class="fbox"><b>C. 문장 칸</b>틀린 문장 · 익힌 문장</div><div class="fbox"><b>D. 문법 칸</b> → 문법 카드</div></div>
+  <div class="fcol"><div class="fbox"><b>E. 사건 칸</b>사건별 익힘 수 → 복습 페이지</div><div class="fbox new"><b>M. 마이 '이번 주'</b>하루 푼 문제 수</div></div>
+</div>
+
+<h2>2. 학습 탭</h2>
+<div class="screens">
+  <div class="scr">
+    <h3>L. 학습 · 단어 칸 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="body">
+        <div class="box key rel"><span class="n" style="right:-6px;top:-8px">1</span>
+          <div class="row"><div class="grow"><b>오늘의 연습</b><div class="lab">복습 6 · 문장 2 · 새 단어 5 · 약 3분</div></div><span class="btn key">시작 ▶</span><span class="rel" style="font-weight:700">⋯<span class="n" style="right:-14px;top:-14px">2</span></span></div></div>
+        <div class="seg rel"><span class="n" style="left:-8px;top:-8px">3</span><span class="on">단어</span><span>문장</span><span>문법</span><span>사건</span></div>
+        <div class="rel"><span class="n" style="right:-6px;top:-6px">4</span>
+          <div class="bar3"><i style="width:30%;background:#eee"></i><i style="width:45%;background:var(--key)"></i><i style="width:25%;background:#9CC985"></i></div>
+          <div class="legend" style="margin-top:3px"><span>새 단어 <b>9</b></span><span>학습 중 <b>14</b></span><span>익힘 <b>7</b></span></div></div>
+        <div class="row rel"><span class="n" style="left:-8px;top:-8px">5</span><div class="flt"><span class="on">전체</span><span>학습 중</span><span>익힘</span><span>★ 자주 보기</span></div></div>
+        <div class="row rel"><span class="n" style="left:-8px;top:-8px">6</span><span class="btn">뜻 보기</span><span class="btn" style="color:var(--soft)">뜻 가리기</span></div>
+        <div class="lab">사라진 바이올린 · 6</div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">7</span><div class="row"><div class="grow"><div class="row"><span class="w">lent</span><span class="due">복습</span></div><div class="row"><span class="lab grow">빌려주다</span><span class="dots">●●○○○</span></div></div><span class="play rel">▶<span class="n" style="right:-12px;top:-12px">8</span></span></div></div>
+        <div class="box"><div class="row"><div class="grow"><span class="w">practice</span> <span class="lab">★</span><div class="row"><span class="lab grow">연습하다, 연습</span><span class="dots">●●●●○</span></div></div><span class="play">▶</span></div></div>
+        <div class="box"><div class="row"><div class="grow"><span class="w">missing</span><div class="row"><span class="lab grow">없어진</span><span class="dots done">●●●●●</span></div></div><span class="play">▶</span></div></div>
+      </div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table>
+      <tr><td>1</td><td>시작 ▶</td><td>P. 오늘의 연습이 전체 화면으로(아래 메뉴 숨김).</td></tr>
+      <tr><td>2</td><td>⋯</td><td>L2. 하루 목표 시트.</td></tr>
+      <tr><td>3</td><td>네 칸</td><td>이 자리에서 목록만 바뀜. 마지막에 본 칸 기억.</td></tr>
+      <tr><td>4</td><td>진도 막대</td><td>누르면 그 묶음으로 거르기(5와 같음).</td></tr>
+      <tr><td>5</td><td>거르기</td><td>전체 / 학습 중(1–4단계) / 익힘 / 자주 보기.</td></tr>
+      <tr><td>6</td><td>뜻 가리기</td><td>뜻이 회색 칸. 칸을 누르면 그것만 보임. 상태 기억.</td></tr>
+      <tr><td>7</td><td>단어 줄</td><td>B1. 사전 시트. 점 = 기억 단계, <span class="due">복습</span> = 오늘 복습 차례.</td></tr>
+      <tr><td>8</td><td>▶</td><td>발음만(원형 프레임 재생 버튼).</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>L′. 오늘의 연습 카드 상태</h3>
+    <div class="ph mini-ph">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="body" style="gap:10px">
+        <div class="lab">할 것이 있을 때</div>
+        <div class="box key"><div class="row"><div class="grow"><b>오늘의 연습</b><div class="lab">복습 6 · 문장 2 · 새 단어 5</div></div><span class="btn key">시작 ▶</span></div></div>
+        <div class="lab">오늘 끝낸 뒤</div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">1</span><div class="row"><div class="grow"><b>오늘 연습 끝! 🔥 4일째</b><div class="lab">내일 복습 8개</div></div><span class="btn">더 하기</span></div></div>
+        <div class="lab">복습 차례·새 단어가 없을 때</div>
+        <div class="box"><div class="row"><div class="grow"><b>오늘 할 복습이 없어요</b><div class="lab">모은 단어로 자유 연습(단계는 그대로)</div></div><span class="btn">연습 ▶</span></div></div>
+        <div class="lab">모은 것이 없을 때</div>
+        <div class="box" style="color:var(--soft)"><b>오늘의 연습</b><div class="lab">사건을 하나 풀면 단어가 모여요</div></div>
+      </div>
+    </div>
+    <table><tr><td>1</td><td>더 하기</td><td>남은 새 단어를 목표만큼 더(복습 차례는 이미 끝). 연속 기록·도토리는 하루 한 번만.</td></tr></table>
+    <h3 style="margin-top:20px">L2. 하루 목표 시트 <span class="ph-tag">3단계</span></h3>
+    <div class="ph mini-ph dim" style="height:260px">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="sheet"><div class="grab"></div><b>하루 새 단어</b><div class="row rel"><span class="n" style="left:-8px;top:-8px">2</span><span class="choice" style="flex:1">3개</span><span class="choice" style="flex:1;background:var(--key)">5개</span><span class="choice" style="flex:1">8개</span></div><div class="lab">복습 차례는 이 수와 상관없이 하루 최대 10개</div></div>
+    </div>
+    <table><tr><td>2</td><td>3·5·8</td><td>바로 저장, 시트 닫힘. 카드의 '새 단어 n'이 바뀜.</td></tr></table>
+  </div>
+</div>
+
+<h2>3. 오늘의 연습 <small>— 한 문제씩, 단계에 맞는 유형으로</small></h2>
+<div class="screens">
+  <div class="scr">
+    <h3>P0. 새 단어 카드 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top rel"><div class="prog"><i style="width:60%"></i></div><span class="lab">9/13</span><span class="x rel">✕<span class="n" style="right:-10px;top:-10px">1</span></span></div>
+      <div class="body" style="justify-content:center;gap:14px">
+        <div class="lab" style="text-align:center">새 단어</div>
+        <div class="big-word">ladder</div>
+        <div class="rel"><span class="play big">▶</span><span class="n" style="left:calc(50% + 22px);top:-4px">2</span></div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">3</span><div><b>1.</b> <span class="lab">명사</span> 사다리</div><div class="lab" style="margin-top:4px">사건에서 들은 문장</div><div class="row"><span class="grow">The <b>ladder</b> was behind the stage.</span><span class="play">▶</span></div></div>
+      </div>
+      <div style="padding:0 14px 18px" class="rel"><span class="n" style="right:6px;top:-10px">4</span><span class="btn key big">알겠어요, 문제로 ›</span></div>
+    </div>
+    <table>
+      <tr><td>1</td><td>✕</td><td>"그만할까요? 푼 데까지 저장돼요." 그만두기 / 계속하기.</td></tr>
+      <tr><td>2</td><td>▶</td><td>열리면 저절로 한 번. 다시 누르면 또.</td></tr>
+      <tr><td>3</td><td>들은 문장 ▶</td><td>사건 녹음. 뜻은 처음 볼 때라 바로 보임.</td></tr>
+      <tr><td>4</td><td>문제로</td><td>같은 단어로 P1(듣고 뜻 고르기)이 바로 나옴.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P1. 듣고 뜻 고르기 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><div class="prog"><i style="width:20%"></i></div><span class="lab">3/13</span><span class="x">✕</span></div>
+      <div class="body" style="justify-content:center;gap:18px">
+        <div class="lab" style="text-align:center">새 → 1단계 · 들은 단어의 뜻은?</div>
+        <div class="rel"><span class="play big">▶</span><span class="n" style="left:calc(50% + 22px);top:-4px">1</span></div>
+        <div class="rel" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="n" style="left:-8px;top:-8px">2</span>
+          <span class="choice">빌려주다</span><span class="choice">기다렸다</span><span class="choice">고쳤다</span><span class="choice">찾다</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶</td><td>단어 발음(글자 안 보임). 열리면 저절로 한 번.</td></tr>
+      <tr><td>2</td><td>보기</td><td>P6 확인. 틀리면 흔들림 + 소리 한 번 더, 다시 고름. 보기는 같은 묶음(단어·장소·숫자)에서.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P2. 뜻 보고 소리 고르기 <span class="ph-tag">2단계</span></h3>
+    <div class="ph">
+      <div class="top"><div class="prog"><i style="width:30%"></i></div><span class="lab">4/13</span><span class="x">✕</span></div>
+      <div class="body" style="justify-content:center;gap:20px">
+        <div class="lab" style="text-align:center">1 → 2단계 · 이 뜻의 단어는?</div>
+        <div class="big-word" style="font-size:24px">사다리</div>
+        <div class="ear rel"><span class="n" style="left:0;top:-10px">1</span>
+          <div><span class="play">▶</span><div class="lab">1</div></div><div><span class="play">▶</span><div class="lab">2</div></div><div><span class="play">▶</span><div class="lab">3</div></div></div>
+        <div class="row rel" style="justify-content:center;gap:10px"><span class="n" style="left:20px;top:-8px">2</span><span class="choice" style="width:60px">1</span><span class="choice" style="width:60px">2</span><span class="choice" style="width:60px">3</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶ 셋</td><td>각각 다른 단어 소리(ladder · letter · later처럼). 몇 번이든 들음.</td></tr>
+      <tr><td>2</td><td>1·2·3</td><td>고르면 P6 확인. 정답 뒤 세 단어의 글자가 보임.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P3. 문장 속 빈칸 듣기 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><div class="prog"><i style="width:45%"></i></div><span class="lab">6/13</span><span class="x">✕</span></div>
+      <div class="body" style="gap:14px;padding-top:10px">
+        <div class="lab">2 → 3단계 · 또는 <b>틀린 문장</b> 다시 채우기</div>
+        <div class="lab">Tara에게 물었어요 · Where were you?</div>
+        <div class="row rel"><span class="play">▶</span><span class="btn">느리게</span><span class="n" style="left:62px;top:-10px">1</span></div>
+        <div class="box" style="line-height:2;font-size:15px">I was in the <span class="blank">&nbsp;</span> room.</div>
+        <div class="chips rel"><span class="n" style="left:-8px;top:-8px">2</span><span class="chip">waiting</span><span class="chip">dining</span><span class="chip">music</span><span class="chip">living</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶ · 느리게</td><td>그 사람의 사건 녹음. 느리게 0.75배.</td></tr>
+      <tr><td>2</td><td>보기</td><td>빈칸에 들어감 → P6. 틀린 문장이면 빈칸은 노트에서 틀렸던 칸, 보기는 노트와 같은 4개.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P4. 비슷한 소리 구별 <span class="ph-tag">2단계</span></h3>
+    <div class="ph">
+      <div class="top"><div class="prog"><i style="width:55%"></i></div><span class="lab">7/13</span><span class="x">✕</span></div>
+      <div class="body" style="justify-content:center;gap:18px">
+        <div class="lab" style="text-align:center">3 → 4단계 · 들은 것은?</div>
+        <div class="rel"><span class="play big">▶</span><span class="n" style="left:calc(50% + 22px);top:-4px">1</span></div>
+        <div class="rel" style="display:flex;flex-direction:column;gap:8px"><span class="n" style="left:-8px;top:-8px">2</span>
+          <span class="choice">thirteen (13)</span><span class="choice">thirty (30)</span></div>
+        <div class="note" style="text-align:center">숫자·시각·장소, 그리고 walk/work 같은 혼동 짝</div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶</td><td>사건에서 들은 단어(숫자·시각이면 그 사건 녹음 속 그 말).</td></tr>
+      <tr><td>2</td><td>둘 중 하나</td><td>P6. 정답 뒤 두 소리를 차례로 들려줌.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P5. 듣고 철자 쓰기 <span class="ph-tag">2단계</span></h3>
+    <div class="ph">
+      <div class="top"><div class="prog"><i style="width:70%"></i></div><span class="lab">9/13</span><span class="x">✕</span></div>
+      <div class="body" style="justify-content:center;gap:16px">
+        <div class="lab" style="text-align:center">4단계 → 익힘 · 들은 단어를 써요</div>
+        <div class="rel"><span class="play big">▶</span><span class="n" style="left:calc(50% + 22px);top:-4px">1</span></div>
+        <div class="row rel" style="justify-content:center;gap:5px"><span class="n" style="left:12px;top:-10px">2</span><span class="slot f">c</span><span class="slot f">o</span><span class="slot">_</span><span class="slot">_</span><span class="slot">_</span><span class="slot">_</span><span class="slot">_</span></div>
+        <div class="keys rel"><span class="n" style="left:-8px;top:-8px">3</span><span>u</span><span>n</span><span>t</span><span>e</span><span>r</span><span>a</span><span>s</span><span>⌫</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶</td><td>단어 발음.</td></tr>
+      <tr><td>2</td><td>칸</td><td>글자 수만큼 칸. 첫 글자는 채워 줌(지금 '철자 쓰기' 미니게임과 같은 방식).</td></tr>
+      <tr><td>3</td><td>글자</td><td>단어의 글자 + 섞인 글자 몇 개. 다 채우면 P6.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>P6. 바로 확인 띠 (세 가지) <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph" style="height:auto">
+      <div class="body" style="padding:14px;gap:12px">
+        <div class="box" style="border-color:#5E9A48;background:#EEF7E8"><b>맞았어요!</b> <span class="dots">●●●○○</span> <span class="lab">3단계로</span><div class="row" style="margin-top:6px"><span class="btn">가</span><span class="lab grow">나는 대기실에 있었어요.</span></div><span class="btn key big" style="margin-top:8px">다음 ›</span></div>
+        <div class="box" style="border-color:#B98A2A;background:#FFF6E2"><b>다시 들어 봐요</b><div class="lab">소리를 한 번 더 들려주고 다시 고름 → 맞으면 "맞았어요" (단계 그대로, 내일 다시)</div></div>
+        <div class="box" style="border-color:#B4583A;background:#FBEEE8"><b>정답은 waiting</b> <span class="dots">●○○○○</span> <span class="lab">1단계로</span><div class="lab">두 번 틀림: 정답 표시 + 녹음 한 번 더, 연습 끝에 다시 나옴</div><span class="btn key big" style="margin-top:8px">다음 ›</span></div>
+      </div>
+    </div>
+    <p class="note">단계 점이 띠 안에서 오르거나 내려가는 것을 보여 줌. 해석 '가'는 누를 때만.</p>
+  </div>
+
+  <div class="scr">
+    <h3>P7. 결과 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><span class="ttl">오늘의 연습</span></div>
+      <div class="body" style="gap:10px;padding-top:6px">
+        <div style="text-align:center;font-size:34px;font-weight:700">11 / 13</div>
+        <div class="row" style="justify-content:center;gap:16px;font-size:13px"><span>🔥 4일째</span><span>도토리 +2</span></div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">1</span><div class="row"><span class="grow">단계가 오른 단어</span><b>7</b></div></div>
+        <div class="box key"><div class="row"><span class="grow"><b>새로 익힌 단어</b></span><b>2</b></div><div class="lab">missing · stage</div></div>
+        <div class="lab">다시 볼 것</div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">2</span><div class="row"><span class="w">counter</span><span class="grow lab">계산대</span><span class="dots">●○○○○</span><span class="play">▶</span></div></div>
+        <div class="lab" style="text-align:center">내일 복습 8개</div>
+      </div>
+      <div style="padding:0 14px 18px;display:flex;gap:8px" class="rel"><span class="n" style="left:6px;top:-10px">3</span><span class="btn big" style="flex:1">학습으로</span><span class="btn big key" style="flex:1">더 하기</span></div>
+    </div>
+    <table>
+      <tr><td>1</td><td>단계 오름</td><td>펼치면 단어마다 이전 → 지금 점.</td></tr>
+      <tr><td>2</td><td>다시 볼 것</td><td>B1 사전 시트(문장이면 C의 그 문장).</td></tr>
+      <tr><td>3</td><td>버튼</td><td>학습으로 = L(카드 "오늘 연습 끝!"). 더 하기 = 남은 새 단어로 한 판.</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>4. 찾아보는 칸</h2>
+<div class="screens">
+  <div class="scr">
+    <h3>B1. 단어 사전 시트 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph dim">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="body"><div class="seg"><span class="on">단어</span><span>문장</span><span>문법</span><span>사건</span></div><div class="box"><div class="sk m"></div></div></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="row rel"><span class="w" style="font-size:22px">lent</span><span class="lab">[lent]</span><span class="play">▶</span><span class="rel" style="margin-left:auto;font-size:18px">☆<span class="n" style="right:-12px;top:-12px">1</span></span><span class="x" style="margin-left:8px">✕</span></div>
+        <div class="lab">lend의 과거 · lend – lent – lent</div>
+        <div><b>1.</b> <span class="lab">동사</span> (돈·물건을) 빌려주다</div>
+        <div class="box"><div class="lab">사건에서 들은 문장 · Ivo</div><div class="row"><span class="grow">I <b>lent</b> my black case to Owen.</span><span class="play">▶</span></div></div>
+        <div class="box rel" style="background:#FAFAF7"><span class="n" style="right:-6px;top:-8px">2</span><div class="row"><span class="grow">기억 단계 <span class="dots">●●○○○</span></span><span class="lab">다음 복습 12월 7일</span></div><div class="lab">맞힘 3 · 틀림 1</div></div>
+        <div class="row rel"><span class="n" style="left:-8px;top:-8px">3</span><span class="btn">‹ 이전</span><span class="btn" style="margin-left:auto">다음 ›</span></div>
+      </div>
+    </div>
+    <table>
+      <tr><td>1</td><td>☆ 자주 보기</td><td>켜면 ★, 오늘의 연습에 먼저 나옴(지금의 책갈피 자리).</td></tr>
+      <tr><td>2</td><td>기억 단계</td><td>보기만(누를 것 없음). 익힘이면 "익힘 · 다음 확인 1월 3일".</td></tr>
+      <tr><td>3</td><td>이전·다음</td><td>목록(거르기 적용된)의 앞뒤 단어. 옆으로 밀어도.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>C. 문장 칸 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="body">
+        <div class="seg"><span>단어</span><span class="on">문장</span><span>문법</span><span>사건</span></div>
+        <div class="lab">틀린 문장 3 · 익힌 문장 4</div>
+        <div class="lab">사라진 바이올린 · 2</div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">1</span><div class="row"><span class="play">▶</span><div class="grow"><div class="lab">Tara · Where were you?</div><div class="sk l" style="margin-top:4px"></div></div><span class="dots">●○</span></div></div>
+        <div class="box"><div class="row"><span class="play">▶</span><div class="grow"><div class="lab">Ivo · Who has the case?</div>I lent my black case to Owen.</div><span class="dots">●●</span></div>
+          <div class="row" style="margin-top:6px"><span class="btn">느리게</span><span class="btn">가</span><span class="lab" style="margin-left:auto">펼친 모습</span></div></div>
+        <div class="lab">도서관 · 1</div>
+        <div class="box"><div class="row"><span class="play">▶</span><div class="grow"><div class="lab">Betty · When did you leave?</div><div class="sk l" style="margin-top:4px"></div></div><span class="dots">○○</span></div></div>
+        <div class="box rel" style="color:var(--soft)"><span class="n" style="right:-6px;top:-8px">2</span>익힌 문장 4 ›</div>
+      </div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table>
+      <tr><td>1</td><td>▶ / 줄</td><td>▶ = 녹음. 줄 = 펼쳐 문장·느리게·해석. 점 두 개 = 서로 다른 날 한 번에 맞힌 횟수(둘 다 차면 익힘).</td></tr>
+      <tr><td>2</td><td>익힌 문장</td><td>접힌 묶음. 30일마다 한 번 연습에 나옴.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>D. 문법 · E. 사건 칸 <span class="ph-tag p1">1단계</span></h3>
+    <div class="ph">
+      <div class="top"><span class="ttl">학습</span></div>
+      <div class="body">
+        <div class="seg"><span>단어</span><span>문장</span><span class="on">문법</span><span>사건</span></div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">1</span><span class="w">there is / there are</span><div class="lab">~이 있다 · 문장 3</div></div>
+        <div class="box"><span class="w">was / were</span><div class="lab">~였다 · 문장 2</div></div>
+        <div class="lab" style="margin-top:12px">— 사건 칸 —</div>
+        <div class="seg"><span>단어</span><span>문장</span><span>문법</span><span class="on">사건</span></div>
+        <div class="box rel"><span class="n" style="right:-6px;top:-8px">2</span><div class="row"><span class="play" style="border-radius:6px">▣</span><div class="grow"><div class="lab">Case 09</div><b>사라진 바이올린</b><div class="lab">단어 12 중 익힘 5</div></div><span class="lab">복습 ›</span></div></div>
+        <div class="box"><div class="row"><span class="play" style="border-radius:6px">▣</span><div class="grow"><div class="lab">Case 10</div><b>도서관</b><div class="lab">단어 9 중 익힘 0</div></div><span class="lab">복습 ›</span></div></div>
+      </div>
+      <div class="nav"><span>홈</span><span>사건</span><b>학습</b><span>마이</span></div>
+    </div>
+    <table>
+      <tr><td>1</td><td>문법 줄</td><td>지금의 문법 카드. 문법 연습 문제는 3단계.</td></tr>
+      <tr><td>2</td><td>사건 줄</td><td>그 사건 복습 페이지(지금 것). 닫으면 사건 칸.</td></tr>
+    </table>
+  </div>
+
+  <div class="scr">
+    <h3>M. 마이 '이번 주' <span class="ph-tag">3단계</span></h3>
+    <div class="ph mini-ph">
+      <div class="top"><span class="ttl">마이</span></div>
+      <div class="body" style="gap:10px">
+        <div class="box"><div class="row"><b class="grow">이번 주</b><span class="lab">🔥 4일째</span></div>
+          <div class="graph" style="margin-top:8px"><i style="height:40%"></i><i style="height:70%"></i><i style="height:0%;border:0"></i><i style="height:55%"></i><i class="t" style="height:90%"></i><i style="height:0;border:0"></i><i style="height:0;border:0"></i></div>
+          <div class="row lab" style="justify-content:space-between;padding:2px 6px 0"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div></div>
+        <div class="box"><div class="row"><span class="grow">익힌 단어</span><b>7</b></div><div class="row"><span class="grow">익힌 문장</span><b>4</b></div></div>
+      </div>
+    </div>
+    <p class="note">지금 마이의 이번 주 그래프에 '푼 문제 수'를 더해 씀. 오늘은 꿀색.</p>
+  </div>
+</div>
+
+<h2>5. 아직 정할 것 <small>— 위 그림은 추천안으로 그림</small></h2>
+<ul class="rules">
+  <li>① 단어가 들어오는 방식: 자동으로 모두 + 자주 보기(그림) / 책갈피한 것만</li>
+  <li>② 복습 간격: 1·3·7·14·30일(그림) / 1·2·4·7·14일</li>
+  <li>③ 하루 새 단어: 5개 기본, 3·5·8 중 고름(그림) / 고정</li>
+  <li>④ 1단계에 넣을 유형: P1 듣고 뜻 고르기 + P3 빈칸(그림) / P2·P4·P5까지</li>
+  <li>⑤ 하루 목표 보상 도토리 +2(그림)</li>
+  <li>P2·P4에 쓸 비슷한 소리 짝(ladder/letter, thirteen/thirty…)은 데이터를 새로 만들어야 함(크레딧 0, 단어 발음은 브라우저 음성 또는 기존 녹음).</li>
+</ul>
+</main>
+</body>
+</html>

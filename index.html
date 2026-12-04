@@ -1494,8 +1494,15 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 /* case select: the first screen — a cork board with one pinned photo per case, joined in order by a red string */
 .cases{box-sizing:border-box;position:absolute;inset:0;z-index:35;overflow:hidden;display:flex;flex-direction:column;background:var(--paper)}
 /* tab titles (사건 목록·학습·마이) sit in the same cream plate as the home name plate and 꾸미기 (user ask 2026-12-04) */
-.cases-head h1{margin:2px 0 0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;
+.cases-head h1{margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;
   font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.4;color:var(--ink);white-space:nowrap}
+/* the same place as the home name plate (16px from the top and the left of the screen, user request 2026-12-04), also
+   on a wide screen where the page's content is centred: the page pads max(16px, (100% - 760 or 880px)/2), so the head
+   steps back by the difference (cqw = the home section's width) */
+#caseList{container-type:inline-size}
+#home-cases > .cases-head,#home-study > .cases-head,#home-me > .cases-head{margin-top:-12px}
+#home-study > .cases-head,#home-me > .cases-head{margin-left:calc(16px - max(16px, (100cqw - 760px) / 2))}
+#home-cases > .cases-head{margin-left:calc(16px - max(16px, (100cqw - 880px) / 2))}
 .cases-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .streak{display:inline-flex;align-items:center;gap:3px;font-family:var(--f-display);font-size:14px;color:var(--ink);background:#FFFDF7;border:2px solid var(--ink);border-radius:14px;padding:2px 10px 2px 6px}
 .streak svg{width:18px;height:18px}
@@ -2293,6 +2300,16 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .id-stamp img{width:64%;filter:sepia(1) saturate(4) hue-rotate(-30deg) brightness(.75)}
 @keyframes id-stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}}
 .id-actions{display:flex;gap:10px}
+/* the naming card grows with the screen (user request 2026-12-04: too small on a wide screen): as wide as the room left
+   under the guide and over the buttons allows (3:2), up to 640px; --u is not capped here, and the name and the two lines
+   are in --u so they grow with it (22px and 11px on a 350px card) */
+.office{container-type:size}   /* cqh below: the room's own height */
+.id-wrap .id-card{--u:1cqw;width:min(90%,640px,calc((100cqh - 250px) * 1.5))}
+.office:has(.vkb:not([hidden])) .id-wrap .id-card{width:min(90%,640px,calc((100cqh - 336px - 190px) * 1.5))}
+.id-wrap .id-name{font-size:calc(6.3 * var(--u))}
+.id-wrap .id-line{font-size:calc(3.15 * var(--u))}
+.id-wrap .id-stamp{border-width:max(3px,calc(.85 * var(--u)))}
+.id-wrap .id-guide{font-size:clamp(19px,2.6vw,26px);line-height:1.35}
 .id-actions[hidden]{display:none}
 /* On a computer (no keyboard of its own on screen) 이름 짓기 shows an iPhone-sized keyboard in the phone frame (user
    request: the preview has to show the room the phone's keyboard takes, to design around it). Sizes follow an iPhone 15
@@ -2422,7 +2439,7 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .oh-go{margin-right:auto}
 .oh-go[hidden]{display:none}
 .oh-top{position:absolute;top:16px;left:16px;right:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.oh-plate{box-sizing:border-box;max-width:100%;min-width:0;margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oh-plate{box-sizing:border-box;max-width:100%;min-width:0;margin:0;padding:5px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
 /* test tool outside the frame: only on screens wide enough to keep it left of the phone; hidden at phone/tablet widths */
@@ -13037,9 +13054,11 @@ function officeName(){
 function updateStampButton(){
   const input = $('#idName');
   $('#idStampBtn').disabled = !input.value.trim();
-  let size = 22;
-  input.style.fontSize = size + 'px';
-  while(input.scrollWidth > input.clientWidth && size > 12) input.style.fontSize = --size + 'px';
+  // the card's own size first (.id-wrap .id-name grows with the card), then smaller while it overflows
+  input.style.fontSize = '';
+  let size = Math.floor(parseFloat(getComputedStyle(input).fontSize)) || 22;
+  const min = Math.min(12, size);
+  while(input.scrollWidth > input.clientWidth && size > min) input.style.fontSize = --size + 'px';
 }
 function closeOffice(){
   stopVoice();
