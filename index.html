@@ -2102,6 +2102,24 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-star{flex:none;width:32px;height:32px;padding:0;border:0;background:url(assets/ui/study/bookmark-off.webp) center/auto 22px no-repeat;cursor:pointer}
 .sx-star[aria-pressed="true"]{background-image:url(assets/ui/study/bookmark-on.webp)}
 .sx-left{margin:6px 4px 0;font-size:13px;color:var(--ink-soft)}
+.sx-pos{margin:0;font-size:12.5px;color:var(--ink-soft)}
+.sx-card.dict{margin-bottom:16px}
+.sx-means{margin:8px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.5}
+.sx-forms{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
+.sx-cardlv{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--ink-soft)}
+.sx-use{margin:0 0 8px;padding:10px 12px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-size:14.5px;line-height:1.5}
+.sx-use p{margin:6px 0 2px}.sx-use small{color:var(--ink-soft);font-size:12px}
+.sx-use mark,.sx-fnote mark{background:#F7D98A;border-radius:4px;padding:0 3px;color:inherit}
+.sx-link{margin-left:6px;padding:0;border:0;background:none;font:inherit;font-size:13px;color:#7A5A2E;text-decoration:underline;cursor:pointer}
+.sx-hint{margin:0 0 10px;text-align:center;font-size:15px;color:var(--ink-soft)}
+.sx-slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sx-slot{width:34px;height:42px;padding:0;border:0;border-bottom:3px solid var(--ink);background:none;font-family:var(--f-display);font-size:22px;color:var(--ink);cursor:pointer}
+.sx-slot.ok{color:#3E7A2E;border-color:#5E9A48}.sx-slot.no{color:#B4583A;border-color:#B4583A}
+.sx-tiles{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.sx-tile-l{width:44px;height:48px;padding:0;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font-family:var(--f-display);font-size:21px;color:var(--ink);cursor:pointer}
+.sx-tile-l:disabled{opacity:.3;cursor:default}
+.sx-fnote{margin:4px 0 14px;padding:12px 14px;border:3px solid transparent;border-image:url(assets/ui/parts/panel-wide.webp) 80 fill / 30px stretch;font-size:15.5px;line-height:1.6}
+.sx-fnote p{margin:0 0 4px}.sx-fnote u{text-decoration:none;border-bottom:1.5px solid rgba(125,106,88,.5)}.sx-fnote small{color:var(--ink-soft);font-size:12px}
 /* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
 /* 틀린 문장 다시 듣기: the name, then ▶ 문장 해석 together on the right (as 다시 듣기 · 해석 in a bubble), the question under
    them, what is opened under that */
@@ -14824,7 +14842,7 @@ function missedLines(){
   const stats = caseStats();
   return CASES.filter(c => solvedCases().includes(c.id)).map(c => ({ c, rows:(stats[c.id]?.missed || []).map(ref => {
     const [id, qid] = ref.split(':'), p = casePerson(c.id, id), line = p?.answers?.[qid];
-    return line ? { ref, p, q:qs(p).find(q => q.id === qid)?.en || '', line } : null;
+    return line && !sentDone(c.id, ref) ? { ref, p, q:qs(p).find(q => q.id === qid)?.en || '', line } : null;
   }).filter(Boolean) })).filter(g => g.rows.length);
 }
 // a missed line again: its recording (two speakers one after the other), else the browser voice
@@ -14857,7 +14875,7 @@ const PLAY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l1
 const stHead = (title, k = '') => `<header class="st-head"><button class="st-back" type="button" data-study="main" aria-label="학습으로">‹</button><h1>${title}</h1>${k ? `<span class="k">${k}</span>` : ''}</header>`;
 function renderStudy(){
   $('#home-study').innerHTML = ({ main:studyMain, again:studyAgain, sx:studySession,
-    words:studyWordBook, grammar:() => stHead('문법 노트') + studyGrammar() })[studyMode]();
+    words:studyWordBook, card:studyCard, grammar:() => stHead('문법 노트') + studyGrammar() })[studyMode]();
 }
 // 틀린 문장 다시 듣기: by case; the line stays hidden until 문장 (listen first)
 function studyAgain(){
@@ -14917,18 +14935,21 @@ function studyPool(){
     Object.entries(pk.people || {}).forEach(([pid, p]) => Object.entries(p.notes || {}).forEach(([qid, lines]) => [].concat(lines).forEach(line => {
       String(line).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, bid, ans) => {
         const first = ans.split('/')[0], key = first.toLowerCase();
-        if(!WORDS[key] || map.has(key)) return m;
+        if(!WORDS[key]) return m;
         const answer = p.answers?.[qid] || '', sents = answer ? sentencesOf(answer) : [];
         const sent = sents.length ? sents[sentenceFor(answer, ans, line)] : '';
-        map.set(key, { key, word:WORDS[key][3] || (WORDS[key][0] === 'n' ? first : key), cid, pid, qid, sent, who:p.name, ans });
+        const use = { cid, pid, qid, sent, who:p.name, ans };
+        // every sentence a word was heard in, for the word card (the first one is the word's own example)
+        if(map.has(key)){ const w = map.get(key); if(sent && !w.uses.some(u => u.sent === sent)) w.uses.push(use); return m; }
+        map.set(key, { key, word:WORDS[key][3] || (WORDS[key][0] === 'n' ? first : key), ...use, uses:sent ? [use] : [] });
         return m;
       });
     })));
-    (pk.phrases || []).forEach(([k]) => { if(WORDS[k] && !map.has(k)) map.set(k, { key:k, word:WORDS[k][3] || k, cid }); });
+    (pk.phrases || []).forEach(([k]) => { if(WORDS[k] && !map.has(k)) map.set(k, { key:k, word:WORDS[k][3] || k, cid, uses:[] }); });
   });
   return [...map.values()];
 }
-const poolWord = (pool, key) => pool.find(w => w.key === key) || { key, word:WORDS[key]?.[3] || key };
+const poolWord = (pool, key) => pool.find(w => w.key === key) || { key, word:WORDS[key]?.[3] || key, uses:[] };
 function newWords(pool, srs){
   const star = starred();
   return pool.filter(w => !srs[w.key]).sort((a, b) => star.includes(b.key) - star.includes(a.key));
@@ -14950,15 +14971,60 @@ function otherWords(key, n){
   [...same, ...rest].forEach(k => { if(out.length < n && !seen.has(WORDS[k][1])){ seen.add(WORDS[k][1]); out.push(k); } });
   return out;
 }
-// one question: A 듣고 뜻 고르기 · B 뜻 보고 소리 고르기 · C 사건 문장 빈칸 (needs the answer's line and its recording)
-function makeQ(w, type){
-  if(type === 'C' && !(w.sent && w.pid && casePerson(w.cid, w.pid)?.audio?.[w.qid])) type = 'A';
-  if(type === 'A') return { key:w.key, type, choices:shuffle([w.key, ...otherWords(w.key, 3)]) };
-  if(type === 'B') return { key:w.key, type, choices:shuffle([w.key, ...otherWords(w.key, 2)]) };
-  return { key:w.key, type, choices:shuffle([w.key, ...otherWords(w.key, 3)]) };
+const wordText = k => WORDS[k]?.[3] || (WORDS[k]?.[0] === 'n' ? k.replace(/\b[a-z]/g, c => c.toUpperCase()) : k);
+// 유형 D (비슷한 소리 구별): the numbers and times of the cases with the words they are heard against (-teen/-ty, am/pm, a near hour)
+const D_PAIRS = { '7 pm':['11 pm', '7 am'], '8 pm':['8 am', '9 pm'], '9 pm':['5 pm', '9 am'], '10 pm':['10 am', '2 pm'], '8:30':['8:13', '8:03'],
+  '8:45':['8:15', '8:40'], '9:30 pm':['9:13 pm', '9:03 pm'], twelve:['twenty', 'two'], two:['twelve', 'twenty'], eight:['eighteen', 'eighty'],
+  'thirty-two':['thirteen', 'twenty-two'], four:['fourteen', 'forty'], five:['fifteen', 'fifty'] };
+// 유형 E (듣고 철자 쓰기): one plain word of 3–9 letters
+const spellable = k => /^[a-z]{3,9}$/.test(k);
+// the type by level (study-plan 7절): 1 A · 2 B · 3 C (D for numbers/times) · 4 and 외움 E (D, else C)
+function typeFor(w, lv){
+  if(lv <= 1) return 'A';
+  if(lv === 2) return 'B';
+  if(lv === 3) return D_PAIRS[w.key] ? 'D' : 'C';
+  return spellable(w.key) ? 'E' : D_PAIRS[w.key] ? 'D' : 'C';
 }
-const typeForLevel = lv => lv <= 1 ? 'A' : lv === 2 ? 'B' : 'C';
-let sx = null, wbTab = 'all', wbHide = false, goalOpen = false;
+const hasLine = w => !!(w.sent && w.pid && casePerson(w.cid, w.pid)?.audio?.[w.qid]);
+// one question; answer: the right choice's value
+function makeQ(w, type){
+  if(type === 'C' && !hasLine(w)) type = 'B';
+  if(type === 'A') return { key:w.key, type, answer:w.key, choices:shuffle([w.key, ...otherWords(w.key, 3)]) };
+  if(type === 'B') return { key:w.key, type, answer:w.key, choices:shuffle([w.key, ...otherWords(w.key, 2)]) };
+  if(type === 'C') return { key:w.key, type, answer:w.key, choices:shuffle([w.key, ...otherWords(w.key, 3)]) };
+  if(type === 'D') return { key:w.key, type, answer:wordText(w.key), choices:shuffle([wordText(w.key), ...D_PAIRS[w.key]]) };
+  // E: the word's letters and two more, shuffled
+  const abc = 'abcdefghijklmnoprstuwy'.split('').filter(c => !w.key.includes(c));
+  return { key:w.key, type:'E', answer:w.key, tiles:shuffle([...w.key, ...shuffle(abc).slice(0, 2)]) };
+}
+// 유형 F (틀린 문장 빈칸 다시 채우기): the lines missed at a case's first check, two a day at most; right on the first try
+// twice → 익힘 (out of 틀린 문장). srs key s:<case>|<person>:<question>
+function missedItems(){
+  const stats = caseStats(), srs = srsAll(), today = dayKey(), out = [];
+  solvedCases().forEach(cid => (stats[cid]?.missed || []).forEach(ref => {
+    const key = `s:${cid}|${ref}`, r = srs[key];
+    if(r?.done || (r && r.due > today)) return;
+    const [pid, qid] = ref.split(':'), p = casePerson(cid, pid), lines = [].concat(p?.notes?.[qid] || []);
+    if(!lines.length) return;
+    const wrong = stats[cid].wrong?.[ref] || {};
+    let pick = null;
+    lines.forEach(line => String(line).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, bid, ans) => {
+      if(!pick || (wrong[bid] !== undefined && pick.wrong === undefined)) pick = { bid, ans, wrong:wrong[bid] };
+      return m;
+    }));
+    if(pick) out.push({ key, cid, ref, pid, qid, lines, pick });
+  }));
+  return out;
+}
+const sentDone = (cid, ref) => !!srsAll()[`s:${cid}|${ref}`]?.done;
+function makeF(item){
+  const answer = item.pick.ans.split('/')[0], k = answer.toLowerCase();
+  const others = WORDS[k] ? otherWords(k, 3).map(wordText) : shuffle(Object.keys(WORDS).filter(x => WORDS[x][0] === 'w')).slice(0, 3);
+  const wrong = item.pick.wrong && item.pick.wrong.toLowerCase() !== k ? [item.pick.wrong] : [];
+  const choices = [...new Set([answer, ...wrong, ...others])].slice(0, 4);
+  return { key:item.key, type:'F', item, answer, choices:shuffle(choices) };
+}
+let sx = null, wbTab = 'all', wbHide = false, goalOpen = false, cardKey = null, cardFrom = 'words', cardKo = {};
 function startLearn(){
   const t = studyToday();
   if(t.set && t.set.kind === 'learn'){ sx = t.set; return; }
@@ -14967,10 +15033,14 @@ function startLearn(){
   sx = { kind:'learn', phase:'cards', keys, card:0, know:{}, qs:[], i:0, tries:0, state:null, first:{}, redo:[], right:0, asked:0, up:0 };
   keepSet();
 }
+const reviewCount = (pool, srs) => Math.min(REVIEW_MAX, dueWords(pool, srs).length) + Math.min(2, missedItems().length);
 function startReview(){
-  const pool = studyPool(), srs = srsAll(), keys = dueWords(pool, srs).slice(0, REVIEW_MAX);
-  if(!keys.length) return;
-  sx = { kind:'review', phase:'quiz', keys:keys.map(w => w.key), qs:keys.map(w => makeQ(w, typeForLevel(srs[w.key].lv))), i:0, tries:0, state:null, first:{}, redo:[], right:0, asked:0, up:0, before:Object.fromEntries(keys.map(w => [w.key, srs[w.key].lv])) };
+  const pool = studyPool(), srs = srsAll(), words = dueWords(pool, srs).slice(0, REVIEW_MAX), sents = missedItems().slice(0, 2);
+  if(!words.length && !sents.length) return;
+  const qs = words.map(w => makeQ(w, typeFor(w, srs[w.key].lv)));
+  // the missed lines mixed in among the words, not first
+  sents.forEach(item => qs.splice(1 + Math.floor(Math.random() * qs.length), 0, makeF(item)));
+  sx = { kind:'review', phase:'quiz', keys:words.map(w => w.key), sents:sents.map(s => s.key), qs, i:0, tries:0, state:null, first:{}, redo:[], right:0, asked:0, up:0 };
 }
 // a learn set in progress is kept for 이어서 학습하기 (a review starts fresh from what is due)
 function keepSet(){ if(!sx || sx.kind !== 'learn') return; const t = studyToday(); t.set = sx.phase === 'done' ? null : sx; saveToday(t); }
@@ -14984,31 +15054,34 @@ function cardsDone(){
 }
 function sxSay(){
   const q = sx?.qs[sx.i]; if(!q) return;
+  if(q.type === 'F') return playMissed(q.item.cid, q.item.ref);
   if(q.type === 'C'){ const w = poolWord(studyPool(), q.key); return playMissed(w.cid, `${w.pid}:${w.qid}`); }
-  if(q.type === 'A') pronounceWord(q.key);
+  if(q.type !== 'B') pronounceWord(q.key);
 }
 // a choice: right → green and the answer above; wrong the first time → that choice out, the sound again; twice → the answer
-function sxPick(k){
-  const q = sx.qs[sx.i]; if(sx.state) return;
-  const ok = q.choices[k] === q.key;
-  if(!ok && !sx.tries){ sx.tries = 1; sx.out = k; renderStudy(); if(q.type !== 'B') setTimeout(sxSay, 350); return; }
+function sxJudge(ok, k){
+  const q = sx.qs[sx.i];
+  if(!ok && !sx.tries){ sx.tries = 1; sx.out = k; if(q.type === 'E') sx.spell = []; renderStudy(); if(q.type !== 'B') setTimeout(sxSay, 350); return; }
   sx.state = ok ? 'ok' : 'bad'; sx.picked = k;
   if(!q.redo){
     sx.asked++;
     if(ok && !sx.tries) sx.right++;
-    const was = sx.first[q.key];
-    sx.first[q.key] = was === undefined ? (ok ? (sx.tries ? 1 : 2) : 0) : Math.min(was, ok ? (sx.tries ? 1 : 2) : 0);
-    if(!(ok && !sx.tries)) sx.redo.push(q.key);
+    const was = sx.first[q.key], now = ok ? (sx.tries ? 1 : 2) : 0;
+    sx.first[q.key] = was === undefined ? now : Math.min(was, now);
+    if(now !== 2) sx.redo.push(q.type === 'F' ? q.item : q.key);
   }
-  if(ok) setTimeout(() => pronounceWord(q.key), 250);
+  if(ok && q.type !== 'F') setTimeout(() => pronounceWord(q.key), 250);
+  if(ok && q.type === 'F') setTimeout(sxSay, 250);
   renderStudy();
 }
+function sxPick(k){ const q = sx.qs[sx.i]; if(!sx.state) sxJudge(q.choices[k] === q.answer, k); }
+function sxSpellCheck(){ const q = sx.qs[sx.i]; if(!sx.state) sxJudge((sx.spell || []).map(i => q.tiles[i]).join('') === q.answer); }
 function sxNext(){
-  sx.i++; sx.tries = 0; sx.state = null; sx.out = sx.picked = undefined;
+  sx.i++; sx.tries = 0; sx.state = null; sx.out = sx.picked = undefined; sx.spell = [];
   if(sx.i >= sx.qs.length && sx.redo.length){
-    // the words missed come back once at the end (no level change from these)
+    // what was missed comes back once at the end (no level change from these): a word as 듣고 뜻 고르기, a line as itself
     const pool = studyPool();
-    sx.qs.push(...shuffle(sx.redo).map(k => ({ ...makeQ(poolWord(pool, k), 'A'), redo:true })));
+    sx.qs.push(...shuffle(sx.redo).map(x => ({ ...(typeof x === 'string' ? makeQ(poolWord(pool, x), 'A') : makeF(x)), redo:true })));
     sx.redo = [];
   }
   if(sx.i >= sx.qs.length) return sxFinish();
@@ -15026,6 +15099,11 @@ function sxFinish(){
     if(sx.kind === 'review' && lv === 5 && r.lv < 5) sx.mastered = (sx.mastered || 0) + 1;
     srs[k] = { ...r, lv, due:dayPlus(gap), seen:today, ok:r.ok + (f ? 1 : 0), ng:r.ng + (f === 2 ? 0 : 1) };
   });
+  (sx.sents || []).forEach(k => {
+    const r = srs[k] || { ok:0 }, ok = r.ok + (sx.first[k] === 2 ? 1 : 0);
+    srs[k] = { ok, due:dayPlus(1), done:ok >= 2 };
+    if(ok >= 2) sx.sentsDone = (sx.sentsDone || 0) + 1;
+  });
   srsSave(srs);
   sx.reward = 0;
   if(sx.kind === 'learn'){
@@ -15039,9 +15117,12 @@ function sxFinish(){
 // ── screens ──
 const sxBars = lv => `<span class="sx-lvl" aria-label="${lv === undefined ? '아직 안 배움' : lv >= 5 ? '외움' : `레벨 ${lv}`}">${[1, 2, 3, 4, 5].map(n => `<i class="${lv >= 5 ? 'g' : lv >= n ? 'f' : ''}"></i>`).join('')}</span>`;
 const sxStar = k => `<button class="sx-star" type="button" data-sx-star="${esc(k)}" aria-pressed="${starred().includes(k)}" aria-label="저장"></button>`;
+const reEsc = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// a heard sentence with the word marked (or blanked)
+const markIn = (sent, ans, to = '<mark>$1</mark>') => esc(sent).replace(new RegExp(`\\b(${ans.split('/').map(reEsc).join('|')})\\b`, 'i'), to);
 function studyMain(){
   const pool = studyPool(), srs = srsAll(), t = studyToday(), goal = studyGoal();
-  const fresh = newWords(pool, srs), due = dueWords(pool, srs), missed = missedLines().reduce((n, g) => n + g.rows.length, 0);
+  const fresh = newWords(pool, srs), due = reviewCount(pool, srs), dueW = dueWords(pool, srs).length, missed = missedLines().reduce((n, g) => n + g.rows.filter(r => !sentDone(g.c.id, r.ref)).length, 0);
   const learnedAll = pool.filter(w => srs[w.key]).length, solved = solvedCases().length;
   const pct = Math.min(1, t.learned / goal), done = t.learned >= goal;
   const going = t.set && t.set.kind === 'learn';
@@ -15060,9 +15141,9 @@ function studyMain(){
       </div>
       ${goalOpen ? `<div class="sx-goals"><span>하루 새 단어</span>${[3, 5, 10].map(n => `<button class="pill sm" type="button" data-sx-goal="${n}" aria-pressed="${n === goal}">${n}개</button>`).join('')}</div>` : ''}
       ${btn ? `<div class="sx-act">${btn}</div>` : ''}
-      <button class="sx-due" type="button" data-sx="review" ${due.length ? '' : 'disabled'}>
-        <span><b>복습하기</b>${due.length ? `<i class="sx-badge">${due.length}</i>` : ''}</span>
-        <small>${due.length ? `오늘 복습할 단어${due.length > REVIEW_MAX ? ` · 한 번에 ${REVIEW_MAX}개씩` : ''}` : `복습할 단어가 없어요${tomorrow ? ` · 내일 ${tomorrow}개` : ''}`}</small></button>
+      <button class="sx-due" type="button" data-sx="review" ${due ? '' : 'disabled'}>
+        <span><b>복습하기</b>${due ? `<i class="sx-badge">${due}</i>` : ''}</span>
+        <small>${due ? (dueW ? `오늘 복습할 단어${dueW > REVIEW_MAX ? ` · 한 번에 ${REVIEW_MAX}개씩` : ''}` : '틀린 문장 다시 채우기') : `복습할 단어가 없어요${tomorrow ? ` · 내일 ${tomorrow}개` : ''}`}</small></button>
     </section>
     <div class="sx-grid">
       <button class="sx-tile" type="button" data-study="words"><b>단어장</b><span>${learnedAll}개 배움</span></button>
@@ -15076,16 +15157,17 @@ function sxTop(n, of){
   return `<div class="sx-top"><button class="sx-x" type="button" data-sx="quit" aria-label="그만하기">✕</button>
     <div class="sx-bar"><i style="width:${Math.round(100 * n / Math.max(1, of))}%"></i></div><span>${n} / ${of}</span></div>`;
 }
+const ASK = { A:'듣고 뜻을 골라요', B:'눌러서 들어 보고 맞는 소리를 골라요', C:'듣고 빈칸에 들어갈 말을 골라요', D:'들은 말을 골라요', E:'듣고 철자를 써요', F:'틀렸던 빈칸을 다시 채워요' };
 function studySession(){
   if(!sx) return studyMain();
   const pool = studyPool();
   if(sx.phase === 'cards'){
-    const w = poolWord(pool, sx.keys[sx.card]), [g, ko] = WORDS[w.key];
+    const w = poolWord(pool, sx.keys[sx.card]), ko = WORDS[w.key][1];
     const ko2 = w.pid ? (caseKo(w.cid, w.pid, w.qid) || '') : '';
-    const mark = w.sent ? esc(w.sent).replace(new RegExp(`\\b(${(w.ans || w.word).split('/').map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i'), '<mark>$1</mark>') : '';
+    const mark = w.sent ? markIn(w.sent, w.ans || w.word) : '';
     return sxTop(sx.card, sx.keys.length) + `<div class="sx-card">
         <button class="sx-play big" type="button" data-sx="word" aria-label="발음 듣기"></button>
-        <h2 class="sx-w">${esc(w.word)}</h2><p class="sx-ko">${esc(ko)}</p>
+        <h2 class="sx-w">${esc(w.word)}</h2><p class="sx-pos">${esc(wordPos(w.key))}</p><p class="sx-ko">${esc(ko)}</p>
         ${mark ? `<div class="sx-ex"><div class="sx-who">${esc(w.who || '')}<button class="sx-play" type="button" data-sx="line" aria-label="문장 듣기"></button>
           ${ko2 ? `<button class="pill sm ko-btn" type="button" data-sx="ko" aria-pressed="${!!sx.ko}" aria-label="해석">가</button>` : ''}</div>
           <p>${mark}</p>${ko2 && sx.ko ? `<p class="sx-exko">${esc(ko2)}</p>` : ''}<small>${esc(CASES.find(c => c.id === w.cid)?.title || '')}</small></div>` : ''}
@@ -15093,36 +15175,102 @@ function studySession(){
       <div class="sx-foot two"><button class="pill" type="button" data-sx-know="0">처음 봐요</button><button class="pill big" type="button" data-sx-know="1">알아요</button></div>`;
   }
   if(sx.phase === 'quiz'){
-    const q = sx.qs[sx.i], w = poolWord(pool, q.key), total = sx.qs.length;
-    const res = sx.state === 'ok' ? `<p class="sx-res"><b>${sx.tries ? '다시 들으니 맞았어요' : '맞았어요!'}</b>${esc(w.word)} = ${esc(WORDS[w.key][1])}</p>`
-      : sx.state === 'bad' ? `<p class="sx-res no"><b>정답</b>${esc(w.word)} = ${esc(WORDS[w.key][1])}</p>`
-      : `<p class="sx-ask">${q.type === 'A' ? '듣고 뜻을 골라요' : q.type === 'B' ? '눌러서 들어 보고 맞는 소리를 골라요' : '듣고 빈칸에 들어갈 말을 골라요'}</p>`;
+    const q = sx.qs[sx.i], total = sx.qs.length, top = sxTop(Math.min(sx.i + (sx.state ? 1 : 0), total), total);
+    const w = q.type === 'F' ? null : poolWord(pool, q.key);
+    const told = q.type === 'F' ? esc(q.answer) : `${esc(w.word)} = ${esc(WORDS[w.key][1])}`;
+    const cardLink = w ? `<button class="sx-link" type="button" data-sx-card="${esc(w.key)}">단어 카드</button>` : '';
+    const res = sx.state === 'ok' ? `<p class="sx-res"><b>${sx.tries ? '다시 들으니 맞았어요' : '맞았어요!'}</b>${told}</p>`
+      : sx.state === 'bad' ? `<p class="sx-res no"><b>정답</b>${told} ${cardLink}</p>`
+      : `<p class="sx-ask">${sx.tries && q.type === 'E' ? '다시 들어 보고 써요' : ASK[q.type]}</p>`;
     const head = q.type === 'B'
       ? `<div class="sx-mean">${esc(WORDS[w.key][1])}</div>${res}`
       : `<div class="sx-q"><button class="sx-play big" type="button" data-sx="say" aria-label="다시 듣기"></button>${res}</div>`;
-    const blank = q.type === 'C' ? `<p class="sx-sent">${esc(w.sent).replace(new RegExp(`\\b(${(w.ans || w.word).split('/').map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i'), sx.state ? '<mark>$1</mark>' : '<span class="sx-blank"></span>')}</p>` : '';
-    const label = k => q.type === 'A' ? WORDS[k][1] : (WORDS[k][3] || (WORDS[k][0] === 'n' ? poolWord(pool, k).word : k));
-    const cls = (k, i) => sx.state && k === q.key ? 'ok' : sx.state === 'bad' && i === sx.picked ? 'no' : i === sx.out ? 'out' : '';
-    return sxTop(Math.min(sx.i + (sx.state ? 1 : 0), total), total) + head + blank +
-      `<div class="sx-opts${q.type === 'B' ? ' b' : ''}">${q.choices.map((k, i) => q.type === 'B'
-        ? `<div class="sx-brow"><button class="sx-play" type="button" data-sx-hear="${i}" aria-label="${i + 1}번 소리 듣기"></button><button class="sx-opt ${cls(k, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${sx.state ? esc(label(k)) : `${i + 1}번 소리`}</button></div>`
-        : `<button class="sx-opt ${cls(k, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${esc(label(k))}</button>`).join('')}</div>
-      ${sx.state ? `<div class="sx-foot"><button class="pill big" type="button" data-sx="next">계속</button></div>` : ''}`;
+    const foot = sx.state ? `<div class="sx-foot"><button class="pill big" type="button" data-sx="next">계속</button></div>` : '';
+    if(q.type === 'E'){
+      const used = sx.spell || [], shown = sx.state ? [...q.answer] : used.map(i => q.tiles[i]);
+      const slots = [...q.answer].map((c, i) => `<button class="sx-slot${sx.state === 'ok' ? ' ok' : sx.state === 'bad' ? ' no' : ''}" type="button" data-sx-unspell="${i}" ${sx.state ? 'disabled' : ''}>${esc(shown[i] || '')}</button>`).join('');
+      const tiles = q.tiles.map((c, i) => `<button class="sx-tile-l" type="button" data-sx-spell="${i}" ${sx.state || used.includes(i) ? 'disabled' : ''}>${esc(c)}</button>`).join('');
+      return top + head + `<p class="sx-hint">${esc(WORDS[q.key][1])}</p><div class="sx-slots">${slots}</div>${sx.state ? '' : `<div class="sx-tiles">${tiles}</div>`}
+        ${sx.state ? foot : `<div class="sx-foot"><button class="pill big" type="button" data-sx="spell" ${used.length === q.answer.length ? '' : 'disabled'}>확인</button></div>`}`;
+    }
+    let body = '';
+    if(q.type === 'C') body = `<p class="sx-sent">${markIn(w.sent, w.ans || w.word, sx.state ? '<mark>$1</mark>' : '<span class="sx-blank"></span>')}</p>`;
+    if(q.type === 'F'){
+      const { lines, pick } = q.item;
+      body = `<div class="sx-fnote">${lines.map(line => `<p>${String(line).replace(/^-\s*/, '').split(/(\{\{\w+\|[^}]+\}\})/).map(part => {
+        const m = part.match(/^\{\{(\w+)\|([^}]+)\}\}$/);
+        if(!m) return esc(part);
+        const val = m[2].split('/')[0];
+        return m[1] === pick.bid ? (sx.state ? `<mark>${esc(val)}</mark>` : '<span class="sx-blank"></span>') : `<u>${esc(val)}</u>`;
+      }).join('')}</p>`).join('')}<small>${esc(CASES.find(c => c.id === q.item.cid)?.title || '')} · ${esc(casePerson(q.item.cid, q.item.pid)?.name || '')}</small></div>`;
+    }
+    const label = v => q.type === 'A' ? WORDS[v][1] : (q.type === 'D' || q.type === 'F') ? v : wordText(v) === v && WORDS[v]?.[0] === 'n' ? poolWord(pool, v).word : wordText(v);
+    const cls = (v, i) => sx.state && v === q.answer ? 'ok' : sx.state === 'bad' && i === sx.picked ? 'no' : i === sx.out ? 'out' : '';
+    return top + head + body +
+      `<div class="sx-opts${q.type === 'B' ? ' b' : ''}">${q.choices.map((v, i) => q.type === 'B'
+        ? `<div class="sx-brow"><button class="sx-play" type="button" data-sx-hear="${i}" aria-label="${i + 1}번 소리 듣기"></button><button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${sx.state ? esc(label(v)) : `${i + 1}번 소리`}</button></div>`
+        : `<button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${esc(label(v))}</button>`).join('')}</div>${foot}`;
   }
   // 결과
   const t = studyToday(), goal = studyGoal(), srs = srsAll();
   const again = sx.keys.filter(k => sx.first[k] !== 2);
   const learn = sx.kind === 'learn', more = newWords(pool, srs).length;
   return `<div class="sx-result">
-      ${learn ? `<small>오늘의 목표</small><div class="sx-big">${t.learned} / ${goal}</div>` : `<small>복습 끝</small><div class="sx-big">${sx.keys.length}개</div>`}
+      ${learn ? `<small>오늘의 목표</small><div class="sx-big">${t.learned} / ${goal}</div>` : `<small>복습 끝</small><div class="sx-big">${sx.keys.length + (sx.sents || []).length}개</div>`}
       ${sx.reward ? `<p class="sx-gift">${learn ? '목표 달성!' : '복습 다 했어요!'} 도토리 +${sx.reward}</p>` : ''}
       <div class="sx-row"><span>한 번에 맞힌 문제</span><b>${sx.right} / ${sx.asked}</b></div>
-      ${learn ? `<div class="sx-row"><span>새로 배운 단어</span><b>${sx.keys.length}</b></div>` : `<div class="sx-row"><span>레벨이 오른 단어</span><b>${sx.up}</b></div><div class="sx-row"><span>새로 외운 단어</span><b>${sx.mastered || 0}</b></div>`}
+      ${learn ? `<div class="sx-row"><span>새로 배운 단어</span><b>${sx.keys.length}</b></div>` : `<div class="sx-row"><span>레벨이 오른 단어</span><b>${sx.up}</b></div><div class="sx-row"><span>새로 외운 단어</span><b>${sx.mastered || 0}</b></div>${(sx.sents || []).length ? `<div class="sx-row"><span>익힌 틀린 문장</span><b>${sx.sentsDone || 0}</b></div>` : ''}`}
       <div class="sx-row last"><span>연속 학습</span><b>${studyStreak()}일째</b></div>
     </div>
-    ${again.length ? `<h2 class="st-sec">다시 볼 단어</h2>${again.map(k => `<div class="sx-wl"><button class="sx-wbtn" type="button" data-sx-say="${esc(k)}"><b>${esc(poolWord(pool, k).word)}</b><span>${esc(WORDS[k][1])}</span></button>${sxStar(k)}</div>`).join('')}` : ''}
+    ${again.length ? `<h2 class="st-sec">다시 볼 단어</h2>${again.map(k => `<div class="sx-wl"><button class="sx-wbtn" type="button" data-sx-card="${esc(k)}"><b>${esc(poolWord(pool, k).word)}</b><span>${esc(WORDS[k][1])}</span></button>${sxStar(k)}</div>`).join('')}` : ''}
     <div class="sx-foot stack"><button class="pill big" type="button" data-sx="home">학습 홈으로</button>${learn && more ? `<button class="pill" type="button" data-sx="learn-more">한 세트 더</button>` : ''}</div>`;
 }
+// 품사 from the Korean meaning (no data to keep by hand; study-plan 11절): group first, then how the meaning ends
+function wordPos(k){
+  const [g, ko = ''] = WORDS[k] || [];
+  if(g === 'n') return '장소';
+  if(g === 't') return /시|분/.test(ko) ? '시각' : '숫자';
+  if(g === 'x') return '표현';
+  const m = ko.replace(/\s*\(.*?\)\s*/g, ' ').split(',')[0].trim();
+  if(/^~\s/.test(m)) return '전치사';
+  if(/색$/.test(m)) return '색깔';
+  if(/않다$|^하나도/.test(m)) return '부정';
+  if(/(했다|었다|았다|였다|렸다|왔다|갔다|겼다|졌다|줬다|웠다|냈다|켰다|섰다|쳤다)$/.test(m)) return '동사 · 과거';
+  if(/다$/.test(m)) return '동사';
+  if(/고 있는$/.test(m)) return '동사 · -ing';
+  if(/(한|운|된|인|진|난|은|는|의)$/.test(m)) return '형용사';
+  if(/^(여기|어디|함께|혼자|안에|돌아와서|내내)/.test(m)) return '부사';
+  return '명사';
+}
+// lend → lent: from IRREGULAR_PAST, or "(x의 과거)" in the meaning
+function wordForms(k){
+  const base = IRREGULAR_PAST[k] || (WORDS[k]?.[1] || '').match(/\(([a-z]+)의 과거\)/)?.[1];
+  if(base) return `${base} → ${k}`;
+  const past = Object.keys(IRREGULAR_PAST).find(p => IRREGULAR_PAST[p] === k);
+  return past ? `${k} → ${past} (과거)` : '';
+}
+// 단어 카드 (사전형, study-plan 11절): ▶ · word · 품사 · 뜻 · 변화형 · every sentence heard in a case · level · 저장
+function studyCard(){
+  const pool = studyPool(), w = poolWord(pool, cardKey), r = srsAll()[cardKey], forms = wordForms(cardKey);
+  const means = (WORDS[cardKey]?.[1] || '').split(/,\s*/);
+  const md = r ? `${+r.due.slice(5, 7)}월 ${+r.due.slice(8)}일` : '';
+  const next = !r ? '아직 안 배운 단어' : r.lv >= 5 ? `외움 · ${md}에 한 번 확인` : `레벨 ${r.lv} · 다음 복습 ${md}`;
+  return `<header class="st-head"><button class="st-back" type="button" data-sx="card-back" aria-label="뒤로">‹</button><h1>단어 카드</h1>${sxStar(cardKey)}</header>
+    <div class="sx-card dict">
+      <button class="sx-play big" type="button" data-sx-word="${esc(cardKey)}" aria-label="발음 듣기"></button>
+      <h2 class="sx-w">${esc(w.word)}</h2><p class="sx-pos">${esc(wordPos(cardKey))}</p>
+      <ol class="sx-means">${means.map(m => `<li>${esc(m)}</li>`).join('')}</ol>
+      ${forms ? `<p class="sx-forms">${esc(forms)}</p>` : ''}
+      <div class="sx-cardlv">${sxBars(r?.lv)}<span>${esc(next)}</span></div>
+    </div>
+    ${w.uses.length ? `<h2 class="st-sec">사건에서 들은 문장 <small>${w.uses.length}</small></h2>${w.uses.map((u, i) => {
+      const ko = caseKo(u.cid, u.pid, u.qid);
+      return `<div class="sx-use"><div class="sx-who">${esc(u.who)}<button class="sx-play" type="button" data-sx-line="${esc(`${u.cid}|${u.pid}:${u.qid}`)}" aria-label="문장 듣기"></button>
+        ${ko ? `<button class="pill sm ko-btn" type="button" data-sx-useko="${i}" aria-pressed="${!!cardKo[i]}" aria-label="해석">가</button>` : ''}</div>
+        <p>${markIn(u.sent, u.ans)}</p>${ko && cardKo[i] ? `<p class="sx-exko">${esc(ko)}</p>` : ''}<small>${esc(CASES.find(c => c.id === u.cid)?.title || '')}</small></div>`;
+    }).join('')}` : ''}`;
+}
+function openCard(k){ cardFrom = studyMode === 'card' ? cardFrom : studyMode; cardKey = k; cardKo = {}; stopVoice(); studyMode = 'card'; renderStudy(); $('#home-study').scrollTop = 0; setTimeout(() => pronounceWord(k), 200); }
 // 단어장 (user pick 2026-12-04, 시안 B): a four-part tab bar, then the count and 뜻 가리기, then the words
 function studyWordBook(){
   const pool = studyPool(), srs = srsAll(), star = starred();
@@ -15132,7 +15280,7 @@ function studyWordBook(){
   const tabs = [['all', '전체'], ['learning', '학습 중'], ['done', '외움'], ['star', '저장']];
   return stHead('단어장', pool.length) + `<div class="sx-seg" role="tablist">${tabs.map(([id, label]) => `<button type="button" role="tab" data-wb="${id}" aria-selected="${id === wbTab}">${label}</button>`).join('')}</div>
     <div class="sx-listhead"><span>${list.length}개 · 최근 순</span><button class="sx-tog" type="button" data-sx="hide" aria-pressed="${wbHide}"><i></i>뜻 가리기</button></div>
-    ${list.length ? list.map(w => `<div class="sx-wl${srs[w.key] ? '' : ' new'}"><button class="sx-wbtn" type="button" data-sx-say="${esc(w.key)}"><b>${esc(w.word)}</b><span class="${wbHide ? 'hid' : ''}">${esc(WORDS[w.key][1])}</span></button>${sxBars(srs[w.key]?.lv)}${sxStar(w.key)}</div>`).join('')
+    ${list.length ? list.map(w => `<div class="sx-wl${srs[w.key] ? '' : ' new'}"><button class="sx-wbtn" type="button" data-sx-card="${esc(w.key)}"><b>${esc(w.word)}</b><span class="${wbHide ? 'hid' : ''}">${esc(WORDS[w.key][1])}</span></button>${sxBars(srs[w.key]?.lv)}${sxStar(w.key)}</div>`).join('')
       : studyEmpty(wbTab === 'star' ? '저장한 단어가 없어요.' : wbTab === 'done' ? '아직 외운 단어가 없어요.' : '아직 배운 단어가 없어요.', wbTab === 'star' ? '단어 옆 책갈피를 누르면 여기에 모여요.' : '학습하기로 새 단어를 배워 보세요.')}
     ${left > 0 && wbTab === 'all' ? `<p class="sx-left">아직 안 배운 단어 ${left}개 · 학습하기에서 나와요</p>` : ''}`;
 }
@@ -15150,16 +15298,34 @@ $('#home-study').addEventListener('click', e => {
   if(hear && sx?.phase === 'quiz') return pronounceWord(sx.qs[sx.i].choices[+hear.dataset.sxHear]);
   const pick = e.target.closest('[data-sx-pick]');
   if(pick && sx?.phase === 'quiz') return sxPick(+pick.dataset.sxPick);
+  const spell = e.target.closest('[data-sx-spell]');
+  if(spell && sx?.phase === 'quiz' && !sx.state){
+    const q = sx.qs[sx.i]; sx.spell = sx.spell || [];
+    if(sx.spell.length < q.answer.length) sx.spell.push(+spell.dataset.sxSpell);
+    return renderStudy();
+  }
+  const unspell = e.target.closest('[data-sx-unspell]');
+  if(unspell && sx?.phase === 'quiz' && !sx.state){ sx.spell = (sx.spell || []).slice(0, +unspell.dataset.sxUnspell); return renderStudy(); }
   const star = e.target.closest('[data-sx-star]');
   if(star){ const k = star.dataset.sxStar, kept = starred(); keepWords(kept.includes(k) ? kept.filter(x => x !== k) : [...kept, k]); return renderStudy(); }
-  const say = e.target.closest('[data-sx-say]');
-  if(say){ if(wbHide) say.querySelector('.hid')?.classList.toggle('peek'); return pronounceWord(say.dataset.sxSay); }
+  // a hidden meaning in the word book peeks on its first tap; the word itself opens its card
+  const hid = e.target.closest('.sx-wbtn .hid:not(.peek)');
+  if(hid){ hid.classList.add('peek'); return; }
+  const card = e.target.closest('[data-sx-card]');
+  if(card) return openCard(card.dataset.sxCard);
+  const word = e.target.closest('[data-sx-word]');
+  if(word) return pronounceWord(word.dataset.sxWord);
+  const line = e.target.closest('[data-sx-line]');
+  if(line){ const [cid, ref] = line.dataset.sxLine.split('|'); return playMissed(cid, ref); }
+  const useKo = e.target.closest('[data-sx-useko]');
+  if(useKo){ cardKo[useKo.dataset.sxUseko] = !cardKo[useKo.dataset.sxUseko]; return renderStudy(); }
   const tab = e.target.closest('[data-wb]');
   if(tab){ wbTab = tab.dataset.wb; return renderStudy(); }
   const act = e.target.closest('[data-sx]')?.dataset.sx;
   if(!act) return;
   if(act === 'goal'){ goalOpen = !goalOpen; return renderStudy(); }
   if(act === 'hide'){ wbHide = !wbHide; return renderStudy(); }
+  if(act === 'card-back'){ stopVoice(); studyMode = cardFrom; return renderStudy(); }
   if(act === 'learn' || act === 'learn-more'){
     stopVoice(); if(act === 'learn-more') sx = null;
     startLearn(); if(!sx) return renderStudy();
@@ -15172,6 +15338,7 @@ $('#home-study').addEventListener('click', e => {
   if(act === 'line'){ const w = poolWord(studyPool(), sx.keys[sx.card]); return playMissed(w.cid, `${w.pid}:${w.qid}`); }
   if(act === 'ko'){ sx.ko = !sx.ko; return renderStudy(); }
   if(act === 'say') return sxSay();
+  if(act === 'spell') return sxSpellCheck();
   if(act === 'next') return sxNext();
 });
 // the rank on the ID card, by cases solved (M1)
