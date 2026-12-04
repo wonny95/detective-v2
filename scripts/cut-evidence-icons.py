@@ -1,5 +1,6 @@
-# Candidate icons for the interrogation evidence chip (user ask 2026-12-04), cut from two Higgsfield magenta sheets
-# in assets/ui/evidence-icon/: the speech bubbles (3x2) and the UI icon sheet's stamp and folder (4x3).
+# The interrogation evidence chip's icon (user pick 2026-12-04: the two speech bubbles), cut from the user's Higgsfield
+# magenta sheet in assets/ui/evidence-icon/ (bubbles 3x2). The other candidates (dots, honey, quote bubbles, the check
+# stamp and the folder from stamps-higgsfield-original.png, 4x3) were compared and dropped.
 from PIL import Image
 import numpy as np
 D = 'assets/ui/evidence-icon/'
@@ -18,6 +19,4 @@ def cut(rgba, cols, rows, c, r, name, h=96):
     part = part.resize((round(part.width * h / part.height), h), Image.LANCZOS)
     part.save(D + name + '.webp', quality=90); print(name, part.size)
 b = key('bubbles-higgsfield-original.png')
-for (c, r), n in {(0, 0):'bubble-two', (1, 0):'bubble-dots', (2, 0):'bubble-honey', (2, 1):'bubble-quote'}.items(): cut(b, 3, 2, c, r, n)
-s = key('stamps-higgsfield-original.png')
-cut(s, 4, 3, 1, 2, 'stamp-check'); cut(s, 4, 3, 3, 0, 'folder')
+cut(b, 3, 2, 0, 0, 'bubble-two')
