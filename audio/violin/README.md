@@ -225,3 +225,16 @@ Higgsfield MCP `text2speech_v2` · MiniMax, 감정 없음, 줄당 약 0.15크레
 | `2ad20cf5` | The side curtain is open. There is a ladder behind it. | detective-stage-2.mp3 |
 | `4ec10088` | There is a long banner over the stage. | detective-stage-4.mp3 |
 | `eaa4a9bc` | There is a mop bucket next to the wall. | detective-passage-1.mp3 |
+
+## 2026-12-04 · 쉬운 판 새 줄 6개
+
+Higgsfield MCP `text2speech_v2` · MiniMax, 감정 없음, 줄당 약 0.15크레딧(6줄 약 0.9).
+
+| job | 목소리 | 문장 | 파일 |
+|---|---|---|---|
+| `b3d591d2` | 타라 Evie | Who took my violin? | tara-who.mp3 |
+| `f59c807e` | 탐정 Grady | It was Owen. | detective-tara-act-owen.mp3 |
+| `48b2e954` | 탐정 Grady | It was Momo. | detective-tara-act-momo.mp3 |
+| `d7440c99` | 탐정 Grady | It was Ivo. | detective-tara-act-ivo.mp3 |
+| `cfcd2730` | 탐정 Grady | There was a gold button under the curtain. Owen's sleeve is missing a button. | detective-because.mp3 |
+| `d96f025f` | 탐정 Grady | Let's go back to Tara. | detective-think-tara.mp3 |

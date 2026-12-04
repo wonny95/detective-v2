@@ -11,6 +11,11 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-04 · Claude · (이 커밋) · 바이올린 쉬운 판 새 줄 6개 녹음(약 0.9크레딧)
+- 사용자 요청("녹음 만들어"): 브라우저 음성으로 나오던 6줄을 MiniMax로 녹음. 타라 Evie `tara-who`, 탐정 Grady `detective-tara-act-owen`·`-momo`·`-ivo`·`detective-because`·`detective-think-tara`(job id는 `audio/violin/README.md` 끝). 타라 녹음 목록에 `who`를 더함(탐정 줄은 파일 이름 규칙으로 바로 연결됨).
+- 확인: 5177 `?case=violin&preview=tellTara`에서 타라 who → It was Owen. → because가 새 녹음으로 재생, 6개 파일 모두 200, 콘솔 오류 없음. Momo/Ivo 고르기와 think-tara는 파일이 열리는 것만 봄(같은 이름 규칙). 5176 반영.
+- **다음**: 사용자 플레이 확인(5176). 바이올린 단순화 남은 일 없음 → 다음은 도서관(10스테이지) 단순화.
+
 ## 2026-12-04 · Claude · (이 커밋) · 짝맞추기 판 폭 680px + 코르크 좌우 여백
 - 사용자 요청: 넓은 화면에서 짝맞추기가 보기 힘듦 → 판 폭을 묶기. 코르크 판과 메모지 좌우 간격이 좁아 답답함.
 - `#matchGame .sg-card` 좌우 여백 max(16px, (100% − 680px)/2): 판과 진행 막대·닫기가 680px 안 가운데. `.mg-cols` 좌우 안쪽 6px → 22px.
