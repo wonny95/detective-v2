@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문법 학습 기획</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+:root{--ink:#4A3628;--soft:#7D6A58;--line:#DDD6C8;--key:#E8B44A;--keybg:#FFF5DC;--ok:#5E9A48;--bad:#B4583A}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F3EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14.5px;line-height:1.65}
+main{max-width:1120px;margin:0 auto;padding:32px 28px 90px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--soft);margin:0 0 14px}
+h2{margin:40px 0 8px;font-size:20px;padding-top:12px;border-top:2px solid var(--line)}
+h2 .no{display:inline-block;min-width:30px;color:#B98A2A}
+h3{margin:18px 0 6px;font-size:16px}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:20px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;background:#fff;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#EFE9DC}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.box.key{border-color:var(--key);background:var(--keybg)}
+.small{font-size:12.5px;color:var(--soft)}
+.toc{columns:3;font-size:13.5px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 20px 12px 34px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.flow .s{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 12px;font-weight:700}
+.flow .s.y{background:var(--keybg);border-color:var(--key)}
+.flow .a{color:var(--soft)}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.lv div{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;text-align:center;font-size:12.5px;line-height:1.45}
+.lv div b{display:block;font-size:14px}
+.lv div.done{background:#E7F2DF;border-color:var(--ok)}
+.lv div.new{background:#F0EEEA;border-style:dashed}
+mark{background:#F7D98A;border-radius:4px;padding:0 3px}
+/* phones, drawn with the game's own parts */
+.screens{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0}
+.scr{width:300px;flex:none}
+.scr > p{font-size:12.5px;color:var(--soft);margin:8px 2px 0;line-height:1.5}
+.scr > h4{margin:0 0 6px;font-size:14px}
+.phone{height:560px;background:#F2E6D0;border-radius:28px;padding:20px 16px 0;box-shadow:0 4px 16px rgba(0,0,0,.13);overflow:hidden;position:relative;font-size:13px}
+.ph-title{font-weight:700;font-size:22px;margin:0 2px 12px;display:flex;align-items:center}
+.ph-title .n{margin-left:auto;font-size:14px;font-weight:400;color:var(--soft)}
+.paper{border:3px solid transparent;border-image:url(../assets/ui/parts/panel-wide.webp) 80 fill / 30px stretch;padding:14px}
+.plate{border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 14px 14.5px stretch;padding:8px 12px}
+.honey{border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 14px 14.5px stretch;padding:9px 12px;text-align:center;font-weight:700;font-size:15px}
+.plate.okp{border-image-source:url(../assets/ui/parts/btn-green.webp)}
+.plate.sel{border-image-source:url(../assets/ui/parts/btn-honey.webp)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;margin-bottom:6px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 14px 14.5px stretch}
+.seg span{text-align:center;padding:5px 0;font-size:12px;color:var(--soft)}
+.seg span.on{color:var(--ink);font-weight:700;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 10px 10.3px stretch}
+.listhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 7px;font-size:11.5px;color:var(--soft)}
+.gl{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;margin-bottom:6px}
+.gl .t{flex:1;min-width:0;line-height:1.35}
+.gl .t b{display:block;font-size:14px}
+.gl .t small{display:block;font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl{display:flex;gap:2px;flex:none}.lvl i{width:6px;height:13px;border-radius:2px;background:#E5DAC4}.lvl i.f{background:#E0A526}.lvl i.g{background:var(--ok)}
+.star{font-size:14px;color:#C99A2E;flex:none}
+.case{font-size:10.5px;color:var(--soft);border:1.5px solid rgba(125,106,88,.35);border-radius:8px;padding:0 6px;flex:none}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--soft)}
+.top .x{font-size:18px;color:var(--ink)}
+.bar{flex:1;height:9px;border-radius:5px;background:#E5DAC4;overflow:hidden}.bar i{display:block;height:100%;background:#E0A526}
+.play{display:inline-block;width:36px;height:36px;vertical-align:middle;background:url(../assets/ui/icons/play.webp) 58% 50%/46% auto no-repeat,url(../assets/ui/buttons/round-cream.webp) center/100% no-repeat}
+.play.big{width:60px;height:60px}
+.q{text-align:center;margin:14px 0 14px}
+.q small{display:block;color:var(--soft);font-size:12px;margin-top:8px}
+.q .res{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+.q .res b{color:#3E7A2E;font-size:15px;margin-right:4px}
+.sent{font-size:16px;text-align:center;line-height:1.5;margin:2px 0 14px}
+.blank{display:inline-block;min-width:74px;border-bottom:2.5px solid var(--ink);margin:0 3px}
+.opts{display:grid;gap:8px}
+.opts .plate{padding:10px 14px;font-size:15px}
+.opts.two{grid-template-columns:1fr 1fr}
+.next{position:absolute;left:16px;right:16px;bottom:18px}
+.gcard h2{all:unset;display:block;font-size:20px;font-weight:700;margin:2px 0 4px}
+.gcard .eb{font-size:11.5px;color:var(--soft)}
+.forms{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.forms span{font-size:12.5px;padding:2px 9px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 9px 9.3px stretch}
+.forms span.on{border-image-source:url(../assets/ui/parts/btn-honey.webp);font-weight:700}
+.ex{font-size:12.5px;line-height:1.5;border-top:1.5px dashed rgba(125,106,88,.35);padding-top:8px;margin-top:8px}
+.ex small{display:block;color:var(--soft);font-size:11px}
+.face{display:inline-block;width:18px;height:18px;border-radius:50%;background:#E5DAC4;vertical-align:-4px;margin-right:4px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.tiles span{padding:6px 11px;font-size:15px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 11px 11.3px stretch}
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:44px;padding:8px;border-bottom:2px dashed rgba(125,106,88,.4)}
+.slots span{padding:6px 11px;font-size:15px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 11px 11.3px stretch}
+.dim{opacity:.35}
+</style>
+</head>
+<body>
+<main>
+<h1>문법 학습 기획</h1>
+<p class="sub">2026-12-04. 사용자: "문법은 어떻게 할거야, 문법도 상세 기획해줘". 학습 탭 기획(<a href="study-plan.html">study-plan.html</a>) 12절의 "문법 노트"를 이 문서로 자세히 푼다. 단어 학습과 같은 틀(레벨 · 간격 반복 · 결과는 위에)을 쓰고, 문법만의 문제 유형을 더한다.</p>
+
+<div class="box key"><b>한 줄 요약</b>: 문법은 <b>설명을 읽는 것이 아니라 사건 문장을 듣고 형태를 구별하는 것</b>. 사건 전 열쇠 카드로 미리 보고 → 사건에서 듣고 → 복습에서 정리하고 → 학습 탭 <b>문법 노트</b>에서 형태마다 짧은 연습(5문제)으로 굳힌다. 화면은 단어장과 같은 모양 하나.</div>
+
+<ol class="toc">
+  <li>지금 있는 것</li><li>무엇이 모자라나</li><li>원칙</li><li>배우는 단위: 문법과 형태</li><li>문법을 만나는 흐름</li><li>문법 노트 (목록)</li><li>문법 카드 (자세히)</li><li>문법 연습 세트</li><li>문제 유형</li><li>문법마다 쓰는 유형</li><li>레벨과 복습 간격</li><li>복습하기에 섞기</li><li>채점과 피드백</li><li>문제는 어떻게 만드나 (데이터)</li><li>저장 데이터</li><li>만드는 순서</li><li>정할 것</li>
+</ol>
+
+<h2><span class="no">1</span>지금 있는 것</h2>
+<table>
+  <tr><th>곳</th><th>지금 모습</th><th>코드</th></tr>
+  <tr><td>문법 데이터</td><td>24종(소유 표현 · 위치 표현 · 시간 전치사 · 과거 의문문 · 수량 표현 · -teen/-ty …). 문법마다 이름 · 공식 · 한국어 설명, 열쇠 문법은 형태(head)마다 뜻 · 예문 3개 · 녹음</td><td><code>GRAMMAR</code>, <code>examples[]</code>, <code>audio/examples/</code></td></tr>
+  <tr><td>열쇠 카드 (예습)</td><td>사건마다 열쇠 문법 1개. 사건 시작 전에 형태 · 예문 · ▶</td><td><code>CASES[].keys</code>, <code>#caseKey</code></td></tr>
+  <tr><td>사건 속 표시</td><td>열쇠 문법이 쓰인 말을 꿀색 칩으로 강조. 노트 줄의 문법은 밑줄, 누르면 문법 카드</td><td><code>keyHtml</code>, <code>markGrammar</code></td></tr>
+  <tr><td>복습 3단계</td><td>"이번 사건의 문법": 열쇠 형태마다 한 줄 + 사건 문장, 그 밖의 문법은 펼쳐 보기. 책갈피로 저장(자동 저장 없음)</td><td><code>reviewGrammar()</code>, <code>detective.grammarBook</code></td></tr>
+  <tr><td>학습 탭 > 문법</td><td>책갈피한 문법 목록 → 문법 카드(공식 · 설명 · 이 문법이 나온 문장 3줄 · ▶ · 가)</td><td><code>openGrammar()</code></td></tr>
+</table>
+
+<h2><span class="no">2</span>무엇이 모자라나</h2>
+<ul>
+  <li><b>보기만 있고 연습이 없다.</b> 문법 카드는 읽고 닫으면 끝. 아는지 모르는지 확인할 길이 없다.</li>
+  <li><b>다시 나오지 않는다.</b> 책갈피를 안 누르면 사건이 끝난 뒤 그 문법을 다시 볼 일이 없다.</li>
+  <li><b>진도가 안 보인다.</b> 단어에는 레벨 막대가 생기는데 문법에는 없다.</li>
+  <li><b>듣기평가와 연결이 약하다.</b> 중1 듣기평가의 문법은 "알맞은 대답 고르기", "시각 · 위치 듣기"처럼 들어서 고르는 문제로 나온다.</li>
+</ul>
+
+<h2><span class="no">3</span>원칙</h2>
+<ul>
+  <li><b>듣고 구별하기.</b> 모든 문법 문제는 녹음을 먼저 들려준다. 용어(전치사 · 의문문)는 카드 설명에만, 문제에는 쓰지 않는다.</li>
+  <li><b>재료는 사건 문장.</b> 문제 문장은 사건에서 실제로 들은 대사와 그 녹음. 모자라면 열쇠 카드의 예문(이미 녹음 있음).</li>
+  <li><b>형태끼리 맞붙이기.</b> at ↔ from A to B ↔ between A and B처럼 헷갈리는 짝을 보기로 낸다. 엉뚱한 보기는 쓰지 않는다.</li>
+  <li><b>단어 학습과 같은 틀.</b> 레벨 막대 · 탭 막대 · 결과는 위에 · [계속]만 아래. 새로 익힐 화면 규칙이 없다.</li>
+  <li><b>짧게.</b> 문법 연습 한 세트 5문제, 1분 남짓.</li>
+</ul>
+
+<h2><span class="no">4</span>배우는 단위: 문법과 형태</h2>
+<p>레벨은 <b>형태</b>마다 매긴다. "시간 전치사"를 통째로 외운 게 아니라 at은 알고 between은 헷갈릴 수 있기 때문(지금 책갈피도 형태마다 고른다, 사용자 결정).</p>
+<table>
+  <tr><th>문법 (24)</th><th>형태 (예)</th><th>레벨</th></tr>
+  <tr><td>시간 전치사 <code>time-prep</code></td><td>at · from A to B · between A and B</td><td>형태마다 하나씩, 문법 막대는 형태 평균</td></tr>
+  <tr><td>과거 의문문 <code>did-q</code></td><td>Did you …? (+ 대답 Yes, I did / No, I didn't)</td><td>형태 하나</td></tr>
+  <tr><td>예문 없는 문법 (be-past · past-reg …)</td><td>공식 하나를 형태 하나로 친다</td><td>사건 문장으로만 연습(14절)</td></tr>
+</table>
+
+<h2><span class="no">5</span>문법을 만나는 흐름</h2>
+<div class="flow"><span class="s">열쇠 카드<br><small>사건 전 예습</small></span><span class="a">→</span><span class="s">사건<br><small>꿀색 칩 · 밑줄</small></span><span class="a">→</span><span class="s">복습 3단계<br><small>형태 정리</small></span><span class="a">→</span><span class="s y">문법 노트에 들어감<br><small>레벨 0</small></span><span class="a">→</span><span class="s y">문법 연습 5문제<br><small>레벨 1부터</small></span><span class="a">→</span><span class="s y">복습하기에 섞여 나옴<br><small>간격 반복</small></span></div>
+<ul>
+  <li><b>사건을 해결하면</b> 그 사건의 열쇠 문법 형태가 문법 노트에 "아직 연습 안 함"(레벨 0)으로 들어간다. 단어장이 해결한 사건의 단어를 모두 넣는 것과 같다.</li>
+  <li><b>☆ 책갈피</b>는 지금처럼 복습 · 문법 카드에서 누른다. 열쇠가 아닌 문법(밑줄로 만난 것)은 ☆ 해야 문법 노트에 들어간다.</li>
+  <li><b>복습 3단계 끝</b>에 한 줄: "문법 노트에서 연습할 수 있어요" (버튼 없음, 흐름을 끊지 않는다).</li>
+</ul>
+
+<h2><span class="no">6</span>문법 노트 (목록)</h2>
+<div class="screens">
+ <div class="scr"><h4>① 문법 노트</h4>
+  <div class="phone">
+   <div class="ph-title">‹ 문법 노트<span class="n">9</span></div>
+   <div class="seg"><span class="on">전체</span><span>연습 중</span><span>익힘</span><span>☆ 저장</span></div>
+   <div class="listhead"><span>연습할 문법 2</span><span>사건 순</span></div>
+   <div class="plate gl"><div class="t"><b>시간 전치사</b><small>at · from A to B · between A and B</small></div><span class="lvl"><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="star">★</span></div>
+   <div class="plate gl"><div class="t"><b>과거 의문문</b><small>Did you …? · Yes, I did / No, I didn't</small></div><span class="lvl"><i class="f"></i><i></i><i></i><i></i></span><span class="star">☆</span></div>
+   <div class="plate gl"><div class="t"><b>소유 표현</b><small>my / your · his / her · mine / yours</small></div><span class="lvl"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i></span><span class="star">☆</span></div>
+   <div class="plate gl"><div class="t"><b>수량 표현</b><small>too many · not enough · a lot of · some</small></div><span class="lvl"><i></i><i></i><i></i><i></i></span><span class="star">☆</span></div>
+   <div class="plate gl"><div class="t"><b>-teen과 -ty</b><small>thirteen ↔ thirty · fourteen ↔ forty</small></div><span class="lvl"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="star">☆</span></div>
+   <p class="small" style="margin:8px 2px">사건을 더 풀면 문법이 더 들어와요 (24개 중 9개)</p>
+  </div>
+  <p>단어장과 같은 탭 막대(시안 B). 줄마다 문법 이름 · 형태 · 레벨 막대 4칸(초록 = 익힘) · ☆. 순서는 사건 순(배운 순).</p>
+ </div>
+
+</div>
+<ul>
+  <li>탭: <b>전체 · 연습 중(레벨 0–3) · 익힘 · ☆ 저장</b>. 탭 막대 아래 줄 왼쪽은 "연습할 문법 n"(복습 날짜가 된 것), 오른쪽은 순서 표시.</li>
+  <li>막대는 형태 레벨의 평균(반올림). 형태가 하나라도 레벨 0이면 줄 이름 옆에 작은 점(아직 연습 안 한 형태 있음).</li>
+  <li>줄을 누르면 문법 카드(7절).</li>
+  <li>학습 홈의 "문법 노트" 칸에는 "연습할 문법 2"처럼 숫자만.</li>
+</ul>
+
+<h2><span class="no">7</span>문법 카드 (자세히)</h2>
+<div class="screens">
+ <div class="scr"><h4>② 문법 카드</h4>
+  <div class="phone">
+   <div class="ph-title">‹ <span class="eb" style="font-size:13px;font-weight:400;margin-left:6px">문법 노트 · 시간 전치사</span><span class="n star">★</span></div>
+   <div class="paper gcard">
+    <div class="forms"><span>at</span><span class="on">from A to B</span><span>between A and B</span></div>
+    <h2>from A to B</h2>
+    <p style="margin:0;font-size:13px">시작부터 끝까지. <span class="small">"7시부터 10시까지"</span></p>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span class="lvl"><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="small">레벨 2 · 다음 연습 12월 7일</span></div>
+    <div class="ex"><span class="face"></span><b style="font-size:12px">Ray</b> <span class="play" style="width:24px;height:24px"></span><br>I played my guitar on stage <mark>from eight to nine thirty</mark>.<small>도서관 살인사건</small></div>
+    <div class="ex"><span class="face"></span><b style="font-size:12px">Fiona</b> <span class="play" style="width:24px;height:24px"></span><br>I was at my bakery all evening, <mark>from seven to ten</mark>.<small>도서관 살인사건</small></div>
+   </div>
+   <div class="honey next">이 문법 연습하기 · 5문제</div>
+  </div>
+  <p>지금 문법 카드에 세 가지를 더한다: 위 <b>형태 칩</b>(누르면 그 형태로), <b>레벨과 다음 연습 날짜</b>, 아래 <b>[이 문법 연습하기]</b>. 설명 · 사건 문장 · ▶ · 가 · ☆는 지금 그대로.</p>
+ </div>
+</div>
+
+<h2><span class="no">8</span>문법 연습 세트</h2>
+<ul>
+  <li>문법 카드의 [이 문법 연습하기] → <b>5문제</b>. 그 문법의 형태를 고루 섞되 레벨 낮은 형태를 먼저.</li>
+  <li>처음(레벨 0) 연습이면 첫 화면에 형태 칩과 예문 하나를 다시 보여 주고 시작(열쇠 카드 축소판, 넘기기 한 번).</li>
+  <li>틀린 문제는 세트 끝에 한 번 더. 나가도 진행은 남는다.</li>
+  <li>끝나면 결과: 맞힌 수, 형태마다 레벨 변화(at ■■□□ → ■■■□), [문법 노트로] · [한 번 더].</li>
+  <li>복습하기에서는 따로 세트 없이 문제 몇 개가 섞여 나온다(12절).</li>
+</ul>
+
+<h2><span class="no">9</span>문제 유형</h2>
+<p>모두 녹음이 먼저. 레벨이 오를수록 아래 유형으로.</p>
+<table>
+  <tr><th>유형</th><th>레벨</th><th>모습</th><th>듣기평가에서</th></tr>
+  <tr><td><b>G1. 듣고 빈칸 형태 고르기</b></td><td>0–1</td><td>사건 문장 ▶, 문장에 빈칸, 형태 보기 2–3개(③)</td><td>시각 · 위치 듣기</td></tr>
+  <tr><td><b>G2. 듣고 뜻 고르기</b></td><td>1–2</td><td>문장 ▶ → 한국어 해석 2개 중 맞는 것(형태만 다른 짝: "7시에" / "7시부터 10시까지")</td><td>내용 일치</td></tr>
+  <tr><td><b>G3. 질문 듣고 대답 고르기</b></td><td>1–3</td><td>질문 ▶ → 대답 3개(④). Did you …? → No, I didn't. / Whose is this? → It's mine.</td><td>알맞은 응답 고르기 (단골)</td></tr>
+  <tr><td><b>G4. 문장 순서 맞추기</b></td><td>2–3</td><td>문장 ▶ → 낱말 카드를 순서대로 누름(⑤, 노트 받아쓰기와 같은 손놀림)</td><td>어순</td></tr>
+  <tr><td><b>G5. 맞는 문장 고르기</b></td><td>3</td><td>▶ 들은 문장과 같은 것 2개 중 하나. 하나는 형태만 틀림(She have / She has)</td><td>어법</td></tr>
+</table>
+
+<div class="screens">
+ <div class="scr"><h4>③ G1 듣고 빈칸 형태 고르기</h4>
+  <div class="phone">
+   <div class="top"><span class="x">✕</span><div class="bar"><i style="width:40%"></i></div><span>2 / 5</span></div>
+   <div class="q"><span class="play big"></span><span class="res"><b>맞았어요!</b>from eight to nine thirty</span></div>
+   <p class="sent">I played my guitar on stage<br><span class="blank"></span> eight <span class="blank" style="min-width:34px"></span> nine thirty.</p>
+   <div class="opts">
+    <div class="plate">at … and</div><div class="plate okp">from … to</div><div class="plate">between … and</div>
+   </div>
+   <div class="honey next">계속</div>
+  </div>
+  <p>사건에서 Ray가 한 말 그대로, 녹음도 그대로. 보기는 같은 문법의 다른 형태. 결과는 ▶ 아래(학습 탭 규칙).</p>
+ </div>
+ <div class="scr"><h4>④ G3 질문 듣고 대답 고르기</h4>
+  <div class="phone">
+   <div class="top"><span class="x">✕</span><div class="bar"><i style="width:60%"></i></div><span>3 / 5</span></div>
+   <div class="q"><span class="play big"></span><small>질문에 알맞은 대답을 골라요</small></div>
+   <p class="sent" style="font-size:14px;color:var(--soft)">(들리는 말: Did you go into the flowerbed?)</p>
+   <div class="opts">
+    <div class="plate">No, I don't.</div><div class="plate">No, I didn't.</div><div class="plate">No, I wasn't.</div>
+   </div>
+  </div>
+  <p>화단 사건의 탐정 질문. 정답은 파블로의 실제 대답 첫머리 "No, I didn't." 오답은 시제 · 동사만 다른 짝. 들리는 문장은 문제에서는 안 보이고, 결과 뒤에 보인다.</p>
+ </div>
+ <div class="scr"><h4>⑤ G4 문장 순서 맞추기</h4>
+  <div class="phone">
+   <div class="top"><span class="x">✕</span><div class="bar"><i style="width:80%"></i></div><span>4 / 5</span></div>
+   <div class="q"><span class="play big"></span><small>들은 순서대로 눌러요</small></div>
+   <div class="slots"><span>I</span><span>was</span><span>at</span></div>
+   <div class="tiles"><span class="dim">I</span><span>evening</span><span class="dim">was</span><span>my bakery</span><span>all</span><span class="dim">at</span></div>
+   <p class="small" style="text-align:center">Fiona · 도서관 살인사건</p>
+  </div>
+  <p>긴 문장은 덩어리(my bakery)로 묶어 카드 6개 이하. 놓은 카드를 누르면 되돌아감. 노트의 단어 버튼과 같은 모양.</p>
+ </div>
+</div>
+
+<h2><span class="no">10</span>문법마다 쓰는 유형</h2>
+<p>모든 문법에 다섯 유형을 다 쓰지 않는다. 문법에 맞는 것만.</p>
+<table>
+  <tr><th>문법 (사건)</th><th>G1 빈칸</th><th>G2 뜻</th><th>G3 대답</th><th>G4 순서</th><th>G5 맞는 문장</th></tr>
+  <tr><td>시간 전치사 (도서관)</td><td>●</td><td>●</td><td></td><td>●</td><td></td></tr>
+  <tr><td>과거 의문문 (화단)</td><td>●</td><td></td><td>●</td><td>●</td><td>●</td></tr>
+  <tr><td>한 일 묻기 (쌍둥이)</td><td></td><td>●</td><td>●</td><td>●</td><td></td></tr>
+  <tr><td>소유 표현 (소풍) · 내 것 (우산)</td><td>●</td><td>●</td><td>●</td><td></td><td>●</td></tr>
+  <tr><td>위치 표현 (바이올린)</td><td>●</td><td>●</td><td></td><td>●</td><td></td></tr>
+  <tr><td>생김새 is/has · has/was wearing (연 · 꿀 가게)</td><td>●</td><td>●</td><td></td><td></td><td>●</td></tr>
+  <tr><td>수량 표현 (발렌타인)</td><td>●</td><td>●</td><td></td><td></td><td></td></tr>
+  <tr><td>-teen / -ty (레시피)</td><td colspan="5">숫자 듣고 고르기만 (지금 복습의 숫자 듣기 단계와 같음: thirteen / thirty 2개 중)</td></tr>
+  <tr><td>현재진행형 (크리스마스)</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+  <tr><td>열쇠가 아닌 문법 (☆로 넣은 것)</td><td colspan="5">G4 순서만 (사건 문장 그대로 쓸 수 있어서). 보기 짝이 없는 문법이라 G1 · G2는 만들지 않는다</td></tr>
+</table>
+
+<h2><span class="no">11</span>레벨과 복습 간격</h2>
+<p>단어보다 칸이 하나 적다(형태 수가 적고 한 번에 익히기 어려움).</p>
+<div class="lv">
+  <div class="new"><b>0</b>아직 연습 안 함</div>
+  <div><b>1</b>3일 뒤</div>
+  <div><b>2</b>7일 뒤</div>
+  <div><b>3</b>14일 뒤</div>
+  <div class="done"><b>익힘</b>30일 뒤 한 번 확인</div>
+</div>
+<ul>
+  <li>한 세트(또는 복습)에서 그 형태 문제를 <b>처음 시도에 맞히면 +1</b>, 두 번째에 맞히면 그대로, 두 번 틀리면 −1(최소 1). 단어와 같은 규칙.</li>
+  <li>레벨 0 → 1은 문법 연습 세트를 한 번 끝내면(맞든 틀리든). 처음 연습은 배우는 단계라서.</li>
+  <li>익힘에서 틀리면 레벨 2로.</li>
+  <li>문법 막대 4칸 = 레벨 0–3 + 익힘(초록 4칸).</li>
+</ul>
+
+<h2><span class="no">12</span>복습하기에 섞기</h2>
+<ul>
+  <li>학습 홈의 [복습하기]에 복습 날짜가 된 문법 형태 문제가 <b>최대 3개</b> 섞인다(단어 최대 20 · 틀린 문장 최대 2와 함께). 문법은 맨 앞이 아니라 단어 사이에 고루.</li>
+  <li>[복습하기]의 빨간 숫자에도 센다.</li>
+  <li>레벨 0인 형태는 복습에 나오지 않는다(먼저 문법 카드에서 연습 세트).</li>
+</ul>
+
+<h2><span class="no">13</span>채점과 피드백</h2>
+<ul>
+  <li>학습 탭 규칙 그대로: 결과는 ▶ 바로 아래, 아래에는 [계속]만(study-plan 8절).</li>
+  <li>맞으면: 고른 보기 초록 + "맞았어요!" + 정답 형태 한 줄. 문장 전체를 한 번 더 들려준다.</li>
+  <li>두 번 틀리면: 정답 보기 초록, 결과 자리에 정답 형태와 형태의 짧은 뜻("from A to B = A부터 B까지"). [문법 카드 보기] 글자 링크(누르면 카드가 위에 열리고 닫으면 제자리).</li>
+  <li>G3에서 틀린 대답은 왜 틀렸는지 한 줄("Did로 물으면 did로 대답해요"). 문법마다 1–2줄만 데이터에 둔다.</li>
+</ul>
+
+<h2><span class="no">14</span>문제는 어떻게 만드나 (데이터)</h2>
+<table>
+  <tr><th>유형</th><th>재료</th><th>손으로 넣을 것</th></tr>
+  <tr><td>G1 빈칸</td><td>사건 줄 중 <code>examples[].match</code>에 걸리는 말 → 그 부분을 빈칸. 보기는 같은 문법의 다른 <code>head</code></td><td>보기가 문장에 맞게 보이는 꼴(at … and / from … to) <code>blankForm</code></td></tr>
+  <tr><td>G2 뜻</td><td>사건 줄의 한국어 해석(이미 있음) + 형태만 바꾼 오답 해석</td><td>오답 해석 1개씩 (문법마다 3–5줄)</td></tr>
+  <tr><td>G3 대답</td><td>사건의 질문 녹음 + 실제 대답 첫머리</td><td>질문 · 정답 · 오답 2 묶음 <code>GRAMMAR[id].pairs</code> (문법마다 2–4개)</td></tr>
+  <tr><td>G4 순서</td><td>사건 줄 그대로, 녹음 그대로</td><td>없음(덩어리는 노트 단어 버튼 단위를 씀)</td></tr>
+  <tr><td>G5 맞는 문장</td><td>사건 줄 + 형태 하나만 틀린 문장</td><td>틀린 문장 1개씩 (글자로만, 녹음 없음)</td></tr>
+</table>
+<ul>
+  <li><b>녹음 크레딧 0</b>: 문제의 소리는 모두 사건 녹음이나 열쇠 예문 녹음(<code>audio/examples/</code>). G5의 틀린 문장은 소리를 내지 않는다(틀린 영어를 들려주지 않기).</li>
+  <li>사건 줄이 2개보다 적은 형태는 열쇠 예문으로 채운다(예문은 이미 녹음 있음).</li>
+  <li>처음에는 열쇠 문법 11개만. 예문 없는 문법은 3단계.</li>
+</ul>
+
+<h2><span class="no">15</span>저장 데이터</h2>
+<table>
+  <tr><th>키</th><th>내용</th></tr>
+  <tr><td><code>detective.srs</code> (단어와 같은 곳)</td><td><code>"g:time-prep#from A to B": { lv:2, due:"2026-12-07", ok:3, ng:1 }</code>. 앞에 <code>g:</code>를 붙여 단어와 섞이지 않게</td></tr>
+  <tr><td><code>detective.grammarBook</code></td><td>지금 것 그대로(☆ 책갈피). 문법 노트의 "☆ 저장" 탭이 읽는다</td></tr>
+  <tr><td>옮기기</td><td>처음 열 때: 해결한 사건의 열쇠 형태를 레벨 0으로 넣는다. 책갈피한 열쇠 아닌 문법도 레벨 0</td></tr>
+</table>
+
+<h2><span class="no">16</span>만드는 순서</h2>
+<ol>
+  <li><b>1단계 — 문법 노트와 G1 · G3</b>: 문법 노트 목록(탭 막대 · 막대), 문법 카드에 형태 칩 · 레벨 · [연습하기], 연습 세트(G1 · G3) + 결과, 레벨 저장. 열쇠 문법 11개의 <code>blankForm</code> · <code>pairs</code> 데이터.</li>
+  <li><b>2단계 — 복습에 섞기, G2 · G4</b>: 복습하기에 문법 최대 3개, G2 오답 해석, G4 순서 맞추기.</li>
+  <li><b>3단계 — G5와 그 밖의 문법</b>: 맞는 문장 고르기, ☆로 넣은 열쇠 아닌 문법(G4만), 학습 기록에 "익힌 문법 n".</li>
+</ol>
+<p class="small">학습 탭 기획(study-plan 17절)의 1단계(단어)가 먼저다. 문법 1단계는 그 뒤, 같은 화면 부품(탭 막대 · 퀴즈 판 · 결과)을 그대로 쓴다.</p>
+
+<h2><span class="no">17</span>정할 것</h2>
+<div class="box key">추천을 기본값으로 넣어 두었다. 바꿀 것만 말하면 된다.
+<ol style="margin-top:6px">
+  <li><b>열쇠 문법 자동 넣기</b>: 사건을 해결하면 열쇠 문법이 문법 노트에 저절로 들어간다(레벨 0). 지금은 "자동 저장 없음, 책갈피로만"이라 <b>예전 결정을 바꾸는 것</b>. ☆ 저장 탭은 지금처럼 책갈피한 것만.</li>
+  <li><b>레벨 칸 수</b>: 문법은 4칸(0–3 + 익힘), 간격 3 · 7 · 14 · 30일.</li>
+  <li><b>복습에 섞는 수</b>: 하루 최대 3문제.</li>
+  <li><b>문제 유형</b>: 1단계는 G1 빈칸 · G3 대답 고르기 두 가지.</li>
+  <li><b>G5 틀린 문장</b>: 틀린 영어를 글자로 보여 주는 문제를 넣을지(듣기평가 어법 문제 대비) — 기본은 3단계에 넣되 소리는 내지 않음.</li>
+</ol></div>
+</main>
+</body>
+</html>
