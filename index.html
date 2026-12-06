@@ -2193,6 +2193,31 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .me-track{position:relative;height:18px;margin-top:8px}
 .me-track::before{content:"";position:absolute;inset:0;border:solid transparent;border-width:0 9px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 9px stretch}
 .me-track i{position:absolute;left:3px;top:3px;bottom:3px;box-sizing:border-box;min-width:12px;border:solid transparent;border-width:0 6px;border-image:url(assets/ui/me/fill.webp) 0 43 fill / 0 6px stretch}
+/* 학습 기록 (user pick 2026-12-06: 시안 A, top card 1): 마이's cards, bars and groove; three equal numbers split by
+   dashes, the longest run and the days in a small line under them, the month with ‹ ›, each case's words */
+.me-card h2 small{font-family:var(--f-body);font-size:12px;color:var(--ink-soft);margin-left:4px}
+.rec-nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.rec-nums > div{display:flex;flex-direction:column;gap:2px;padding:2px 0}
+.rec-nums > div + div{border-left:1.5px dashed #DCC9A6}
+.rec-nums b{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.1}
+.rec-nums b small{font-family:var(--f-body);font-size:13px;margin-left:1px}
+.rec-nums span{font-size:12px;color:var(--ink-soft)}
+.rec-foot{margin:10px 2px 0;padding-top:8px;border-top:1.5px dashed #DCC9A6;font-size:12px;color:var(--ink-soft);text-align:center}
+.rec-sum{margin:10px 0 2px;font-size:12px;color:var(--ink-soft);text-align:right}
+.rec-mhead{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 8px;font-family:var(--f-display);font-size:15px}
+.rec-mhead button{border:0;background:none;font-size:20px;color:var(--ink);padding:0 6px;line-height:1;cursor:pointer}
+.rec-mhead button[disabled]{opacity:.25;cursor:default}
+.rec-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;max-width:360px;margin:0 auto;text-align:center;font-size:12px}
+.rec-cal .w{font-size:11px;color:var(--ink-soft);padding-bottom:2px}
+.rec-cal span:not(.w){display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:auto;border-radius:50%}
+.rec-cal .on{background:rgba(242,207,115,.8)}
+.rec-cal .today{outline:2px solid var(--ink);outline-offset:-2px}
+.rec-cal .future{color:#C9B89A}
+.rec-case{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1.5px dashed #DCC9A6;font-size:14px}
+.rec-case:last-child{border-bottom:0}
+.rec-case .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-case .me-track{flex:none;width:84px;margin:0}
+.rec-case .k{font-family:var(--f-display);font-size:13px;color:var(--ink-soft);white-space:nowrap;min-width:44px;text-align:right}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1.5px dashed #DCC9A6;font-size:14px}
 .set-row:last-of-type{border-bottom:0}
 /* one size of switch: two equal halves in a sunken paper groove, the chosen half a raised honey chip */
@@ -5170,11 +5195,15 @@ Object.assign(VIOLIN_CASE.people.momo.audio, { m1:'audio/violin/momo-m1b.mp3' })
    Daisy (Mabel), Coco (Liza; her id is still mae), Tess (Callan) and Nico (Ian). */
 // a sleigh box tapped before the scale has shown the heavy one: the detective's line from the officer scene (which-box)
 const BOX_WAIT = { until:['!weighed'], en:'They all look the same. I need a way to check them.', ko:'다 똑같아 보여. 확인할 방법이 필요해.', audio:'audio/christmas/detective-which-box.mp3' };
+// what Ella's question waits for (pick, user decision 2026-12-07: no deduction board, the player tells Ella who took
+// the star and the officer takes Nico): every photo before the box is opened and the look at Tess's table
+const CHRISTMAS_READY = ['storeroom-0', 'tent-5', 'giftlist-0', 'sleigh-0', 'toystar-0', 'backyard-0', 'sleigh-1', 'cocoslip-0', '!table-seen'];
 const CHRISTMAS_CASE = {
   start:'badger',
+  noBoard:true,   // no deduction board (user decision 2026-12-07): telling Ella who took the star is the solving
   leaveOpen:true,
   accused:'nico',
-  // evidence chip shown (user decision 2026-11-15): the photos the questioning holds up (seven, evidenceNeed)
+  // evidence chip shown (user decision 2026-11-15): what the questioning holds up (five, one a claim since 2026-12-07; evidenceNeed)
   // the officer and Ella come to the sleigh in the middle of the questioning (design 7절), not from its start
   lateJoin:true,
   people:{
@@ -5205,6 +5234,17 @@ const CHRISTMAS_CASE = {
         { id:'e3', en:'Did you see Daisy this morning?', ko:'오늘 아침에 데이지를 봤어?' }
       ],
       needs:{ e1:['ella:e0'], e2:['ella:e0'], e3:['holly:h4'] },
+      // the solving (user decision 2026-12-07, no deduction board): everything talked and found, she asks who took the
+      // star; a wrong name waits for another look at the sleigh (pick.back). Nico: the questioning (ENDING.script)
+      // starts, where the officer comes and takes him
+      pick:{ when:['all-talked', ...CHRISTMAS_READY], back:'sleigh',
+        ask:{ key:'who', en:'Who took the star?', ko:'누가 별을 가져갔어?' },
+        again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
+      actions:[
+        { id:'nico', when:['!pick-open'], guess:'right', en:'It was Nico.', ko:'니코였어.', ending:true, lines:[] },
+        ...[['mae', 'Coco', '코코'], ['tess', 'Tess', '테스'], ['holly', 'Daisy', '데이지']].map(([id, en, ko]) => ({ id, when:['!pick-open'], guess:'wrong',
+          en:`It was ${en}.`, ko:`${ko}였어.`, lines:[ { det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } ] }))
+      ],
       // only the storeroom is told (design 장면 3); Daisy stands there unnamed in the notice (quiet, user request: Ella
       // never mentions her)
       unlocks:{ e2:{ places:['storeroom'], quiet:['holly'] } },
@@ -5491,11 +5531,10 @@ const CHRISTMAS_CASE = {
         { clue:6, x:36.5, y:49, w:7, h:11, front:true } ] },   // left of Tess's head, over her picture's empty corner
     { id:'sleigh', x:18, y:54, mapArt:{ src:'assets/places/world/map-sleigh.webp', w:28 }, label:'Delivery Sleigh', artWidth:1376, artHeight:1028, snow:true,   // taller: the storeroom far off shows (user pick, free)
       clues:[
-        // the boxes photographed (user request 2026-11-16: held up together with Coco's slip, claim-may; the player counts
-        // them, the line does not); the marks photographed again (user decision 2026-11-16: held up with the storeroom's
-        // marks when Nico says he never went near the storeroom)
-        { label:'Boxes on the sleigh', en:'The boxes look the same.', ko:'상자들이 똑같아 보여.' },
-        { label:'Marks by the post', en:'More marks over here.', ko:'이쪽에도 자국이 있네.' },
+        // the boxes only looked at (user decision 2026-12-07: one piece of evidence a claim, Coco's slip answers claim-may;
+        // the player counts them, the line does not); the marks only looked at (user decision 2026-12-07: too hard as evidence, no photo)
+        { label:'Boxes on the sleigh', prop:true, en:'The boxes look the same.', ko:'상자들이 똑같아 보여.' },
+        { label:'Marks by the post', prop:true, en:'More marks over here.', ko:'이쪽에도 자국이 있네.' },
         { label:'Big sack', prop:true, en:"That's a big sack!", ko:'정말 큰 자루네!' },
         { label:'Empty box', prop:true, en:'Nothing in this one.', ko:'이 상자는 비었네.' },
         { label:"Tess's table", take:'!table-seen', lines:[ { key:'current-table-observation', en:"I can see Tess's table.", ko:'테스의 탁자가 보여.' } ] },
@@ -5552,8 +5591,8 @@ const CHRISTMAS_CASE = {
     { id:'backyard', inspect:true, back:'storeroom', label:'Storeroom', artWidth:1200, artHeight:896, snow:true,
       // the back door again: back inside (user request), the storeroom's own door button (door:true, go)
       // Daisy's handcart by the door: looked at only (user request 2026-11-16), what is in it, nothing more
-      // the marks a photo again (user decision 2026-11-16: the questioning holds them up with the sleigh's)
-      clues:[ { label:'Marks outside', en:'There are marks in the snow.', ko:'눈 위에 자국이 있어.' }, { label:'Back door', go:'storeroom' },
+      // the marks only looked at (user decision 2026-12-07: too hard as evidence; was a photo held up with the sleigh's)
+      clues:[ { label:'Marks outside', prop:true, en:'There are marks in the snow.', ko:'눈 위에 자국이 있어.' }, { label:'Back door', go:'storeroom' },
         { label:'Handcart', prop:true, en:'Just decorations in the handcart.', ko:'손수레에는 장식품뿐이야.' } ],
       spots:[ { clue:0, x:0, y:45, w:100, h:55, photo:{ x:0, y:0, w:1195, h:896 } }, { clue:1, x:29, y:22, w:9, h:23, door:true, arrow:'down' },
         { clue:2, x:37, y:37, w:24, h:25 } ] },
@@ -5576,9 +5615,8 @@ const CHRISTMAS_CASE = {
       spots:[ { clue:0, x:37.6, y:18.2, w:24.7, h:60.4, photo:{ x:355, y:122, w:667, h:500 } } ] },
     // Tess's gift list seen from the front (from the tent)
     { id:'giftlist', inspect:true, back:'tent', label:'Gift Tent', artWidth:1376, artHeight:768,
-      // the list photographed here is the questioning's evidence for "Tess gave me some of these gifts" (user decision
-      // 2026-11-16: the list, not the toys' table)
-      clues:[ { label:"Tess's gift list", en:"It's Tess's list for the delivery.", ko:'테스의 배송 목록이야.' } ],
+      // only looked at (user decision 2026-12-07: one piece of evidence a claim; Tess's t3 answers "Tess gave me some")
+      clues:[ { label:"Tess's gift list", prop:true, en:"It's Tess's list for the delivery.", ko:'테스의 배송 목록이야.' } ],
       spots:[ { clue:0, x:37.6, y:16.1, w:24.7, h:64.7, photo:{ x:335, y:107, w:707, h:530 } } ] },
     // the gold star's back fits the close look's visible width (~400 around x 688, user request), as the gift list does
     // front first, 뒤집기 turns it over to its back (flip, as Tess's star; user request 2026-11-16: the player checks the back)
@@ -5592,8 +5630,8 @@ const CHRISTMAS_CASE = {
   ],
   // design 6절: every talk, the photos before the box is opened, the look at Tess's table (ready; the case is only
   // looked at, seen); needed: those that must be in the evidence notebook
-  needed:['giftlist-0', 'toystar-0', 'cocoslip-0'],
-  ready:['storeroom-0', 'tent-5', 'giftlist-0', 'sleigh-0', 'toystar-0', 'backyard-0', 'sleigh-1', 'cocoslip-0', '!table-seen'],
+  needed:['toystar-0', 'cocoslip-0'],   // the gift list and the boxes only looked at (2026-12-07), in ready
+  ready:CHRISTMAS_READY,
   // the detective's thoughts, once each, when their conditions are met (design 2절)
   // 단서 찾기 힌트: what the detective says with the sparkle (user request 2026-11-16: the arrow alone was not clear).
   // Only where to look or who to talk to, never what it is or what it means. Keyed by what is pointed at: a spot
@@ -5634,7 +5672,7 @@ const CHRISTMAS_CASE = {
     { when:['nico:n4'], line:{ key:'toy-star-thought', en:'Tess took the star? I should go back and check.', ko:'테스가 별을 가져갔다고? 돌아가서 확인해 봐야겠어.' } },
     // only once Nico's n4 sent the detective back (review 2026-11-16: the star can be photographed before the sleigh is known)
     { when:['toystar-0', 'nico:n4'], line:{ key:'back-to-sleigh-thought', en:'I should go back to the sleigh.', ko:'썰매로 돌아가 봐야겠어.' } },
-    { when:['!table-seen'], line:{ key:'compare-thought', en:'I should compare the notes and the photos.', ko:'기록과 사진을 비교해 봐야겠어.' } },
+    { off:true, when:['!table-seen'], line:{ key:'compare-thought', en:'I should compare the notes and the photos.', ko:'기록과 사진을 비교해 봐야겠어.' } },
     { off:true, when:['sleigh-10'], line:{ key:'box-contents', en:"Nico said this was a gift. There's a star inside.", ko:'니코는 선물이라고 했지. 안에는 별이 있어.' } },   // a thought: of Nico, not to him (review 2026-11-16)
     // last, so saved thought numbers keep their place; once the officer says to open a box and the scale is not yet taken (review 3: nothing led back to it; the scale
     // stays optional, design 상자 고르기): the storeroom line again, where to go only
@@ -5642,6 +5680,8 @@ const CHRISTMAS_CASE = {
     // Ella's e3 opens with Daisy's h4 and the deduction waits for it (review 2026-11-16: nothing led back to her); who to
     // ask only
     { when:['holly:h4'], unless:['ella:e3'], line:{ key:'ella-daisy-thought', en:'I should ask Ella about Daisy.', ko:'엘라에게 데이지에 대해 물어봐야겠어.' } },
+    // everything found (Ella's pick waits for it, user decision 2026-12-07): who to go to only
+    { when:['all-talked', ...CHRISTMAS_READY], line:{ key:'think-ella', en:"Let's go back to Ella.", ko:'엘라에게 돌아가자.' } },
   ],
   positions:{
     badger:{x:28, floor:97, height:46},
@@ -5672,74 +5712,8 @@ const CHRISTMAS_CASE = {
   // now a board map like the twins case's (user decision 2026-12-03, scripts/cut-world-map-art.py): a snowy square, the
   // tree on the plaza in the middle; the old picture is christmas/map-festival.webp
   map:'assets/places/world/board-christmas.webp', mapRatio:811 / 1235, mapBoard:true,
-  deduce:{
-    people:[['Coco Koala', 'mae'], ['Tess Tortoise', 'tess'], ['Nico Penguin', 'nico'], ['Daisy Sheep', 'holly']],
-    places:[], things:[], colors:[], times:[],
-    // whose cards get a photo beside them (the O or X cards)
-    suspects:[['holly', 'Daisy'], ['mae', 'Coco'], ['tess', 'Tess'], ['nico', 'Nico']],
-    go:'니코 심문 시작',
-    miss:{ en:"That doesn't match the notes. Let's listen again.", ko:'기록과 맞지 않아. 다시 들어 보자.' },
-    qs:[
-      // design 7절 (user decision): the board follows the detective's thinking. What the star is → only a toy star found →
-      // what may have happened to it → each person's story, O or X (the player marks it, no mark is drawn by itself) → who
-      // looks suspicious → what to check next. The right answer sits in a different place on each card; long answers
-      // have three or four choices (user request)
-      { step:1, q:'What did Ella say about the star?', qKo:'엘라가 별에 대해 뭐라고 했어?',
-        card:"The star is made of {opt:real gold}, so it's very {opt2:heavy}.", cardKo:'별은 진짜 금으로 만들어서 아주 무거워.',
-        opts:['glass', 'wood', 'real gold', 'paper', 'plastic', 'silver'], opts2:['light', 'soft', 'small', 'heavy', 'big', 'thin'],
-        right:"That's what Ella told us.", rightKo:'엘라가 그렇게 말했어.',
-        hint:"Listen to Ella's answer about the star again.", hintKo:'엘라의 별 설명을 다시 들어 봐.' },
-      { step:2, q:'What star did we find at the festival?', qKo:'축제장에서 어떤 별을 찾았어?',
-        card:'We only found {opt:a toy star} at the festival.', cardKo:'축제장에서는 장난감 별만 찾았어.',
-        opts:['the gold star', 'no star', 'a paper star', 'a toy star'],
-        right:"Tess's star has no leaf pattern on the back.", rightKo:'테스의 별은 뒷면에 잎사귀 무늬가 없어.',   // user decision 2026-11-16: no t4, the photo is enough
-        hint:"Look at the photo of the back of Tess's star.", hintKo:'테스의 별 뒷면 사진을 봐.' },
-      { step:3, q:'It is real gold. What could have happened to it?', qKo:'진짜 금이야. 별에 무슨 일이 있었을까?',
-        card:'The star may have been {opt:stolen}.', cardKo:'누가 별을 훔쳐 갔을 수도 있어.',
-        opts:['melted', 'stolen', 'blown away', 'broken'],
-        right:"Let's check everyone's stories.", rightKo:'모두의 말을 하나씩 확인해 보자.',
-        hint:'Real gold is heavy, and it costs a lot.', hintKo:'진짜 금은 무겁고 아주 비싸.' },
-      // each story: O when the clues agree, X when they don't (Nico's two lies)
-      { step:4, who:'holly', q:"Does Daisy's story match the clues? O or X?", qKo:'데이지의 말이 단서와 맞아? O일까 X일까?',
-        card:'Daisy: "Coco and Tess went into the storeroom." {opt:O}', cardKo:'데이지: "코코와 테스가 창고에 들어갔어." O',
-        opts:['O', 'X'],
-        right:'Coco and Tess both said they went in.', rightKo:'코코와 테스 둘 다 창고에 들어갔다고 했어.',
-        hint:"Listen to Coco's and Tess's answers about the storeroom.", hintKo:'코코와 테스의 창고 대답을 들어 봐.' },
-      { step:5, who:'mae', q:"Does Coco's story match the clues? O or X?", qKo:'코코의 말이 단서와 맞아? O일까 X일까?',
-        card:'Coco: "I gave Nico four boxes." {opt:O}', cardKo:'코코: "니코에게 상자 넷을 줬어." O',
-        opts:['O', 'X'],
-        right:"Nico signed for four boxes on Coco's slip.", rightKo:'니코가 코코의 인수증에 상자 넷을 받았다고 서명했어.',
-        hint:"Look at the photo of Coco's slip.", hintKo:'코코의 인수증 사진을 봐.' },
-      { step:6, who:'tess', q:"Does Tess's story match the clues? O or X?", qKo:'테스의 말이 단서와 맞아? O일까 X일까?',
-        card:'Tess: "My gifts aren\'t ready yet." {opt:O}', cardKo:'테스: "내 선물은 아직 준비가 안 됐어." O',
-        opts:['O', 'X'],
-        right:'All six toy gifts are still on his table.', rightKo:'장난감 선물 여섯 개가 다 작업대에 있어.',
-        hint:"Look at the photo of Tess's gift list.", hintKo:'테스의 선물 목록 사진을 봐.' },   // recorded h6 (2026-11-16)
-      { step:7, who:'nico', q:"Does Nico's story match the clues? O or X?", qKo:'니코의 말이 단서와 맞아? O일까 X일까?',
-        card:'Nico: "Coco and Tess wrapped these gifts." {opt:X}', cardKo:'니코: "코코와 테스가 이 선물들을 포장했어." X',
-        opts:['O', 'X'],
-        right:'Coco gave him four boxes, and Tess gave him none. There are five boxes on the sleigh.', rightKo:'코코는 상자 넷을 줬고, 테스는 하나도 안 줬어. 썰매에는 상자가 다섯 개 있어.',
-        hint:"Count the boxes on the sleigh. Then listen to Coco's and Tess's answers again.", hintKo:'썰매 위 상자를 세어 보고, 코코와 테스의 대답을 다시 들어 봐.' },
-      // his n5 (review 1): the sleigh marks are what the two photos show
-      { step:8, who:'nico', q:"What about Nico's sleigh story? O or X?", qKo:'니코의 썰매 이야기는? O일까 X일까?',
-        card:'Nico: "The sleigh stayed right here all morning." {opt:X}', cardKo:'니코: "썰매는 아침 내내 바로 여기 있었어." X',
-        opts:['O', 'X'],
-        right:'The sleigh marks go from the storeroom past the post to his sleigh.', rightKo:'썰매 자국이 창고에서 기둥 옆을 지나 니코의 썰매까지 이어져.',
-        // the marks are photos again (user decision 2026-11-16, the questioning holds them up): the two photos (recorded h8)
-        hint:'Look at the two photos of the marks. Find the same wooden post.', hintKo:'자국 사진 두 장을 보고 같은 나무 기둥을 찾아 봐.' },
-      // no who: a photo beside this card would show the answer (user request)
-      { step:9, q:'Who looks suspicious?', qKo:'누가 수상해 보여?',
-        card:'{opt:Nico} looks suspicious.', cardKo:'니코가 수상해 보여.',
-        opts:['Coco', 'Tess', 'Daisy', 'Nico'],
-        right:'Nico said Coco and Tess wrapped the gifts. He also said his sleigh never moved.', rightKo:'니코는 코코와 테스가 선물을 포장했다고 했어. 썰매도 한 번도 안 움직였다고 했지.',
-        hint:'Which stories got an X?', hintKo:'어느 말에 X를 골랐지?' },
-      { step:10, q:'What should we check next?', qKo:'다음에 무엇을 확인해야 할까?',
-        card:'We should check {opt:the boxes on the sleigh}.', cardKo:'썰매 위 상자들을 확인해야 해.',
-        opts:['the Christmas tree', 'the boxes on the sleigh', 'the gift tent', 'the storeroom shelf'],
-        right:"Let's ask Nico about the boxes.", rightKo:'니코에게 상자에 관해 물어보자.',
-        hint:'There is one box too many on the sleigh.', hintKo:'썰매에는 상자가 하나 더 있어.' }
-    ]
-  },
+  // no board (noBoard): an empty one so the shared deduction code has something to read
+  deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
     intro:[],
     // soft Christmas music from the lighting to the end (user request; the user's own download, 16.6 s, looped)
@@ -5750,8 +5724,8 @@ const CHRISTMAS_CASE = {
     script:[
       // user request 2026-11-16: the questioning starts from the boxes (deduction 10); he names Tess first, then Coco
       { ask:true, key:'challenge', en:'Nico, where did the boxes on your sleigh come from?', ko:'니코, 썰매 위 상자들은 어디서 났어?' },
-      // Tess only (user request 2026-11-16: the evidence here is all Tess's), answered by his gift list and his t3 together
-      { claim:true, accept:['tess:t3', 'giftlist-0'], together:true,
+      // Tess only (user request 2026-11-16), answered by his t3 (user decision 2026-12-07: one piece of evidence a claim)
+      { claim:true, accept:['tess:t3'],
         miss:{ det:true, key:'miss-tess-gifts', en:"That doesn't show Tess's toy gifts.", ko:'그건 테스의 장난감 선물을 보여 주지 않잖아.' },
         lines:[ { who:'nico', key:'claim-gift', en:"Tess gave me some of them. I'm just loading them.", ko:'테스가 그중 몇 개를 줬어. 난 싣고 있을 뿐이야.' } ],
         hit:[ { det:true, key:'open-q1', en:'Tess is still wrapping. All six gifts are still on his table.', ko:'테스는 아직 포장 중이야. 선물 여섯 개 다 아직 작업대에 있어.' } ] },
@@ -5763,24 +5737,16 @@ const CHRISTMAS_CASE = {
           { det:true, key:'toy-star', en:"Look. There's no leaf pattern on the back.", ko:'봐. 뒷면에 잎사귀 무늬가 없어.' } ] },
       // one more excuse (user request 2026-11-16, pick A): Tess took the tree's star and hid it; Daisy's h2 shows Tess
       // was never in the storeroom alone (the detective says only what Daisy said)
-      // user decision 2026-11-16: Daisy's h2 (the storeroom) and Tess's t5 (the rest of the morning) together
-      { claim:true, accept:['holly:h2', 'tess:t5'], together:true,
+      // Daisy's h2 only (user decision 2026-12-07: one piece of evidence a claim; was h2 and Tess's t5 together)
+      { claim:true, accept:['holly:h2'],
         miss:{ det:true, key:'miss-tess-alone', en:"That doesn't show who Tess was with.", ko:'그건 테스가 누구와 있었는지 보여 주지 않잖아.' },
         lines:[ { who:'nico', key:'claim-tess-hid', mood:'nervous', en:"Not that star! I saw him take the tree's star. He hid it somewhere!", ko:'그 별 말고! 테스가 트리의 별을 가져가는 걸 봤어. 어딘가 숨겼겠지!' } ],
-        hit:[ { det:true, key:'together', en:'Daisy said Coco and Tess came in together and left together.', ko:'데이지는 코코와 테스가 같이 들어왔다가 같이 나갔다고 했어.' },
-          { det:true, key:'tess-stayed', en:'And Tess said he stayed here with Coco all morning.', ko:'그리고 테스는 아침 내내 코코와 여기 있었다고 했어.' } ] },
-      // user decision 2026-11-16: the two photos of the marks together (the player joins them by the post; the detective
-      // says only what each photo shows)
-      { claim:true, accept:['backyard-0', 'sleigh-1'], together:true,
-        miss:{ det:true, key:'miss-storeroom', en:"That doesn't show where you went.", ko:'그건 네가 어디 갔는지 보여 주지 않잖아.' },
-        lines:[ { who:'nico', key:'claim-storeroom', mood:'nervous', en:"So what? I didn't even go near the storeroom!", ko:'그래서 뭐? 난 창고 근처에도 안 갔어!' } ],
-        hit:[ { det:true, key:'marks-door', en:"These marks come out of the storeroom's back door.", ko:'이 자국은 창고 뒷문에서 나와.' },
-          { det:true, key:'marks-sleigh', en:'And these marks go under your sleigh.', ko:'그리고 이 자국은 네 썰매 밑으로 이어져.' },
-          { who:'nico', key:'toy-reply', mood:'nervous', en:"Well... I still didn't take anything.", ko:'그래도… 난 아무것도 안 가져갔어.' },
-          // back to the boxes (user decision 2026-11-16: the box too many comes last, right before the officer comes)
-          { det:true, key:'boxes-again', en:'So where did the boxes on your sleigh come from?', ko:'그럼 썰매 위 상자들은 어디서 났어?' } ] },
-      // the sleigh's boxes and Coco's slip held up together (user request 2026-11-16; together: both, nothing else)
-      { claim:true, accept:['sleigh-0', 'cocoslip-0'], together:true,
+        hit:[ { det:true, key:'together', en:'Daisy said Coco and Tess came in together and left together.', ko:'데이지는 코코와 테스가 같이 들어왔다가 같이 나갔다고 했어.' } ] },
+      // the marks round ("I didn't even go near the storeroom!") taken out (user decision 2026-12-07: the marks are too hard as
+      // evidence, only looked at now). An empty step in its place, so a save paused at the sleigh (scriptPause.si) keeps its number
+      { lines:[] },
+      // Coco's slip only (user decision 2026-12-07: one piece of evidence a claim; the boxes are looked at, counted by the player)
+      { claim:true, accept:['cocoslip-0'],
         miss:{ det:true, key:'miss-may-gifts', en:"That doesn't show Coco's gifts.", ko:'그건 코코의 선물을 보여 주지 않잖아.' },
         lines:[ { who:'nico', key:'claim-may', mood:'nervous', en:"They're all Coco's gifts. She gave them to me.", ko:'다 코코의 선물이야. 코코가 나한테 줬어.' } ],
         // then the box too many (user request 2026-11-16: the detective asks about it, after the two held up together)
@@ -5827,7 +5793,7 @@ const CHRISTMAS_CASE = {
         { who:'badger', key:'take', en:'Nico, come with me.', ko:'니코, 나와 같이 가자.' }
       ] }
     ],
-    confront:[ { accept:['tess:t3', 'giftlist-0'], together:true }, { accept:['toystar-0'] }, { accept:['holly:h2', 'tess:t5'], together:true }, { accept:['backyard-0', 'sleigh-1'], together:true }, { accept:['sleigh-0', 'cocoslip-0'], together:true }, { accept:['starback-0'] } ],
+    confront:[ { accept:['tess:t3'] }, { accept:['toystar-0'] }, { accept:['holly:h2'] }, { accept:['cocoslip-0'] }, { accept:['starback-0'] } ],
     miss:{ who:'nico', key:'wrong', en:"That doesn't explain anything.", ko:'그걸로는 아무것도 설명이 안 되잖아.' },
     // design 장면 9: the star to Ella by the sleigh (she is already there), then the lighting in the square at night
     handoff:[
@@ -5856,7 +5822,7 @@ CHRISTMAS_CASE.places.forEach(pl => pl.clues.forEach((c, i) => { if(!c.take && c
 CHRISTMAS_CASE.places.find(pl => pl.id === 'sleigh').clues.forEach(c => { if(c.label === 'Box') c.wait = BOX_WAIT; });
 Object.entries(CHRISTMAS_CASE.items).forEach(([id, it]) => { it.audio = `audio/christmas/detective-item-${id}.mp3`; });
 Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-check', 'open-order', 'take'],
-  ella:['hello', 'e0', 'e1', 'e2', 'e3', 'check-supplies', 'check-in', 'weigh-hint', 'confirm-owner', 'thanks', 'lighting-invite', 'countdown', 'merry'],
+  ella:['hello', 'e0', 'e1', 'e2', 'e3', 'who', 'check-supplies', 'check-in', 'weigh-hint', 'confirm-owner', 'thanks', 'lighting-invite', 'countdown', 'merry'],
   holly:['h1', 'h2', 'h3', 'h4', 'hello', 'ready'],
   mae:['hello', 'm0', 'm1', 'm3', 'm4', 'ready', 'star'],
   tess:['hello', 'ready', 'star', 'storeroom', 't5', 't1', 't3'],
@@ -6583,7 +6549,8 @@ const PLACES = PACK ? PACK.places : [
       { clue:6, x:77.5, y:114, w:8, h:9.5, photo:{x:1060,y:830,w:120,h:90} },
       { clue:6, x:61, y:149, w:8, h:12, photo:{x:830,y:1130,w:120,h:90} }
     ]},
-  { id:'bakery', x:17, y:58, mapArt:{ src:'assets/places/world/map-bakery.webp', w:30 }, label:"Fiona's Bakery", artWidth:1376, artHeight:768,
+  // smaller and a little in, so the map has room on its left (user request 2026-12-07: it filled the left edge)
+  { id:'bakery', x:20, y:58, mapArt:{ src:'assets/places/world/map-bakery.webp', w:24 }, label:"Fiona's Bakery", artWidth:1376, artHeight:768,
     clues:[
       { label:'Front door', en:'A sign on the door: CLOSED AT 7 PM.', ko:'문에 붙은 안내문: 오후 7시에 문 닫음.', audio:'audio/detective-bakery-door.mp3' },
       { label:'Oven', en:'The blueberry pies in the oven are burnt black.', ko:'오븐 속 블루베리 파이가 까맣게 탔다.', audio:'audio/detective-bakery-oven.mp3' },
@@ -6635,7 +6602,8 @@ const PLACES = PACK ? PACK.places : [
       { clue:5, x:74.2, y:49, w:7.2, h:15, photo:{x:982,y:362,w:200,h:150} }
     ]},
   // Betty Bear's house (user decision): shown once the bakery's order board is photographed. Only things to look at.
-  { id:'bettyhome', x:84, y:18, mapArt:{ src:'assets/places/world/map-bettyhome.webp', w:28 }, label:"Betty's House", artWidth:1376, artHeight:768,
+  // in from the top-right corner, clear of the map's close button (user request 2026-12-07)
+  { id:'bettyhome', x:74, y:26, mapArt:{ src:'assets/places/world/map-bettyhome.webp', w:26 }, label:"Betty's House", artWidth:1376, artHeight:768,
     clues:[
       { label:'Bread basket', prop:true, en:'An empty bread basket on the table.', ko:'식탁 위의 빈 빵 바구니.', audio:'audio/detective-bettyhome-basket.mp3' },
       { label:'Honey jars', prop:true, en:'Jars of golden honey on the shelf.', ko:'선반 위의 황금빛 꿀단지들.', audio:'audio/detective-bettyhome-honey.mp3' },
@@ -8570,9 +8538,35 @@ function playExample(file){
 }
 // One sentence of an answer: the matching part of the recording (or that sentence by browser TTS).
 function replaySentence(ref, idx){
-  const [id, qid] = ref.split(':'), range = SENTENCE_TIMES[ref]?.[idx];
-  if(!range) return replayLine(ref);
-  speak(sentencesOf(spk(id).answers[qid])[idx], qid, id, undefined, range);
+  const [id, qid] = ref.split(':'), text = spk(id).answers[qid], src = spk(id).audio?.[qid];
+  const go = range => range ? speak(sentencesOf(text)[idx], qid, id, undefined, range) : replayLine(ref);
+  const range = SENTENCE_TIMES[ref]?.[idx];
+  if(range || !src) return go(range);
+  // no measured times (a case without SENTENCE_TIMES, the Christmas case): found from the pauses in the recording
+  stopVoice(); const turn = speechTurn;
+  autoSentenceTimes(src, sentencesOf(text).length).then(times => { if(turn === speechTurn) go(times?.[idx]); });
+}
+// [start, end] per sentence from the recording itself: its n - 1 longest pauses inside the speech are the breaks (null
+// when it has fewer pauses than that or cannot be read). Kept per file
+const autoTimes = {};
+function autoSentenceTimes(src, n){
+  return autoTimes[`${src}|${n}`] ||= fetch(src).then(r => r.arrayBuffer())
+    .then(buf => new OfflineAudioContext(1, 1, 44100).decodeAudioData(buf)).then(ab => {
+      const ch = ab.getChannelData(0), step = Math.round(ab.sampleRate * .02), rms = [];
+      for(let i = 0; i < ch.length; i += step){ let sum = 0; const end = Math.min(ch.length, i + step); for(let j = i; j < end; j++) sum += ch[j] * ch[j]; rms.push(Math.sqrt(sum / (end - i))); }
+      const loud = Math.max(...rms), quiet = rms.map(v => v < loud * .06);
+      const first = quiet.indexOf(false), last = quiet.lastIndexOf(false);
+      if(first < 0) return null;
+      const gaps = [];
+      for(let f = first; f <= last; f++) if(quiet[f]){ const from = f; while(f <= last && quiet[f]) f++; if(f - from >= 5) gaps.push([from, f]); }
+      if(gaps.length < n - 1) return null;
+      const breaks = gaps.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])).slice(0, n - 1).sort((a, b) => a[0] - b[0]);
+      const t = f => +(f * .02).toFixed(2), times = [];
+      let start = Math.max(0, t(first) - .05);
+      breaks.forEach(([from, to]) => { times.push([start, t(from) + .05]); start = t(to) - .05; });
+      times.push([start, ab.duration]);
+      return times;
+    }).catch(() => null);
 }
 // Switch between the conversation view and the place view. Either can be left and resumed;
 // an unfinished recording waits in the notebook until the player comes back.
@@ -9971,8 +9965,11 @@ function pickEvidence(ref){
     renderSlots();
   }
   if(isSayRef(ref)){
-    // a statement: who said it and what they said (their own recording again), then 내밀기
-    detail.innerHTML = drawerBrowse || pairClaim() ? '' : `<button class="pill big" type="button" data-present="${ref}">내밀기</button>`;
+    // a statement: its sentence again (다시 듣기) and its 해석 (user request 2026-12-07), then 내밀기
+    const ko = sayKo(ref);
+    detail.innerHTML = `${ko ? `<p class="ko" hidden>${esc(ko)}</p>` : ''}<div class="drawer-row"><button class="play-btn" type="button" data-pick-play="${ref}" aria-label="다시 듣기"></button>` +
+      `${ko ? '<button class="pill sm ko-btn" type="button" data-drawer-ko aria-pressed="false" aria-label="해석">가</button>' : ''}</div>` +
+      (drawerBrowse ? '' : `<button class="pill big" type="button" data-present="${ref}">내밀기</button>`);
   } else if(isItemRef(ref)){
     const entry = evidenceEntry(ref), id = ref.slice(1);
     // the big picture only when it shows more than the card: the inside of a thing opened (user request 2026-11-16: the
@@ -10015,9 +10012,34 @@ function drawerTools(ref, ko, mute){
     `${ko ? '<button class="pill sm ko-btn" type="button" data-drawer-ko aria-pressed="false" aria-label="해석">가</button>' : ''}${drawerBrowse ? itemButtons(ref.slice(1)) : ''}</div>` +
     (drawerBrowse || pairClaim() ? '' : `<button class="pill big" type="button" data-present="${ref}">${ending?.step === 'handoff' ? '건네주기' : '내밀기'}</button>`);
 }
+// the Korean of a picked statement line: the sentence it was written from when the Korean has as many sentences as the
+// English, else the whole answer
+function sayKo(ref){
+  const [id, qid] = ref.split(':'), ko = ANSWERS_KO[id]?.[qid] || '';
+  if(drawerLines[ref] === undefined || sayLines(id, qid).length < 2) return ko;
+  const at = lineSentence(id, qid, sayLines(id, qid)[drawerLines[ref]]), kos = ko.split(/(?<=[.!?])\s+/);
+  return at >= 0 && kos.length === sentencesOf(spk(id).answers[qid]).length ? kos[at] : ko;
+}
 function playPick(ref){
   if(isItemRef(ref) || !isSayRef(ref)) return playEvidence(ref);
-  const [id, qid] = ref.split(':'); speak(spk(id).answers[qid], qid, id);
+  const [id, qid] = ref.split(':');
+  // a statement picked line by line: only the sentence that line was written from (user request 2026-12-07: every
+  // sentence played though the note splits them); the whole answer when the line matches none or there is one sentence
+  if(drawerLines[ref] !== undefined && sayLines(id, qid).length > 1){
+    const at = lineSentence(id, qid, sayLines(id, qid)[drawerLines[ref]]);
+    if(at >= 0) return replaySentence(ref, at);
+  }
+  speak(spk(id).answers[qid], qid, id);
+}
+// which sentence of the answer a written note line comes from: the one sharing the most words with it (-1: none, or a
+// one-sentence answer)
+function lineSentence(id, qid, line){
+  const words = text => new Set((text.toLowerCase().match(/[a-z']+/g) || []).filter(w => w.length > 1));
+  const want = words(line), sents = sentencesOf(spk(id).answers[qid]);
+  if(sents.length < 2) return -1;
+  let best = -1, most = 0;
+  sents.forEach((sent, i) => { const have = words(sent); let n = 0; want.forEach(w => { if(have.has(w)) n++; }); if(n > most){ most = n; best = i; } });
+  return best;
 }
 // A mouse can drag the strip sideways and its wheel scrolls it sideways (a finger already swipes it natively);
 // a drag that moved never counts as picking the card it started on.
@@ -10278,8 +10300,10 @@ function presentFigure(ref){
   return `<figure class="say"><span class="who">${sayFace(id)}${esc(spk(id).name)}</span><p>${esc(heldLine(id, qid))}</p></figure>`;
 }
 // a claim answered only by two held up together (together: every one of accept, nothing else, in any order)
-const pairClaim = () => ending?.script && ending.step === 'confront' && ENDING.script[ending.si]?.together ? ENDING.script[ending.si] : null;
-const presentRight = (item, ref) => item.together ? Array.isArray(ref) && ref.length === item.accept.length && item.accept.every(key => ref.includes(key)) : item.accept.includes(ref);
+// a claim with two right answers is answered by either one held up alone (user request 2026-12-07: "정답이 두개인 경우에는
+// 한개만 내밀어도 풀리게"); together no longer asks for both, so the two-place picking is never shown
+const pairClaim = () => null;
+const presentRight = (item, ref) => [].concat(ref).some(key => item.accept.includes(key));
 function scriptPresent(ref){
   if(ending?.step !== 'confront') return;
   const item = ENDING.script[ending.si], right = presentRight(item, ref), refs = [].concat(ref);
@@ -12332,8 +12356,7 @@ function evidenceNeed(){
   if(!ENDING.confront || PACK?.hideEvidenceCount) return { got:0, of:0 };
   // a thing held up (@item, the flowerbed's flower) counts once it is in 소지품
   const found = key => { if(isSayRef(key)) return sayOk(key); if(key.startsWith('@')) return S.items.includes(key.slice(1)); const at = key.lastIndexOf('-'); return !!S.found[key.slice(0, at)]?.has(+key.slice(at + 1)); };
-  return ENDING.confront.reduce((n, step) => step.together ? { got:n.got + step.accept.filter(found).length, of:n.of + step.accept.length }
-    : { got:n.got + +step.accept.some(found), of:n.of + 1 }, { got:0, of:0 });
+  return ENDING.confront.reduce((n, step) => ({ got:n.got + +step.accept.some(found), of:n.of + 1 }), { got:0, of:0 });   // either answer counts (2026-12-07)
 }
 let evShown = null;
 function renderSceneHead(){
@@ -12386,8 +12409,7 @@ function stillNeeded(){
   const want = new Set(), refs = new Set();
   (ENDING.confront || []).forEach(step => {
     const photos = step.accept.filter(key => !isSayRef(key));
-    if(step.together) photos.filter(key => !cond(key)).forEach(key => want.add(key));
-    else if(photos.length && !photos.some(cond)) photos.forEach(key => want.add(key));
+    if(photos.length && !photos.some(cond)) photos.forEach(key => want.add(key));
   });
   [...(PACK?.needed || []), ...(PACK?.ready || [])].forEach(key => { if(!isSayRef(key) && !cond(key)) want.add(key); });
   want.forEach(key => refsFor(key).forEach(r => refs.add(r)));
@@ -13404,8 +13426,14 @@ const studyDays = () => readJSON(DAYS_KEY, []);
 function markStudyDay(){
   const today = dayKey(), days = studyDays();
   if(days.includes(today)) return;
-  try { localStorage.setItem(DAYS_KEY, JSON.stringify([...days, today].slice(-120))); } catch(e){}
+  // every day is kept (학습 기록: the calendar back to the first month, 지금까지 공부한 날; was the last 120)
+  try { localStorage.setItem(DAYS_KEY, JSON.stringify([...days, today])); } catch(e){}
+  try { localStorage.setItem(BEST_KEY, String(bestStreak())); } catch(e){}
 }
+// the longest run of study days in a row (study-plan 16절 bestStreak): kept, so a save from when only 120 days were kept
+// still has its run
+const BEST_KEY = 'detective.bestStreak';
+const bestStreak = () => Math.max(+readJSON(BEST_KEY, 0) || 0, longestStreak());
 // 마이's week chart and record (user pick 2026-11-30, 시안 D): the minutes the app was open and in use each day (a 15-second
 // tick counts while the page is visible and the player touched, typed or scrolled in the last 90 seconds), and every note sentence
 // written right. Preview runs (?preview) are left out.
@@ -14197,7 +14225,10 @@ $('#caseCards').addEventListener('click', e => {
 function pickCase(card){
   const c = CASES.find(x => x.id === card.dataset.case);
   if(!c || !keyForms(c.keys).length) return openFolder(card);
-  const label = card.classList.contains('solved') ? '다시 수사하기' : caseGoing(c.id) ? '이어서 수사' : '수사 시작';
+  // a case in progress goes straight back where it was, no key page (user decision 2026-12-07: the key is for the
+  // start; a new start and 다시 수사하기 still show it)
+  if(!card.classList.contains('solved') && caseGoing(c.id)){ stopVoice(); return startCase(true, c.id); }
+  const label = card.classList.contains('solved') ? '다시 수사하기' : '수사 시작';
   openCaseKey(c.keys, () => { stopVoice(); startCase(true, c.id); }, { label });
 }
 
@@ -14879,7 +14910,7 @@ const PLAY_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l1
 const stHead = (title, k = '') => `<header class="st-head"><button class="st-back" type="button" data-study="main" aria-label="학습으로">‹</button><h1>${title}</h1>${k ? `<span class="k">${k}</span>` : ''}</header>`;
 function renderStudy(){
   $('#home-study').innerHTML = ({ main:studyMain, again:studyAgain, sx:studySession,
-    words:studyWordBook, card:studyCard, grammar:() => stHead('문법 노트') + studyGrammar() })[studyMode]();
+    words:studyWordBook, card:studyCard, record:studyRecord, grammar:() => stHead('문법 노트') + studyGrammar() })[studyMode]();
 }
 // 틀린 문장 다시 듣기: by case; the line stays hidden until 문장 (listen first)
 function studyAgain(){
@@ -15109,6 +15140,7 @@ function sxFinish(){
     if(ok >= 2) sx.sentsDone = (sx.sentsDone || 0) + 1;
   });
   srsSave(srs);
+  addDayLog('q', sx.qs.length);   // 학습 기록's 이번 주 푼 문제
   sx.reward = 0;
   if(sx.kind === 'learn'){
     t.learned += sx.keys.length; t.set = null;
@@ -15153,7 +15185,7 @@ function studyMain(){
       <button class="sx-tile" type="button" data-study="words"><b>단어장</b><span>${learnedAll}개 배움</span></button>
       <button class="sx-tile" type="button" data-study="again"><b>틀린 문장</b><span>${missed ? `${missed}문장` : '없어요'}</span></button>
       <button class="sx-tile" type="button" data-study="grammar"><b>문법 노트</b><span>${bookGrammar().length}개</span></button>
-      <button class="sx-tile" type="button" data-go="me"><b>학습 기록</b><span>${pool.filter(w => srs[w.key]?.lv >= 5).length}개 외움</span></button>
+      <button class="sx-tile" type="button" data-study="record"><b>학습 기록</b><span>${pool.filter(w => srs[w.key]?.lv >= 5).length}개 외움</span></button>
     </div>
     ${solved ? `<h2 class="st-sec">해결한 사건 <small>${solved}</small></h2>${studyReview()}` : ''}`;
 }
@@ -15288,6 +15320,47 @@ function studyWordBook(){
       : studyEmpty(wbTab === 'star' ? '저장한 단어가 없어요.' : wbTab === 'done' ? '아직 외운 단어가 없어요.' : '아직 배운 단어가 없어요.', wbTab === 'star' ? '단어 옆 책갈피를 누르면 여기에 모여요.' : '학습하기로 새 단어를 배워 보세요.')}
     ${left > 0 && wbTab === 'all' ? `<p class="sx-left">아직 안 배운 단어 ${left}개 · 학습하기에서 나와요</p>` : ''}`;
 }
+// 학습 기록 (study-plan 13절; user pick 2026-12-06: 시안 A with top card 1, design/study-record-options.html,
+// study-record-top-options.html): the three numbers with the longest run and the days under them, the problems done
+// each day this week (마이's bars), the month (‹ › back to the first month studied) and each solved case's words
+let recMonth = 0;
+function studyRecord(){
+  const pool = studyPool(), srs = srsAll(), learned = pool.filter(w => srs[w.key]), done = learned.filter(w => srs[w.key].lv >= 5).length;
+  const days = [...new Set(studyDays())].sort(), set = new Set(days), today = new Date(), todayK = dayKey(today);
+  const log = dayLog(), monday = new Date(today);
+  monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+  const week = [...'월화수목금토일'].map((label, i) => {
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    return { label, n:log[dayKey(d)]?.q || 0, today:dayKey(d) === todayK };
+  });
+  const peak = Math.max(10, ...week.map(d => d.n)) * 1.3, sum = week.reduce((t, d) => t + d.n, 0);
+  const first = days.length ? new Date(days[0] + 'T00:00:00') : today;
+  const minOff = (first.getFullYear() - today.getFullYear()) * 12 + first.getMonth() - today.getMonth();
+  recMonth = Math.min(0, Math.max(minOff, recMonth));
+  const m = new Date(today.getFullYear(), today.getMonth() + recMonth, 1), len = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  let cal = [...'월화수목금토일'].map(w => `<span class="w">${w}</span>`).join('') + '<span></span>'.repeat((m.getDay() + 6) % 7);
+  for(let d = 1; d <= len; d++){
+    const k = dayKey(new Date(m.getFullYear(), m.getMonth(), d));
+    cal += `<span class="${set.has(k) ? 'on' : ''}${k === todayK ? ' today' : ''}${k > todayK ? ' future' : ''}">${d}</span>`;
+  }
+  const cases = CASES.filter(c => solvedCases().includes(c.id)).map(c => {
+    const ws = pool.filter(w => w.cid === c.id || w.uses.some(u => u.cid === c.id));
+    return { c, all:ws.length, done:ws.filter(w => srs[w.key]?.lv >= 5).length };
+  }).filter(x => x.all);
+  return stHead('학습 기록') + `<div class="me-card">
+      <div class="rec-nums"><div><b>${done}</b><span>외운 단어</span></div><div><b>${learned.length - done}</b><span>학습 중</span></div><div><b>${studyStreak()}<small>일</small></b><span>연속 학습</span></div></div>
+      <p class="rec-foot">최장 연속 ${bestStreak()}일 · 지금까지 공부한 날 ${days.length}일</p></div>
+    <div class="me-card r"><h2>이번 주 푼 문제</h2>
+      <div class="me-chart">${week.map(d => `<span class="bar ${d.today ? 'today' : ''} ${d.n ? 'show' : 'zero'}" aria-label="${d.label}요일 ${d.n}문제">
+        <span class="tip" style="bottom:${d.n / peak * 100}%">${d.n}</span><i style="height:${d.n / peak * 100}%"></i></span>`).join('')}</div>
+      <div class="me-days">${week.map(d => `<span class="${d.today ? 'today' : ''}">${d.label}</span>`).join('')}</div>
+      <p class="rec-sum">이번 주 ${sum}문제</p></div>
+    <div class="me-card"><h2>이번 달</h2>
+      <div class="rec-mhead"><button type="button" data-sx="rec-prev" aria-label="지난달" ${recMonth <= minOff ? 'disabled' : ''}>‹</button>${m.getFullYear()}년 ${m.getMonth() + 1}월<button type="button" data-sx="rec-next" aria-label="다음 달" ${recMonth >= 0 ? 'disabled' : ''}>›</button></div>
+      <div class="rec-cal">${cal}</div></div>
+    ${cases.length ? `<div class="me-card r"><h2>사건별 단어 <small>외움 / 전체</small></h2>${cases.map(({ c, all, done: n }) => `<div class="rec-case"><span class="t">${esc(c.title)}</span>
+      <span class="me-track">${n ? `<i style="width:calc((100% - 6px) * ${n / all})"></i>` : ''}</span><span class="k">${n} / ${all}</span></div>`).join('')}</div>` : ''}`;
+}
 $('#home-study').addEventListener('click', e => {
   const goalBtn = e.target.closest('[data-sx-goal]');
   if(goalBtn){ try { localStorage.setItem(GOAL_KEY, goalBtn.dataset.sxGoal); } catch(err){} goalOpen = false; return renderStudy(); }
@@ -15328,6 +15401,7 @@ $('#home-study').addEventListener('click', e => {
   const act = e.target.closest('[data-sx]')?.dataset.sx;
   if(!act) return;
   if(act === 'goal'){ goalOpen = !goalOpen; return renderStudy(); }
+  if(act === 'rec-prev' || act === 'rec-next'){ recMonth += act === 'rec-prev' ? -1 : 1; return renderStudy(); }
   if(act === 'hide'){ wbHide = !wbHide; return renderStudy(); }
   if(act === 'card-back'){ stopVoice(); studyMode = cardFrom; return renderStudy(); }
   if(act === 'learn' || act === 'learn-more'){
@@ -15657,7 +15731,7 @@ const PREVIEW_OF = {
   'recipe-box':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['note', '할머니 쪽지'], ['book', '레시피북'],
     ['lock', '자물쇠'], ['handoff', '상자 열고 끝'], ['review', '복습']],
   'flowerbed':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['handoff', '올리에게 알리기'], ['review', '복습']],
-  'christmas-star':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['deduce', '추리 보드'],
+  'christmas-star':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['tellElla', '범인 말하기'],
     ['questioning', '니코 심문'], ['weigh', '저울'], ['confess', '니코 자백'], ['return', '엘라에게 반환'], ['review', '복습']],
   'picnic-bag':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'],
     ['handoff', '벤에게 전달'], ['handback', '로지에게 전달'], ['review', '복습']],
@@ -15677,6 +15751,7 @@ const PREVIEW_RUN = {
   // the library case: everything done, in the library where Terry asks who did it (his pick, no deduction board)
   tellTerry:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('library', true); },
   tellTara:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('foyer', true); },
+  tellElla:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('tree', true); },
   tell:() => { previewCase(); [0, 1].forEach(i => S.found.station.add(i)); S.found.van.add(0); S.found.workshop.add(0); checkThoughts(); thoughts.length = 0; enterPlace('outside', true); },
   // the key as the player sees it now: in the case's folder on the case cards (user report 2026-11-30: the old key page
   // over the cards came up)
@@ -16057,6 +16132,12 @@ Object.assign(JA, {
   "누가 내 바이올린을 가져갔어?":"だれがわたしのバイオリンを持っていったの？",
   "오웬이었어.":"オーウェンだったよ。",
   "모모였어.":"モモだったよ。",
+  "니코였어.":"ニコだったよ。",
+  "코코였어.":"ココだったよ。",
+  "테스였어.":"テスだったよ。",
+  "데이지였어.":"デイジーだったよ。",
+  "누가 별을 가져갔어?":"だれが星を持っていったの？",
+  "엘라에게 돌아가자.":"エラのところにもどろう。",
   "이보였어.":"イーヴォだったよ。",
   "커튼 아래에 금색 단추가 있었어. 오웬의 소매에는 단추가 하나 없어.":"カーテンの下に金色のボタンがあった。オーウェンのそでにはボタンが1つない。",
   "타라에게 돌아가자.":"タラのところにもどろう。",
