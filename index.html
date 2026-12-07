@@ -13,6 +13,9 @@
 @font-face{font-family:"Paperlogy";src:url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Paperlogy Display";src:url("assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Paperlogy Display";src:url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+/* the same Bold for the note's answer boxes, with a deeper descent: Paperlogy says its descent is less than the tail of g, y, p,
+   and a text box (input) cuts the letters off there (user report 2026-12-07: "g가 짤리는 것 같음") */
+@font-face{font-family:"Paperlogy Blank";src:url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap;descent-override:30%}
 /* the recipe case's handwritten notes (user report 2026-12-01: phones fell back to their own script font): Patrick Hand,
    Google Fonts (SIL OFL), latin subset */
 @font-face{font-family:"Patrick Hand";src:url("assets/fonts/PatrickHand-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -272,10 +275,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* Use the same flat paper artwork as the back/replay buttons. The matte pencil icon sits inside the paper;
    a separate clipped channel fills without repainting or stretching the icon and outer outline. */
 .gauge-track{position:relative;flex:1;box-sizing:border-box;height:36px}
-.gauge-track::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:var(--r-wobble);background:var(--paper) url(assets/ui/parts/btn-cream.webp) center/calc(100% + 64px) 400% no-repeat}
-.gauge-symbol{position:absolute;left:5px;top:50%;width:34px;height:34px;object-fit:contain;transform:translateY(-50%)}
-.gauge-meter{position:absolute;left:45px;right:12px;top:10px;bottom:10px;overflow:hidden;border-radius:8px 10px 7px 9px;background:#E8DCC3}
-.gauge-fill{position:absolute;inset:0;background:#F2CF73 url(assets/ui/parts/btn-honey.webp) center/calc(100% + 64px) 400% no-repeat;clip-path:inset(0 calc(100% * (1 - var(--q,0))) 0 0);transition:clip-path .6s cubic-bezier(.2,.8,.3,1)}
+/* drawn parts, as the place name tag and 마이's progress bar (user request 2026-12-07: like the other UI): the cream
+   button's frame, the pencil groove and the honey bar (assets/ui/me/groove · fill, nine-slice) */
+.gauge-track::before{content:"";position:absolute;inset:0;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}
+.gauge-symbol{position:absolute;left:5px;top:50%;width:34px;height:34px;object-fit:contain;transform:translateY(-50%);border-radius:50%}
+.gauge-meter{position:absolute;left:45px;right:13px;top:9px;bottom:9px;box-sizing:border-box;border:solid transparent;border-width:0 9px;border-image:url(assets/ui/me/groove.webp) 0 46 fill / 0 9px stretch}
+.gauge-fill{position:absolute;left:-6px;top:3px;bottom:3px;box-sizing:border-box;width:calc((100% + 12px) * var(--q,0));min-width:12px;border:solid transparent;border-width:0 6px;border-image:url(assets/ui/me/fill.webp) 0 43 fill / 0 6px stretch;transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.interrogation-gauge[aria-valuenow="0"] .gauge-fill{visibility:hidden}
 .interrogation-gauge.hit .gauge-track{animation:gauge-hit .65s ease-out}
 @keyframes gauge-hit{35%{transform:scale(1.025)}}
 /* the evidence drawer: a strip of photos under her; picking one plays its sentence, 내밀기 holds it up */
@@ -410,6 +416,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
   font-family:var(--f-body);font-size:15px;line-height:1.35;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 13px 13.4px stretch}
 .sline[aria-pressed="true"]{border-image-source:url(assets/ui/parts/btn-honey.webp)}
 .sline .say-face{border-color:var(--line, #E3D5B8)}
+.sline-tools{flex:none;display:flex;flex-direction:column;gap:6px;margin:-2px 0 2px;padding:0 12px 0 54px}
+.sline-tools p.ko{margin:0;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--berry)}
 .drawer-pick .who-says{font-family:var(--f-display)}
 /* 소지품 opened from the bottom menu: the picked thing larger above its sentence */
 .weigh-beam{animation:weigh-swing .5s cubic-bezier(.3,1.4,.5,1)}
@@ -452,6 +460,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .scene.sneeze #talkCamera{animation:jolt .42s ease-out}
 /* the camera closes in on their face while it is held up (the user's sketch: the face fills the screen) */
 #talkCamera{transition:scale .7s cubic-bezier(.2,.8,.3,1)}
+#talkBackdrop{position:absolute;inset:-40px;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s}
+#talkBackdrop.on{opacity:1}
+#talkBackdrop svg{width:100%;height:100%;filter:blur(18px) saturate(.85) brightness(.92)}
+/* the picture's side edges fade into it while the camera is past them */
+.stage-area .art.past-edge > svg,.stage-area .art.past-edge > .art-floor,.stage-area .art.past-edge > .art-sky{-webkit-mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent);mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent)}
 #talkCamera.offer-zoom{scale:1.75}
 @media(prefers-reduced-motion:reduce){.offer-hand,.offer-hand img,.offer-petal{animation:none}#talkCamera{transition:none}}
 @media(prefers-reduced-motion:reduce){.presented .contra,.presented.miss figure,.scene.jolt #talkCamera,.scene-npc.flinch svg,.interrogation-gauge.hit .gauge-track{animation:none}.drawer,.gauge-fill{transition:none}}
@@ -657,10 +670,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* a wide screen: the review and the case key keep a readable column in the middle (their paper fills the screen) */
 #review .mcard.review,#caseKey .mcard.review{padding-inline:max(24px,calc((100% - 760px) / 2))}
 /* which step: dots above the button, like the case key's pages (user decision); × (복습 보기 only) in the corner */
-.rv-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin-bottom:-4px}
-/* drawn dots (user pick A 2026-12-04, design/review-result-options.html): the hand-drawn disc, the page you are on a honey pill */
-.rv-dots i{width:12px;height:12px;box-sizing:border-box;background:url(assets/ui/parts/disc.webp) center/100% no-repeat;opacity:.55;transition:width .2s,opacity .2s}
-.rv-dots i.now{width:30px;height:14px;opacity:1;border:2px solid transparent;border-image:url(assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 7px 7.2px stretch;background:none}
+.rv-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin-bottom:8px}   /* more room above the buttons (user request 2026-12-07, was -4px) */
+/* page dots of the review, the case key and the tutorial alike (user pick A 2026-12-07, was a honey pill here): the
+   hand-drawn disc, the page you are on a little bigger with a honey inside, as 해석 when on */
+:is(.rv-dots,.ck-dots,.tut-dots) i{width:11px;height:11px;border-radius:0;box-sizing:border-box;background:url(assets/ui/parts/disc.webp) center/100% no-repeat;opacity:.6;transform:none;transition:width .2s,height .2s,opacity .2s}
+:is(.rv-dots,.ck-dots,.tut-dots) i.now{width:15px;height:15px;opacity:1;transform:none;background:radial-gradient(circle,#F2CF73 0 60%,transparent 61%),url(assets/ui/parts/disc.webp) center/100% no-repeat}
 /* turning a page (user request, recommended A): the page slides out one way and the next slides in from the other (back:
    the other way round), the dot pops; the dots and the button stay */
 .rv-enter{animation:rv-enter .28s cubic-bezier(.2,.7,.3,1) .1s both}
@@ -762,9 +776,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 #caseKey{background:linear-gradient(rgba(250,242,222,.4),rgba(250,242,222,.4)),#F8EED7 url(assets/ui/casekey/graph-paper.webp) 0 0/176px 176px repeat}
 #caseKey .mcard.review{background:none}
 /* which page: a row of dots above the buttons (user decision: at the bottom, dots), the page shown in honey */
-.ck-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin-bottom:-4px}
-.ck-dots i{width:8px;height:8px;border-radius:50%;background:rgba(74,54,40,.22);transition:background .2s,transform .2s}
-.ck-dots i.now{background:#E0A526;transform:scale(1.3)}
+.ck-dots{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin-bottom:8px}
 #caseKey .rv-body{gap:0;padding:0 6px 12px}
 .ck-card{position:relative;display:flex;flex-direction:column;gap:8px;margin:10px 6px 0;padding:8px 8px 4px;border:12px solid transparent;border-image:url(assets/ui/casekey/card.webp) 20 fill / 12px stretch;filter:drop-shadow(2px 4px 4px rgba(70,50,30,.2));transform:rotate(-.6deg)}
 .ck-notes{display:flex;flex-direction:column;gap:14px;margin:22px 4px 0}
@@ -823,9 +835,10 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .rv-word .wsay{display:block;font-size:12px;color:var(--ink-soft)}
 .rv-word .wko{display:block;margin-top:3px;font-size:13px;color:var(--berry)}
 /* saving a word (user pick: a bookmark, stars already score the cases): an outline, filled once saved; as tall as the ▶ */
-.rv-word .keep{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
-.rv-word .keep svg{display:block;width:24px;height:24px;fill:none;stroke:#4A3628;stroke-width:2.2;stroke-linejoin:round;transition:fill .15s}
-.rv-word .keep[aria-pressed="true"] svg{fill:var(--honey)}
+.rv-word .keep{display:grid;place-items:center;flex:none;width:20px;height:32px;padding:0;border:0;background:none;cursor:pointer}   /* as wide as the bookmark: a 32px box left a wide gap after ▶ (user request 2026-12-07) */
+/* the drawn bookmark, as in the word book (user report 2026-12-07: the review page still had the line icon; assets/ui/study) */
+.keep-img{display:block;width:16px;height:22px;background:url(assets/ui/study/bookmark-off.webp) center/contain no-repeat}
+.keep[aria-pressed="true"] .keep-img{background-image:url(assets/ui/study/bookmark-on.webp)}
 /* the case's grammar in the same rows (user request), with more room around and inside them (user request) */
 .rv-grams{display:flex;flex-direction:column;gap:12px;margin-top:4px}
 /* the case's grammar in the same rows (user request): the form and its short name, a line from the case with the form
@@ -966,7 +979,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .nline.solo:not(.wrap){background:none}
 .empty-note{font-size:13px;color:var(--ink-soft);line-height:1.6;padding-block:8px}
 /* written answers are in neutral pen ink. A blank is a faint rounded slot (user decision: no dashed underline) */
-.blank{font:inherit;font-weight:700;color:#34506E;border:0;background-color:rgba(125,106,88,.17);min-width:3.5em;padding:0 6px;margin:0 2px;text-align:center;border-radius:7px}
+.blank{font:inherit;font-weight:700;font-family:"Paperlogy Blank",var(--f-hand);color:#34506E;border:0;background-color:rgba(125,106,88,.17);min-width:3.5em;padding:0 6px;margin:0 2px;text-align:center;border-radius:7px}
 /* in a ruled line the blank still takes the line's full height (so it sits on the ruling), but its slot is
    inset 5px top and bottom by transparent borders */
 .nline .blank{box-sizing:border-box;height:38px;vertical-align:bottom;border-block:5px solid transparent;background-clip:padding-box;border-radius:12px}
@@ -1227,7 +1240,7 @@ button.chip:active{transform:translateY(1px);filter:brightness(.94)}
 /* the map picture (9:16) is drawn wider than the screen and pans both ways like a place picture (user request: roomy, not
    squeezed into the phone); the title and the footer float over it */
 /* nothing but the hand-drawn close button over the top of the map (user decision: no title, no white fade) */
-.map-head{position:absolute;top:10px;right:12px;z-index:1}
+.map-head{position:absolute;top:10px;right:12px;z-index:20}   /* over every pin, a new one popping in too (z 2; user report 2026-12-07: the Gift Tent covered the close button) */
 .close-button{display:block;flex:none;box-sizing:border-box;width:42px;height:42px;padding:0;border:0;background:url(assets/ui/close-button.webp) center/contain no-repeat}
 .close-button:active{transform:translateY(1px)}
 .map-stage{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;container-type:size;background:#7FA06A}
@@ -1957,8 +1970,8 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .home-empty{margin:20px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 /* an empty 학습 page says how it fills (user request 2026-11-30, UX check U8) */
 .home-empty small{display:block;margin-top:8px;font-size:13px;line-height:1.6}
-.home-empty .keep-ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin:0 1px}
-.home-empty .keep-ic svg{width:100%;height:100%;fill:none;stroke:#4A3628;stroke-width:2.2;stroke-linejoin:round}
+.home-empty .keep-ic{display:inline-block;width:12px;height:17px;vertical-align:-3px;margin:0 1px}
+.home-empty .keep-ic .keep-img{width:100%;height:100%}
 .wcard{display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:#FFFDF7;border:2px solid var(--ink);border-radius:12px 16px 14px 18px/16px 12px 18px 14px;padding:10px 12px}
 .wtop{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
 .wtop .replay-q{margin-left:auto;flex:none}
@@ -2248,8 +2261,6 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .tut h2{font-size:22px}
 .tut p{font-size:14px;line-height:1.65}
 .tut-dots{display:flex;justify-content:center;align-items:center;gap:9px}
-.tut-dots i{width:8px;height:8px;border-radius:50%;background:rgba(74,54,40,.22);transition:background .2s,transform .2s}
-.tut-dots i.now{background:#E0A526;transform:scale(1.3)}
 .tut-nav{display:flex;gap:8px}
 .tut-nav .big{flex:1;width:auto}
 .tut-back{flex:none;box-sizing:border-box;width:48px;padding:0;display:grid;place-items:center}
@@ -2375,6 +2386,10 @@ html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .office.picking .office-det{opacity:0}
 .pick-wrap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 0 8%;box-sizing:border-box}   /* title + animal + button as one group in the middle (user request 2026-12-03) */
 .pick-wrap[hidden]{display:none}
+.pick-wrap::before{content:"";position:absolute;inset:0;z-index:-1;background:#CFE2EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23F2F8FC'%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Ccircle cx='120' cy='120' r='7'/%3E%3C/g%3E%3Cg fill='%239DBBD3' transform='translate(120 40) rotate(-25.8)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Ccircle cx='-9' cy='-5' r='3.6'/%3E%3Ccircle cx='-3' cy='-10' r='3.6'/%3E%3Ccircle cx='4' cy='-10' r='3.6'/%3E%3Ccircle cx='10' cy='-5' r='3.6'/%3E%3C/g%3E%3Cg fill='%239DBBD3' transform='translate(40 120) rotate(-25.8)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Ccircle cx='-9' cy='-5' r='3.6'/%3E%3Ccircle cx='-3' cy='-10' r='3.6'/%3E%3Ccircle cx='4' cy='-10' r='3.6'/%3E%3Ccircle cx='10' cy='-5' r='3.6'/%3E%3C/g%3E%3Cpolygon fill='%23F6E4A2' transform='translate(80 80)' points='0.0,-12.0 2.94,-4.05 11.41,-3.71 4.76,1.55 7.05,9.71 0.0,5.0 -7.05,9.71 -4.76,1.55 -11.41,-3.71 -2.94,-4.05'/%3E%3Cpolygon fill='%23F6E4A2' transform='translate(0 0)' points='0.0,-12.0 2.94,-4.05 11.41,-3.71 4.76,1.55 7.05,9.71 0.0,5.0 -7.05,9.71 -4.76,1.55 -11.41,-3.71 -2.94,-4.05'/%3E%3Cpolygon fill='%23F6E4A2' transform='translate(160 0)' points='0.0,-12.0 2.94,-4.05 11.41,-3.71 4.76,1.55 7.05,9.71 0.0,5.0 -7.05,9.71 -4.76,1.55 -11.41,-3.71 -2.94,-4.05'/%3E%3Cpolygon fill='%23F6E4A2' transform='translate(0 160)' points='0.0,-12.0 2.94,-4.05 11.41,-3.71 4.76,1.55 7.05,9.71 0.0,5.0 -7.05,9.71 -4.76,1.55 -11.41,-3.71 -2.94,-4.05'/%3E%3Cpolygon fill='%23F6E4A2' transform='translate(160 160)' points='0.0,-12.0 2.94,-4.05 11.41,-3.71 4.76,1.55 7.05,9.71 0.0,5.0 -7.05,9.71 -4.76,1.55 -11.41,-3.71 -2.94,-4.05'/%3E%3C/svg%3E") 0 0/160px 160px repeat;animation:pick-drift 20s linear infinite}   /* sky-blue dots, stars and paw prints drifting to the bottom right instead of the office (user pick 2026-12-07, mockup C-1) */
+@keyframes pick-drift{to{background-position:160px 160px}}
+.pick-wrap .id-guide{color:#3B2A1E;text-shadow:0 1px 0 rgba(255,255,255,.7)}   /* dark on the light pattern */
+@media (prefers-reduced-motion:reduce){.pick-wrap::before{animation:none}}
 .pick-stage{position:relative;flex:none;height:min(52%,42vh);width:100%;display:flex;align-items:flex-end;justify-content:center;margin-top:clamp(40px,8vh,80px);touch-action:pan-y}
 .pick-stage img{height:100%;max-width:60%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(30,20,10,.35))}
 .pick-stage img.hop{animation:det-hop .5s ease-out}
@@ -2518,7 +2533,12 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .ward-tab{flex:1;min-width:0;max-width:96px;padding:5px 0;border:2px solid transparent;background:none;font-family:var(--f-display);font-size:14px;color:var(--ink-soft);cursor:pointer;
   border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 12px 12.4px stretch}
 .ward-tab.on{color:var(--ink);border-image-source:url(assets/ui/parts/btn-honey.webp)}
-.ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+/* always two rows high, however many pieces a tab has (user request 2026-12-07: the character changed size from tab to
+   tab); more than eight scroll inside. A row: the plate (a quarter of the width less the gaps, + its 4px border) + 3px
+   + the 16px label */
+.ward-sheet{container-type:inline-size}
+.ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px;
+  height:calc(2 * ((100cqi - 24px) / 4 + 23px) + 8px);overflow-y:auto;scrollbar-width:none}
 /* drawn cream plates (user pick A 2026-12-04): the item on a plate, its name under it; the one worn on honey */
 .ward-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:pointer}
 .ward-item .plate{width:100%;aspect-ratio:1;display:grid;place-items:center;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 16px 16.5px stretch}
@@ -2528,7 +2548,7 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 /* the piece alone, no character under it (user ask 2026-12-04); 없음 is an empty card */
 .ward-item .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ward-tabs{overflow-x:auto;scrollbar-width:none}
-.ward-item .lbl{max-width:100%;font-family:var(--f-display);font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ward-item .lbl{max-width:100%;font-family:var(--f-display);font-size:12px;line-height:16px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the bubble is centred over Dalton (not the wide picture, not the screen): an anchor centred on him, a screen wide or as
    wide as the picture leaves on his left, whichever is less (user request 2026-12-04: it sat in the middle of a wide
    screen, away from him) */
@@ -4519,6 +4539,10 @@ const MONTAGE_CASE = {
       betty:{ key:'end', en:"I couldn't see his face.", ko:'얼굴은 못 봤어.' } }
   },
   phrases:[],
+  // 복습's words (no notebook in this case, user request 2026-12-07): [word, witness, montage line key it is heard in]
+  reviewWords:[['eyebrows', 'bruno', 'eyes'], ['thick', 'bruno', 'eyes'], ['scar', 'bruno', 'scar'], ['tooth', 'bruno', 'teeth'], ['gold', 'bruno', 'teeth'],
+    ['cap', 'toby', 'hat'], ['bandage', 'toby', 'ears'], ['ear', 'toby', 'ears'], ['navy', 'betty', 'vest'], ['vest', 'betty', 'vest'], ['pockets', 'betty', 'vest'],
+    ['scarf', 'betty', 'scarf'], ['dots', 'betty', 'scarf']],
   grammarLines:{},
   answersKo:{},
   // the things only looked at (prop, no photo), saying the case's "has" (user pick 2026-12-02, stage 3); kept to the
@@ -5194,10 +5218,10 @@ Object.assign(VIOLIN_CASE.people.momo.audio, { m1:'audio/violin/momo-m1b.mp3' })
    scripts/christmas-voice-lines.js, Higgsfield MiniMax): the detective (Grady), Sgt. Badger (Fraser), Ella (Petra),
    Daisy (Mabel), Coco (Liza; her id is still mae), Tess (Callan) and Nico (Ian). */
 // a sleigh box tapped before the scale has shown the heavy one: the detective's line from the officer scene (which-box)
-const BOX_WAIT = { until:['!weighed'], en:'They all look the same. I need a way to check them.', ko:'다 똑같아 보여. 확인할 방법이 필요해.', audio:'audio/christmas/detective-which-box.mp3' };
+const BOX_WAIT = { until:['!weighed'], item:'scale', en:'They all look the same. I need a way to check them.', ko:'다 똑같아 보여. 확인할 방법이 필요해.', audio:'audio/christmas/detective-which-box.mp3' };
 // what Ella's question waits for (pick, user decision 2026-12-07: no deduction board, the player tells Ella who took
 // the star and the officer takes Nico): every photo before the box is opened and the look at Tess's table
-const CHRISTMAS_READY = ['storeroom-0', 'tent-5', 'giftlist-0', 'sleigh-0', 'toystar-0', 'backyard-0', 'sleigh-1', 'cocoslip-0', '!table-seen'];
+const CHRISTMAS_READY = ['storeroom-0', 'tent-5', 'giftlist-0', 'sleigh-0', 'toystar-0', 'cocoslip-0', '!table-seen'];   // the two looks at the marks dropped with the questions about them (user decision 2026-12-07)
 const CHRISTMAS_CASE = {
   start:'badger',
   noBoard:true,   // no deduction board (user decision 2026-12-07): telling Ella who took the star is the solving
@@ -5228,42 +5252,29 @@ const CHRISTMAS_CASE = {
       questions:[
         { id:'e0', en:'What happened?', ko:'무슨 일이 있었어?' },
         { id:'e1', en:'What does the star look like?', ko:'별은 어떻게 생겼어?' },
-        { id:'e2', en:'Where did you leave it?', ko:'어디에 두었어?' },
-        // user request 2026-11-16: Daisy goes back and forth to the tree; Ella saw her there while she was away (her
-        // alibi, and the empty storeroom Nico walked into)
-        { id:'e3', en:'Did you see Daisy this morning?', ko:'오늘 아침에 데이지를 봤어?' }
+        { id:'e2', en:'Where did you leave it?', ko:'어디에 두었어?' }
       ],
-      needs:{ e1:['ella:e0'], e2:['ella:e0'], e3:['holly:h4'] },
-      // the solving (user decision 2026-12-07, no deduction board): everything talked and found, she asks who took the
-      // star; a wrong name waits for another look at the sleigh (pick.back). Nico: the questioning (ENDING.script)
-      // starts, where the officer comes and takes him
-      pick:{ when:['all-talked', ...CHRISTMAS_READY], back:'sleigh',
-        ask:{ key:'who', en:'Who took the star?', ko:'누가 별을 가져갔어?' },
-        again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
-      actions:[
-        { id:'nico', when:['!pick-open'], guess:'right', en:'It was Nico.', ko:'니코였어.', ending:true, lines:[] },
-        ...[['mae', 'Coco', '코코'], ['tess', 'Tess', '테스'], ['holly', 'Daisy', '데이지']].map(([id, en, ko]) => ({ id, when:['!pick-open'], guess:'wrong',
-          en:`It was ${en}.`, ko:`${ko}였어.`, lines:[ { det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } ] }))
-      ],
+      needs:{ e1:['ella:e0'], e2:['ella:e0'] },
+      // no culprit pick (user decision 2026-12-07: the weighing and the star in the box are what show it was Nico; Ella
+      // asking "Who took the star?" before the questioning told her the end first). The questioning starts at Nico's
+      // (his action challenge); she comes with the officer in the middle
+      actions:[],
       // only the storeroom is told (design 장면 3); Daisy stands there unnamed in the notice (quiet, user request: Ella
       // never mentions her)
       unlocks:{ e2:{ places:['storeroom'], quiet:['holly'] } },
       answers:{
         e0:'I went to show the children around the festival. When I came back, the star was missing.',
         e1:"It's real gold, so it's very heavy. It has a small leaf pattern on the back.",
-        e2:'I left it in its case on the storeroom shelf.',
-        e3:'Yes. She was decorating the tree while I was with the children.'
+        e2:'I left it in its case on the storeroom shelf.'
       },
       notes:{
         e0:["- showed the children around the festival","- came back → the {{a|star}} was {{b|missing}}"],
         e1:["- real {{c|gold}}, very {{d|heavy}}","- small {{e|leaf}} pattern on the back"],
-        e2:["- left it in its {{f|case}}","- on the {{g|storeroom}} {{h|shelf}}"],
-        e3:["- Daisy was {{i|decorating}} the {{j|tree}}","- while Ella was with the children"]
+        e2:["- left it in its {{f|case}}","- on the {{g|storeroom}} {{h|shelf}}"]
       },
-      bank:{ e0:['string','star','start','shining','moving','missing'], e1:['glass','silver','gold','light','heavy','leaf','line'], e2:['box','case','storeroom','gift tent','shelf','table','floor'],
-        e3:['decorating','sorting','wrapping','storeroom','sleigh','tree'] },
+      bank:{ e0:['string','star','start','shining','moving','missing'], e1:['glass','silver','gold','light','heavy','leaf','line'], e2:['box','case','storeroom','gift tent','shelf','table','floor'] },
       // once all of Ella's questions are written down right (user request: it came after e2 even with e1 still to ask)
-      // with: said once those three are written down right (e3 comes much later, after Daisy's h4)
+      // with: said once those three are written down right
       after:{ done:{ with:['e0', 'e1', 'e2'], lines:[ { key:'check-supplies', en:'You can check the festival supplies if it helps you find the star.', ko:'별을 찾는 데 필요하면 축제 물품도 확인해도 돼.' } ] } } },
     holly: { id:'holly', name:'Daisy Sheep', unnamed:'Sheep', ko:'양 데이지', job:'축제 준비', place:'storeroom', witness:true, required:true, pitch:1.15, voice:2, bg:'#EFEAE0', openingQuestion:'h1',
       hello:[
@@ -5274,59 +5285,51 @@ const CHRISTMAS_CASE = {
       questions:[
         { id:'h1', en:'What are you doing?', ko:'무엇을 하고 있어?' },
         { id:'h2', en:'Who came into the storeroom?', ko:'창고에는 누가 들어왔어?' },
-        { id:'h3', en:'Where are Coco and Tess now?', ko:'코코와 테스는 지금 어디 있어?' },
-        { id:'h4', en:'Are you moving any decorations today?', ko:'오늘 장식품을 옮기고 있어?' }
+        { id:'h3', en:'Where are Coco and Tess now?', ko:'코코와 테스는 지금 어디 있어?' }
       ],
-      needs:{ h2:['holly:h1'], h3:['holly:h2'], h4:['holly:h1', 'backyard-0'] },
+      needs:{ h2:['holly:h1'], h3:['holly:h2'] },
       unlocks:{ h3:{ people:['mae', 'tess'] } },
       answers:{
         h1:"I'm sorting decorations for the Christmas festival. I'm helping Ella.",
         // the two came in together and left (user decision 2026-11-16, 안 A); what they came for (user request 2026-11-16:
         // Coco and Tess only came for wrapping supplies); not "I was here, too": she goes back and forth to the tree
         h2:'Coco and Tess came in together for wrapping supplies. Then they left.',
-        h3:"They're working in the gift tent.",
-        h4:"Yes. I'm taking decorations to the Tree Square in a handcart."   // the loaded handcart stands at the door (review 6)
+        h3:"They're working in the gift tent."
       },
       notes:{
         h1:["- {{a|sorting}} {{b|decorations}} for the festival","- helping Ella"],
         h2:["- Coco and Tess {{c|came}} in {{d|together}}","- for wrapping {{j|supplies}}","- then they {{i|left}}"],
-        h3:["- Coco, Tess: {{e|working}} in the {{f|gift tent}}"],
-        h4:["- taking decorations to the {{g|Tree Square}}","- in a {{h|handcart}}"]
+        h3:["- Coco, Tess: {{e|working}} in the {{f|gift tent}}"]
       },
-      bank:{ h1:['carrying','sorting','selling','gifts','decorations','mittens'], h2:['come','came','alone','together','supplies','snacks','left','leave'], h3:['wrapping','working','sleeping','storeroom','Tree Square','gift tent'],
-        h4:['gift tent','Tree Square','storeroom','sleigh','basket','handcart'] } },
-    mae: { id:'mae', name:'Coco Koala', unnamed:'Koala', ko:'코알라 코코', job:'선물 포장', place:'tent', witness:true, required:true, pitch:1.4, voice:2, bg:'#EDE3DA', openingQuestion:'star',
+      bank:{ h1:['carrying','sorting','selling','gifts','decorations','mittens'], h2:['come','came','alone','together','supplies','snacks','left','leave'], h3:['wrapping','working','sleeping','storeroom','Tree Square','gift tent'] } },
+    mae: { id:'mae', name:'Coco Koala', unnamed:'Koala', ko:'코알라 코코', job:'선물 포장', place:'tent', witness:true, required:true, pitch:1.4, voice:2, bg:'#EDE3DA', openingQuestion:'m0',
       hello:[
         { key:'hello', intro:true, en:"Welcome! I'm Coco.", ko:'어서 와! 난 코코야.' },
         { det:true, key:'mae-intro', en:"I'm helping Ella find the missing star.", ko:'엘라가 없어진 별을 찾는 걸 돕고 있어.' },
         { key:'ready', en:'Oh! What would you like to know?', ko:'아! 뭐가 궁금해?' }
       ],
       questions:[
-        // asked of Coco too, first, as of Tess (user request 2026-11-16: both went into the storeroom)
-        { id:'star', en:'Did you see the star today?', ko:'오늘 그 별을 봤어?' },
-        { id:'m0', en:'I heard you went into the storeroom. Why did you go in?', ko:'창고에 들어갔다고 들었어. 왜 갔어?' },
+        { id:'m0', en:'Why did you go into the storeroom?', ko:'왜 창고에 들어갔어?' },   // shorter (user request 2026-12-07; was "I heard you went into the storeroom. Why did you go in?")
         { id:'m1', en:'What are you doing now?', ko:'지금 뭐 하고 있어?' },
         { id:'m3', en:'Are you still wrapping gifts?', ko:'아직 선물을 포장하고 있어?' },
         // user request: ask Coco about the Nico she names in m3 (design 장면 4 m4); Nico turns up from here too
         { id:'m4', en:'Who is Nico?', ko:'니코가 누구야?' }
       ],
-      needs:{ m0:['mae:star'], m1:['mae:m0'], m3:['mae:m1'], m4:['mae:m3'] },
+      needs:{ m1:['mae:m0'], m3:['mae:m1'], m4:['mae:m3'] },
       unlocks:{ m4:{ people:['nico'] } },
       answers:{
-        star:"No, I didn't.",
         m0:"I needed wrapping paper for the children's gifts.",
         m1:"I'm making snowflakes for the tree. I'm helping Daisy.",
         m3:"No, I'm not wrapping now. I wrapped mittens in four boxes, and Nico took them.",
         m4:"He's a volunteer, too. He's taking the gifts to the sleigh."
       },
       notes:{
-        star:["- {{k|didn't}} see the star"],
         m0:["- needed {{a|wrapping paper}}","- for the children's {{b|gifts}}"],
         m1:["- {{c|making}} {{d|snowflakes}} for the tree","- helping Daisy"],
         m3:["- {{e|not}} wrapping now","- wrapped mittens in {{f|four}} boxes","- {{g|Nico}} took them"],
         m4:["- Nico: a {{h|volunteer}}, too","- {{i|taking}} the gifts to the {{j|sleigh}}"]
       },
-      bank:{ star:['did',"didn't","don't",'do'], m0:['drawing paper','wrapping paper','ribbons','toys','gifts','bags'], m1:['making','wrapping','cutting','mittens','stars','snowflakes'], m3:['not','now','five','four','Nico','Tess'], m4:['visitor','volunteer','taking','making','sleigh','tent'] } },
+      bank:{ m0:['drawing paper','wrapping paper','ribbons','toys','gifts','bags'], m1:['making','wrapping','cutting','mittens','stars','snowflakes'], m3:['not','now','five','four','Nico','Tess'], m4:['visitor','volunteer','taking','making','sleigh','tent'] } },
     tess: { id:'tess', name:'Tess Tortoise', ko:'거북 테스', job:'자원봉사자', place:'tent', witness:true, required:true, pitch:1.0, voice:1, bg:'#E2E8D8',
       hello:[
         { key:'hello', en:"Detective! Nice to see you again. I'm a volunteer today.", ko:'탐정! 다시 만나서 반가워. 오늘은 자원봉사를 해.' },
@@ -5336,36 +5339,27 @@ const CHRISTMAS_CASE = {
         { key:'ready', en:'Oh, I hope you find it!', ko:'오, 꼭 찾길 바랄게!' }
       ],
       questions:[
-        // user request: the star and the storeroom questions are written down too (they were heard-only choices)
-        { id:'star', en:'Did you see the star today?', ko:'오늘 그 별을 봤어?' },
-        { id:'storeroom', en:'I heard you went into the storeroom. Why did you go in?', ko:'창고에 들어갔다고 들었어. 왜 갔어?' },
-        // user request 2026-11-16: where Tess was after the storeroom (with Coco, then here all morning: not at the shelf)
-        { id:'t5', en:'Where were you after you went to the storeroom?', ko:'창고에 다녀온 뒤에는 어디 있었어?' },
+        { id:'storeroom', en:'Why did you go into the storeroom?', ko:'왜 창고에 들어갔어?' },   // shorter (user request 2026-12-07; was "I heard you went into the storeroom. Why did you go in?")
         { id:'t1', en:'What are you wrapping?', ko:'뭘 포장하고 있어?' },
         { id:'t3', en:'Are these gifts ready for delivery?', ko:'이 선물들은 배송할 준비가 됐어?' }
         // (t4 "Is that the star from the storeroom?" was taken out, user decision 2026-11-16: the player turns the star in
         // her box over and sees its back; the questioning takes that photo, toystar-0)
       ],
-      // design 장면 4: the star, then why she went into the storeroom, then t1
-      needs:{ storeroom:['tess:star'], t5:['tess:storeroom'], t1:['tess:storeroom'], t3:['tess:t1'] },
+      // design 장면 4: why she went into the storeroom, then t1 (the star question and t5 taken out, user decision 2026-12-07)
+      needs:{ t1:['tess:storeroom'], t3:['tess:t1'] },
       // Nico turns up only from Coco's m4 (user request: not from Tess's t3 too)
       answers:{
-        star:"No, I didn't.",
         storeroom:'I needed some empty boxes for the gifts.',
-        t5:'I went there with Coco. Then we stayed here all morning.',
         t1:"I'm wrapping toys. These are gifts for the children.",
         // no word of Nico (user request 2026-11-16): Nico turns up from Coco's m4 only
         t3:"No, I'm still wrapping. They're not ready yet."
       },
       notes:{
-        star:["- {{h|didn't}} see the star"],
         storeroom:["- {{i|needed}} some {{j|empty}} {{k|boxes}}","- for the gifts"],
-        t5:["- went with {{l|Coco}}","- Tess and Coco {{m|stayed}} in the tent all {{n|morning}}"],
         t1:["- {{a|wrapping}} {{b|toys}}","- gifts for the children"],
-        t3:["- {{c|still}} wrapping","- {{d|not}} ready yet"]
+        t3:["- {{c|still}} wrapping, {{d|not}} ready yet"]   // one line, one card in the drawer (user request 2026-12-07: "너무 세분화했어")
       },
-      bank:{ star:['did',"don't",'do',"didn't"], storeroom:['wanted','needed','empty','full','bags','boxes','ribbons'],
-        t5:['Coco','Nico','Daisy','stayed','left','morning','night'],
+      bank:{ storeroom:['wanted','needed','empty','full','bags','boxes','ribbons'],
         t1:['wrapping','carrying','fixing','mittens','toys','books'], t3:['still','already','not','now'] },
       // (no actions: the toys are looked at on her table, the star in her box turned over by the player, no asking:
       // user decisions 2026-11-16)
@@ -5381,74 +5375,60 @@ const CHRISTMAS_CASE = {
       questions:[
         { id:'n1', en:'What are you doing?', ko:'뭐 하고 있어?' },
         { id:'n2', en:'What are you loading?', ko:'무엇을 싣고 있어?' },
-        // user request: written down too, like Tess's (it was a heard-only choice)
-        { id:'storeroom', en:'Did you go into the storeroom today?', ko:'오늘 창고에 들어갔어?' },
         { id:'n3', en:'Are you wrapping gifts too?', ko:'선물 포장도 하고 있어?' },
         // user request 2026-11-16: the same star question as Coco and Tess (asking only him about anything strange singled him out)
-        { id:'n4', en:'Did you see the star today?', ko:'오늘 그 별을 봤어?' },
-        { id:'n5', en:'Did you move the sleigh this morning?', ko:'오늘 아침에 썰매를 옮겼어?' }
+        { id:'n4', en:'Did you see the star today?', ko:'오늘 그 별을 봤어?' }
       ],
-      needs:{ n2:['nico:n1'], storeroom:['nico:n2'], n3:['nico:n2', 'nico:storeroom'], n4:['nico:n3'], n5:['nico:n1', 'sleigh-1'] },
+      needs:{ n2:['nico:n1'], n3:['nico:n2'], n4:['nico:n3'] },
       answers:{
         n1:"I'm getting ready for the delivery. I'm not delivering yet.",   // so n2 'What are you loading?' follows (review 4)
         // user request 2026-11-16: only Coco and Tess wrap gifts, so he names them (a lie: Tess gave him none, and he
         // wrapped the star's box himself); n3 then says what he does instead
         n2:"I'm loading some gifts. Coco and Tess wrapped them.",
-        // a lie (user decision): the marks from the storeroom's back door run to his sleigh; written down only, never a
-        // deduce card (review 1: step 8 takes his n5, which the two photos of the marks answer)
-        storeroom:'No. I was waiting for all the gifts to be wrapped.',
         n3:"No, I'm not wrapping gifts. I only deliver them.",
-        n4:"I'm not sure. But I think I saw Tess taking a star.",   // review 2026-11-17: "No, I didn't." beside "I saw Tess taking the star" contradicted itself
-        n5:'No. It stayed right here all morning.'
+        n4:"I'm not sure. But I think I saw Tess taking a star."   // review 2026-11-17: "No, I didn't." beside "I saw Tess taking the star" contradicted itself
       },
       swaps:{ n2:[['d'],['p']] },   // "Tess and Coco" is right too (user request 2026-11-24)
       notes:{
         n1:["- {{a|getting ready}} for the delivery","- not {{b|delivering}} yet"],
         n2:["- loading some {{c|gifts}}","- {{d|Coco}} and {{p|Tess}} {{e|wrapped}} them"],
-        storeroom:["- Nico denies entering the storeroom","- {{n|waiting}} for all the gifts to be {{o|wrapped}}"],
         n3:["- {{f|not}} {{g|wrapping}} {{h|gifts}}","- only delivers them"],
-        n4:["- not {{i|sure}}","- thinks he saw {{j|Tess}} taking a {{k|star}}"],
-        n5:["- Nico says the sleigh {{l|stayed}} in the same place","- all {{m|morning}}"]
+        n4:["- not {{i|sure}}","- thinks he saw {{j|Tess}} taking a {{k|star}}"]
       },
       bank:{ n1:['getting ready','loading','opening','delivering','decorating','wrapping'], n2:['mittens','gifts','Coco','Daisy','Tess','wrapped','opened'],
-        storeroom:['wanting','waiting','working','opened','sold','wrapped'],
-        n3:['now','not','loading','wrapping','decorations','mittens','gifts'], n4:['sorry','happy','sure','Coco','Daisy','Tess','star','box'], n5:['stayed','moved','started','evening','morning','night'] },
-      actions:[] }
+        n3:['now','not','loading','wrapping','decorations','mittens','gifts'], n4:['sorry','happy','sure','Coco','Daisy','Tess','star','box'] },
+      // once everything is talked and found, the detective asks about the boxes and the questioning (ENDING.script) starts
+      // (user decision 2026-12-07, in place of Ella's culprit pick). Its line is the questioning's old first step, the
+      // same recording copied as detective-nico-act-challenge.mp3
+      actions:[ { id:'challenge', when:['all-talked', ...CHRISTMAS_READY, '!det-picked'], unless:['!open-order'], en:'Nico, where did the boxes on your sleigh come from?', ko:'니코, 썰매 위 상자들은 어디서 났어?', lines:[], ending:true } ] }
   },
   phrases:[],
   grammarLines:{
     'ella:e0':[['past-irr','came back']],
     'ella:e2':[['past-irr','left']],
-    'ella:e3':[['did-q','Did you see']],
     'holly:h1':[['present-prog','What are you doing'], ['present-prog',"I'm sorting decorations"], ['present-prog',"I'm helping Ella"]],
     'holly:h2':[['past-irr','came'], ['past-irr','left']],
     'holly:h3':[['present-prog',"They're working"]],
-    'holly:h4':[['present-prog',"I'm taking decorations"]],
-    'mae:star':[['did-q','Did you see']],
     'mae:m0':[['past-reg','needed']],
     'mae:m1':[['present-prog','What are you doing'], ['present-prog',"I'm making snowflakes"], ['present-prog',"I'm helping Daisy"]],
     'mae:m3':[['present-prog','Are you still wrapping'], ['present-prog',"I'm not wrapping"], ['past-reg','wrapped']],
     'mae:m4':[['present-prog',"He's taking"]],
-    'tess:star':[['did-q','Did you see']],
     'tess:storeroom':[['past-reg','needed']],
-    'tess:t5':[['past-reg','stayed']],
     'tess:t1':[['present-prog','What are you wrapping'], ['present-prog',"I'm wrapping toys"]],
     'tess:t3':[['present-prog',"I'm still wrapping"]],
     'nico:n1':[['present-prog','What are you doing'], ['present-prog',"I'm getting ready"], ['present-prog',"I'm not delivering"]],
     'nico:n2':[['present-prog','What are you loading'], ['present-prog',"I'm loading some gifts"], ['past-reg','wrapped']],
-    'nico:storeroom':[['did-q','Did you go']],
     'nico:n3':[['present-prog','Are you wrapping'], ['present-prog',"I'm not wrapping gifts"]],
-    'nico:n4':[['did-q','Did you see'], ['past-irr','saw']],
-    'nico:n5':[['past-reg','stayed']]
+    'nico:n4':[['did-q','Did you see'], ['past-irr','saw']]
   },
   answersKo:{
     badger:{ b0:'마을의 크리스마스 별이 사라졌대. 자세한 내용은 안내소의 엘라에게 들어 봐.' },
-    ella:{ e3:'응. 내가 아이들과 있는 동안 트리를 꾸미고 있었어.', e0:'축제에 온 아이들을 안내하러 자리를 비웠어. 돌아와 보니 별이 사라졌더라.', e1:'진짜 금으로 만들어서 아주 무거워. 뒷면에 작은 잎사귀 무늬가 있어.', e2:'창고 선반의 보관함 안에 두었어.' },
-    holly:{ h1:'크리스마스 축제 장식품을 정리하고 있어. 엘라를 돕고 있어.', h2:'코코와 테스가 포장 재료를 가지러 같이 들어왔어. 그러고 나서 나갔어.', h3:'선물 포장 천막에서 일하고 있어.', h4:'응. 손수레로 장식품을 트리 광장에 옮기는 중이야.' },
-    mae:{ star:'아니, 못 봤어.', m0:'아이들 선물에 쓸 포장지가 필요했어.', m1:'트리에 달 눈송이를 만들고 있어. 데이지를 돕고 있어.', m3:'아니, 지금은 포장 안 해. 털장갑을 상자 넷에 포장했고, 니코가 가져갔어.', m4:'니코도 자원봉사자야. 선물을 썰매로 가져가고 있어.' },
-    tess:{ star:'아니, 못 봤어.', storeroom:'선물을 담을 빈 상자가 필요했어.', t5:'코코랑 같이 다녀왔어. 그 뒤로는 둘이 아침 내내 여기 있었어.', t1:'장난감을 포장하고 있어. 어린 친구들에게 줄 선물이야.', t3:'아니, 아직 포장 중이야. 아직 준비가 안 됐어.' },
-    nico:{ n1:'배달 준비를 하고 있어. 아직 배달하러 출발하지는 않았어.', storeroom:'아니. 선물이 다 포장되길 기다리고 있었어.', n2:'선물 몇 개를 싣고 있어. 코코와 테스가 포장한 거야.', n3:'아니, 나는 선물을 포장하지 않아. 배달만 해.',
-      n4:'잘 모르겠어. 그런데 테스가 별을 가져가는 걸 본 것 같아.', n5:'아니. 아침 내내 바로 여기 있었어.' }
+    ella:{ e0:'축제에 온 아이들을 안내하러 자리를 비웠어. 돌아와 보니 별이 사라졌더라.', e1:'진짜 금으로 만들어서 아주 무거워. 뒷면에 작은 잎사귀 무늬가 있어.', e2:'창고 선반의 보관함 안에 두었어.' },
+    holly:{ h1:'크리스마스 축제 장식품을 정리하고 있어. 엘라를 돕고 있어.', h2:'코코와 테스가 포장 재료를 가지러 같이 들어왔어. 그러고 나서 나갔어.', h3:'선물 포장 천막에서 일하고 있어.' },
+    mae:{ m0:'아이들 선물에 쓸 포장지가 필요했어.', m1:'트리에 달 눈송이를 만들고 있어. 데이지를 돕고 있어.', m3:'아니, 지금은 포장 안 해. 털장갑을 상자 넷에 포장했고, 니코가 가져갔어.', m4:'니코도 자원봉사자야. 선물을 썰매로 가져가고 있어.' },
+    tess:{ storeroom:'선물을 담을 빈 상자가 필요했어.', t1:'장난감을 포장하고 있어. 어린 친구들에게 줄 선물이야.', t3:'아니, 아직 포장 중이야. 아직 준비가 안 됐어.' },
+    nico:{ n1:'배달 준비를 하고 있어. 아직 배달하러 출발하지는 않았어.', n2:'선물 몇 개를 싣고 있어. 코코와 테스가 포장한 거야.', n3:'아니, 나는 선물을 포장하지 않아. 배달만 해.',
+      n4:'잘 모르겠어. 그런데 테스가 별을 가져가는 걸 본 것 같아.' }
   },
   /* the four festival places (design 5절 장면 배치표) and the close looks. A spot's when/unless: conditions for it to be
      there; take: picked up (or '!flag': only marked done) after its lines; inspect: opens that close look */
@@ -5494,7 +5474,8 @@ const CHRISTMAS_CASE = {
         { clue:0, x:82, y:14, w:15, h:17, when:['ella:e2'] },
         { clue:2, x:86, y:56, w:14, h:36 },
         { clue:3, x:20, y:2, w:20, h:56 },
-        { clue:4, x:77, y:24, w:8, h:36, when:['ella:e2'], door:true },
+        // the back door (clue 4, onto the snow marks) taken out (user decision 2026-12-07: the marks lead nowhere since
+        // they stopped being evidence); the close look 'backyard' stays unused
         { clue:5, x:2, y:10, w:14, h:50 },
         { clue:6, x:55, y:76, w:19, h:22 },
         { clue:7, x:53, y:42, w:11, h:22, unless:['!open-order'] },
@@ -5533,7 +5514,7 @@ const CHRISTMAS_CASE = {
       clues:[
         // the boxes only looked at (user decision 2026-12-07: one piece of evidence a claim, Coco's slip answers claim-may;
         // the player counts them, the line does not); the marks only looked at (user decision 2026-12-07: too hard as evidence, no photo)
-        { label:'Boxes on the sleigh', prop:true, en:'The boxes look the same.', ko:'상자들이 똑같아 보여.' },
+        { label:'Boxes on the sleigh', prop:true, seen:true, en:'The boxes look the same.', ko:'상자들이 똑같아 보여.' },
         { label:'Marks by the post', prop:true, en:'More marks over here.', ko:'이쪽에도 자국이 있네.' },
         { label:'Big sack', prop:true, en:"That's a big sack!", ko:'정말 큰 자루네!' },
         { label:'Empty box', prop:true, en:'Nothing in this one.', ko:'이 상자는 비었네.' },
@@ -5558,10 +5539,10 @@ const CHRISTMAS_CASE = {
         { clue:0, x:30, y:35.8, w:46, h:29.9, when:['met:nico'], unless:['!open-order'], photo:{ x:370, y:270, w:680, h:510 } },
         // the photo takes the storeroom far off, the marks from it past the post and the sleigh's rear runner in one
         // frame (deduce step 3, user request)
-        { clue:1, x:0, y:47.7, w:12, h:46.3, photo:{ x:0, y:60, w:1200, h:900 } },
+        // the marks by the post (clue 1) taken out with the storeroom's back door (user decision 2026-12-07)
         { clue:2, x:33, y:72.4, w:18, h:24.7 },
         { clue:3, x:16, y:70.1, w:17, h:22.4 },
-        { clue:4, x:66, y:26.8, w:27, h:22.4, when:['tess:t3', 'tent-5', 'nico:n4', 'nico:n5'], unless:['!table-seen'] },
+        { clue:4, x:66, y:26.8, w:27, h:22.4, when:['tess:t3', 'tent-5', 'nico:n4'], unless:['!table-seen'] },
         // the five boxes as redrawn the same (user request 2026-11-16: they looked different; sleigh.jpg's boxes from
         // sleigh-boxes-higgsfield-original.png), each over its visible part
         { clue:5, x:31.5, y:38.9, w:7, h:12, when:['!open-order'], unless:['!box-open'] },
@@ -5601,7 +5582,7 @@ const CHRISTMAS_CASE = {
     // decision 2026-11-16, no asking Tess). The back is photographed, the questioning's evidence; the lines say what is
     // seen, never that it is a toy (deduction 2 is the player's)
     { id:'toystar', inspect:true, back:'tent', flip:'뒤집기', label:'Gift Tent', artWidth:1376, artHeight:768,
-      clues:[ { label:"Back of Tess's star",   // whose, as Tess's gift list and Coco's slip (user request); no 'toy' (a conclusion)
+      clues:[ { label:"Back of Tess's star", prop:true, seen:true,   // looked at only since it is no longer held up (2026-12-07); no 'toy' (a conclusion)
          en:"There's no pattern on the back.", ko:'뒷면에 무늬가 없어.' },
         { label:"Front of Tess's star", prop:true, en:"It's covered in glitter.", ko:'반짝이로 덮여 있어.' } ],
       spots:[ { clue:0, x:36.2, y:24.7, w:27.6, h:47.5, open:true, photo:{ x:408, y:162, w:560, h:420 } },
@@ -5616,7 +5597,7 @@ const CHRISTMAS_CASE = {
     // Tess's gift list seen from the front (from the tent)
     { id:'giftlist', inspect:true, back:'tent', label:'Gift Tent', artWidth:1376, artHeight:768,
       // only looked at (user decision 2026-12-07: one piece of evidence a claim; Tess's t3 answers "Tess gave me some")
-      clues:[ { label:"Tess's gift list", prop:true, en:"It's Tess's list for the delivery.", ko:'테스의 배송 목록이야.' } ],
+      clues:[ { label:"Tess's gift list", prop:true, seen:true, en:"It's Tess's list for the delivery.", ko:'테스의 배송 목록이야.' } ],
       spots:[ { clue:0, x:37.6, y:16.1, w:24.7, h:64.7, photo:{ x:335, y:107, w:707, h:530 } } ] },
     // the gold star's back fits the close look's visible width (~400 around x 688, user request), as the gift list does
     // front first, 뒤집기 turns it over to its back (flip, as Tess's star; user request 2026-11-16: the player checks the back)
@@ -5630,7 +5611,7 @@ const CHRISTMAS_CASE = {
   ],
   // design 6절: every talk, the photos before the box is opened, the look at Tess's table (ready; the case is only
   // looked at, seen); needed: those that must be in the evidence notebook
-  needed:['toystar-0', 'cocoslip-0'],   // the gift list and the boxes only looked at (2026-12-07), in ready
+  needed:['cocoslip-0'],   // the gift list, the boxes and Tess's star only looked at (2026-12-07), in ready
   ready:CHRISTMAS_READY,
   // the detective's thoughts, once each, when their conditions are met (design 2절)
   // 단서 찾기 힌트: what the detective says with the sparkle (user request 2026-11-16: the arrow alone was not clear).
@@ -5661,27 +5642,39 @@ const CHRISTMAS_CASE = {
     'talk-mae':{ en:"Let's talk to Coco.", ko:'코코와 이야기해 보자.' },
     'talk-tess':{ en:"Let's talk to Tess.", ko:'테스와 이야기해 보자.' },
     'talk-nico':{ en:"Let's talk to Nico.", ko:'니코와 이야기해 보자.' },
-    none:{ en:"There's nothing more to find here.", ko:'여기서는 더 찾을 게 없어.' }
+    none:{ en:"There's nothing more to find here.", ko:'여기서는 더 찾을 게 없어.' },
+    'storeroom-8':{ en:'Something here could help us check the boxes.', ko:'여기 있는 게 상자를 확인하는 데 도움이 될지도 몰라.' }   // not naming the scale (user request 2026-12-07)
   },
+  // said before the place's own hint while the questioning waits for the weighing (user request 2026-12-07: the hint
+  // said to talk to Nico): where the scale is, where it goes, then 소지품 (el: what wiggles; at / not: in that place or not)
+  hintFirst:[
+    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', el:'#mapTab', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
+    { when:['!open-order', '!took:scale'], unless:['!box-open'], not:'sleigh', el:'#mapTab', key:'scale-sleigh', en:"Let's take the scale to the sleigh.", ko:'저울을 썰매로 가져가자.' },
+    { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#itemsTab', glow:'#art .spot[data-clue="5"], #art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' }
+  ],
   thoughts:[
     // off (user request): Ella's e2 just said the storeroom and it shows on the map; the place is kept for the saved thoughts
     { when:['ella:e2'], off:true, line:{ key:'storeroom-thought', en:'I should check the storeroom.', ko:'창고를 확인해야겠어.' } },
     { when:['holly:h3'], line:{ key:'gift-thought', en:'I should ask the friends in the gift tent.', ko:'포장 천막의 친구들에게 물어봐야겠어.' } },
     // off (user request 2026-11-16: no line about Tess naming Nico); kept so saved thought numbers keep their place
     { off:true, when:['tess:t3', 'mae:m4'], line:{ key:'sleigh-thought', en:'Tess said Nico is by the sleigh. I should talk to him.', ko:'테스가 니코는 썰매 옆에 있다고 했어. 니코한테 가 봐야겠어.' } },
-    { when:['nico:n4'], line:{ key:'toy-star-thought', en:'Tess took the star? I should go back and check.', ko:'테스가 별을 가져갔다고? 돌아가서 확인해 봐야겠어.' } },
+    // "Tess took the star? I should go back and check." after Nico's n4 taken out (user request 2026-12-07)
     // only once Nico's n4 sent the detective back (review 2026-11-16: the star can be photographed before the sleigh is known)
-    { when:['toystar-0', 'nico:n4'], line:{ key:'back-to-sleigh-thought', en:'I should go back to the sleigh.', ko:'썰매로 돌아가 봐야겠어.' } },
+    // off (user request 2026-12-07: it came once every talk was done, and Tess's star is no longer a thing to go back over)
+    { off:true, when:['toystar-0', 'nico:n4'], line:{ key:'back-to-sleigh-thought', en:'I should go back to the sleigh.', ko:'썰매로 돌아가 봐야겠어.' } },
     { off:true, when:['!table-seen'], line:{ key:'compare-thought', en:'I should compare the notes and the photos.', ko:'기록과 사진을 비교해 봐야겠어.' } },
     { off:true, when:['sleigh-10'], line:{ key:'box-contents', en:"Nico said this was a gift. There's a star inside.", ko:'니코는 선물이라고 했지. 안에는 별이 있어.' } },   // a thought: of Nico, not to him (review 2026-11-16)
     // last, so saved thought numbers keep their place; once the officer says to open a box and the scale is not yet taken (review 3: nothing led back to it; the scale
     // stays optional, design 상자 고르기): the storeroom line again, where to go only
     { when:['!open-order'], unless:['!took:scale', '!box-open'], line:{ key:'storeroom-thought', en:'I should check the storeroom.', ko:'창고를 확인해야겠어.' } },
-    // Ella's e3 opens with Daisy's h4 and the deduction waits for it (review 2026-11-16: nothing led back to her); who to
-    // ask only
-    { when:['holly:h4'], unless:['ella:e3'], line:{ key:'ella-daisy-thought', en:'I should ask Ella about Daisy.', ko:'엘라에게 데이지에 대해 물어봐야겠어.' } },
     // everything found (Ella's pick waits for it, user decision 2026-12-07): who to go to only
-    { when:['all-talked', ...CHRISTMAS_READY], line:{ key:'think-ella', en:"Let's go back to Ella.", ko:'엘라에게 돌아가자.' } },
+    // the detective asks the player who took the star (user decision 2026-12-07: "넣어줘, 틀리면 별 2개"): a wrong first
+    // answer caps the stars at 2 (guess-wrong); the right one opens Nico's challenge (det-picked). In place of "Let's go see Nico."
+    { when:['all-talked', ...CHRISTMAS_READY], unless:['!open-order'], pick:{ flag:'det-picked', right:'nico',
+      ask:{ key:'think-who', en:'Who do you think took the star?', ko:'누가 별을 가져갔을까?' },
+      yes:{ key:'think-agree', en:"I think so too. Let's go see Nico.", ko:'나도 그렇게 생각해. 니코한테 가 보자.' },
+      no:{ key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' },
+      choices:[ { id:'nico', en:'Nico', ko:'펭귄 니코' }, { id:'mae', en:'Coco', ko:'코알라 코코' }, { id:'tess', en:'Tess', ko:'거북 테스' }, { id:'holly', en:'Daisy', ko:'양 데이지' } ] } },
   ],
   positions:{
     badger:{x:28, floor:97, height:46},
@@ -5695,7 +5688,7 @@ const CHRISTMAS_CASE = {
   // umbrella case keeps her front-on). scripts/cut-tess-work.py
   sprites:{ 'tess:work':{src:'assets/characters/tess-work.webp', w:524, h:700, anchor:.57} },
   // where the officer and Ella stand once they come to the sleigh, and everyone at the lighting (design 7·9절)
-  joinPositions:{ badger:{x:14, floor:97.8, height:34.4}, ella:{x:64, floor:97.8, height:34.4} },
+  joinPositions:{ badger:{x:56, floor:97.8, height:34.4}, ella:{x:69, floor:97.8, height:34.4} },   // both in the first view of the sleigh (about 27–73%), clear of the sack (user request 2026-12-07: the officer stood off the screen at 14)
   items:{
     // titles say what the thing is, never whose (design)
     // the star by itself once taken from the box (user request: the box picture read "inside the box" in the bag);
@@ -5723,25 +5716,18 @@ const CHRISTMAS_CASE = {
     // and photographs the star's back (scene … until), then his last claim and the confession
     script:[
       // user request 2026-11-16: the questioning starts from the boxes (deduction 10); he names Tess first, then Coco
-      { ask:true, key:'challenge', en:'Nico, where did the boxes on your sleigh come from?', ko:'니코, 썰매 위 상자들은 어디서 났어?' },
+      // asked by Nico's action challenge now (user decision 2026-12-07); an empty step keeps the numbers
+      { lines:[] },
       // Tess only (user request 2026-11-16), answered by his t3 (user decision 2026-12-07: one piece of evidence a claim)
       { claim:true, accept:['tess:t3'],
         miss:{ det:true, key:'miss-tess-gifts', en:"That doesn't show Tess's toy gifts.", ko:'그건 테스의 장난감 선물을 보여 주지 않잖아.' },
         lines:[ { who:'nico', key:'claim-gift', en:"Tess gave me some of them. I'm just loading them.", ko:'테스가 그중 몇 개를 줬어. 난 싣고 있을 뿐이야.' } ],
         hit:[ { det:true, key:'open-q1', en:'Tess is still wrapping. All six gifts are still on his table.', ko:'테스는 아직 포장 중이야. 선물 여섯 개 다 아직 작업대에 있어.' } ] },
-      { claim:true, accept:['toystar-0'],   // Tess's t4 was taken out (user decision 2026-11-16): the star's back only
-        miss:{ det:true, key:'miss-tess-star', en:"That doesn't show Tess's star.", ko:'그건 테스의 별을 보여 주지 않잖아.' },
-        lines:[ { who:'nico', key:'claim-tess-star', mood:'nervous', en:"Forget the gifts! I saw Tess taking the star. Ask him!", ko:'선물 얘기는 됐고! 테스가 별을 가져가는 걸 봤다니까. 테스한테 물어봐!' } ],
-        // whose star it is first (user request 2026-11-16), then what the photo shows
-        hit:[ { det:true, key:'tess-had-star', en:'This is the star Tess had.', ko:'이게 테스가 가지고 있던 별이야.' },
-          { det:true, key:'toy-star', en:"Look. There's no leaf pattern on the back.", ko:'봐. 뒷면에 잎사귀 무늬가 없어.' } ] },
-      // one more excuse (user request 2026-11-16, pick A): Tess took the tree's star and hid it; Daisy's h2 shows Tess
-      // was never in the storeroom alone (the detective says only what Daisy said)
-      // Daisy's h2 only (user decision 2026-12-07: one piece of evidence a claim; was h2 and Tess's t5 together)
-      { claim:true, accept:['holly:h2'],
-        miss:{ det:true, key:'miss-tess-alone', en:"That doesn't show who Tess was with.", ko:'그건 테스가 누구와 있었는지 보여 주지 않잖아.' },
-        lines:[ { who:'nico', key:'claim-tess-hid', mood:'nervous', en:"Not that star! I saw him take the tree's star. He hid it somewhere!", ko:'그 별 말고! 테스가 트리의 별을 가져가는 걸 봤어. 어딘가 숨겼겠지!' } ],
-        hit:[ { det:true, key:'together', en:'Daisy said Coco and Tess came in together and left together.', ko:'데이지는 코코와 테스가 같이 들어왔다가 같이 나갔다고 했어.' } ] },
+      // the two excuses about Tess's star ("I saw Tess taking the star" → toystar-0, "He hid it somewhere" → Daisy's h2)
+      // taken out (user decision 2026-12-07: three excuses held up with evidence, the weighing in the middle); empty
+      // steps in their place, so a save paused at the sleigh (scriptPause.si) keeps its number
+      { lines:[] },
+      { lines:[] },
       // the marks round ("I didn't even go near the storeroom!") taken out (user decision 2026-12-07: the marks are too hard as
       // evidence, only looked at now). An empty step in its place, so a save paused at the sleigh (scriptPause.si) keeps its number
       { lines:[] },
@@ -5762,18 +5748,18 @@ const CHRISTMAS_CASE = {
         lines:[
           { who:'badger', key:'check-in', en:'Detective, how is it going?', ko:'탐정, 어떻게 돼 가니?' },
           { who:'ella', key:'check-in', en:'Did you find anything?', ko:'뭐라도 찾았어?' },
-          { det:true, key:'brief-badger', en:"Nico said Tess gave him some gifts. Then he blamed Tess. Then he said they were all Coco's.", ko:'니코는 테스가 선물을 줬다고 했어. 그다음엔 테스 탓을 했고. 그러고는 다 코코 거라고 했어.' },
+          { det:true, key:'brief-badger', en:"Nico said Tess gave him the gifts. Then he said they were all Coco's.", ko:'니코는 테스가 선물을 줬다고 했어. 그다음엔 다 코코의 선물이라고 했어.' },
           // user request 2026-11-16: the officer answers the report and the detective names what bothers them before the
           // officer asks to look inside (the five boxes: what the player already counted, deduction 7)
           { who:'badger', key:'suspicious', en:"Hmm, that's a little suspicious.", ko:'흠, 그거 좀 수상한걸.' },
           { det:true, key:'five-boxes', en:'Something is bothering me. There are five gift boxes on the sleigh.', ko:'마음에 걸리는 게 있어. 썰매 위 선물 상자가 다섯 개야.' },
           { who:'badger', key:'reason-to-check', en:"Then we need to check what's inside.", ko:'그럼 안에 무엇이 있는지 확인해야겠네.' },
           { who:'nico', key:'refuse-open', mood:'nervous', en:"They're festival gifts. Don't open them.", ko:'축제 선물들이야. 열지 마.' },
-          { who:'badger', key:'open-order', en:'Detective, open the boxes.', ko:'탐정, 상자들을 열어 봐.' },
-          { who:'nico', key:'any-box', mood:'nervous', en:"Fine! Open them. They're just mittens!", ko:'좋아! 열어 봐. 다 장갑이야!' },
-          { det:true, key:'which-box', en:'They all look the same. I need a way to check them.', ko:'다 똑같아 보여. 확인할 방법이 필요해.' },
-          // Ella's hint toward the scale, in place of her "You can check it." (user request 2026-11-16)
-          { who:'ella', key:'weigh-hint', en:'There must be a way to check them by weight.', ko:'무게를 재서 확인할 방법이 있을 거야.' }
+          // Nico's third excuse is answered by the weighing (user decision 2026-12-07): Ella says what she told the player
+          // (e1, the star is heavy) and the detective sends the player (the assistant) for something to weigh with.
+          // The officer's "Detective, open the boxes." and the earlier find-scale line taken out
+          { who:'ella', key:'star-heavy', en:"Our star is real gold. It's very heavy.", ko:'우리 별은 진짜 금이야. 아주 무거워.' },
+          { det:true, key:'check-star', en:"Then let's check if it's the star. Can you find something to weigh the boxes with?", ko:'그럼 그 별인지 확인해 보자. 상자 무게를 잴 수 있는 걸 찾아 줄래?' }
         ] },
       // the questioning waits at the sleigh until the star's back is photographed
       { scene:'sleigh', until:['starback-0'] },
@@ -5793,7 +5779,7 @@ const CHRISTMAS_CASE = {
         { who:'badger', key:'take', en:'Nico, come with me.', ko:'니코, 나와 같이 가자.' }
       ] }
     ],
-    confront:[ { accept:['tess:t3'] }, { accept:['toystar-0'] }, { accept:['holly:h2'] }, { accept:['cocoslip-0'] }, { accept:['starback-0'] } ],
+    confront:[ { accept:['tess:t3'] }, { accept:['cocoslip-0'] }, { accept:['starback-0'] } ],   // three (user decision 2026-12-07)
     miss:{ who:'nico', key:'wrong', en:"That doesn't explain anything.", ko:'그걸로는 아무것도 설명이 안 되잖아.' },
     // design 장면 9: the star to Ella by the sleigh (she is already there), then the lighting in the square at night
     handoff:[
@@ -5822,7 +5808,7 @@ CHRISTMAS_CASE.places.forEach(pl => pl.clues.forEach((c, i) => { if(!c.take && c
 CHRISTMAS_CASE.places.find(pl => pl.id === 'sleigh').clues.forEach(c => { if(c.label === 'Box') c.wait = BOX_WAIT; });
 Object.entries(CHRISTMAS_CASE.items).forEach(([id, it]) => { it.audio = `audio/christmas/detective-item-${id}.mp3`; });
 Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-check', 'open-order', 'take'],
-  ella:['hello', 'e0', 'e1', 'e2', 'e3', 'who', 'check-supplies', 'check-in', 'weigh-hint', 'confirm-owner', 'thanks', 'lighting-invite', 'countdown', 'merry'],
+  ella:['hello', 'e0', 'e1', 'e2', 'e3', 'who', 'check-supplies', 'check-in', 'weigh-hint', 'star-heavy', 'confirm-owner', 'thanks', 'lighting-invite', 'countdown', 'merry'],
   holly:['h1', 'h2', 'h3', 'h4', 'hello', 'ready'],
   mae:['hello', 'm0', 'm1', 'm3', 'm4', 'ready', 'star'],
   tess:['hello', 'ready', 'star', 'storeroom', 't5', 't1', 't3'],
@@ -6211,9 +6197,13 @@ const GLOSS = {
   ['head',['w','머리']], ['man',['w','남자, 사람']], ['took',['w','가져갔다 (take의 과거)']], ['sure',['w','확실한']], ['shirt',['w','셔츠']], ['blue',['w','파란색']],
   ['worked',['w','일했다']], ['new',['w','새로운, 새로 온']], ['same',['w','같은']], ['fixed',['w','고쳤다']], ['finger',['w','손가락']], ['stayed',['w','머물렀다']], ['police',['w','경찰']],
   ['far away',['x','멀리 떨어진 곳에']]].forEach(([k, v]) => { if(!WORDS[k]) WORDS[k] = v; if(!GLOSS[k]) GLOSS[k] = v[1]; });
+// the robbery case's words: what the witnesses say of the bear (no notebook there, user request 2026-12-07: they go in 복습)
+[['eyebrows',['w','눈썹']], ['thick',['w','굵은, 두꺼운']], ['scar',['w','흉터']], ['tooth',['w','이, 이빨']], ['cap',['w','(챙 달린) 모자']],
+  ['bandage',['w','반창고, 붕대']], ['ear',['w','귀']], ['navy',['w','남색']], ['vest',['w','조끼']], ['pockets',['w','주머니들']],
+  ['scarf',['w','목도리, 스카프']], ['dots',['w','물방울무늬, 점들']]].forEach(([k, v]) => { if(!WORDS[k]) WORDS[k] = v; if(!GLOSS[k]) GLOSS[k] = v[1]; });
 const WORD_GROUPS = [['w','단어'], ['t','숫자·시간'], ['n','장소'], ['x','표현']];
 // the other cases' words (note blanks that are in WORDS, and phrases), for 학습 on the main page
-const packWords = c => [...new Set([...Object.values(c.people).flatMap(s => Object.values(s.notes).flat().flatMap(line => [...line.matchAll(/\{\{\w+\|([^}]+)\}\}/g)].map(m => m[1].split('/')[0].toLowerCase()))), ...c.phrases.map(([key]) => key)])].filter(k => WORDS[k]);
+const packWords = c => [...new Set([...Object.values(c.people).flatMap(s => Object.values(s.notes).flat().flatMap(line => [...line.matchAll(/\{\{\w+\|([^}]+)\}\}/g)].map(m => m[1].split('/')[0].toLowerCase()))), ...c.phrases.map(([key]) => key), ...(c.reviewWords || []).map(([key]) => key)])].filter(k => WORDS[k]);
 const PACK_WORDS = [['missing-kite', '사라진 연', packWords(KITE_CASE)], ['honey-robber', '꿀 가게 강도', packWords(MONTAGE_CASE)], ['picnic-bag', '바뀐 소풍 가방', packWords(PICNIC_CASE)], ['unclaimed-umbrella', '주인 없는 우산', packWords(UMBRELLA_CASE)],
   ['missing-violin', '사라진 음악 대회 바이올린', packWords(VIOLIN_CASE)], ['christmas-star', '사라진 크리스마스트리의 별', packWords(CHRISTMAS_CASE)],
   ['flowerbed', '누가 화단을 망쳤을까?', packWords(FLOWERBED_CASE)], ['twins', '같은 얼굴의 운전자', packWords(TWINS_CASE)]];
@@ -7197,7 +7187,12 @@ function focusCamera(fromRect, glide = false, ms){
     : wide ? height * .86 - worldHeight * position.floor / 100 * scale
     : fit < near ? height * (headTop + share) - worldHeight * position.floor / 100 * scale
     : height * headTop - worldHeight * (position.floor - position.height) / 100 * scale;
-  const left = Math.min(0, Math.max(width - worldWidth * scale, width / 2 - worldWidth * centerX / 100 * scale));
+  // whoever is shown stands in the middle (user request 2026-12-07: "말하는 캐릭터들이 모두 화면 중앙에"): on a wide screen
+  // someone near the picture's edge could not be reached without going past it, so the camera goes past it and the bare
+  // strip shows the same picture blurred behind (talkBackdrop); a wide shot or a peek keeps to the picture
+  const want = width / 2 - worldWidth * centerX / 100 * scale;
+  const left = wide || peek ? Math.min(0, Math.max(width - worldWidth * scale, want)) : want;
+  talkBackdrop(place, left > 0 || left < width - worldWidth * scale);
   const sky = ART_SKY[place.id]?.src ? ART_SKY[place.id].h : 0;
   top = Math.min(sky * scale, Math.max(height - fullHeight * scale, top));
   const bounds = viewport.getBoundingClientRect();
@@ -7212,6 +7207,23 @@ function focusCamera(fromRect, glide = false, ms){
 // Also run when the scene is drawn again under the same shot (an item handed over redraws everyone: user saw Ruby's tail
 // at the edge after Ella gave the umbrella)
 let edgeShot = null;
+// the place's picture, blurred, behind the talk view: seen only where the camera went past the picture's edge
+function talkBackdrop(place, on){
+  const cam = $('#talkCamera');
+  let bd = $('#talkBackdrop');
+  if(!bd){ bd = document.createElement('div'); bd.id = 'talkBackdrop'; bd.setAttribute('aria-hidden', 'true'); cam.prepend(bd); }
+  if(bd.parentElement !== cam || bd !== cam.firstElementChild) cam.prepend(bd);
+  bd.classList.toggle('on', on);
+  $('#art').classList.toggle('past-edge', on);
+  if(!on) return;
+  const svg = $('#art > svg');
+  if(svg && (bd.dataset.place !== place.id || !bd.firstChild)){
+    const copy = svg.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    bd.replaceChildren(copy); bd.dataset.place = place.id;
+  }
+}
 function markEdgeCut(){
   if(!edgeShot || S.investigate) return;
   const { left, width, scale, worldWidth, subject, all } = edgeShot, art = $('#art');
@@ -7935,6 +7947,8 @@ setInterval(function autoLeave(){
   if(leaveCalm < 4) return;
   leaveCalm = 0;
   if(pickOn(S.cur) && !pickSaid && per(S.cur).phase === 'done') return askWhich();
+  if(detPickRun || document.querySelector('.det-pick')) return;
+  if(detPick || findDetPick()) return showDetPick();   // the detective's question to the player, right where the talk ended
   if(nothingToTalk(S.cur)) leaveTalk();
 }, 200);
 // Tapping the scene around the person (not the person, not a button) also goes back to the whole place,
@@ -8024,7 +8038,7 @@ function ask(qid){
 // an action is offered while its conditions hold (when) and until what it does is done (flag)
 // an action that hands a thing over (hold) goes once the thing is taken or handed on (user request 2026-11-18: no
 // asking Ella for the umbrella again; the close look is then in 소지품, ITEMS[].use)
-const actionOpen = a => (a.when || []).every(cond) && !(a.flag && S.flags.has(a.flag)) &&
+const actionOpen = a => (a.when || []).every(cond) && !(a.unless || []).some(cond) && !(a.flag && S.flags.has(a.flag)) &&
   !(a.hold && (S.items.includes(a.hold.item) || S.handoffRound));
 // One of the person's actions: the detective asks, they answer (or the lines it has), then what it opens (inspect: the
 // close look) and what it marks done (flag). A choice that is not said (say:false) starts with its lines.
@@ -8376,7 +8390,7 @@ function askAudio(id, qid){
 function useHint(){
   const p = st(), qid = p.recording;
   if(S.investigate || p.phase !== 'record' || !qid || S.view !== S.cur) return;
-  if(acornsLeft() <= 0) return toast('돋보기를 다 썼어요.');
+  if(acornsLeft() <= 0) return askHintBuy(useHint);
   const blank = blanksOf(S.cur, [qid]).find(b => !b.value.trim() || !isRight(b));
   if(!blank) return toast('더 채울 칸이 없어요.');
   spendAcorn();
@@ -8574,9 +8588,11 @@ function setInvestigate(on){
   clearTimeout(greetingTimer); setGreeting(null);
   if(drawerBrowse) closeDrawer();
   cancelCapture();
-  document.querySelectorAll('.think-place').forEach(bubble => bubble.remove());
+  document.querySelectorAll('.think-place, .det-pick').forEach(bubble => bubble.remove());
+  detPickRun = 0;
   closePropSay();
   S.investigate = on;
+  if(on && (detPick || findDetPick())) setTimeout(showDetPick, 700);   // also after a reload (not in S.thought)
   stopVoice(); hideBubble(); clearSel();
   if(!ending) renderSay(null);
   $('#app').classList.remove('expanded', 'notes-open');
@@ -8921,9 +8937,55 @@ function placeLines(lines, onDone, n = 0){
 // the thoughts due now (PACK.thoughts: each once, when its conditions are met and not its unless, and, with missing, one of
 // those is not), queued for playThought
 function checkThoughts(){
+  if(findDetPick() && S.investigate) setTimeout(showDetPick, 400);
   ((PACK ? PACK.thoughts : LIB_THOUGHTS) || []).forEach((t, n) => {
+    if(t.pick) return;
     if((S.thought ||= []).includes(n) || t.off || !t.when.every(cond) || (t.unless || []).some(cond) || t.missing?.every(cond)) return;
     S.thought.push(n); if(t.first) thoughts.unshift(t); else thoughts.push(t);
+  });
+}
+// PACK.thoughts[].pick: the detective asks the player (the Christmas case's "Who do you think took the star?"), over the
+// place only; the player answers silently with a button (no voice, user rule). Not counted in S.thought: asked again on
+// load until it is answered right (pick.flag). The first answer sets guess-right / guess-wrong (the stars); a wrong one
+// says pick.no and asks again
+let detPick = null, detPickRun = 0;
+const findDetPick = () => { if(detPick && !PACK?.thoughts?.includes(detPick)) detPick = null; if(detPick || !PACK) return null;
+  return detPick = (PACK.thoughts || []).find(t => t.pick && !t.off && !S.flags.has(t.pick.flag) && t.when.every(cond) && !(t.unless || []).some(cond)) || null; };
+function showDetPick(){
+  if(detPick && !PACK?.thoughts?.includes(detPick)) detPick = null;   // left over from another case
+  const t = detPick; if(!t || ending || detPickRun || S.flags.has(t.pick.flag) || !S.investigate && !S.cur) return;
+  if((t.unless || []).some(cond)){ detPick = null; return; }   // past it (the questioning already at the weighing)
+  // over the place, or in the conversation just finished (user request 2026-12-07: right as the talk with Nico ends):
+  // there the detective's own bubble, tapped on, and the buttons where the questions were
+  const inv = S.investigate, p = t.pick, run = detPickRun = Date.now(), stage = inv ? $('.art-stage') : $('#askPanel').parentElement;
+  const say = (line, then) => {
+    if(S.investigate) return placeLines([line], then);
+    renderSay(detLine(line));
+    detectiveSay(line.key, () => waitTap(() => { renderSay(null); then(); }), null, line.en);
+  };
+  say(p.ask, () => {
+    if(detPickRun !== run || S.investigate !== inv || detPick !== t) return;
+    if(!inv) $('#askPanel').innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'ask-panel det-pick';
+    box.innerHTML = `<div class="ask-top"><button class="pill sm ko-btn" type="button" data-pick-ko aria-pressed="false" aria-label="해석">가</button></div>` +
+      p.choices.map(c => `<button class="q" type="button" data-pick="${c.id}"><span class="en">${esc(c.en)}</span><span class="ko">${esc(c.ko)}</span></button>`).join('');
+    stage.appendChild(box);
+    box.addEventListener('click', e => {
+      e.stopPropagation();
+      if(e.target.closest('[data-pick-ko]')) return e.target.closest('[data-pick-ko]').setAttribute('aria-pressed', box.classList.toggle('show-ko'));
+      const b = e.target.closest('[data-pick]'); if(!b) return;
+      box.remove(); playSfx('#closeClick');
+      const right = b.dataset.pick === p.right;
+      if(!S.flags.has('guess-right') && !S.flags.has('guess-wrong')) S.flags.add(right ? 'guess-right' : 'guess-wrong');
+      if(right){ S.flags.add(p.flag); detPick = null; }
+      saveGame();
+      say(right ? p.yes : p.no, () => {
+        if(detPickRun !== run) return;
+        detPickRun = 0;
+        if(right){ checkThoughts(); if(!S.investigate) renderAsk(); } else setTimeout(showDetPick, 300);
+      });
+    });
   });
 }
 // PEOPLE[].after, once the notebook with the checked question is put away: lines in turn (playLines), then a thing handed
@@ -9790,6 +9852,8 @@ function renderInterrogationGauge(){
   $('#app').classList.toggle('interrogate', on);
   const box = $('#interrogationGauge');
   box.hidden = !questioning;
+  // the one questioned, not the magnifier (user pick A 2026-12-07: the hint button has the same magnifier)
+  if(questioning && accusedId){ const sym = box.querySelector('.gauge-symbol'), src = faceSrc(accusedId); if(sym.getAttribute('src') !== src) sym.src = src; }
   if(questioning) updateInterrogationGauge(endingRound);
 }
 // Fill on impact, before the next line starts; keep the same fill element so changes animate.
@@ -9966,10 +10030,16 @@ function pickEvidence(ref){
   }
   if(isSayRef(ref)){
     // a statement: its sentence again (다시 듣기) and its 해석 (user request 2026-12-07), then 내밀기
-    const ko = sayKo(ref);
-    detail.innerHTML = `${ko ? `<p class="ko" hidden>${esc(ko)}</p>` : ''}<div class="drawer-row"><button class="play-btn" type="button" data-pick-play="${ref}" aria-label="다시 듣기"></button>` +
-      `${ko ? '<button class="pill sm ko-btn" type="button" data-drawer-ko aria-pressed="false" aria-label="해석">가</button>' : ''}</div>` +
-      (drawerBrowse ? '' : `<button class="pill big" type="button" data-present="${ref}">내밀기</button>`);
+    // ▶ and 가 sit right under the picked line in the list (user report 2026-12-07: under the list they fell below the
+    // drawer's edge and looked missing); 내밀기 stays below
+    const ko = sayKo(ref), strip = $('#drawerStrip');
+    strip.querySelector('.sline-tools')?.remove();
+    const line = [...strip.querySelectorAll('.sline')].find(card => lineOn(card, ref));
+    line?.insertAdjacentHTML('afterend', `<div class="sline-tools">${ko ? `<p class="ko" hidden>${esc(ko)}</p>` : ''}<div class="drawer-row"><button class="play-btn" type="button" data-pick-play="${ref}" aria-label="다시 듣기"></button>` +
+      `${ko ? '<button class="pill sm ko-btn" type="button" data-drawer-ko aria-pressed="false" aria-label="해석">가</button>' : ''}</div></div>`);
+    // the line and its ▶ 가 both in view: up to the line first, then down just enough for the buttons
+    line?.scrollIntoView({ block:'nearest' }); line?.nextElementSibling?.scrollIntoView({ block:'nearest' });
+    detail.innerHTML = drawerBrowse || pairClaim() ? '' : `<button class="pill big" type="button" data-present="${ref}">내밀기</button>`;
   } else if(isItemRef(ref)){
     const entry = evidenceEntry(ref), id = ref.slice(1);
     // the big picture only when it shows more than the card: the inside of a thing opened (user request 2026-11-16: the
@@ -10075,7 +10145,7 @@ $('#drawer').addEventListener('click', e => {
   const again = e.target.closest('[data-pick-play]');
   if(again) return playPick(again.dataset.pickPlay);
   const ko = e.target.closest('[data-drawer-ko]');
-  if(ko){ const text = $('#drawerPick .ko'); text.hidden = !text.hidden; ko.setAttribute('aria-pressed', !text.hidden); return; }
+  if(ko){ const text = ko.closest('.sline-tools, #drawerPick').querySelector('.ko'); text.hidden = !text.hidden; ko.setAttribute('aria-pressed', !text.hidden); return; }
   const card = e.target.closest('[data-pick]');
   // a thing with a close look of its own (use.anywhere + inspect: Rosie's bag, Ella's umbrella), picked in 소지품: the
   // close look itself opens, not its picture (user request 2026-11-24); 〈 goes back to where the detective was
@@ -10719,32 +10789,32 @@ function renderReview(dir){
     foot = picked ? `<button class="pill big" type="button" data-rv-nq-next>다음</button>` : '';
     setTimeout(() => { if(rv?.steps[rv.step] === 'numbers' && !picked) playNumber(); }, dir ? 450 : 200);
   }
-  // 뒤로 on the grammar and word pages (user request), the same as the play screen's
-  const back = `<button class="pill rv-back" type="button" data-rv-back aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 L8 12 L14.5 18.5" fill="none" stroke="#4A3628" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  // 이전 at the bottom on the grammar and word pages, as on the case key's pages (user request 2026-12-07; was ‹ by the title)
+  const prev = `<button class="pill" type="button" data-rv-back>이전</button>`;
   if(step === 'grammar'){
     const keys = CASE.keys?.length ? CASE.keys : rv.grammar.slice(0, 3).map(([g]) => g);
     const extras = rv.grammar.filter(([g]) => !keys.includes(g));
-    body = `<h2 class="rv-title">${back}이번 사건의 문법</h2>
+    body = `<h2 class="rv-title">이번 사건의 문법</h2>
       <h3 class="rv-wsec">이번 사건의 열쇠</h3><div class="rv-grams">` + reviewGrammar().map(({ head, name, why, more, use, form, save }) => {
       return grammarRow(head, head, name, use ? grammarLineParts(use) : form && formLineParts(form), why, more, save);
     }).join('') + `</div>${extras.length ? `<button class="pill rv-grammar-more" type="button" data-rv-extra aria-expanded="${rv.extraGrammarOpen}">${rv.extraGrammarOpen ? '다른 문법 접기' : `다른 문법 ${extras.length}개 보기`}</button>` : ''}` +
       (rv.extraGrammarOpen ? `<div class="rv-grams">${extras.map(([g]) => reviewExtraGrammar(g)).join('')}</div>` : '');
-    foot = `<button class="pill big" type="button" data-rv-next>다음</button>`;
+    foot = `${prev}<button class="pill big" type="button" data-rv-next>다음</button>`;
   }
   if(step === 'words'){
     const all = rv.words.length && rv.words.every(w => rv.keep.has(w.key));
-    body = `<h2 class="rv-title">${back}사건에 나온 단어</h2>
+    body = `<h2 class="rv-title">사건에 나온 단어</h2>
       <div class="rv-words-bar"><small>${rv.keep.size} / ${rv.words.length}</small><button class="pill sm" type="button" data-rv-all aria-pressed="${all}">${all ? '모두 해제' : '모두 저장'}</button></div>` +
       WORD_GROUPS.map(([g, label]) => {
         const list = rv.words.filter(w => WORDS[w.key][0] === g);
         return !list.length ? '' : `<h3 class="rv-wsec">${label}</h3>` + list.map(w => {
           const [, ko, say] = WORDS[w.key], on = rv.keep.has(w.key);
           return `<div class="rv-word${on ? ' kept' : ''}"><span><span class="wword">${esc(w.word)}</span>${say && say.toLowerCase() !== w.word.toLowerCase() ? `<span class="wsay">${esc(say)}</span>` : ''}<span class="wko">${esc(ko)}</span></span>
-            <button class="play-btn" type="button" ${w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="문장 듣기"></button>
+            <button class="play-btn" type="button" ${w.mt ? `data-rv-mt="${w.ref}"` : w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="문장 듣기"></button>
             ${keepButton('data-rv-keep', w.key, on)}</div>`;
         }).join('');
       }).join('');
-    foot = `<button class="pill big" type="button" data-rv-done>완료</button>`;
+    foot = `${prev}<button class="pill big" type="button" data-rv-done>완료</button>`;
   }
   const card = $('#reviewCard'), old = dir && card.querySelector('.rv-body');
   // the page going: a copy left where it was, sliding out over the new one
@@ -10760,7 +10830,7 @@ function renderReview(dir){
   card.innerHTML = (rv.fromHome ? `<button class="close-button rv-close" type="button" data-rv-close aria-label="복습 닫기"></button>` : '') +
     `<div class="rv-body${step === 'result' ? ' mid' : step === 'words' ? ' words' : ''}">${body}</div>
     <div class="rv-dots${dir ? ' turn' : ''}" aria-label="복습 ${rv.step + 1} / ${rv.steps.length}">${rv.steps.map((x, i) => `<i${i === rv.step ? ' class="now"' : ''}></i>`).join('')}</div>
-    <div class="rv-foot">${foot}</div>`;
+    <div class="rv-foot${foot.includes('data-rv-back') ? ' ck-foot' : ''}">${foot}</div>`;
   rvMarkNext();
   if(dir){
     const body = card.querySelector('.rv-body');
@@ -10816,12 +10886,12 @@ function grammarPoint(text){
 }
 const grammarExplain = (why, more) => !why && !more?.length ? '' :
   `<div class="gexplain">${why ? `<p class="gwhy">${esc(why)}</p>` : ''}${more?.length ? `<ul>${more.map(grammarPoint).join('')}</ul>` : ''}</div>`;
-const KEEP_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5H17Q18.5 3.5 18.5 5V20.5L12 16.2 5.5 20.5V5Q5.5 3.5 7 3.5Z"/></svg>`;
+const KEEP_ICON = `<i class="keep-img" aria-hidden="true"></i>`;
 const keepButton = (attr, key, on) => `<button class="keep" type="button" ${attr}="${esc(key)}" aria-pressed="${on}" aria-label="${on ? '저장 해제' : '저장'}">${KEEP_ICON}</button>`;
 // the bookmark just saved gives a small hop
 function hopKeep(button){
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    button?.querySelector('svg').animate({ transform:['scale(1)', 'scale(1.3)', 'scale(1)'] }, { duration:260, easing:'ease-out' });
+    button?.querySelector('.keep-img')?.animate({ transform:['scale(1)', 'scale(1.3)', 'scale(1)'] }, { duration:260, easing:'ease-out' });
 }
 const GRAM_CHEVRON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9 L12 15.5 L18.5 9" fill="none" stroke="#4A3628" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // A card opening or closing (user request): its height and its lines move together, and a card opened at the bottom of
@@ -10909,6 +10979,8 @@ $('#review').addEventListener('click', e => {
   if(sent) return replaySentence(sent.dataset.rvSent, +sent.dataset.sent);
   const question = e.target.closest('[data-rv-question]');
   if(question) return replayReviewQuestion(question.dataset.rvQuestion);
+  const mtLine = e.target.closest('[data-rv-mt]');
+  if(mtLine){ const [id, key] = mtLine.dataset.rvMt.split(':'), said = PACK.montage.lines[id].find(l => l.key === key); return speak(said.en, key, id); }
   const formVoice = e.target.closest('[data-rv-voice]');
   if(formVoice) return detectiveSay(formVoice.dataset.rvVoice);
   if(e.target.closest('[data-rv-next]')) return reviewNext();
@@ -11573,7 +11645,9 @@ const ART = {
     (S.flags.has('box-open') ? xmasOpen(XMAS_BOXES.star, S.flags.has('took:star') ? 'empty' : 'star') : ''),
   // over a plain Christmas pattern, not the blurred sleigh (user request 2026-11-16; weigh-pattern.jpg repeats seamlessly,
   // scripts/make-weigh-pattern.py), a soft light behind the scale and the boxes
-  weigh: () => `<defs><pattern id="weighPattern" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${XM}weigh-pattern.jpg" width="420" height="420"/></pattern>` +
+  // the pattern drifts to the bottom right, as behind the character pick (user request 2026-12-07); still with 동작 줄이기.
+  // begin: on from the clock, so a redraw (a box on a pan) does not jump it back
+  weigh: () => `<defs><pattern id="weighPattern" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${XM}weigh-pattern.jpg" width="420" height="420"/>${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : `<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="420 420" dur="40s" begin="-${(performance.now() / 1000 % 40).toFixed(2)}s" repeatCount="indefinite"/>`}</pattern>` +
     `<radialGradient id="weighGlow" cx="50%" cy="58%" r="45%"><stop offset="0" stop-color="#FBF3E2" stop-opacity=".22"/><stop offset="1" stop-color="#FBF3E2" stop-opacity="0"/></radialGradient></defs>` +
     `<rect x="-400" y="-400" width="2176" height="1568" fill="url(#weighPattern)"/><rect width="1376" height="768" fill="url(#weighGlow)"/>${weighArt()}`,
   backyard: () => `<image href="${XM}corner.jpg" width="1200" height="896"/>`,
@@ -12161,7 +12235,13 @@ function examine(i, spot){
   // a door out of a close look into a place (as 〈 leaves one)
   if(pl.clues[i].go){ setNotes(false); inspectFrom = null; return enterPlace(pl.clues[i].go); }
   // not yet (wait: until its conditions hold the detective says why, the sleigh's boxes before the scale)
-  if(pl.clues[i].wait && !pl.clues[i].wait.until.every(cond)) return sayProp(pl.clues[i].wait, spot);
+  // with the thing that answers it in 소지품 (wait.item, the scale): its close look opens, as from 소지품 (user request
+  // 2026-12-07: a box tapped with the scale held opens the weighing)
+  if(pl.clues[i].wait && !pl.clues[i].wait.until.every(cond)){
+    const it = pl.clues[i].wait.item;
+    if(it && S.items.includes(it) && itemUsable(it)) return openInspect(ITEMS[it].use.inspect, pl.id);
+    return sayProp(pl.clues[i].wait, spot);
+  }
   markLooked(pl, i);
   if(pl.clues[i].take) return takeFromPlace(pl, i);
   if(pl.clues[i].prop){
@@ -12202,6 +12282,13 @@ function examine(i, spot){
 
 // mouse drag pans the illustration (touch uses native scrolling); a drag never counts as a tap
 const artWrap = $('#artWrap');
+// a fixed close look (the scale) cannot be panned: when the stage changes size (window resized, the test tools hidden or
+// shown) it is put back in the middle, or at its focusX (user report 2026-12-07: the scale stood at the left on a wide screen)
+new ResizeObserver(() => {
+  const pl = S.investigate && placeObj(); if(!pl?.fixed) return;
+  const room = artWrap.scrollWidth - artWrap.clientWidth, fx = pl.focusX;
+  artWrap.scrollLeft = fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room);
+}).observe(artWrap);
 let pan = null, panMoved = false;
 artWrap.addEventListener('pointerdown', e => {
   $('#swipeHint').hidden = true;
@@ -12317,7 +12404,7 @@ function enterPlace(id, fromConversation = false){
   S.place = id;
   openSheet(null); setNotes(false);
   const art = $('#art');
-  artWrap.appendChild(art);
+  artWrap.appendChild(art); art.classList.remove('past-edge');   // (the talk view's fade, talkBackdrop)
   art.inert = false;
   art.removeAttribute('aria-hidden');
   art.style.transform = 'none';
@@ -12544,7 +12631,16 @@ function wiggle(el){ el.classList.remove('wiggle'); void el.offsetWidth; el.clas
 function useFindHint(){
   const pl = placeObj();
   if(!S.investigate || !pl || ending || $('#art .hinted, #foldBtn.hinted, .find-edge, .art-stage .think-place')) return;
-  if(acornsLeft() <= 0) return toast('돋보기를 다 썼어요.');
+  if(acornsLeft() <= 0) return askHintBuy(useFindHint);
+  const first = !pl.inspect && (PACK?.hintFirst || []).find(h => h.when.every(cond) && !(h.unless || []).some(cond) && (!h.at || h.at === S.place) && h.not !== S.place);
+  if(first){
+    spendAcorn(); saveGame(); renderSceneHead(); closePropSay(); cancelCapture();
+    placeLines([{ key:`hint-${first.key}`, en:first.en, ko:first.ko }]);
+    const el = $(first.el); if(el){ el.classList.add('hinted'); wiggle(el); setTimeout(() => el.classList.remove('hinted'), 1800); }
+    // glow: what sparkles with it (the sleigh's boxes, a tap on one opens the weighing too, user request 2026-12-07)
+    if(first.glow) document.querySelectorAll(first.glow).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
+    return;
+  }
   const target = findHintTarget();
   if(!target){
     // nothing here and nothing anywhere, the deduction open: its button (a hint spent)
@@ -14328,7 +14424,9 @@ function loadGame(){
   }
   // the sleigh's boxes and the two marks became photos again (user requests 2026-11-16: held up in the questioning):
   // looked at is photographed
+  // (2026-12-07: all three are only looked at now, so a prop is not put back; this pushed their photos in again)
   if(CASE_ID === 'christmas-star') [['sleigh', 0], ['sleigh', 1], ['backyard', 0]].forEach(([id, i]) => {
+    if(placeOf(id)?.clues[i]?.prop) return;
     if(S.found[id]?.has(i) && !S.evidence.some(item => item.placeId === id && item.clueIndex === i))
       S.evidence.push({ placeId:id, clueIndex:i, photo:evidencePhoto(placeOf(id), i) });
   });
@@ -14342,6 +14440,9 @@ function loadGame(){
   if(CASE_ID === 'christmas-star' && S.per.nico?.questionChecks.n1 && S.per.nico.notes.a === 'loading'){
     delete S.per.nico.notes.a; delete S.per.nico.marks.a; fillAnswers('nico', ['n1'], true);
   }
+  // the officer and Ella moved into the sleigh's first view (user request 2026-12-07): a save where they already came keeps
+  // its own copy of the old spots (S.visit), so it takes the new ones
+  if(CASE_ID === 'christmas-star') ['badger', 'ella'].forEach(id => { const v = S.visit?.[id]; if(v && v.place === 'sleigh') Object.assign(v, PACK.joinPositions[id]); });
   // Tess's t3 lost its words about Nico ("They're not ready yet.", user request 2026-11-16): a save that wrote down the old
   // one (finish · sleigh) has the new one written right
   if(CASE_ID === 'christmas-star' && S.per.tess?.questionChecks.t3 && S.per.tess.notes.d === 'finish'){
@@ -14673,6 +14774,12 @@ function learnedWords(){
     const sentence = sentencesOf(inAnswer ? s.answers[qid] : qs(s).find(q => q.id === qid).en)[idx];
     seen.set(key, { word:WORDS[key][3] || key, key, line:sentence.replace(words, `{{p|${words}}}`), bid:'p', ref, sent:idx, question:!inAnswer });
   });
+  // the robbery case: the witnesses' sketch lines (mt: ▶ plays that witness's recording), once that witness has spoken
+  (PACK?.reviewWords || []).forEach(([key, id, lineKey]) => {
+    const said = PACK.montage?.lines?.[id]?.find(l => l.key === lineKey);
+    if(seen.has(key) || !WORDS[key] || !said || !S.flags.has(`mtdone:${id}`)) return;
+    seen.set(key, { word:WORDS[key][3] || key, key, line:said.en.replace(new RegExp(`\\b${key}\\b`, 'i'), m => `{{p|${m}}}`), bid:'p', ref:`${id}:${lineKey}`, mt:true });
+  });
   return [...seen.values()];
 }
 // Which sentence of the answer a note blank was heard in: one that says the word (any accepted form), the one
@@ -14796,14 +14903,16 @@ function ownedWear(){
 }
 const ownsWear = (part, id) => !id || ownedWear().has(`${part}:${id}`);
 const priceTag = n => `<span class="price"><img src="assets/ui/icons-v2/acorn.webp" alt="">${n}</span>`;
-let wardBuying = null;   // { part, id, ko, price }
+let wardBuying = null;   // { price, buy }: what the yes does (a 꾸미기 piece, or a magnifier in a case)
 function askBuy(part, id, ko){
   const price = wearPrice(part, id);
   if(acornBank() < price){
     replayAnim(document.querySelector(`[data-ward-item="${id}"], [data-ward-bg="${id}"]`), 'shake', 600);
     return toast(`도토리가 ${price}개 필요해요. 지금 ${acornBank()}개예요.`);
   }
-  wardBuying = { part, id, ko, price };
+  wardBuying = { price, buy:() => {
+    try { localStorage.setItem(OWNED_KEY, JSON.stringify([...ownedWear(), `${part}:${id}`])); } catch(e){}
+    wearIt(part, id); } };
   const last = ko.charCodeAt(ko.length - 1), batchim = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 > 0;
   $('#wardBuyText').textContent = `${ko}${batchim ? '을' : '를'} 살까요?`;
   $('#wardBuySub').textContent = `도토리 ${price}개를 써요. 지금 ${acornBank()}개 있어요.`;
@@ -14812,13 +14921,22 @@ function askBuy(part, id, ko){
 $('#wardBuy').addEventListener('click', e => {
   if(e.target.closest('[data-buy-no]')){ wardBuying = null; $('#wardBuy').hidden = true; return; }
   if(!e.target.closest('[data-buy-yes]') || !wardBuying) return;
-  const { part, id, price } = wardBuying; wardBuying = null; $('#wardBuy').hidden = true;
+  const { price, buy } = wardBuying; wardBuying = null; $('#wardBuy').hidden = true;
   if(acornBank() < price) return;
   setAcornBank(acornBank() - price);
-  try { localStorage.setItem(OWNED_KEY, JSON.stringify([...ownedWear(), `${part}:${id}`])); } catch(e){}
   playSfx('#closeClick');
-  wearIt(part, id);
+  buy();
 });
+// the case's three magnifiers used up (user decision 2026-12-07, A): more from the acorn jar, HINT_PRICE each, in the
+// 꾸미기 shop's own popup; bought, the hint the player tapped for is used at once (then: useHint or useFindHint)
+const HINT_PRICE = 2;
+function askHintBuy(then){
+  if(acornBank() < HINT_PRICE){ replayAnim($('#acornHint'), 'shake', 600); return toast(`도토리가 ${HINT_PRICE}개 필요해요. 지금 ${acornBank()}개예요.`); }
+  wardBuying = { price:HINT_PRICE, buy:() => { S.hints = Math.max(0, S.hints) + 1; saveGame(); renderHint(); then(); } };
+  $('#wardBuyText').textContent = '돋보기 1개를 살까요?';
+  $('#wardBuySub').textContent = `도토리 ${HINT_PRICE}개를 써요. 지금 ${acornBank()}개 있어요.`;
+  $('#wardBuy').hidden = false;
+}
 // put on a piece (or the card background) that is owned
 function wearIt(part, id){
   if(part === 'card'){ try { localStorage.setItem(ID_BG_KEY, id); } catch(e){} return renderWardrobe(false); }
@@ -14981,6 +15099,7 @@ function studyPool(){
       });
     })));
     (pk.phrases || []).forEach(([k]) => { if(WORDS[k] && !map.has(k)) map.set(k, { key:k, word:WORDS[k][3] || k, cid, uses:[] }); });
+    (pk.reviewWords || []).forEach(([k]) => { if(WORDS[k] && !map.has(k)) map.set(k, { key:k, word:WORDS[k][3] || k, cid, uses:[] }); });
   });
   return [...map.values()];
 }
@@ -15731,7 +15850,7 @@ const PREVIEW_OF = {
   'recipe-box':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['note', '할머니 쪽지'], ['book', '레시피북'],
     ['lock', '자물쇠'], ['handoff', '상자 열고 끝'], ['review', '복습']],
   'flowerbed':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['place', '현장 조사'], ['handoff', '올리에게 알리기'], ['review', '복습']],
-  'christmas-star':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['tellElla', '범인 말하기'],
+  'christmas-star':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['askNico', '니코에게 묻기'],
     ['questioning', '니코 심문'], ['weigh', '저울'], ['confess', '니코 자백'], ['return', '엘라에게 반환'], ['review', '복습']],
   'picnic-bag':[['key', '이번 사건의 열쇠'], ['tutorial', '튜토리얼'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'],
     ['handoff', '벤에게 전달'], ['handback', '로지에게 전달'], ['review', '복습']],
@@ -15751,7 +15870,8 @@ const PREVIEW_RUN = {
   // the library case: everything done, in the library where Terry asks who did it (his pick, no deduction board)
   tellTerry:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('library', true); },
   tellTara:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('foyer', true); },
-  tellElla:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('tree', true); },
+  // everything talked and found: Nico's challenge waits at the sleigh (was Ella's culprit pick, 2026-12-07)
+  askNico:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('sleigh', true); },
   tell:() => { previewCase(); [0, 1].forEach(i => S.found.station.add(i)); S.found.van.add(0); S.found.workshop.add(0); checkThoughts(); thoughts.length = 0; enterPlace('outside', true); },
   // the key as the player sees it now: in the case's folder on the case cards (user report 2026-11-30: the old key page
   // over the cards came up)
@@ -16048,6 +16168,7 @@ const JA_RULES = [
   [/^(\d+)개로 수사 시작$/, (n) => `${n}個で捜査開始`],
   [/^도토리가 (\d+)개 필요해요\. 지금 (\d+)개예요\.$/, (a, b) => `どんぐりが${a}個必要です。いまは${b}個です。`],
   [/^도토리 (\d+)개를 써요\. 지금 (\d+)개 있어요\.$/, (a, b) => `どんぐりを${a}個使います。いまは${b}個あります。`],
+  [/^돋보기 1개를 살까요\?$/, () => '虫めがねを1個買いますか？'],
   [/^(.+?)[을를] 살까요\?$/, (what) => `${jaOne(what)}を買いますか？`],
   [/^도토리 (\d+)개$/, (n) => `どんぐり ${n}個`],
   [/^저금통 (\d+)개$/, (n) => `貯金箱 ${n}個`],
@@ -16138,6 +16259,16 @@ Object.assign(JA, {
   "데이지였어.":"デイジーだったよ。",
   "누가 별을 가져갔어?":"だれが星を持っていったの？",
   "엘라에게 돌아가자.":"エラのところにもどろう。",
+  "니코한테 가 보자.":"ニコのところに行ってみよう。",
+  "창고에 쓸 만한 게 있을지도 몰라.":"倉庫に使えるものがあるかもしれない。",
+  "저울을 썰매로 가져가자.":"はかりをそりに持っていこう。",
+  "저울을 꺼내 보자.":"はかりを出してみよう。",
+  "여기 있는 게 상자를 확인하는 데 도움이 될지도 몰라.":"ここにあるものが箱を確かめるのに役立つかもしれない。",
+  "누가 별을 가져갔을까?":"だれが星を持っていったのかな？",
+  "나도 그렇게 생각해. 니코한테 가 보자.":"ぼくもそう思う。ニコのところに行ってみよう。",
+  "니코는 테스가 선물을 줬다고 했어. 그다음엔 다 코코의 선물이라고 했어.":"ニコはテスがプレゼントをくれたと言った。そのあと、全部ココのプレゼントだと言った。",
+  "우리 별은 진짜 금이야. 아주 무거워.":"わたしたちの星は本物の金なの。とても重いよ。",
+  "그럼 그 별인지 확인해 보자. 상자 무게를 잴 수 있는 걸 찾아 줄래?":"じゃあ、その星かどうか確かめよう。箱の重さを量れるものを探してくれる？",
   "이보였어.":"イーヴォだったよ。",
   "커튼 아래에 금색 단추가 있었어. 오웬의 소매에는 단추가 하나 없어.":"カーテンの下に金色のボタンがあった。オーウェンのそでにはボタンが1つない。",
   "타라에게 돌아가자.":"タラのところにもどろう。",
@@ -16718,6 +16849,7 @@ Object.assign(JA, {
   "여기 네 바이올린이야.":"はい、きみのバイオリンだよ。",
   "바이올린을 찾아 주고 무슨 일이 있었는지 알려 줘서 고마워.":"バイオリンを見つけて、何があったのか教えてくれてありがとう。",
   "불쌍한 내 현… 대회 전에 현을 새로 갈 거야.":"かわいそうなわたしの弦…コンクールの前に新しい弦にはりかえるわ。",
+  "아이들 선물을 다 뜯을 수는 없어. 무게를 잴 수 있는 걸 찾아 줄래?":"子どもたちのプレゼントを全部開けるわけにはいかない。重さを量れるものを探してくれる？",
   "다 똑같아 보여. 확인할 방법이 필요해.":"どれも同じに見える。確かめる方法が必要だ。",
   "탐정, 이번 사건은 없어진 물건을 조사해 줬으면 좋겠어.":"探偵、今回はなくなったものを調べてほしいんだ。",
   "뭐가 없어졌는데?":"何がなくなったの？",
@@ -16742,6 +16874,7 @@ Object.assign(JA, {
   "아! 뭐가 궁금해?":"あら！何が知りたいの？",
   "오늘 그 별을 봤어?":"今日、その星を見た？",
   "창고에 들어갔다고 들었어. 왜 갔어?":"倉庫に入ったって聞いたよ。どうして行ったの？",
+  "왜 창고에 들어갔어?":"どうして倉庫に入ったの？",
   "지금 뭐 하고 있어?":"今、何をしているの？",
   "아직 선물을 포장하고 있어?":"まだプレゼントを包んでいるの？",
   "니코가 누구야?":"ニコってだれ？",

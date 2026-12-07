@@ -10,3 +10,5 @@ When picking how a case's answer is found, prefer two heard/seen facts the playe
 
 **Why:** the game is listening + deduction; a look-inside that reveals the owner skips the deduction.
 **How to apply:** when checking or designing a case, flag any step where a look/inspect/answer directly hands over the conclusion, and propose a trait-to-evidence link plus a player choice (give to whom, as in the umbrella case's "~에게 주기"). Related: [[listening-test-core-loop]].
+
+Hints too (2026-12-07, Christmas scale hint "The scale is in the storeroom." → user: "정답을 알려주면 어떡해~!"): a hint points to where to look in a roundabout way ("Maybe there is something useful in the storeroom."), never names the thing or the answer.

@@ -2,6 +2,22 @@
 
 **L1-05 현재진행형 · 2026-11-09 Claude Code 개발 인계 · 개발 점검·2차 수정 반영(사용자 합의, §9 끝) · 그림·음성 계획 대기.** [장면별 기획](case-10-christmas-star.html)
 
+> **2026-12-07 사용자 결정(질문 줄이기, 25 → 18개):** 엘라 e3, 데이지 h4, 코코·테스의 "Did you see the star today?"(mae:star·tess:star), 테스 t5, 니코 "Did you go into the storeroom today?"(nico:storeroom)·n5를 뺐다. 썰매 자국을 증거에서 뺀 뒤로 쓰이지 않던 질문과 문턱 역할만 하던 질문이다. 엘라의 질문을 여는 조건에서 자국 살펴보기 두 곳(c-track-yard·c-track-sleigh)도 뺐다(살펴보기는 그대로 할 수 있음). 코코는 m0, 테스는 storeroom 질문부터 시작한다. 아래 절의 해당 질문은 이 결정 이전 기록이다.
+>
+> **2026-12-07 사용자 결정(저울로 이어지는 대사):** 오소리 경사의 "Detective, open the boxes." 뒤의 세 줄(니코 "Fine! Open them…", 탐정 "They all look the same…", 엘라 "There must be a way to check them by weight.")을 빼고 탐정 한 줄로 바꿨다: **We can't unwrap all the children's gifts. Can you find something to weigh them with? / 아이들 선물을 다 뜯을 수는 없어. 무게를 잴 수 있는 걸 찾아 줄래?** 탐정과 플레이어(조수)가 나뉘었으니 탐정이 저울 찾기를 맡기는 흐름이다. 무엇을 써야 하는지(저울)는 플레이어가 창고에서 찾는다. 저울을 들기 전에 상자를 누르면 나오는 "They all look the same…"은 그대로 둔다.
+>
+> **2026-12-07 사용자 결정(범인 고르기 뺌):** 엘라가 "Who took the star?"라고 묻고 범인을 고르던 단계를 뺐다(사용자: 선물 무게를 재는 것부터 이미 니코가 범인이라고 보는 과정). 대화와 장면을 다 마치면 탐정 생각 **Let's go see Nico. / 니코한테 가 보자.**가 나오고, 썰매의 니코에게 **Nico, where did the boxes on your sleigh come from?**를 물으면 심문이 시작된다. 니코가 범인이라는 것은 심문에서 증거를 내밀고 저울로 상자를 찾아 별을 꺼내 플레이어가 밝힌다. 엘라는 심문 중 경사와 함께 와서 "Did you find anything?"이라고 묻고, 마지막에 별을 돌려받는다. 틀린 범인을 골라 별이 2개로 줄던 규칙도 없어졌다.
+>
+> **2026-12-07 사용자 결정(자국 장면 뺌):** 썰매 자국이 증거에서 빠진 뒤 아무 데도 이어지지 않아, 창고 안의 뒷문(창고 뒤 눈밭 c-track-yard·손수레로 가는 문)과 썰매 옆 자국(c-track-sleigh)을 누를 수 없게 뺐다. 아래 절의 자국 장면은 이 결정 이전 기록이다.
+>
+> **2026-12-07 사용자 결정(심문 핑계 줄이기, 증거 5 → 3):** "테스가 별을 가져갔어"(테스 별 뒷면 사진)와 "테스가 트리 별을 숨겼어"(데이지 h2) 핑계를 뺐다. 심문은 ① "Tess gave me some of them." → 테스 t3 ② "They're all Coco's gifts." → 코코 인수증(상자 하나 더 → "I... I don't know." → "Your story keeps changing, Nico.") → 경사·엘라 도착, 탐정 보고 **Nico said Tess gave him the gifts. Then he said they were all Coco's.** → "Something is bothering me. There are five gift boxes…" → 경사 "Then we need to check what's inside." ③ 니코 "They're festival gifts. Don't open them." → 엘라 **Our star is real gold. It's very heavy. / 우리 별은 진짜 금이야. 아주 무거워.** → 탐정 **Then let's check if it's the star. Can you find something to weigh the boxes with? / 그럼 그 별인지 확인해 보자. 상자 무게를 잴 수 있는 걸 찾아 줄래?** → 저울로 무거운 상자를 찾아 열고 별 뒷면 촬영 ④ "It isn't the missing star." → 별 뒷면 사진 → 자백. 경사의 "Detective, open the boxes."는 뺐다. 테스의 별 뒷면은 살펴보기만(사진 없음), 데이지 h2는 노트 질문으로 남는다. 니코 n4 뒤 탐정 생각 "Tess took the star? I should go back and check."도 뺐다(사용자 요청). 자백의 "I said Tess had the star."는 니코 n4("I think I saw Tess taking a star.")와 맞으므로 남겼다.
+>
+> **2026-12-07 사용자 결정(탐정이 플레이어에게 범인 묻기):** 대화와 장면을 모두 마치면 "Let's go see Nico." 생각 대신 탐정이 "Who do you think took the star?"(누가 별을 가져갔을까?)라고 묻고, 플레이어가 니코·코코·테스·데이지 네 버튼 중 하나를 말없이 고른다. 니코면 "I think so too. Let's go see Nico."가 나오고 니코의 "Nico, where did the boxes on your sleigh come from?"이 열린다. 다른 사람이면 "Hmm… that doesn't fit. Let me look again." 뒤 다시 묻는다. 첫 답이 틀리면 별은 최대 2개(사용자: "틀리면 별 2개").
+>
+> **2026-12-07 사용자 요청(범인 질문 시점):** "Who do you think took the star?"는 마지막 대화가 끝나는 그 대화 화면에서 바로 나온다. 모든 대화 뒤의 "I should go back to the sleigh." 생각은 뺐다.
+>
+> **2026-12-07 사용자 지적(저울 찾는 동안):** 심문이 저울 찾기로 넘어가면 니코의 "where did the boxes…?" 질문은 닫힌다. 돋보기 힌트는 저울을 가리킨다: 창고 밖 "Maybe there is something useful in the storeroom."(저울이라고 말하지 않음, 사용자 요청), 창고 안 "Something here could help us check the boxes."(저울 자리 반짝임), 저울을 든 뒤 썰매 밖 "Let's take the scale to the sleigh.", 썰매에서 "Let's take out the scale." 저울을 든 채 썰매의 상자를 누르면 소지품에서 꺼낼 때처럼 저울 화면이 열린다(사용자 요청).
+
 마을의 큰 크리스마스 축제를 위해 어른들이 아이들 선물을 자원해서 준비한다. 엘라는 축제를 안내하고, 새 인물 데이지는 창고와 장식을 정리한다. 코코는 털장갑, 테스는 장난감 선물을 포장하고 니코는 완성된 선물을 썰매에 나르고 배송하는 역할만 맡는다. 니코는 창고에 보관한 금으로 만든 별을 선물 상자 안에 완전히 숨겨 나른다. **선물 상자 자체·상자의 출처·손잡이·종이 조각은 범행 물증으로 쓰지 않는다.** 썰매 위 상자의 수(c-boxes)와 무게(저울)는 플레이어가 쓰는 단서다.
 
 별은 속까지 꽉 찬 실제 금으로 만든 장식 하나뿐이다. 밖으로 별 끝이나 금빛이 보이는 설정은 없다. 별 뒷면의 작은 잎사귀 음각 무늬가 실제 물건 확인에 쓰인다. 새 인물 이름·종(양 데이지)과 무늬·구체 대사는 기획자 제안이며 사용자 결정으로 적지 않는다. 새 인물·창고 보관·추가 근거를 넣는 방향은 사용자 승인 사항이다. 그림·음성 생성이나 게임 구현은 하지 않는다.
@@ -297,7 +313,7 @@ e2 기록 뒤 창고 선반의 빈 보관함을 c-case로 살펴볼 수 있다(�
 
 #### mae:m0 · 코코
 
-- **질문 선택지**: I heard you went into the storeroom. Why did you go in?
+- **질문 선택지**: Why did you go into the storeroom? (2026-12-07 사용자 요청으로 줄임, 이전: I heard you went into the storeroom. Why did you go in?)
 - 해석: 창고에 들어갔다고 들었어. 왜 갔어?
 - **대답**: I needed wrapping paper for the children's gifts.
 - 해석: 아이들 선물에 쓸 포장지가 필요했어.
@@ -378,7 +394,7 @@ e2 기록 뒤 창고 선반의 빈 보관함을 c-case로 살펴볼 수 있다(�
 
 #### tess:storeroom · 테스
 
-- **질문 선택지**: I heard you went into the storeroom. Why did you go in?
+- **질문 선택지**: Why did you go into the storeroom? (2026-12-07 사용자 요청으로 줄임, 이전: I heard you went into the storeroom. Why did you go in?)
 - 해석: 창고에 들어갔다고 들었어. 왜 갔어?
 - **대답**: I needed some empty boxes for the gifts.
 - 해석: 선물을 담을 빈 상자가 필요했어.
@@ -413,7 +429,7 @@ e2 기록 뒤 창고 선반의 빈 보관함을 c-case로 살펴볼 수 있다(�
 - 해석: 이 선물들은 배송할 준비가 됐어?
 - **대답**: No, I'm still wrapping. They're not ready yet.
 - 해석: 아니, 아직 포장 중이야. 아직 준비가 안 됐어.
-- **노트**: • [still] wrapping / • [not] ready yet
+- **노트**: • [still] wrapping, [not] ready yet (2026-12-07 사용자 요청: 두 줄을 한 줄로, 심문 서랍에서 카드 하나)
 - **보기**: still · already · not · now
 - 조건: t1 기록 뒤
 - 채점 뒤: 아직 포장 중이고 선물이 준비되지 않았다는 기록(니코는 코코 m4로만 나타남)

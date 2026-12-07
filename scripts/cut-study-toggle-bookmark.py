@@ -64,6 +64,24 @@ def no_dot(a, cx=158, cy=58, r=20, shift=40):
 save(no_dot(trim(keyed((48, 266, 368, 394)))), 'toggle-on.webp')
 
 TARGET = 190   # px tall after shortening (was about 330)
+INK = np.array([74., 54., 40.])   # #4A3628
+
+
+def thicker(a, grow=5):
+    """A heavier outline, as heavy as the ▶ disc's beside it (user request 2026-12-07: 재생 원형 라인 두께와 일치): the
+    dark ink is spread by a max filter (grow px wide) and laid over the picture, so the line widens both ways."""
+    from PIL import ImageFilter
+    pad = grow
+    a = np.pad(a, ((pad, pad), (pad, pad), (0, 0)))
+    f = a.astype(float)
+    lum = f[..., :3].mean(2)
+    ink = np.clip((140 - lum) / 70, 0, 1) * (f[..., 3] / 255)
+    spread = np.array(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(grow))).astype(float) / 255
+    al = f[..., 3] / 255
+    out_a = spread + al * (1 - spread)
+    rgb = (INK * spread[..., None] + f[..., :3] * al[..., None] * (1 - spread[..., None])) / np.maximum(out_a, 1e-6)[..., None]
+    return np.dstack([np.clip(rgb, 0, 255), out_a * 255]).astype(np.uint8)
+
 for name, box in (('bookmark-off.webp', (46, 524, 198, 862)), ('bookmark-on.webp', (214, 524, 366, 862))):
     a = trim(keyed(box))
     h = a.shape[0]
@@ -80,4 +98,4 @@ for name, box in (('bookmark-off.webp', (46, 524, 198, 862)), ('bookmark-on.webp
     _, top, low = best
     short = np.concatenate([a[:top], a[low:]])
     print(name, 'join', top, low)
-    save(trim(short), name)
+    save(trim(thicker(short)), name)

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스플래시 · 로그인(기기 안 프로필) 시안</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+:root{--ink:#4A3628;--soft:#7D6A58;--line:#DDD6C8;--paper:#FBF3E4}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F3EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14.5px;line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:30px 28px 80px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--soft);margin:0 0 6px}
+h2{margin:40px 0 4px;font-size:21px;padding-top:14px;border-top:2px solid var(--line)}
+h2 b{color:#B98A2A;margin-right:6px}
+.note{color:var(--soft);margin:2px 0 14px;font-size:13.5px}
+.row{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+/* a phone 300×620 */
+.phone{position:relative;width:300px;height:620px;flex:none;border-radius:30px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.16);background:var(--paper)}
+.pill{display:inline-block;padding:9px 22px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font:inherit;font-size:16px;color:var(--ink);background:none}
+.pill.honey{border-image-source:url(../assets/ui/parts/btn-honey.webp)}
+.pill.green{border-image-source:url(../assets/ui/parts/btn-green.webp)}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.foot{position:absolute;left:0;right:0;bottom:22px;text-align:center}
+.paws{display:flex;gap:7px;justify-content:center;margin-bottom:12px}
+.paws i{width:16px;height:16px;background:url(../assets/ui/tutorial-paw.webp) center/contain no-repeat;opacity:.2;animation:paw 1.6s infinite}
+.paws i:nth-child(2){animation-delay:.3s}.paws i:nth-child(3){animation-delay:.6s}.paws i:nth-child(4){animation-delay:.9s}
+@keyframes paw{30%{opacity:.9}}
+
+/* A · the office */
+.a-splash{background:#6B4A30 url(../assets/places/detective-office-wide.jpg) center 62%/cover}
+.a-splash .sign{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:230px;aspect-ratio:720/474;background:url(../assets/ui/title-sign.webp) center/contain no-repeat;display:grid;place-items:center;text-align:center;color:#FFF4DE;font-weight:700;font-size:27px;line-height:1.15;text-shadow:0 2px 0 #6A3F1F}
+.a-splash .sign small{display:block;font-size:12px;font-weight:400;letter-spacing:.12em;opacity:.9}
+.a-splash .det{position:absolute;left:50%;bottom:110px;height:230px;transform:translateX(-50%)}
+.a-login{background:#6B4A30 url(../assets/places/detective-office-wide.jpg) center 62%/cover}
+.a-login::before{content:"";position:absolute;inset:0;background:rgba(40,26,16,.45)}
+.a-login .sheet{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 26px;background:var(--paper);border-radius:22px 22px 0 0}
+.a-login h3{margin:0 0 12px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prof{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 16px 16.5px stretch}
+.prof.on{border-image-source:url(../assets/ui/parts/btn-honey.webp)}
+.prof img{width:70px;height:70px;object-fit:cover;object-position:50% 15%}
+.prof b{font-size:15px}
+.prof .st{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft)}
+.prof .st img{width:14px;height:14px}
+.prof.new{border-image:none;border:2px dashed #C9B48F;border-radius:14px;justify-content:center;color:var(--soft);font-size:14px}
+.prof.new span{font-size:30px;line-height:1}
+.a-login .top{position:absolute;left:0;right:0;top:80px;text-align:center;color:#FFF4DE;font-weight:700;font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+
+/* B · the case folder */
+.b-splash{background:#3E5A78 url(../assets/ui/idcard/bg-wood.webp) center/cover}
+.b-splash .folder{position:absolute;left:50%;top:64px;transform:translateX(-50%) rotate(-2deg);width:236px;aspect-ratio:3/4;background:url(../assets/ui/case-page-folder.webp) center/100% 100% no-repeat}
+.b-splash .folder .lbl{position:absolute;left:12%;right:12%;top:24%;padding:10px 8px;text-align:center;background:#FFF8EA;border:2px solid var(--ink);border-radius:4px;font-weight:700;font-size:21px;line-height:1.25;color:var(--ink)}
+.b-splash .folder .lbl small{display:block;font-weight:400;font-size:11px;color:var(--soft)}
+.b-splash .folder .det{position:absolute;left:50%;bottom:6%;height:42%;transform:translateX(-50%)}
+.b-login{background:url(../assets/ui/idcard/bg-wood.webp) center/cover}
+.b-login h3{margin:0;padding:60px 0 16px;text-align:center;color:var(--ink);font-size:20px}
+.idc{position:relative;width:250px;margin:0 auto 12px;aspect-ratio:1.55;background:url(../assets/ui/detective-id-card.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.idc .face{position:absolute;left:9%;top:28%;width:30%;aspect-ratio:1;background:#F2E6CF 50% 15%/100% auto no-repeat;border-radius:6px}
+.idc .nm{position:absolute;left:45%;top:34%;font-weight:700;font-size:19px}
+.idc .ln{position:absolute;left:45%;top:60%;font-size:12px;color:var(--soft);display:flex;gap:3px;align-items:center}
+.idc .ln img{width:14px}
+.idc.blank{background:rgba(255,248,234,.55);border:2px dashed #A88B62;border-radius:12px;filter:none;display:grid;place-items:center;color:var(--ink);font-size:15px}
+.idc.tilt{transform:rotate(1.5deg)}
+
+/* C · plain paper, one big character */
+.c-splash{background:var(--paper) url(../assets/ui/idcard/bg-paper.webp) center/cover}
+.c-splash .t{position:absolute;left:0;right:0;top:96px;text-align:center;font-weight:700;font-size:32px;line-height:1.15}
+.c-splash .t small{display:block;font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--soft);margin-bottom:6px}
+.c-splash .det{position:absolute;left:50%;bottom:120px;height:250px;transform:translateX(-50%)}
+.c-login{background:var(--paper) url(../assets/ui/idcard/bg-paper.webp) center/cover}
+.c-login h3{margin:0;padding:52px 0 0;text-align:center;font-size:19px}
+.c-login .big{position:absolute;left:50%;top:110px;height:300px;transform:translateX(-50%)}
+.c-login .name{position:absolute;left:0;right:0;top:420px;text-align:center}
+.c-login .name b{display:block;font-size:22px}
+.c-login .name span{font-size:13px;color:var(--soft)}
+.c-login .arr{position:absolute;top:230px;width:40px;height:40px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 13px stretch;display:grid;place-items:center;font-weight:700;font-size:18px}
+.c-login .arr.l{left:14px}.c-login .arr.r{right:14px}
+.c-login .dots{position:absolute;left:0;right:0;top:478px;display:flex;gap:6px;justify-content:center}
+.c-login .dots i{width:8px;height:8px;border-radius:50%;background:#D8C8AA}.c-login .dots i.on{background:#B98A2A}
+.c-login .foot{bottom:26px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.c-login .foot small{color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>스플래시 · 로그인 시안</h1>
+<p class="sub">로그인 = 이 기기 안의 학생 프로필 고르기(서버 없음). 모두 지금 있는 그림과 UI 부품만으로 만든 시안이에요. 고른 쪽만 타이틀 그림 등을 Higgsfield로 새로 만들어요(크레딧은 그때 먼저 알려 드림).</p>
+<p class="note">공통: 스플래시는 그림·소리를 미리 불러오는 동안 발자국이 걸어가고, 다 되면 "터치해서 시작"이 깜빡여요. 첫 터치로 소리도 켜져요. 프로필이 하나뿐이면 로그인 화면은 넘기고 바로 홈(설정에서 바꾸기).</p>
+
+<h2><b>A</b>사무소 — 달튼이 맞아 주는 화면</h2>
+<p class="note">게임 첫 만남과 같은 사무소 배경, 나무 간판에 제목. 로그인은 아래에서 올라오는 종이 판에 프로필 카드 2×2.</p>
+<div class="row">
+  <div><div class="phone a-splash">
+    <div class="sign"><div><small>DETECTIVE</small>달튼<br>탐정사무소</div></div>
+    <img class="det" src="../assets/characters/dalton-wave.webp" alt="">
+    <div class="foot"><div class="paws"><i></i><i></i><i></i><i></i></div><span class="pill honey blink">터치해서 시작</span></div>
+  </div><div class="cap">스플래시</div></div>
+  <div><div class="phone a-login">
+    <div class="top">누가 수사하러 왔나요?</div>
+    <div class="sheet"><h3>조수 고르기</h3><div class="grid">
+      <div class="prof on"><img src="../assets/characters/player/player-fox-head.webp" alt=""><b>민준</b><span class="st"><img src="../assets/ui/star.webp" alt="">12</span></div>
+      <div class="prof"><img src="../assets/characters/player/player-rabbit-head.webp" alt=""><b>서연</b><span class="st"><img src="../assets/ui/star.webp" alt="">5</span></div>
+      <div class="prof"><img src="../assets/characters/player/player-raccoon-head.webp" alt=""><b>지호</b><span class="st"><img src="../assets/ui/star.webp" alt="">0</span></div>
+      <div class="prof new"><span>+</span>새로 시작</div>
+    </div></div>
+  </div><div class="cap">로그인(프로필 3개 + 새로 시작)</div></div>
+</div>
+
+<h2><b>B</b>사건 서류철 — 내 탐정 신분증 고르기</h2>
+<p class="note">스플래시는 책상 위 사건 서류철 표지. 로그인은 각자의 탐정 신분증(마이 탭에 있는 그 카드)을 골라 들어가요. 신분증 배경은 각자 꾸민 대로.</p>
+<div class="row">
+  <div><div class="phone b-splash">
+    <div class="folder"><div class="lbl"><small>CASE FILES</small><span style="display:block">달튼<br>탐정사무소</span></div><img class="det" src="../assets/characters/dalton-lens.webp" alt=""></div>
+    <div class="foot"><div class="paws"><i></i><i></i><i></i><i></i></div><span class="pill blink">터치해서 시작</span></div>
+  </div><div class="cap">스플래시</div></div>
+  <div><div class="phone b-login">
+    <h3>신분증을 골라요</h3>
+    <div class="idc"><span class="face" style="background-image:url(../assets/characters/player/player-fox-head.webp)"></span><span class="nm">민준</span><span class="ln"><img src="../assets/ui/star.webp" alt="">12 · 사건 6개</span></div>
+    <div class="idc tilt"><span class="face" style="background-image:url(../assets/characters/player/player-rabbit-head.webp)"></span><span class="nm">서연</span><span class="ln"><img src="../assets/ui/star.webp" alt="">5 · 사건 2개</span></div>
+    <div class="idc blank">+ 새 신분증 만들기</div>
+  </div><div class="cap">로그인(신분증 카드 목록)</div></div>
+</div>
+
+<h2><b>C</b>종이 한 장 — 가장 단순하게</h2>
+<p class="note">스플래시는 종이 배경에 제목과 달튼만. 로그인은 지금의 캐릭터 고르기처럼 한 명씩 크게 보고 ‹ › 로 넘겨요(전신 캐릭터, 입은 옷 그대로).</p>
+<div class="row">
+  <div><div class="phone c-splash">
+    <div class="t"><small>DETECTIVE DALTON</small>달튼<br>탐정사무소</div>
+    <img class="det" src="../assets/characters/dalton.webp" alt="">
+    <div class="foot"><div class="paws"><i></i><i></i><i></i><i></i></div><span class="pill blink">터치해서 시작</span></div>
+  </div><div class="cap">스플래시</div></div>
+  <div><div class="phone c-login">
+    <h3>누구로 할까요?</h3>
+    <span class="arr l">‹</span><span class="arr r">›</span>
+    <img class="big" src="../assets/characters/player/player-fox.webp" alt="">
+    <div class="name"><b>민준</b><span>별 12 · 사건 6개</span></div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="foot"><span class="pill honey">이 친구로 시작</span><small>+ 새로 시작</small></div>
+  </div><div class="cap">로그인(한 명씩 넘기기)</div></div>
+</div>
+
+<h2>정해야 할 것</h2>
+<p class="note">① 시안 A·B·C 중 하나(섞어도 돼요: 예 "A 스플래시 + B 로그인") ② 프로필 최대 개수(제안 4개) ③ 프로필 지우기 위치(제안: 마이 탭 → 프로필 바꾸기 → 길게 눌러 지우기 + 확인) ④ 타이틀을 그림(Higgsfield 로고)으로 새로 만들지, 글자로 둘지.</p>
+</main>
+</body>
+</html>
