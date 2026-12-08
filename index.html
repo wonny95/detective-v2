@@ -1007,8 +1007,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* The typing caret (user request: cute, like the drawings): the browser's thin line is hidden and a pencil stroke
    stands in its place, rounded and in the text's own ink (no cap on top, user request); it blinks softly and stays
    solid while typing (placeCaret). The 이름 on the ID card and the note blanks use it. */
-.blank,.id-name{caret-color:transparent}
-.cute-caret{position:fixed;left:0;top:0;z-index:1000;width:3px;border-radius:2px;background:var(--caret,var(--ink));pointer-events:none;animation:caret-blink 1.1s ease-in-out .5s infinite}
+.blank,.id-name,.splash-field{caret-color:transparent}
+.cute-caret{position:fixed;left:0;top:0;z-index:10000;width:3px;border-radius:2px;background:var(--caret,var(--ink));pointer-events:none;animation:caret-blink 1.1s ease-in-out .5s infinite}
 .cute-caret[hidden]{display:none}
 @keyframes caret-blink{0%,45%,100%{opacity:1}60%,85%{opacity:.12}}
 @media(prefers-reduced-motion:reduce){.cute-caret{animation:none}}
@@ -2753,10 +2753,12 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 .splash.login .splash-login{opacity:1;visibility:visible;transform:none;transition:opacity .45s .2s,transform .45s .2s}
 .splash-field{width:100%;box-sizing:border-box;min-height:50px;margin:0;padding:6px 16px;border:2px solid transparent;border-radius:0;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font-family:"Paperlogy",system-ui,sans-serif;font-size:16px;color:var(--ink);outline:none}
 .splash-field::placeholder{color:#A8988A}
+.splash-field:focus-visible{outline:none}   /* not the dashed keyboard ring (user report 2026-12-08): a soft honey glow round the drawn box instead; the caret is the pencil one (.cute-caret) */
+.splash-field:focus{filter:drop-shadow(0 0 4px rgba(232,180,70,.85))}
 .splash-login .pill.big{min-height:52px;font-size:17px;margin-top:2px}
 .splash-social{justify-content:center;gap:8px;min-height:46px;font-size:15px}
 .splash-social svg{width:18px;height:18px;flex:none}
-.splash-or{display:flex;align-items:center;gap:10px;color:#7D6A58;font-size:13px}
+.splash-or{margin-top:clamp(8px,3.4vh,30px);display:flex;align-items:center;gap:10px;color:#7D6A58;font-size:13px}
 .splash-or::before,.splash-or::after{content:"";flex:1;border-top:1.5px dashed #CDBFA8}
 .splash-note{min-height:20px;text-align:center;font-size:13px;color:#7D6A58}
 .splash-links{display:flex;justify-content:center;gap:6px;align-items:center;color:#CDBFA8;font-size:13px}
@@ -9114,7 +9116,7 @@ const cuteCaret = Object.assign(document.createElement('span'), { className:'cut
 document.body.appendChild(cuteCaret);
 const caretPen = document.createElement('canvas').getContext('2d');
 let caretField = null, caretWas = '';
-const caretTarget = el => el?.matches?.('input.blank, input.id-name') ? el : null;
+const caretTarget = el => el?.matches?.('input.blank, input.id-name, input.splash-field') ? el : null;   // + the start screen's ID/password (user request 2026-12-08)
 document.addEventListener('focusin', e => {
   const el = caretTarget(e.target); if(!el) return;
   const idle = !caretField; caretField = el; caretWas = '';
@@ -9133,9 +9135,10 @@ function placeCaret(){
   caretPen.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
   const width = text => caretPen.measureText(text).width;
   const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
-  const room = el.clientWidth - pl - pr, all = width(el.value);
+  const shown = el.type === 'password' ? '•'.repeat(el.value.length) : el.value;   // a password shows dots
+  const room = el.clientWidth - pl - pr, all = width(shown);
   const lead = cs.textAlign === 'center' && all < room ? (room - all) / 2 : cs.textAlign === 'right' || cs.textAlign === 'end' ? Math.max(0, room - all) : 0;
-  const x = Math.min(Math.max(pl + lead + width(el.value.slice(0, at)) - el.scrollLeft, 1), el.clientWidth - 1);
+  const x = Math.min(Math.max(pl + lead + width(shown.slice(0, at)) - el.scrollLeft, 1), el.clientWidth - 1);
   const size = parseFloat(cs.fontSize) * 1.1, mid = el.clientTop + pt + (el.clientHeight - pt - pb) / 2;
   const X = r.left + (el.clientLeft + x) * k, Y = r.top + mid * k;
   // hidden when the spot is covered or scrolled out of its notebook
