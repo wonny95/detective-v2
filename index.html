@@ -308,6 +308,10 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .ct-paper{position:relative;width:min(100%,400px);padding:10px 10px 12px;box-sizing:border-box;background:#FFF8EA;border:3px solid #5E4630;border-radius:8px;box-shadow:0 10px 22px rgba(40,26,16,.38);animation:item-show-in .3s cubic-bezier(.2,.9,.3,1.15) both}
 .ct-paper > svg{display:block;width:100%;height:auto;border-radius:4px}
 .ct-paper .cap-spot{cursor:pointer}
+/* the map's crayon marks drawn stroke by stroke (as the deduction board's), a wrong mark shakes the paper */
+.cap-draw image{clip-path:inset(0 100% 0 0);animation:dn-stroke .3s ease-out forwards}
+.cap-draw image + image{animation-delay:.22s}
+.cap-shake{animation:mt-shake .35s ease}
 .ct-close{position:absolute;top:-14px;right:-12px;z-index:2}
 .ct-foot{display:flex;justify-content:center;margin-top:10px}
 .slip{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding:70px 14px 16px;box-sizing:border-box}
@@ -2709,9 +2713,115 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
    middle (user request 2026-12-04; phones as before) */
 .ask-panel{padding-inline:max(16px,calc((100% - 520px) / 2))}
 .dock{left:max(6px,calc((100% - 640px) / 2));right:max(6px,calc((100% - 640px) / 2))}
+/* the splash (user pick D2, 2026-12-08: design/login-splash-options.html): the temporary brand logo (assets/ui/brand/
+   logo-temp.svg, inline so the sound bars in its o can move) on plain cream while the game loads, once a browser
+   session (not in previews), then it fades */
+.splash{position:fixed;inset:0;z-index:9999;background:#FBF4E6;transition:opacity .6s ease;overflow:hidden}
+.splash.out{opacity:0;pointer-events:none}
+/* the start screen (user pick C, 2026-12-08: design/splash-start-options.html): the letters pop in one by one, the
+   detective peeks up from behind; when the logo is in and the game is ready, the logo moves up and 시작하기 and
+   이미 계정이 있어요 come in. 이미 계정이 있어요 opens the ID/password form and Google/Apple (screens only for now) */
+.splash-mark{position:absolute;left:50%;top:44%;width:min(64vw,300px);transform:translate(-50%,-50%);transition:top .7s cubic-bezier(.3,.8,.3,1),width .7s cubic-bezier(.3,.8,.3,1)}
+.splash.go .splash-mark{top:30%}
+.splash.login .splash-mark{top:15%;width:min(46vw,210px)}
+.splash-logo{display:block;width:100%;height:auto;overflow:visible}
+.splash .lg-d,.splash .lg-e,.splash .lg-det,.splash .lg-wave,.splash .lg-bar{transform-box:fill-box}
+.splash .lg-d,.splash .lg-e{transform-origin:50% 50%;animation:splash-pop .42s cubic-bezier(.3,1.6,.5,1) both}
+.splash .lg-d{animation-delay:calc(.15s + var(--i) * .1s)}
+.splash .lg-e{animation-delay:calc(.8s + var(--i) * .04s)}
+@keyframes splash-pop{0%{opacity:0;transform:scale(0) rotate(-14deg)}100%{opacity:1;transform:none}}
+.splash .lg-det{transform-origin:50% 100%;animation:splash-peek .7s cubic-bezier(.25,1.2,.4,1) 1.25s both}
+@keyframes splash-peek{0%{opacity:0;transform:translate(-18%,20%) rotate(-8deg)}100%{opacity:1;transform:none}}
+.splash .lg-wave{opacity:0;animation:splash-fade .3s ease 1.7s forwards}
+@keyframes splash-fade{to{opacity:1}}
+.splash .lg-bar{transform-origin:center;animation:splash-bar 1.1s ease-in-out infinite}
+.splash .lg-bar:nth-child(2){animation-delay:-.2s;animation-duration:.95s}
+.splash .lg-bar:nth-child(3){animation-delay:-.4s;animation-duration:1.2s}
+.splash .lg-bar:nth-child(4){animation-delay:-.6s;animation-duration:1s}
+.splash .lg-bar:nth-child(5){animation-delay:-.8s;animation-duration:1.15s}
+@keyframes splash-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.splash-load{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#7D6A58;transition:opacity .3s}
+.splash.go .splash-load{opacity:0}
+.splash-foot{position:absolute;left:0;right:0;margin:auto;width:min(calc(100% - 68px),340px);display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.splash-start{bottom:calc(14vh + env(safe-area-inset-bottom))}
+.splash-foot .pill.big{justify-content:center;min-height:54px;font-size:18px}
+.splash .pill.big.cream{--btn:url(assets/ui/parts/btn-cream.webp)}
+.splash.go:not(.login) .splash-start{opacity:1;visibility:visible;transform:none;transition:opacity .45s .35s,transform .45s .35s}
+.splash.go:not(.login) .splash-start .pill:nth-child(2){animation:splash-rise .45s .5s both}
+@keyframes splash-rise{from{opacity:0;transform:translateY(12px)}}
+.splash-login{top:calc(15% + min(10.2vw,46px) + 54px);gap:10px}   /* a clear gap under the logo (user request 2026-12-08) */
+.splash.login .splash-login{opacity:1;visibility:visible;transform:none;transition:opacity .45s .2s,transform .45s .2s}
+.splash-field{width:100%;box-sizing:border-box;min-height:50px;margin:0;padding:6px 16px;border:2px solid transparent;border-radius:0;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font-family:"Paperlogy",system-ui,sans-serif;font-size:16px;color:var(--ink);outline:none}
+.splash-field::placeholder{color:#A8988A}
+.splash-login .pill.big{min-height:52px;font-size:17px;margin-top:2px}
+.splash-social{justify-content:center;gap:8px;min-height:46px;font-size:15px}
+.splash-social svg{width:18px;height:18px;flex:none}
+.splash-or{display:flex;align-items:center;gap:10px;color:#7D6A58;font-size:13px}
+.splash-or::before,.splash-or::after{content:"";flex:1;border-top:1.5px dashed #CDBFA8}
+.splash-note{min-height:20px;text-align:center;font-size:13px;color:#7D6A58}
+.splash-links{display:flex;justify-content:center;gap:6px;align-items:center;color:#CDBFA8;font-size:13px}
+.splash-back{align-self:center;background:none;border:0;padding:4px 10px;font:inherit;font-size:14px;color:#7D6A58;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.splash *{animation:none!important;opacity:1}.splash-mark,.splash-foot{transition:none!important}}
 </style>
 </head>
 <body>
+<!-- the splash / start screen (user picks D2, then C): the first page of a browser tab and every reload; 시작하기 lets the game in -->
+<div class="splash" id="splash" aria-label="Detective Dalton">
+  <div class="splash-mark">
+  <svg class="splash-logo" viewBox="0 0 1502 664" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="detective Dalton">
+<path class="lg-d" style="--i:0" d="M45.8495 287.51C66.8495 269.51 104.849 263.51 137.849 264.51C244.849 263.51 333.849 314.51 362.849 393.51C385.849 456.51 365.849 529.51 317.849 580.51C270.849 631.51 189.849 662.51 118.849 662.51C73.8495 662.51 43.8495 644.51 27.8495 612.51C3.84946 566.51 -6.15054 473.51 3.84946 395.51C8.84946 345.51 19.8495 308.51 45.8495 287.51ZM132.849 388.51C134.849 367.51 149.849 362.51 171.849 365.51C218.849 371.51 251.849 406.51 250.849 454.51C250.849 500.51 214.849 545.51 168.849 553.51C151.849 556.51 136.849 555.51 132.849 545.51C119.849 518.51 120.849 450.51 126.849 408.51L132.849 388.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-d" style="--i:1" d="M382.849 414.511C393.849 384.511 433.849 366.511 474.849 364.511C518.849 362.511 561.849 375.511 584.849 408.511C603.849 434.511 600.849 472.511 605.849 521.511L613.849 588.511C619.849 631.511 596.849 659.511 568.849 661.511C540.849 664.511 519.849 643.511 515.849 610.511C492.849 645.511 464.849 660.511 433.849 662.511C390.849 665.511 353.849 635.511 347.849 596.511C341.849 550.511 375.849 510.511 419.849 490.511C449.849 476.511 478.849 470.511 501.849 475.511C510.849 478.511 512.849 467.511 507.849 460.511C498.849 445.511 473.849 443.511 456.849 450.511C439.849 458.511 431.849 465.511 415.849 462.511C390.849 459.511 375.849 440.511 382.849 414.511ZM450.849 541.511C462.849 523.511 486.849 516.511 500.849 522.511C516.849 528.511 515.849 546.511 504.849 560.511C492.849 575.511 470.849 582.511 456.849 575.511C444.849 569.511 442.849 554.511 450.849 541.511Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-d" style="--i:2" d="M605.849 348.511C603.849 305.511 625.849 271.511 662.849 269.511C695.849 268.511 718.849 296.511 718.849 337.511C718.849 369.511 706.849 480.511 711.849 522.511C713.849 541.511 715.849 551.511 727.849 557.511C752.849 569.511 760.849 599.511 746.849 627.511C734.849 651.511 712.849 663.511 688.849 663.511C645.849 664.511 625.849 634.511 618.849 590.511C611.849 540.511 611.849 441.511 605.849 348.511Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-d" style="--i:3" d="M757.849 370.51L758.849 356.51C760.849 327.51 781.849 305.51 811.849 305.51C846.849 305.51 871.849 331.51 866.849 369.51C898.849 370.51 918.849 387.51 919.849 410.51C920.849 435.51 900.849 454.51 874.849 454.51H859.849C856.849 481.51 853.849 519.51 857.849 536.51C860.849 550.51 865.849 556.51 877.849 556.51C899.849 556.51 916.849 579.51 915.849 603.51C913.849 638.51 883.849 662.51 847.849 663.51C806.849 664.51 776.849 641.51 765.849 610.51C756.849 583.51 755.849 545.51 756.849 453.51C735.849 451.51 721.849 432.51 721.849 409.51C721.849 389.51 736.849 373.51 757.849 370.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-d" style="--i:4" d="M1050.13 663.512C976.371 663.512 919.881 609.512 919.881 535.512C919.881 463.512 975.371 406.512 1049.37 406.512C1062.37 406.512 1074.37 408.012 1085.37 410.512C1092.37 412.012 1095.37 411.112 1100.57 409.212L1130.37 398.512C1134.87 396.912 1137.77 399.112 1137.27 403.012L1133.97 426.312C1133.27 430.912 1134.47 433.212 1138.37 436.912C1165.07 460.312 1180.37 493.712 1180.37 533.512C1180.37 608.212 1124.27 663.512 1050.13 663.512ZM1050.07 600.512C1091.87 600.512 1121.37 572.412 1121.37 535.112C1121.37 497.112 1091.77 469.212 1050.07 469.212C1008.17 469.212 978.571 497.112 978.571 535.112C978.571 572.412 1008.17 600.512 1050.07 600.512Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-d" style="--i:5" d="M1193.85 513.51C1193.85 476.51 1213.85 446.51 1247.85 444.51C1267.85 441.51 1282.85 445.51 1296.85 459.51C1318.85 433.51 1347.85 421.51 1377.85 421.51C1452.85 421.51 1499.85 471.51 1500.85 538.51C1501.85 557.51 1501.85 587.51 1499.85 608.51C1496.85 646.51 1471.85 663.51 1440.85 663.51C1404.85 663.51 1383.85 638.51 1381.85 603.51C1380.85 579.51 1385.85 555.51 1379.85 536.51C1374.85 519.51 1359.85 511.51 1342.85 511.51C1319.85 511.51 1306.85 531.51 1303.85 553.51C1301.85 575.51 1306.85 594.51 1303.85 611.51C1300.85 637.51 1284.85 658.51 1262.85 661.51C1224.85 668.51 1200.85 647.51 1195.85 615.51C1192.85 592.51 1192.85 544.51 1193.85 513.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#492C64"/>
+<path class="lg-e" style="--i:0" d="M36.8495 150.51C38.1829 146.51 41.1829 143.844 45.8495 142.51C68.8495 135.51 94.8495 137.51 113.85 151.51C133.85 165.51 139.85 191.51 128.85 216.51C117.85 241.51 90.8495 249.51 60.8495 248.51C43.8495 248.51 36.8495 245.51 34.8495 233.51C30.8495 207.51 31.8495 175.51 36.8495 150.51ZM69.8495 175.51C69.8495 172.177 71.8495 170.844 75.8495 171.51C87.8495 170.51 99.8495 181.51 99.8495 191.51C98.8495 204.51 87.8495 215.51 74.8495 215.51C70.8495 215.51 68.8495 213.844 68.8495 210.51L69.8495 175.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:1" d="M148.85 148.51C150.85 142.51 156.85 140.51 165.85 139.51C181.85 137.51 200.85 138.51 210.85 141.51C223.85 145.51 223.85 162.51 213.85 168.51C205.85 173.51 197.85 169.51 191.85 168.51C180.85 165.51 175.85 170.51 177.85 176.51C179.85 181.51 189.85 180.51 196.85 179.51C208.85 178.51 214.85 183.51 214.85 192.51C214.85 202.51 206.85 207.51 196.85 206.51C187.85 206.51 177.85 202.51 177.85 211.51C177.85 218.51 186.85 219.51 195.85 217.51C210.85 214.51 222.85 217.51 224.85 227.51C226.85 240.51 219.85 246.51 207.85 247.51C188.85 249.51 172.85 249.51 161.85 246.51C148.85 243.51 143.85 235.51 142.85 218.51C140.85 196.51 141.85 163.51 148.85 148.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:2" d="M242.85 140.51C255.85 137.51 289.85 137.51 305.85 140.51C318.85 142.51 321.85 154.51 315.85 164.51C312.85 170.51 304.85 172.51 293.85 172.51C290.85 172.51 290.85 174.51 290.85 179.51L291.85 221.51C291.85 238.51 286.85 247.51 273.85 247.51C260.85 248.51 254.85 239.51 253.85 225.51C251.85 212.51 253.85 188.51 253.85 173.51L242.85 172.51C226.85 171.51 225.85 144.51 242.85 140.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:3" d="M328.64 148.51C330.58 142.51 336.4 140.51 345.13 139.51C360.65 137.51 379.08 138.51 388.78 141.51C401.39 145.51 401.39 162.51 391.69 168.51C383.93 173.51 376.17 169.51 370.35 168.51C359.68 165.51 354.83 170.51 356.77 176.51C358.71 181.51 368.41 180.51 375.2 179.51C386.84 178.51 392.66 183.51 392.66 192.51C392.66 202.51 384.9 207.51 375.2 206.51C366.47 206.51 356.77 202.51 356.77 211.51C356.77 218.51 365.5 219.51 374.23 217.51C388.78 214.51 400.42 217.51 402.36 227.51C404.3 240.51 397.51 246.51 385.87 247.51C367.44 249.51 351.92 249.51 341.25 246.51C328.64 243.51 323.79 235.51 322.82 218.51C320.88 196.51 321.85 163.51 328.64 148.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:4" d="M499.85 151.51C506.85 162.51 500.85 174.51 491.85 177.51C481.85 181.51 475.85 176.51 470.85 173.51C458.85 165.51 446.85 176.51 443.85 187.51C438.85 202.51 451.85 218.51 466.85 214.51C474.85 213.51 475.85 205.51 486.85 205.51C496.85 203.51 505.85 211.51 504.85 222.51C503.85 238.51 482.85 249.51 462.85 249.51C429.85 248.51 406.85 223.51 407.85 192.51C408.85 164.51 435.85 138.51 464.85 138.51C480.85 137.51 491.85 143.51 499.85 151.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:5" d="M523.61 140.51C536.35 137.51 569.67 137.51 585.35 140.51C598.09 142.51 601.03 154.51 595.15 164.51C592.21 170.51 584.37 172.51 573.59 172.51C570.65 172.51 570.65 174.51 570.65 179.51L571.63 221.51C571.63 238.51 566.73 247.51 553.99 247.51C541.25 248.51 535.37 239.51 534.39 225.51C532.43 212.51 534.39 188.51 534.39 173.51L523.61 172.51C507.93 171.51 506.95 144.51 523.61 140.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:6" d="M611.85 150.51C616.85 136.51 635.85 136.51 641.85 150.51C647.85 163.51 648.85 218.51 644.85 234.51C642.85 245.51 636.85 248.51 626.85 248.51C613.85 248.51 608.85 242.51 606.85 229.51C604.85 212.51 605.85 166.51 611.85 150.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:7" d="M656.849 167.511C649.849 148.511 661.849 138.511 674.849 139.511C684.849 139.511 689.849 148.511 694.849 159.511L711.849 195.511L732.849 152.511C737.849 139.511 749.849 136.511 759.849 142.511C770.849 149.511 771.849 159.511 766.849 172.511C756.849 195.511 743.849 221.511 730.849 239.511C724.849 248.511 702.849 251.511 695.849 240.511C685.849 225.511 667.849 190.511 656.849 167.511Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<path class="lg-e" style="--i:8" d="M783.85 148.51C785.85 142.51 791.85 140.51 800.85 139.51C816.85 137.51 835.85 138.51 845.85 141.51C858.85 145.51 858.85 162.51 848.85 168.51C840.85 173.51 832.85 169.51 826.85 168.51C815.85 165.51 810.85 170.51 812.85 176.51C814.85 181.51 824.85 180.51 831.85 179.51C843.85 178.51 849.85 183.51 849.85 192.51C849.85 202.51 841.85 207.51 831.85 206.51C822.85 206.51 812.85 202.51 812.85 211.51C812.85 218.51 821.85 219.51 830.85 217.51C845.85 214.51 857.85 217.51 859.85 227.51C861.85 240.51 854.85 246.51 842.85 247.51C823.85 249.51 807.85 249.51 796.85 246.51C783.85 243.51 778.85 235.51 777.85 218.51C775.85 196.51 776.85 163.51 783.85 148.51Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F58A19"/>
+<g class="lg-det"><path d="M1312.85 37.5105C1366.85 37.5106 1410.85 83.5106 1410.85 140.51C1412.85 200.51 1365.85 250.51 1309.85 249.51C1307.85 266.51 1296.85 284.511 1286.85 302.51C1309.85 299.511 1331.85 301.511 1348.85 306.51C1282.85 309.51 1213.85 340.511 1183.85 388.51L1171.85 354.51C1136.85 363.51 1097.85 351.51 1072.85 329.51C1075.45 325.801 1077.42 321.78 1078.74 317.617C1079.22 317.831 1079.75 317.974 1080.3 318.026C1087.39 318.7 1092.52 318.156 1096.89 317.73C1101.2 317.311 1104.62 317.029 1109.07 317.814C1114.5 318.772 1118.14 318.977 1121.58 318.587C1124.74 318.229 1127.84 317.31 1131.24 316.535C1134.51 315.789 1136.96 315.746 1139.52 315.929C1140.88 316.027 1142.22 316.184 1143.88 316.356C1145.49 316.524 1147.29 316.694 1149.35 316.781C1153.32 316.948 1156.57 316.903 1159.77 316.865C1162.95 316.827 1166.1 316.796 1170.07 316.961C1178.71 317.793 1188.68 317.723 1199.96 316.794C1202.71 316.567 1204.76 314.153 1204.53 311.401C1204.31 308.649 1201.89 306.602 1199.14 306.829C1188.2 307.73 1178.79 307.77 1170.87 306.994C1170.78 306.985 1170.69 306.978 1170.59 306.974C1166.29 306.793 1162.88 306.828 1159.65 306.866C1156.43 306.904 1153.43 306.944 1149.77 306.79C1148.02 306.716 1146.45 306.57 1144.91 306.41C1143.41 306.254 1141.81 306.068 1140.23 305.955C1136.91 305.717 1133.45 305.774 1129.02 306.785C1124.7 307.768 1122.88 308.375 1120.46 308.65C1118.32 308.892 1115.72 308.833 1110.81 307.967C1104.92 306.927 1100.33 307.349 1095.92 307.777C1091.58 308.199 1087.29 308.646 1081.25 308.071C1081.02 308.05 1080.8 308.045 1080.59 308.052C1080.68 306.794 1080.71 305.535 1080.68 304.278C1092.65 302.432 1103.64 300.025 1113.64 297.036C1123.65 294.043 1131.06 292.527 1136.07 292.272C1136.21 292.265 1136.34 292.254 1136.47 292.237C1141.39 291.591 1145.52 290.058 1149.41 288.429C1153.39 286.759 1156.92 285.086 1161.39 283.616C1171.14 280.408 1180.54 275.617 1192.7 270.224C1195.22 269.105 1196.36 266.152 1195.24 263.628C1194.13 261.103 1191.17 259.964 1188.65 261.083C1175.8 266.78 1167.38 271.115 1158.26 274.117C1153.3 275.752 1149.08 277.727 1145.54 279.207C1141.96 280.707 1138.84 281.816 1135.32 282.299C1129.12 282.649 1120.87 284.436 1110.77 287.455C1101.28 290.292 1090.75 292.608 1079.17 294.395C1076.07 283.785 1068.18 274.222 1054.85 268.51L1058.85 258.51C1050.85 244.51 1045.85 226.51 1044.85 204.51C1053.19 192.377 1068.44 179.67 1088.29 167.259C1126.32 160.327 1169.17 141.412 1216.85 110.51L1220.17 94.3718C1238.65 57.7636 1273.88 37.5105 1312.85 37.5105Z" fill="#F58A19"/>
+<path d="M1143.85 422.51L1160.85 397.51L1172.85 406.51C1166.85 395.844 1154.18 385.177 1134.85 374.51C1146.18 368.51 1157.52 364.177 1168.85 361.51L1182.85 404.51C1216.85 348.51 1283.85 315.51 1352.85 312.51L1323.85 351.51C1352.52 364.844 1375.52 385.177 1392.85 412.51C1358.18 407.177 1325.52 417.51 1294.85 443.51C1259.85 416.51 1208.85 439.51 1190.85 478.51C1178.85 449.51 1162.85 434.51 1143.85 422.51Z" fill="#F58A19"/>
+<path d="M1033.85 122.511C1035.85 92.5106 1045.85 46.5106 1065.85 30.5106C1086.85 12.5106 1108.85 37.5106 1124.85 35.5106C1141.85 36.5106 1151.85 10.5106 1173.85 2.5106C1196.85 -7.4894 1212.85 13.5106 1232.85 45.5106C1167.85 85.5106 1085.85 118.511 1033.85 122.511Z" fill="#F58A19"/>
+<path d="M1034.85 142.51L1035.85 163.51C1047.85 174.51 1117.85 163.51 1215.85 110.51L1251.85 156.51C1180.85 195.51 1098.85 215.51 1029.85 220.51C1001.85 223.51 972.85 227.51 968.85 205.51C965.85 187.51 990.85 164.51 1034.85 142.51Z" fill="#F58A19"/>
+<path d="M1040.55 342.81C1060.32 342.81 1076.35 326.782 1076.35 307.01C1076.35 287.239 1060.32 271.21 1040.55 271.21C1020.78 271.21 1004.75 287.239 1004.75 307.01C1004.75 326.782 1020.78 342.81 1040.55 342.81Z" fill="#F58A19"/></g>
+<g class="lg-wave">
+<rect class="lg-bar" x="1002.05" y="522.91" width="12" height="24.00" rx="6" fill="#492C64"/>
+<rect class="lg-bar" x="1023.05" y="512.91" width="12" height="44.00" rx="6" fill="#492C64"/>
+<rect class="lg-bar" x="1044.05" y="496.91" width="12" height="76.00" rx="6" fill="#492C64"/>
+<rect class="lg-bar" x="1065.05" y="508.91" width="12" height="52.00" rx="6" fill="#492C64"/>
+<rect class="lg-bar" x="1086.05" y="520.91" width="12" height="28.00" rx="6" fill="#492C64"/>
+</g>
+</svg>
+  </div>
+  <div class="splash-foot splash-start">
+    <button class="pill big" type="button" data-splash-start>시작하기</button>
+    <button class="pill big cream" type="button" data-splash-login>이미 계정이 있어요</button>
+  </div>
+  <form class="splash-foot splash-login" data-splash-form novalidate>
+    <input class="splash-field" type="text" placeholder="아이디" aria-label="아이디" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <input class="splash-field" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password">
+    <button class="pill big" type="submit">로그인</button>
+    <div class="splash-links"><button class="splash-back" type="button" data-splash-soon>회원가입</button>|<button class="splash-back" type="button" data-splash-soon>아이디·비밀번호 찾기</button></div>
+    <div class="splash-or">또는</div>
+    <button class="pill splash-social" type="button" data-splash-soon><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Google로 계속하기</button>
+    <button class="pill splash-social" type="button" data-splash-soon><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d1d1f" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Apple로 계속하기</button>
+    <div class="splash-note" aria-live="polite"></div>
+    <button class="splash-back" type="button" data-splash-back>뒤로</button>
+  </form>
+  <div class="splash-load">불러오는 중…</div>
+</div>
+<script>
+(() => { let seen = false; try { seen = sessionStorage.getItem('detective.splash') === '1'; sessionStorage.setItem('detective.splash', '1'); } catch(e){}
+  // again on a reload (user request 2026-12-08), not when going between cases (those are new pages in the same tab)
+  const reload = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  if((seen && !reload) || new URLSearchParams(location.search).get('preview')) document.getElementById('splash').remove();
+  else window.SPLASH_AT = Date.now(); })();
+</script>
 
 <svg class="hidden-svg" aria-hidden="true">
   <defs>
@@ -2785,7 +2895,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
       <div class="captalk" id="capTalk" hidden>
         <div class="ct-paper">
           <button class="x close-button ct-close" type="button" data-ct-close aria-label="지도 닫기"></button>
-          <svg id="ctArt" viewBox="-8 -8 416 314" aria-label="학교 지도"></svg>
+          <svg id="ctArt" viewBox="-8 -8 416 317.4" aria-label="학교 지도"></svg>
           <div class="ct-foot"><button class="pill big green" type="button" id="ctOk">다 표시했어요</button></div>
         </div>
       </div>
@@ -4264,18 +4374,23 @@ const RECIPE_CASE = {
    Penny is told, they dig, the capsule is opened. Key: There was / There were (there-was). No recordings yet (silent: the
    browser's voice); the places, the stump, the school map and the opened capsule are Higgsfield pictures
    (scripts/cut-capsule-places.py, cut-capsule-stump.py). */
-// the map's six spots (map units 400 × 300 = the school map picture's px / 3, CAP_MAP), the place each is in and where
-// across it (x %, for the camera). The picture: the building and its clock at the top (clock 222, 55), the soccer field
-// on the left, the gym on the right (its door to the path), the gate at the bottom middle, the bush row along the
-// front wall right of the gate with the flagpole just above it (293, 253)
+// the map's six spots (map units 400 × CAP_MH = the school map picture's px / 2.92, CAP_MAP), the place each is in and where
+// across it (x %, for the camera). The picture (schoolmap-v3, user request 2026-12-08: the spots drawn in the map, no
+// icons): the building and its clock at the top (clock 221, 55), the soccer field on the left, the gym on the right (its
+// door to the path, the bike rack right under it), the gate at the bottom middle, the bush row along the front wall right
+// of the gate with the flagpole just above it. Each spot is drawn there; hit: its tap circle (r) or box (w × h)
 const CAP_SPOTS = [
-  { id:'bush', mx:270, my:268, place:'gate', px:81 },        // the answer: the bush row by the front wall between the gate and the gym, the clock in sight, the flagpole right next to it
-  { id:'flowerbed', mx:273, my:127, place:'gate', px:76 },   // by the way to the gym, the clock in sight, but far from the flagpole (Bo)
-  { id:'bench', mx:150, my:82, place:'gate', px:86 },        // by the school building, not between the gate and the gym (Max)
-  { id:'sunshade', mx:50, my:258, place:'field', px:13 },    // under the soccer field, the other way (Max)
-  { id:'bikerack', mx:353, my:222, place:'gym', px:49 },     // behind the gym: it stands between there and the clock (Lulu)
-  { id:'smalltree', mx:353, my:80, place:'gym', px:76 }      // past the gym, not between it and the gate (Max)
+  { id:'bush', mx:303, my:268, w:150, h:30, place:'gate', px:81 },   // the answer: the bush row by the front wall, on the gym side, the clock in sight
+  { id:'flowerbed', mx:274, my:130, r:22, place:'gate', px:76 },     // gym side, clock in sight, but not by the wall (Lulu)
+  { id:'bench', mx:155, my:99, r:22, place:'gate', px:86 },          // soccer field side (Max), not by the wall (Lulu)
+  { id:'sunshade', mx:53, my:257, r:24, place:'field', px:13 },      // by the wall, clock in sight, but the soccer field side (Max)
+  { id:'bikerack', mx:347, my:212, r:22, place:'gym', px:49 },       // gym side, by the gym, the gym between it and the clock (Bo)
+  { id:'smalltree', mx:348, my:84, r:22, place:'gym', px:76 }        // gym side, but up by the building, not by the wall (Lulu)
 ];
+// which spots each classmate's memory rules out (user request 2026-12-08: no one memory gives it away; all three leave
+// the bush row): Max the soccer field side, Lulu all not by the front wall, Bo where the gym hides the clock
+const CAP_RULES = { max:['bench', 'sunshade'], lulu:['bench', 'flowerbed', 'smalltree'], bo:['bikerack'] };
+const CAP_MH = 400 * 880 / 1168;
 const CAP_ANSWER = 'bush';
 const CAP_W = 2752, CAP_H = 1444;   // the places' bands (scripts/cut-capsule-places.py)
 // the stump close look (scripts/cut-capsule-stump.py): from inside the yard toward the wall, 768 high (STUMP_K) from the
@@ -4317,20 +4432,20 @@ const CAPSULE_CASE = {
     max: { id:'max', name:'Max', ko:'하마 맥스', job:'동창', place:'gym', witness:true, pitch:.9, voice:1, bg:'#E9DCCB',
       hello:[ { key:'hello', en:'Hey, Detective! Great party, right?', ko:'안녕, 탐정! 좋은 파티지?' } ],
       questions:[], notes:{}, bank:{},
-      answers:{ m1:'Let me think… There was a big tree between the main gate and the gym.' },
-      actions:[ { id:'m1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, flag:'heard:max', lines:[] } ]
+      answers:{ m1:'Let me think… It was on the gym side, not the soccer field side.' },
+      actions:[ { id:'m1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:max', lines:[] } ]
     },
     lulu: { id:'lulu', name:'Lulu', ko:'레서판다 룰루', job:'동창', place:'field', witness:true, pitch:1.2, voice:3, bg:'#DCEBD6',
       hello:[ { key:'hello', en:"Oh! You're the detective?", ko:'어머! 네가 그 탐정이야?' } ],
       questions:[], notes:{}, bank:{},
-      answers:{ l1:'Oh, I remember this! There were always kids under it. We could see the big clock from there.' },
-      actions:[ { id:'l1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, flag:'heard:lulu', lines:[] } ]
+      answers:{ l1:'Oh, I remember this! It was right by the front wall. We sat under it after school.' },
+      actions:[ { id:'l1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:lulu', lines:[] } ]
     },
     bo: { id:'bo', name:'Bo', ko:'알파카 보', job:'동창', place:'gate', witness:true, pitch:.8, voice:4, bg:'#E4E0EE',
       hello:[ { key:'hello', en:'Hmm? Can I help you?', ko:'응? 뭐 도와줄까?' } ],
       questions:[], notes:{}, bank:{},
-      answers:{ b1:'Just one thing. There was a flagpole right next to it.' },
-      actions:[ { id:'b1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, flag:'heard:bo', lines:[] } ]
+      answers:{ b1:'Just one thing. We could see the big clock from there.' },
+      actions:[ { id:'b1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:bo', lines:[] } ]
     }
   },
   phrases:[],
@@ -4338,23 +4453,23 @@ const CAPSULE_CASE = {
     'penny:p1':[['there-was', 'There was']]
   },
   // 복습's words from the classmates' lines (no note blanks for them): [word, who, answer id], once heard
-  reviewWords:[['between', 'max', 'm1'], ['main gate', 'max', 'm1'], ['gym', 'max', 'm1'], ['clock', 'lulu', 'l1'], ['flagpole', 'bo', 'b1'], ['next to', 'bo', 'b1']],
+  reviewWords:[['side', 'max', 'm1'], ['gym', 'max', 'm1'], ['soccer field', 'max', 'm1'], ['front wall', 'lulu', 'l1'], ['after school', 'lulu', 'l1'], ['clock', 'bo', 'b1']],
   answersKo:{
     penny:{ p0:'우리 타임캡슐을 찾고 있어. 10년 전에 친구들이랑 학교에 묻었거든. 도와줄래?', p1:'하나만 기억나. 큰 나무 밑에 묻었어. 학교에 큰 나무는 하나뿐이었어.' },
-    max:{ m1:'음, 생각해 볼게… 정문이랑 체육관 사이에 큰 나무가 있었어.' },
-    lulu:{ l1:'아, 이건 기억나! 그 아래에는 늘 애들이 있었어. 거기서 큰 시계가 보였어.' },
-    bo:{ b1:'딱 하나만 기억나. 바로 옆에 국기 게양대가 있었어.' }
+    max:{ m1:'음, 생각해 볼게… 축구장 쪽이 아니라 체육관 쪽이었어.' },
+    lulu:{ l1:'아, 이건 기억나! 앞 담 바로 옆이었어. 방과 후에 그 아래 앉아 있었지.' },
+    bo:{ b1:'딱 하나만 기억나. 거기서 큰 시계가 보였어.' }
   },
   places:[
     // the main gate and the front yard (design 4절): the school map board; the bush patch by the flagpole opens its close
     // look once the map has sent the player there
-    { id:'gate', x:54, y:86, label:'Main Gate', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
+    { id:'gate', x:62, y:71, mapArt:{ badge:'assets/places/capsule/gate.webp', w:26 }, label:'Main Gate', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
       clues:[ { label:'School map', inspect:'schoolmap' }, { label:'Bushes', inspect:'stump' } ],
       spots:[ { clue:0, x:27.9, y:52.4, w:9.1, h:27.9 }, { clue:1, x:75.7, y:76.2, w:12.1, h:12.3, when:['!cap-at-bush'] } ] },
     // the sports ground: one of the map's spots (the sunshade), nothing to tap
-    { id:'field', x:15, y:50, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'field', x:32, y:42, mapArt:{ badge:'assets/places/capsule/field.webp', w:26 }, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
     // beside the gym: two of the map's spots, nothing to tap
-    { id:'gym', x:88, y:54, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'gym', x:68, y:21, mapArt:{ badge:'assets/places/capsule/gym.webp', w:26 }, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
     // the school map, big (design 6절, capMapArt): × on the spots, the classmates' memories under it, 여기로 가기
     { id:'schoolmap', inspect:true, fixed:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, capMap:true, clues:[], spots:[] },
     // the bushes by the flagpole, close from inside the yard (capStumpArt): each clump cleared by a tap, swept away with leaves flying (clearCover, as the
@@ -4384,9 +4499,9 @@ const CAPSULE_CASE = {
   // her front view all through (the Valentine case's standing-about picture holds a box)
   sprites:{ 'penny:work':{src:'assets/characters/penny-higgsfield.webp', w:485, h:700, face:'92 40 300 300', anchor:.5} },
   items:{},
-  map:'assets/places/capsule/schoolmap.webp', mapRatio:1200 / 896,   // the board's school map, no labels (the pins carry the names)
+  map:'assets/places/world/board-capsule.webp', mapRatio:688 / 1024, mapBoard:true,   // the case map as the other stages' (user request 2026-12-08): school grounds, each place a round picture on a clearing
   // the magnifier in the map: where to look, never which spot
-  hints:{ 'cap-listen':{ en:"Let's listen to their memories again.", ko:'기억을 다시 들어 보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
+  hints:{ 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
   previewHandback:[],
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
@@ -8515,19 +8630,42 @@ function capTalkSay(){
 function closeCapTalk(){
   if(!capTalk) return;
   const { who, a } = capTalk;
-  capTalk = null; renderCapTalk(); stopVoice(); renderSay(null);
-  if(a.flag && !S.flags.has(a.flag)){ S.flags.add(a.flag); saveGame(); }
+  capTalk = null; clearTimeout(capSayT); renderCapTalk(); stopVoice(); renderSay(null);
+  const heard = a.mark || a.flag;   // the classmates: heard, the question kept to ask again (a.mark)
+  if(heard && !S.flags.has(heard)){ S.flags.add(heard); saveGame(); }
   if(greetingId === who) setGreeting(null);
   if(S.cur === who && !S.investigate){ renderAsk(); checkThoughts(); if(thoughts.length) playThought(); }
 }
+// a mark answered by the classmate (user request 2026-12-08: right or wrong, they say so): a spot their memory rules
+// out gets the X and a yes; any other spot no X and a "not sure"; all of theirs marked: that's all. Then their memory
+// is back in the bubble (not said again)
+const CAP_SAY = {
+  yes:[ { en:"Right! It wasn't there.", ko:'맞아! 거기는 아니었어.' }, { en:"Yes, not there.", ko:'응, 거기는 아니야.' } ],
+  no:{ en:"Hmm… I'm not sure about there.", ko:'음… 거기는 잘 모르겠어.' },
+  done:{ en:"That's all I remember.", ko:'내가 기억나는 건 그게 다야.' },
+  more:{ en:'Wait! Look at the map again.', ko:'잠깐! 지도를 다시 봐.' } };
+let capSayT = 0;
+function capTalkReply(line){
+  if(!capTalk) return;
+  const { who } = capTalk;
+  clearTimeout(capSayT);
+  renderSay({ who, en:line.en, ko:line.ko });
+  speak(line.en, 'cap-reply', who);
+  capSayT = setTimeout(() => { if(capTalk?.who === who){ const { a } = capTalk; renderSay({ who, en:PEOPLE[who].answers[a.id], ko:PACK.answersKo?.[who]?.[a.id], replay:() => { dropTap(); speak(PEOPLE[who].answers[a.id], a.id, who); } }); } }, 2600);
+}
+const capTheirsLeft = who => CAP_RULES[who].filter(id => !capState().x.includes(id));
 $('#capTalk').addEventListener('click', e => {
   const t = e.target.closest('.cap-spot');
-  if(t){ const st = capState(), id = t.dataset.cap, at = st.x.indexOf(id);
-    if(at >= 0) st.x.splice(at, 1); else st.x.push(id);
-    playSfx(at >= 0 ? '#closeClick' : '#wordPlace'); saveGame(); return renderCapTalk(); }
-  if(e.target.closest('#ctOk') || e.target.closest('[data-ct-close]')) return closeCapTalk();
+  if(t && capTalk){ const { who } = capTalk, id = t.dataset.cap, by = capMark(id, who);
+    if(by === 'done') return;
+    if(by){ playSfx('#wordPlace'); renderCapTalk(); capTalkReply(capTheirsLeft(who).length ? CAP_SAY.yes[capState().x.length % 2] : CAP_SAY.done); }
+    else { playSfx('#closeClick'); capShake($('#capTalk .ct-paper')); capTalkReply(CAP_SAY.no); }
+    return; }
+  if(e.target.closest('#ctOk')){ if(capTalk && capTheirsLeft(capTalk.who).length) return capTalkReply(CAP_SAY.more); return closeCapTalk(); }
+  if(e.target.closest('[data-ct-close]')) return closeCapTalk();
   tapGo();
 });
+function capShake(el){ if(!el) return; el.classList.remove('cap-shake'); void el.offsetWidth; el.classList.add('cap-shake'); }
 /* The Valentine case's order slip (Suzy's action with slip, design 장면 4): one sheet, three rows to pick in (the
    quantity words written by the player): There are too many (a chocolate) · There are not enough (a chocolate) ·
    How many? (1-4). Wrong: it shakes and the detective says only where to look; right: Suzy's lines (action.right) and
@@ -11673,20 +11811,10 @@ function caseLockOpened(){
    the game's English labels, × on the six spots, the three memories under it, 여기로 가기 by the one spot left) and the
    opened capsule (capOpenArt). S.cap: { x:[the spots marked ×], ko:{ memory
    index: its Korean shown }, went:the last spot gone to }. The detective never says which spot is right. */
-const CAP_MAP = { x:498, y:52, k:.95 };   // the map paper (400 × 300 units) in the 1376 × 768 close look (the phone shows about x 488–888)
+const CAP_MAP = { x:498, y:(768 - 400 * 880 / 1168 * .95) / 2, k:.95 };   // the map paper (400 × 300 units) in the 1376 × 768 close look (the phone shows about x 488–888)
 const CAP_MEM = [['max', 'm1'], ['lulu', 'l1'], ['bo', 'b1']];
 const CAP_INK = '#4A3628', CAP_HAND = `font-family="'Patrick Hand','Comic Sans MS',cursive" fill="${CAP_INK}"`;
 const capState = () => (S.cap ||= { x:[], ko:{} });
-// a spot's little picture, at (x, y) in the scene's units, about s across
-function capIcon(id, x, y, s){
-  const k = s / 30, g = inner => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${CAP_INK}" stroke-width="${2 / k > 3 ? 2.2 : 2}" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
-  if(id === 'bush') return g('<path d="M-14 8 Q-16 -2 -8 -3 Q-6 -11 1 -9 Q8 -12 10 -4 Q16 -2 14 8Z" fill="#7FAE5B"/>');
-  if(id === 'sunshade') return g('<path d="M-14 -4 L0 -12 L14 -4Z" fill="#E9A15B"/><path d="M-11 -4 V9 M11 -4 V9" fill="none"/>');
-  if(id === 'bikerack') return g('<path d="M-12 9 V0 A4 4 0 0 1 -4 0 V9 M-2 9 V0 A4 4 0 0 1 6 0 V9 M8 9 V0 A4 4 0 0 1 14 0" fill="none"/><path d="M-14 9 H14" fill="none"/>');
-  if(id === 'bench') return g('<rect x="-13" y="-4" width="26" height="5" rx="1.5" fill="#C99A63"/><path d="M-10 1 V8 M10 1 V8 M-13 -8 H13" fill="none"/>');
-  if(id === 'flowerbed') return g('<ellipse cx="0" cy="4" rx="13" ry="6" fill="#B8865A"/><circle cx="-6" cy="0" r="3" fill="#F2A7B8"/><circle cx="1" cy="-2" r="3" fill="#F7D25E"/><circle cx="7" cy="1" r="3" fill="#E7837E"/>');
-  return g('<path d="M0 10 V0" fill="none"/><circle cx="0" cy="-5" r="8" fill="#7FAE5B"/>');   // the small tree
-}
 // the places' pictures
 const capPlace = id => `<image href="assets/places/capsule/${id}.webp" width="${CAP_W}" height="${CAP_H}"/>`;
 // the bushes close, from inside the yard toward the wall: the picture, the clumps not cleared yet (data-cover: clearCover)
@@ -11703,40 +11831,49 @@ const capLookBg = id => { const k = 768 / CAP_H; return `<image href="assets/pla
 // the map picture with its labels and the six spots (× on those marked), in a box at (M.x, M.y), M.k per map unit: the
 // board's close look and the classmates' map under their bubble (openCapTalk) draw the same
 function capPaper(M){
-  const st = capState(), X = v => M.x + v * M.k, Y = v => M.y + v * M.k, W = 400 * M.k, H = 300 * M.k;
+  const st = capState(), X = v => M.x + v * M.k, Y = v => M.y + v * M.k, W = 400 * M.k, H = CAP_MH * M.k;
   // a label with a paper halo, to read on the grass and the roofs
   const label = (t, x, y, more = '') => `<text x="${X(x)}" y="${Y(y)}" font-size="13" text-anchor="middle" ${CAP_HAND} stroke="#FFF8EA" stroke-width="3.5" paint-order="stroke" ${more}>${t}</text>`;
+  const left = capLeft(), one = left.length === 1 && left[0] === CAP_ANSWER;
+  // the red crayon marks of the deduction board (assets/ui/crayon-x-thin, crayon-o: user request 2026-12-08), drawn
+  // stroke by stroke the first time (capDrawn)
+  const strokes = (a, b, x, y, w, h, id) => { const d = capDrawn === id ? ' class="cap-draw"' : '';
+    return `<g${d} pointer-events="none"><image href="assets/ui/${a}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/><image href="assets/ui/${b}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/></g>`; };
   return `<image href="assets/places/capsule/schoolmap.webp" x="${M.x}" y="${M.y}" width="${W}" height="${H}" preserveAspectRatio="none"/>` +
-    label('School', 150, 36, 'font-weight="700"') + label('Clock', 272, 52) + label('Soccer', 58, 142) + label('Field', 58, 158) +
-    label('Gym', 351, 156, 'font-weight="700"') + label('Main Gate', 217, 295) + label('Flagpole', 300, 241) +
-    CAP_SPOTS.map(s => { const x = X(s.mx), y = Y(s.my), r = 14, on = st.x.includes(s.id);
-      return `<g class="cap-spot" data-cap="${s.id}"><circle cx="${x}" cy="${y}" r="${r + 6}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#FFF8EA" stroke="${CAP_INK}" stroke-width="2"/>${capIcon(s.id, x, y + 1, 20)}` +
-        (on ? `<path d="M${x - 13} ${y - 13} L${x + 13} ${y + 13} M${x + 13} ${y - 13} L${x - 13} ${y + 13}" stroke="#B4553A" stroke-width="4.5" stroke-linecap="round"/>` : '') + '</g>'; }).join('');
+    label('School', 151, 40, 'font-weight="700"') + label('Clock', 272, 52) + label('Soccer', 58, 142) + label('Field', 58, 158) +
+    label('Gym', 351, 156, 'font-weight="700"') + label('Main Gate', 216, 297) + label('Flagpole', 298, 242) +
+    CAP_SPOTS.map(s => { const x = X(s.mx), y = Y(s.my), on = st.x.includes(s.id), k = M.k;
+      const hit = s.w ? `<rect x="${x - s.w / 2 * k}" y="${y - s.h / 2 * k}" width="${s.w * k}" height="${s.h * k}" fill="transparent"/>` : `<circle cx="${x}" cy="${y}" r="${s.r * k}" fill="transparent"/>`;
+      const mark = on ? strokes('crayon-x-thin-1', 'crayon-x-thin-2', x - 17 * k, y - 17 * k, 34 * k, 34 * k, s.id)
+        : one && s.id === CAP_ANSWER ? strokes('crayon-o-1', 'crayon-o-2', x - 42 * k, y - 22 * k, 84 * k, 44 * k, 'O') : '';
+      return `<g class="cap-spot" data-cap="${s.id}">${hit}${mark}</g>`; }).join('');
 }
+// the spots not marked yet; the spot just marked (drawn stroke by stroke once)
+const capLeft = () => CAP_SPOTS.filter(s => !capState().x.includes(s.id)).map(s => s.id);
+let capDrawn = null;
+// a spot marked × (talk or board): kept only if a memory heard rules it out (CAP_RULES); who: the classmate speaking
+// (their memory only), else any heard. Returns the classmate whose memory fits, or null
+function capMark(id, who){
+  const st = capState();
+  if(st.x.includes(id)) return 'done';
+  const by = (who ? [who] : CAP_MEM.map(([w]) => w).filter(capHeard)).find(w => CAP_RULES[w].includes(id)) || null;
+  if(by){ st.x.push(id); capDrawn = id; saveGame(); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400);
+    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600); }
+  return by;
+}
+function capRedrawAll(){ if(capTalk) renderCapTalk(); if(S.investigate && placeObj()?.capMap) capRedraw(); }
 const capHeard = who => S.flags.has(`heard:${who}`);
 function capMapArt(){
-  const st = capState(), M = CAP_MAP, X = v => M.x + v * M.k, Y = v => M.y + v * M.k, W = 400 * M.k, H = 300 * M.k;
+  const st = capState(), M = CAP_MAP, X = v => M.x + v * M.k, Y = v => M.y + v * M.k, W = 400 * M.k, H = CAP_MH * M.k;
   const bg = capLookBg('gate');
   const paper = `<rect x="${M.x - 10}" y="${M.y - 10}" width="${W + 20}" height="${H + 20}" rx="10" fill="#FFF8EA" stroke="${CAP_INK}" stroke-width="3"/>` + capPaper(M);
   const left = CAP_SPOTS.filter(s => !st.x.includes(s.id));
-  // one spot left: 여기로 가기 beside it (on its left, off the flagpole; on its right where the paper has no room)
+  // one spot left (the bush row, circled): 여기로 가기 left of the circle, over the path by the gate
   let go = '';
-  if(left.length === 1){ const s = left[0], x = X(s.mx), y = Y(s.my), w = 92, gx = x - 20 - w < M.x ? x + 20 : x - 20 - w;
+  if(left.length === 1){ const s = left[0], w = 92, gx = X(s.mx) - 44 * M.k - w - 6, y = Y(s.my);
     go = `<g class="cap-go" data-cap="${s.id}"><rect x="${gx}" y="${y - 14}" width="${w}" height="28" rx="8" fill="#F1CE75" stroke="${CAP_INK}" stroke-width="2.5"/>` +
       `<text x="${gx + w / 2}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${CAP_INK}">여기로 가기</text></g>`; }
-  // the memories, once heard (blank until then); ▶ again, 가 its Korean
-  const wrap = (t, n) => t.split(' ').reduce((ls, w) => { const l = ls[ls.length - 1]; if(l && (l + ' ' + w).length <= n) ls[ls.length - 1] = l + ' ' + w; else ls.push(w); return ls; }, []);
-  const cards = CAP_MEM.map(([who, qid], i) => { const x = M.x - 10, y = M.y + H + 22 + i * 90, w = W + 20, h = 82, done = capHeard(who);
-    if(!done) return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="rgba(255,248,234,.55)" stroke="${CAP_INK}" stroke-width="2" stroke-dasharray="7 6"/>` +
-      `<text x="${x + w / 2}" y="${y + 40}" text-anchor="middle" font-size="22" ${CAP_HAND} opacity=".5">?</text>`;
-    const ko = st.ko[i], text = ko ? PACK.answersKo[who][qid] : PEOPLE[who].answers[qid], lines = wrap(text, ko ? 24 : 44);
-    const btn = (cls, cx, inner, on) => `<g class="${cls}" data-mem="${i}"><circle cx="${cx}" cy="${y + h / 2}" r="15" fill="${on ? '#F1CE75' : '#FFF8EA'}" stroke="${CAP_INK}" stroke-width="2"/>${inner}</g>`;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#FFF8EA" stroke="${CAP_INK}" stroke-width="2"/>` +
-      `<text x="${x + 12}" y="${y + 19}" font-size="13" font-weight="700" fill="#9C5A3C">${esc(PEOPLE[who].name)}</text>` +
-      lines.slice(0, 3).map((l, n) => `<text x="${x + 12}" y="${y + 38 + n * 18}" font-size="${ko ? 13 : 13.5}" fill="${CAP_INK}">${esc(l)}</text>`).join('') +
-      btn('cap-play', x + w - 56, `<path d="M${x + w - 61} ${y + h / 2 - 7} l12 7 -12 7z" fill="${CAP_INK}"/>`) +
-      btn('cap-ko', x + w - 20, `<text x="${x + w - 20}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${CAP_INK}">가</text>`, ko); }).join('');
-  return bg + `<g class="look-keep">${paper}${go}${cards}</g>`;
+  return bg + `<g class="look-keep"><g class="cap-board">${paper}</g>${go}</g>`;
 }
 // dug up and opened (design 7절): the tin, Penny's class's letters and their photo under the big tree
 function capOpenArt(){   // the picture (1200 × 896) at the look's height, the tin and the photo in the middle; the yard behind, dimmed
@@ -11745,12 +11882,6 @@ function capOpenArt(){   // the picture (1200 × 896) at the look's height, the 
     `<image href="assets/places/capsule/capsule-open.webp" x="${688 - 760 * k}" width="${1200 * k}" height="768"/>`;
 }
 function capRedraw(){ const art = $('#art'); art.dataset.scene = ''; renderScene(); }
-// a memory said again: its recording, or the browser's voice until it is recorded
-function capPlay(who, qid){
-  const sp = PEOPLE[who], src = sp.audio?.[qid];
-  stopVoice();
-  if(src) detectiveSay(src); else readOut(sp.answers[qid], null, sp.pitch);
-}
 // 여기로 가기: the map closed, the place with that spot, the camera at it; the bush patch can be looked at there, anywhere
 // else the detective says it does not fit and the map by the gate opens again with its × kept
 function capGo(id){
@@ -11773,24 +11904,22 @@ function capGo(id){
 // taps on the map (before the close look's own: the paper and the cards keep it open, look-keep; off them it closes)
 $('#art').addEventListener('click', e => {
   if(!S.investigate || !placeObj()?.capMap) return;
-  const t = e.target.closest('.cap-spot, .cap-go, .cap-play, .cap-ko');
+  const t = e.target.closest('.cap-spot, .cap-go');
   if(!t) return;
   e.stopPropagation();
   if(panMoved){ panMoved = false; return; }
   const st = capState();
-  if(t.matches('.cap-spot')){ const id = t.dataset.cap, at = st.x.indexOf(id);
-    if(at >= 0) st.x.splice(at, 1); else st.x.push(id);
-    playSfx(at >= 0 ? '#closeClick' : '#wordPlace'); saveGame(); return capRedraw(); }
-  if(t.matches('.cap-play')){ const [who, qid] = CAP_MEM[+t.dataset.mem]; return capPlay(who, qid); }
-  if(t.matches('.cap-ko')){ st.ko[t.dataset.mem] = !st.ko[t.dataset.mem]; saveGame(); return capRedraw(); }
+  if(t.matches('.cap-spot')){ const by = capMark(t.dataset.cap);
+    if(by === 'done') return;
+    if(by){ playSfx('#wordPlace'); capRedraw(); return toast(`${PEOPLE[by].name}의 기억과 맞아요.`); }
+    playSfx('#closeClick'); return toast(CAP_MEM.some(([w]) => capHeard(w)) ? '들은 기억으로는 아직 지울 수 없어요.' : '동창들의 기억을 먼저 들어 보세요.'); }
   if(t.matches('.cap-go')) return capGo(t.dataset.cap);
 }, true);
 // the map's hint (the magnifier): the way out of it once one spot is left; else a memory to hear again, never a spot
 function capHintTarget(){
   const go = $('#art .cap-go'); if(go) return { el:go, key:'cap-go' };
-  const i = CAP_MEM.findIndex(([who]) => capHeard(who));
-  const el = i >= 0 && $(`#art .cap-play[data-mem="${i}"]`);
-  return el ? { el, key:'cap-listen' } : null;
+  const el = $('#art .cap-board');   // no cards under the map now: ask the classmates again (user decision 2026-12-08)
+  return el ? { el, key:'cap-ask' } : null;
 }
 // what happens as a close look is closed: the ending after the opened box (closeEnd); a person's line once, back in the
 // place (closeSay: Suzy says where the recipe book is, after the note)
@@ -12712,7 +12841,7 @@ $('#art').addEventListener('click', e => {
 // Something to ask now (user request 2026-11-17: the ! stayed over Momo with his other questions still locked): a
 // question open now, or an action not done yet (one with a flag not set, or a close look not taken yet)
 const hasNext = sp => availableQuestions(sp).length > 0 || lookDue(sp.id) || pickDue(sp.id) ||
-  (sp.actions || []).some(a => actionOpen(a) && (a.flag || (a.inspect && !S.found[a.inspect]?.size)));
+  (sp.actions || []).some(a => actionOpen(a) && (a.flag || a.mark && !S.flags.has(a.mark) || (a.inspect && !S.found[a.inspect]?.size)));
 // the kite case's close looks (user pick A 2026-11-19): sooner, on one thing still hiding a kite (covers in the
 // picture, kitesArt: the leaves, the flowers round the bed kite, the ball): it shakes (.hint) under the same !
 const COVER_NUDGE_AFTER = 6000;
@@ -16196,6 +16325,7 @@ $('#devTut').onclick = () => { try { localStorage.removeItem(TUT_KEY); } catch(e
 $('#devReset').onclick = () => {
   saveOff = true;
   try { const ls = window.localStorage; Object.keys(ls).filter(key => key.startsWith('detective.')).forEach(key => ls.removeItem(key)); } catch(e){}
+  try { sessionStorage.removeItem('detective.splash'); } catch(e){}   // a fresh start shows the splash again (user report 2026-12-08)
   if(PREVIEW) location.href = PACK ? caseHref(CASE_ID) : location.pathname;
   else location.reload();
 };
@@ -16406,7 +16536,7 @@ const JA = {
   '열기':'開ける', '자물쇠를 모두 열었어요!':'錠前を全部開けました！', '사건판으로':'事件ボードへ', '한 번 더':'もう一回',
   '단어 짝맞추기':'単語の組み合わせ', '단서를 모두 이었어요!':'手がかりを全部つなぎました！', '철자 쓰기':'スペルを書く',
   '철자를 모두 썼어요!':'スペルを全部書きました！', '자주 나와요':'よく出ます', '내 이름':'わたしの名前', '랜덤 이름':'ランダムな名前',
-  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
+  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '회원가입':'会員登録', '아이디·비밀번호 찾기':'ID・パスワードをさがす', '이미 계정이 있어요':'アカウントを持っています', '아이디':'ID', '비밀번호':'パスワード', '로그인':'ログイン', '또는':'または', 'Google로 계속하기':'Googleで続ける', 'Apple로 계속하기':'Appleで続ける', '계정 기능은 아직 준비 중이에요.':'アカウント機能はまだ準備中です。', '불러오는 중…':'読み込み中…', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
   '음성을 재생하지 못했어요. 다시 듣기를 눌러 주세요.':'音声を再生できませんでした。「もう一度聞く」を押してください。',
   '인물':'人物', '메모':'メモ', '메모에 붙이기':'メモにはる', '떼기':'はがす', '내 생각':'わたしの考え', '빈칸':'空欄',
   '✓ 확인됨':'✓ 確認済み', '다시 확인':'もう一度確認', '계속':'続ける', '현장 사진':'現場の写真', '내밀기':'つきつける',
@@ -18969,6 +19099,17 @@ if(PACK){
     setTimeout(() => { const card = $(`#caseCards .cf[data-case="${folderId}"]`); if(card) pickCase(card); }, 300);
   }, 400);
 }
+// the start screen: when the logo has come in (2.8 s) and the game is ready, the logo moves up and the buttons come in.
+// 시작하기 lets the game in; 이미 계정이 있어요 opens the login form (no accounts yet: a short note says so)
+(() => { const el = $('#splash'); if(!el) return;
+  setTimeout(() => el.classList.add('go'), Math.max(0, 2800 - (Date.now() - (window.SPLASH_AT || 0))));
+  const note = el.querySelector('.splash-note');
+  const soon = () => { note.textContent = '계정 기능은 아직 준비 중이에요.'; };
+  el.querySelector('[data-splash-start]').onclick = () => { el.classList.add('out'); setTimeout(() => el.remove(), 650); };
+  el.querySelector('[data-splash-login]').onclick = () => { note.textContent = ''; el.classList.add('login'); };
+  el.querySelector('[data-splash-back]').onclick = () => el.classList.remove('login');
+  el.querySelector('[data-splash-form]').onsubmit = e => { e.preventDefault(); soon(); };
+  el.querySelectorAll('[data-splash-soon]').forEach(b => b.onclick = soon); })();
 // a preview: its part, without the test tools' notes
 if(PREVIEW){ PREVIEW_PARTS.find(([id]) => id === PREVIEW)?.[2](); $('#toast').hidden = true; }
 })();

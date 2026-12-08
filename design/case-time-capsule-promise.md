@@ -47,9 +47,9 @@
 |---|---|---|
 | 페니 p1 | There was only one big tree at school. | was |
 | 페니(이어서) | But there's no big tree now. | is (지금) |
-| 맥스 m1 | There was a big tree between the main gate and the gym. | was |
-| 룰루 l1 | There were always kids under it. | were |
-| 보 b1 | There was a flagpole right next to it. | was |
+| 맥스 m1 | It was on the gym side, not the soccer field side. | was |
+| 룰루 l1 | It was right by the front wall. | was |
+| 보 b1 | We could see the big clock from there. | could |
 | 탐정 · 밑동 | There's an old tree stump under the bushes. | is (지금) |
 | 맥스 · 결말 | There were twelve of us under the tree. | were |
 | 페니 · 결말 | There was a big tree here. I remember now. | was |
@@ -101,45 +101,42 @@
 맥스 · Hey, Detective! Great party, right? / 안녕, 탐정! 좋은 파티지?
 
 - 달튼: What do you remember about the big tree? / 큰 나무에 대해 뭐가 기억나?
-- 맥스: Let me think… There was a big tree between the main gate and the gym. / 음, 생각해 볼게… 정문이랑 체육관 사이에 큰 나무가 있었어.
+- 맥스: Let me think… It was on the gym side, not the soccer field side. / 음, 생각해 볼게… 축구장 쪽이 아니라 체육관 쪽이었어.
 
 ### l1 (룰루)
 
 룰루 · Oh! You're the detective? / 어머! 네가 그 탐정이야?
 
 - 달튼: What do you remember about the big tree? / 큰 나무에 대해 뭐가 기억나?
-- 룰루: Oh, I remember this! There were always kids under it. We could see the big clock from there. / 아, 이건 기억나! 그 아래에는 늘 애들이 있었어. 거기서 큰 시계가 보였어.
+- 룰루: Oh, I remember this! It was right by the front wall. We sat under it after school. / 아, 이건 기억나! 앞 담 바로 옆이었어. 방과 후에 그 아래 앉아 있었지.
 
 ### b1 (보)
 
 보 · Hmm? Can I help you? / 응? 뭐 도와줄까?
 
 - 달튼: What do you remember about the big tree? / 큰 나무에 대해 뭐가 기억나?
-- 보: Just one thing. There was a flagpole right next to it. / 딱 하나만 기억나. 바로 옆에 국기 게양대가 있었어.
+- 보: Just one thing. We could see the big clock from there. / 딱 하나만 기억나. 거기서 큰 시계가 보였어.
 
 셋의 지도를 모두 닫으면 탐정 생각 "Let's look at the school map." → 학교 지도를 연다(아래 6절).
 
-## 6 · 지도 퍼즐: 직접 표시하며 좁히기 (사용자 결정 2026-12-08)
+## 6 · 지도 퍼즐: 표시하며 좁히기, 동창이 바로 대답 (사용자 결정 2026-12-08)
 
-학교 지도 확대 화면에서 **플레이어가 지도에 직접 표시하며** 후보를 줄인다. 탐정은 어느 곳이 맞는지, 어느 곳이 아닌지 말하지 않는다.
+동창에게 질문하면 말풍선 아래에 학교 지도가 뜨고, 플레이어는 들으면서 **지워지는 곳에 ×** 를 친다. 지도 그림(`assets/places/capsule/schoolmap.webp`)에는 후보 6곳이 지도 그림 그대로 그려져 있다(벤치·화단·작은 나무·자전거 거치대·그늘막·담 옆 덤불 줄, 아이콘 없음). ×와 마지막 O는 추리 보드의 빨간 크레용 그림(`assets/ui/crayon-x-thin`, `crayon-o`)으로 한 획씩 그린다.
 
-- 지도 위에 후보 6곳이 동그라미로 있다. 동그라미를 누르면 **×** 가 그려지고(연필 소리), 다시 누르면 지워진다.
-- 지도 아래에 들은 기억 세 줄(맥스·룰루·보)이 카드로 붙어 있다. 카드의 ▶로 그 말을 다시 듣고, 가 버튼으로 해석을 본다(지금 규칙대로 누를 때만).
-- 후보가 하나만 남으면(×가 다섯 개) 그 동그라미 옆에 `여기로 가기` 버튼이 나온다. 맞는지는 가 보기 전까지 알려 주지 않는다.
-- 고른 곳이 있는 장소로 간다(정문 앞·운동장·체육관 옆).
-- 맞으면: 정문 앞마당의 덤불로 카메라가 간다. 게양대 옆 덤불을 누르면 마당 안에서 담 쪽을 바라본 확대 화면이 열리고(학교 건물은 안 보임, 사용자 결정), 밑동을 덮은 덤불 네 무더기를 하나씩 눌러 걷어 낸다(1스테이지 연 찾기처럼 흔들리다 잎이 날리며 치워짐). 다 걷으면 밑동이 보이고, 누르면 탐정 "There's an old tree stump under the bushes." → 결말.
-- 틀리면: 그 자리로 가서 탐정 혼잣말 "Hmm… that doesn't fit. Let me look again."(다른 사건과 같은 줄) → 정문 앞으로 돌아와 지도가 다시 열리고 그려 둔 ×는 그대로 남는다.
-- 지도는 동창 셋을 다 듣기 전에도 열 수 있다. 일찍 열면 기억 카드 칸이 비어 있고, 표시는 할 수 있다.
+- **동창의 대답(사용자 요청: 잘 쳐도 잘못 쳐도 피드백)**: 그 동창의 기억으로 지워지는 곳을 누르면 ×가 그려지고 "Right! It wasn't there. / Yes, not there."(맞아! 거기는 아니었어). 다른 곳을 누르면 ×는 생기지 않고 지도가 흔들리며 "Hmm… I'm not sure about there."(음… 거기는 잘 모르겠어). 자기 몫을 다 치면 "That's all I remember."(내가 기억나는 건 그게 다야). 덜 친 채 `다 표시했어요`를 누르면 "Wait! Look at the map again."(잠깐! 지도를 다시 봐). 대답 뒤 2–3초면 말풍선은 그 동창의 기억으로 돌아온다. 닫기(X)는 언제든 된다.
+- **게시판 지도**(정문 앞): 지도만 크게(기억 카드 없음, 사용자 결정 2026-12-08). 다시 듣고 싶으면 동창에게 가서 같은 질문을 다시 한다(질문은 들은 뒤에도 남음). 돋보기 힌트는 "Let's ask Penny's classmates again." 여기서 ×를 치면 들은 기억 중 하나로 지워지는 곳만 ×가 남고 토스트 "○○의 기억과 맞아요." 아니면 "들은 기억으로는 아직 지울 수 없어요."(아무도 안 들었으면 "동창들의 기억을 먼저 들어 보세요."). 그래서 ×는 늘 맞는 ×다.
+- 다섯 곳에 ×가 쳐지면 남은 덤불 줄에 크레용 O가 그려지고, 그 왼쪽에 `여기로 가기`.
+- 여기로 가기: 정문 앞마당의 덤불로 카메라가 간다. 게양대 옆 덤불을 누르면 마당 안에서 담 쪽을 바라본 확대 화면이 열리고(학교 건물은 안 보임), 밑동을 덮은 덤불 네 무더기를 하나씩 눌러 걷어 낸다. 다 걷으면 밑동이 보이고, 누르면 탐정 "There's an old tree stump under the bushes." → 결말.
 
-**기억마다 지우는 후보** (정답 = 게양대 옆 덤불)
+**기억마다 지우는 후보** (정답 = 앞 담 옆 덤불 줄)
 
-| 기억 | 맞는 곳 | 지워지는 곳 |
+| 기억 | 지워지는 곳 | 남는 곳 |
 |---|---|---|
-| 맥스: 정문과 체육관 사이 | 덤불 · 화단 · 자전거 거치대 | 벤치(본관 앞) · 그늘막(축구장 쪽) · 작은 나무(체육관 너머) |
-| 룰루: 큰 시계가 보임 | 덤불 · 화단 | 자전거 거치대(체육관 뒤라 시계가 가려짐) |
-| 보: 국기 게양대 바로 옆 | 덤불 | 화단 |
+| 맥스: 축구장 쪽 아니고 체육관 쪽 | 벤치 · 그늘막 | 덤불 · 화단 · 작은 나무 · 자전거 거치대 |
+| 룰루: 앞 담 바로 옆 | 벤치 · 화단 · 작은 나무 | 덤불 · 그늘막 · 자전거 거치대 |
+| 보: 거기서 큰 시계가 보임 | 자전거 거치대(체육관에 붙어 있어 시계가 가려짐) | 나머지 다섯 |
 
-기억 하나만으로는 한 곳이 정해지지 않고, 어느 순서로 들어도 같은 한 곳으로 모인다. 그림을 만들 때 이 표대로 배치한다.
+한 명만 들으면 3–5곳, 두 명이면 2–3곳이 남고, 셋을 다 들어야 덤불 줄 하나가 남는다. 어느 순서로 들어도 된다. 게양대는 그림에만 있고 단서가 아니다(예전 보의 "게양대 바로 옆"은 혼자서 답이 되어 바꿈).
 
 ## 7 · 결말
 
@@ -154,8 +151,8 @@
 
 1. 사건 결과: 연 타임캡슐을 둘러싼 페니와 동창들.
 2. 다시 들을 문장: 받아쓰기에서 틀린 문장만.
-3. 문법: There was / There were. 사건 속 문장 There was 4번·There were 2번(아래 표). 지금을 말하는 "there's no big tree now", "There's an old tree stump"와 비교해 그때(was/were)와 지금(is)을 가른다.
-4. 단어: time capsule, buried, school, years, remember, under, big tree, between, main gate, gym, clock, flagpole, next to.
+3. 문법: There was / There were. 사건 속 문장 There was 2번·There were 1번(동창 기억을 지도 단서로 바꾸며 줄어듦, 2026-12-08). 지금을 말하는 "there's no big tree now", "There's an old tree stump"와 비교해 그때(was/were)와 지금(is)을 가른다.
+4. 단어: time capsule, buried, school, years, remember, under, big tree, side, gym, soccer field, front wall, after school, clock.
 
 ## 9 · 해금 순서
 

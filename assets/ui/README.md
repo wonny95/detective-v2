@@ -222,3 +222,4 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `idcard/idcard-frame-higgsfield-original.png`(3:2 2K, 2크레딧, job `93fa7d71`, 참조 `ff14130a`·`b824d795`): 9조각용 빈 창 신분증 테두리(왼쪽 위 도토리, 오른쪽 아래 도장 동그라미). Claude 제작. `idcard/idcard-frame-filled-user.png`: 사용자가 그 안쪽을 채운 그림(다운로드 폴더에서 가져옴). `scripts/cut-idcard.py` → `idcard/idcard-frame.webp`(2286×1494, 바깥 투명; 9조각 340 536 544 330).
 - `idcard/idcard-bgs-higgsfield-original.png`(3:2 2K, 2크레딧, job `ce98a557`, 참조 `68f66e93`): 사진 배경 6종 시트 → `idcard/bg-paper|honey|leaves|stars|park|wood.webp`(둥근 모서리 안쪽으로 잘라 720 이하).
 - `idcard/photo-box.webp`(356×396, 9조각 20)·`idcard/underline.webp`(500×22): 예전 신분증 `detective-id-card.webp`의 사진 칸 선과 밑줄을 선만 남겨 자른 것(사용자 요청: 그대로 유지).
+- `brand/logo-temp.svg`: 사용자가 만든 임시 브랜드 로고(Detective Dalton, 사용자 제공 2026-12-08). 시작 화면에는 같은 그림을 `index.html`에 인라인으로 넣어 글자별로 움직인다. `design/logo-temp.svg`는 시안용 사본.
