@@ -12,7 +12,7 @@
 
 - **인계된 사건의 설계서는 개발 쪽 파일이 된다.** 인계 뒤에는 Codex가 그 파일을 고치지 않는다(같은 파일을 두 브랜치에서 고치면 merge가 충돌한다). Codex는 다음 사건의 1차 기획과 커리큘럼·학습 기획을 맡는다.
 - **인계된 사건**: Case 01 A 바뀐 소풍 가방(`design/case-01-picnic-bag.md`, `design/case-01-picnic-bag.html`), L1-01 B 주인 없는 우산(`design/case-02-unclaimed-umbrella.md`, `design/case-02-unclaimed-umbrella.html`), L1-02 B 사라진 음악 대회 바이올린(`design/case-04-missing-violin.md`, `design/case-04-missing-violin.html`, `design/case-04-review.md`), L1-05 B 사라진 크리스마스트리의 별(`design/case-10-christmas-star.md`, `design/case-10-christmas-star.html`), 화단을 망친 범인 찾기 간략판(`design/case-flowerbed-ball.md`, `design/case-flowerbed-ball.html`; 사용자 결정 2026-11-19, Codex 11-18 간략판 기준. `design/backups/flowerbed-*`의 이전 기획은 Codex 쪽 백업으로 둔다), 쌍둥이 사건 간단판(`design/case-twins.md`, `design/case-twins.html`; 사용자 결정 2026-11-24. Codex의 상세판 `design/case-twins-study.*`·`case-twins-review.md`는 참고용으로 그대로 두고 더 고치지 않는다), 타임캡슐을 찾아라(`design/case-hidden-map.md`, `design/case-hidden-map.html`; Codex가 2026-11-27 예전 v1 기획 폴더 `E:\GPT\Detective\Detective-story`에서 쓰고 인계, 개발 폴더로 복사).
-- **개발 쪽에서 기획한 사건**(사용자 결정 2026-11-26: Codex를 거치지 않고 Claude Code가 사용자와 1차 기획부터 함): 발렌타인 초콜릿 주문 확인(`design/case-valentine-chocolate.md`, L1-04 수량·가격, 쉬운 사건), 시크릿 레시피 상자(`design/case-recipe-box.md`·`.html`, 숫자 -teen/-ty 듣기 + 레시피북 머리글자 + 사건 속 철자 자물쇠, 쉬운 사건, 2026-11-27). 처음부터 개발 쪽 파일이며 Codex는 고치지 않는다. 학습 지도 `design/learning-plan-app.html`도 개발 쪽 파일이다.
+- **개발 쪽에서 기획한 사건**(사용자 결정 2026-11-26: Codex를 거치지 않고 Claude Code가 사용자와 1차 기획부터 함): 발렌타인 초콜릿 주문 확인(`design/case-valentine-chocolate.md`, L1-04 수량·가격, 쉬운 사건), 시크릿 레시피 상자(`design/case-recipe-box.md`·`.html`, 숫자 -teen/-ty 듣기 + 레시피북 머리글자 + 사건 속 철자 자물쇠, 쉬운 사건, 2026-11-27), 10년 전의 약속(`design/case-time-capsule-promise.md`·`.html`, 큰 나무 옆에 묻은 타임캡슐 자리를 동창 기억으로 찾기, 지도에 × 표시, 쉬운 사건, 2026-12-08; 타임캡슐 예전 기획 `case-hidden-map.*`을 대신함). 처음부터 개발 쪽 파일이며 Codex는 고치지 않는다. 학습 지도 `design/learning-plan-app.html`도 개발 쪽 파일이다.
 
 ## 분업 (사용자 결정)
 
@@ -102,7 +102,7 @@
 
 - **점검 결과는 표로**: 사건·화면을 점검하면 찾은 문제를 채팅에 표 하나로 보여 준다(사용자 결정). 열은 `# | 문제 | 해결 방안(제안) | 비용·영향`(녹음·그림 크레딧, 저장·노트에 미치는 영향). 새 문서나 아티팩트를 만들지 않고, 고칠 번호는 사용자가 고른다.
 - **그림은 계획 먼저**: Higgsfield 그림을 만들기 전에 장면별 계획(새로 만들기·재사용·수정, **비율**, 대략의 크레딧)을 사용자와 정하고, 합의한 것만 만든다. 음성은 사용자가 지정한 대사라면 비용을 알린 뒤 만든다.
-- **장소 배경은 항상 3:4 세로**(사용자 결정): 생성 요청에 비율(3:4)을 반드시 적는다(안 적으면 가로·정사각으로 나온다). 건물·인물이 설 자리는 가운데쯤, 빈 바닥은 그림 아래 끝까지 이어지게 그린다. 만든 뒤 1376 폭으로 줄여 위쪽 768(모자라면 `artHeight`로 높임)을 조사 화면 띠, 그 아래를 대화 화면 바닥(`ART_FLOOR`)으로 자른다(사건별 `scripts/cut-<사건>-places.py`, `HANDOFF.md` 4절). 가로 그림에 바닥을 붙이거나 늘려 그리지 않는다. 예외: 홈 사무소(일부러 가로로 둘러보는 그림), 확대 화면·사진(장면에 맞는 비율, 보통 4:3), 지도.
+- **장소 배경은 1스테이지 공원처럼 넓게**(사용자 결정 2026-12-08, "확장성도 고려해서"): 생성 요청에 비율 **16:9 2K**를 반드시 적고, 물건·인물이 설 자리를 가운데에 몰지 말고 양옆에 그림이 남게 넓게 그린다. 빈 바닥은 그림 아래 끝까지. 넓은 띠(공원: 2752×1190, 위 150부터)와 그 아래 바닥(공원: 잔디를 뒤집어 이은 560)으로 자른다(`scripts/cut-kite-park-v6.py`를 본뜬 사건별 스크립트). 인물이 그림 끝 가까이 서도 대화 카메라가 그림 밖(흐린 띠)으로 나가지 않게 하려는 것이다. 예전 사건의 흐림은 크레딧이 없어 둔 임시 처리다. 예외: 홈 사무소(일부러 가로로 둘러보는 그림), 확대 화면·사진(장면에 맞는 비율, 보통 4:3), 지도.
 - **사용자가 만든 음성·그림**: Higgsfield에 만들어 두었다고 하면 링크를 묻거나 다시 만들지 않는다. `show_generations`에서 프롬프트로 찾아 내려받고, 같은 대사가 여럿이면 최신 것을 쓰고 어느 것을 썼는지 알린다.
 - **감정이 있는 음성**: Higgsfield MCP의 `generate_audio`는 `emotion`을 넘겨도 저장하지 않는다. 감정이 필요한 대사는 Claude in Chrome으로 `https://higgsfield.ai/audio`에서 만들고, `show_generations`로 `emotion`이 들어갔는지 확인한 뒤 내려받는다. 감정이 없는 대사는 MCP로 만들어도 된다.
 - **UI 시안**: 바꾸기 전에 `design/`에 3–5개 시안을 나란히 보여 준다. 고른 시안이 게임에 들어가면 시안 파일과 고르지 않은 후보 그림을 지우고 Higgsfield 원본 시트만 남긴다. "미사용 보관" 그림은 지우기 전에 묻는다.

@@ -1,13 +1,13 @@
 ---
 name: tall-place-backgrounds
-description: "Detective place backgrounds are generated tall: 9:16 from 2026-12-01 (was 3:4), then cut into a 1376x768 band + floor"
+description: "New place backgrounds are drawn WIDE like stage 1's park (16:9 2K, room to the sides) so the camera never runs past the picture; blur is only a stopgap"
 metadata:
   type: feedback
-  modified: 2026-12-01T01:50:49.149Z
+  modified: 2026-12-08
 ---
 
-Generate every new place background as a tall portrait image, never a wide 16:9 one. Since 2026-12-01 the user wants it even taller: **9:16** (they picked it over 2:3 when the kite park was redrawn; "배경이미지 제작시 세로 비율을 더 길게 해주는 것 잊지말고"). Cut it like scripts/cut-kite-places.py: scale to 1376 wide, a 1376x768 band from TOP is the place, the ground below becomes the floor (ART_FLOOR).
+Make every new place background like stage 1 (the kite park, `park-v6-wide`, scripts/cut-kite-park-v6.py): one Nano Banana 16:9 2K picture drawn wide, the scene's things spread across with picture left beyond the outermost person and prop, empty ground at the bottom. Cut it into a wide band (park: 2752×1190 from y 150) and a floor below (park: grass flipped, 560). User 2026-12-08: "배경 이미지를 만들땐 확장성도 고려해서 … 스테이지1처럼. 나머지 스테이지는 크레딧이 별로 없어서 안만들고 일단 블러처리로 해놓은거야."
 
-**Why:** 2026-11-18 honey shop: a wide picture's floor had to be faked from a thin strip. 2026-12-01 kite park: even 3:4 was mostly sky, the band had to start low and the floor was still short (mirrored).
+**Why:** a person near the edge of a narrow picture makes the talk camera go past it into the blurred strip (talkBackdrop), and wide screens show empty sides. Older cases keep the blur only because there were no credits to redraw them; the user does not want it in new cases. (Before this the rule was tall 9:16/3:4 pictures for the floor; the park showed a wide picture can still give a floor by flipping the ground.)
 
-**How to apply:** Ask Higgsfield for 9:16 with the scene's things around the middle and empty ground continuing to the bottom edge, little sky; write a cut script per case. Related: [[v2-github-separate]]
+**How to apply:** ask Higgsfield for 16:9 2K, wide composition, little sky, ground to the bottom edge; keep people and tap spots well inside the edges; write a cut script per case modelled on cut-kite-park-v6.py. Related: [[confirm-generated-art]]

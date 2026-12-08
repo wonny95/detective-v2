@@ -1,6 +1,6 @@
 - [v2 GitHub separate](v2-github-separate.md) — origin is wonny95/detective-v2; old wonny95/detective is a frozen backup
 - [Always Korean](wrapup-korean.md) — every reply, table, status line and wrap_up box in Korean (user repeated it 3 times)
-- [Tall place backgrounds](tall-place-backgrounds.md) — new place pictures are 9:16 tall (from 2026-12-01, was 3:4), cut into band + floor
+- [Wide place backgrounds](tall-place-backgrounds.md) — new place pictures are drawn wide like stage 1 park (16:9 2K), so no blur at the edges
 - [Listening-test core loop](listening-test-core-loop.md) — 중1 듣기평가 is the main goal; loop = listen → find → assemble → clue → deduce
 - [Infer, don't reveal](infer-not-reveal.md) — answers come from clues the player links; hints say where to look, never name the thing
 - [Use generated art as made](use-generated-art-as-made.md) — don't paint over an approved Higgsfield picture by script without asking

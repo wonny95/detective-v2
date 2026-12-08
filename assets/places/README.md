@@ -174,3 +174,18 @@ Use case: illustration-story. Create ONE empty background illustration for the w
 - 사용자 요청: 늘이기(outpaint)가 아니라 제미나이 2K로 새로 그린 넓은 공원, 양옆 나무 연을 바깥으로. Nano Banana 2.1 16:9 2K, 2크레딧, job `b5548faf` → `kite/park-v6-wide-higgsfield-original.png`. `scripts/cut-kite-park-v6.py`: 밴드 `park-v6.webp`(2752×1190, 위 150부터), 바닥 `park-v6-floor.jpg`(560, 잔디를 뒤집어 이음).
 - 나무 조각 시트 `kite/tree6-higgsfield-original.png`(job `2a982403`), 화단 시트 `kite/bed6-higgsfield-original.png`(job `2806b4b5`), 각 2크레딧. `scripts/cut-kite-v6-pieces.py`가 새 밴드에 맞춰 `tree6-<left|mid|right>-parted|front|front-parted.webp`, `bed6-parted|front|board.webp`, 화단 자리를 바꾼 `park-v6-bed.webp`.
 - 쓰지 않는 시도(지울지 승인 대기, 커밋하지 않음): `kite/park-wide-*`(outpaint 판), `kite/tree-outer-*-higgsfield-original.png`, `scripts/cut-kite-park-wide.py`.
+
+## 10년 전의 약속 장소 셋 16:9와 밑동 확대 (Claude 제작, 2026-12-08)
+- 사용자 결정: 장소 배경은 1스테이지 공원처럼 넓게(대화 카메라가 그림 밖 흐린 띠로 나가지 않게). 학교 전체를 한 장에 넣은 운동장(job `8c7aa969`, `8f0e3b14`, 각 2크레딧)은 "학교 운동장 같지 않다", "학교 건물·교문이 이상하다"로 쓰지 않고, 장소를 셋으로 나눔("배경을 분리하는건 어때?"). 휴지통에 보냄.
+- 사용자 결정: 밑동은 운동장이 아니라 **정문 앞마당**의 게양대 옆 덤불 밑("운동장에 밑동이 있다는 기획 자체를 고쳐줬으면", "앞마당으로 가자"). 동창회 소품(현수막·간식 탁자·삽)은 뺌("동창회 분위기가 날 필요 없음"), 게양대와 덤불은 겹치지 않게.
+- Nano Banana 2(서버 표기 nano_banana_flash), 화풍 참조는 1스테이지 공원 job `b5548faf-44a6-4beb-b4ac-f31d9b52840d`:
+  - 정문 앞마당 `capsule/gate-v6-higgsfield-original.png`(job `d49ed91e-5df9-4212-9eec-fb082b8bd7f2`, 16:9 2K, gate-v5 편집): 학교 밖에서 교문을 들여다본 구도, 본관(큰 시계)·게시판(빈 지도)·화단·벤치·게양대. 오른쪽도 낮은 벽돌 담과 초록 철책으로 막혀 정문만 열려 있고, 담 안쪽에 덤불이 줄지어 있음(사용자: "담벼락을 다 막고 앞쪽에 풀숲들이"). 이전 판: `gate-v5-…`(job `b1bff23c`, 마당 가운데 덤불 한 무더기, 오른쪽 담이 뚫림), `gate-v2-…`(job `0bdf3d4d`, 현수막·간식 탁자·삽), `gate-v3-…`(job `87b7a3d0`, 게양대·덤불 추가), `gate-v4-…`(job `69e3afda`, 탁자·삽 뺌).
+  - 운동장 `capsule/field-v3-higgsfield-original.png`(job `12805995-6393-4e12-8ace-3c6074af85b2`, 16:9 2K): 흙 운동장, 골대, 그늘막(게양대·덤불 없음). 이전 판: `field-…`(job `c687036e`, 가운데 둔덕), `field-stump-…`(job `c1ac0e0c`), `field-v2-…`(job `6050e8fd`).
+  - 체육관 옆 `capsule/gym-higgsfield-original.png`(job `b9d81241-6cb9-4080-8978-09f38ac8500d`, 16:9 2K): 둥근 지붕 체육관, 자전거 거치대, 작은 나무.
+  - 밑동 확대 `capsule/stump-yard-higgsfield-original.png`(job `719f07dd-91c1-4004-86b2-a99d59118f04`, 4:3 1200×896): 마당 안에서 담 쪽(길 쪽)을 본 모습, 낮은 담과 철책, 덤불 줄, 그 앞 밑동, 왼쪽에 게양대 받침(사용자: 학교가 보이는 쪽이 아니라 "반대방향으로 보는 이미지"). 참조 gate-v6·첫 밑동·덤불 시트. 첫 밑동 `stump-look-higgsfield-original.png`(job `e20a4fd5`)과 그 조각 `stump-look.webp`는 쓰지 않음.
+  - 덤불 `capsule/bushes-higgsfield-original.png`(job `afd3a17b-ba3b-4141-bb14-2ceaad2f79ab`, 1:1 1024): 자홍 바탕에 덤불 네 무더기(2×2).
+  - 학교 지도 `capsule/schoolmap-higgsfield-original.png`(job `b9c2f868`, 4:3 1200×896): 위에서 본 약도, 글자 없음. 위에 본관과 시계(665,165), 왼쪽 축구장(60–290, 195–705), 오른쪽 체육관(960–1145, 310–600, 문은 왼쪽), 아래 가운데 정문(590–710, 830), 정문 오른쪽 담 안쪽 덤불 줄(710–1150, 805), 게양대(880,760). 게시판 확대 화면(영어 이름표·후보 6곳은 게임이 얹음, 지도 단위 = 그림 px / 3)과 사건 지도에 씀.
+  - 열린 타임캡슐 `capsule/capsule-open-higgsfield-original.png`(job `9ed2aa82`, 4:3 1200×896): 담 쪽 마당, 밑동, 파낸 구멍, 열린 양철통·편지·곰 인형·큰 나무 밑 반 사진(560–960). 확대 화면 높이 768, 양철통이 가운데(x 37). 덤불 줄은 그려지지 않음.
+- `scripts/cut-capsule-places.py`: 띠 `gate|field|gym.webp`(2752×1444, 위 0부터; 정문 기둥이 1443에서 끝남), 바닥 `<id>-floor.jpg`(560, 아래 92줄을 뒤집어 이음), 사건 목록 표지 `cover.jpg`(688×384, 정문 그림 280,30–2480,1259), `schoolmap.webp`·`capsule-open.webp`(그림 그대로).
+- `scripts/cut-capsule-stump.py`: `stump-yard.webp`(그림 그대로, 확대 화면에서 높이 768·x 174), `bush-1..4.webp`(자홍을 투명으로, 무더기마다 잘라 냄). 확대 화면 좌표는 `index.html`의 `CAP_BUSHES`.
+- 쓰지 않는 원본(위의 이전 판 gate-v2·v3·v4·v5, field·field-stump·field-v2, stump-look과 `stump-look.webp`)은 지울지 사용자에게 물을 것.
