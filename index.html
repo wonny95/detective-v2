@@ -16539,7 +16539,7 @@ const JA = {
   '열기':'開ける', '자물쇠를 모두 열었어요!':'錠前を全部開けました！', '사건판으로':'事件ボードへ', '한 번 더':'もう一回',
   '단어 짝맞추기':'単語の組み合わせ', '단서를 모두 이었어요!':'手がかりを全部つなぎました！', '철자 쓰기':'スペルを書く',
   '철자를 모두 썼어요!':'スペルを全部書きました！', '자주 나와요':'よく出ます', '내 이름':'わたしの名前', '랜덤 이름':'ランダムな名前',
-  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '회원가입':'会員登録', '아이디·비밀번호 찾기':'ID・パスワードをさがす', '이미 계정이 있어요':'アカウントを持っています', '아이디':'ID', '비밀번호':'パスワード', '로그인':'ログイン', '또는':'または', 'Google로 계속하기':'Googleで続ける', 'Apple로 계속하기':'Appleで続ける', '계정 기능은 아직 준비 중이에요.':'アカウント機能はまだ準備中です。', '불러오는 중…':'読み込み中…', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
+  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '회원가입':'会員登録', '아이디·비밀번호 찾기':'ID・パスワードをさがす', '이미 계정이 있어요':'アカウントを持っています', '아이디':'ID', '비밀번호':'パスワード', '로그인':'ログイン', '또는':'または', 'Google로 계속하기':'Googleで続ける', 'Apple로 계속하기':'Appleで続ける', '아이디와 비밀번호를 넣어 주세요.':'IDとパスワードを入れてください。', '계정 기능은 아직 준비 중이에요.':'アカウント機能はまだ準備中です。', '불러오는 중…':'読み込み中…', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
   '음성을 재생하지 못했어요. 다시 듣기를 눌러 주세요.':'音声を再生できませんでした。「もう一度聞く」を押してください。',
   '인물':'人物', '메모':'メモ', '메모에 붙이기':'メモにはる', '떼기':'はがす', '내 생각':'わたしの考え', '빈칸':'空欄',
   '✓ 확인됨':'✓ 確認済み', '다시 확인':'もう一度確認', '계속':'続ける', '현장 사진':'現場の写真', '내밀기':'つきつける',
@@ -19103,15 +19103,20 @@ if(PACK){
   }, 400);
 }
 // the start screen: when the logo has come in (2.8 s) and the game is ready, the logo moves up and the buttons come in.
-// 시작하기 lets the game in; 이미 계정이 있어요 opens the login form (no accounts yet: a short note says so)
+// 시작하기 lets the game in; 이미 계정이 있어요 opens the login form (no accounts yet: 로그인 with anything typed lets the game in, the rest say not yet)
 (() => { const el = $('#splash'); if(!el) return;
   setTimeout(() => el.classList.add('go'), Math.max(0, 2800 - (Date.now() - (window.SPLASH_AT || 0))));
   const note = el.querySelector('.splash-note');
   const soon = () => { note.textContent = '계정 기능은 아직 준비 중이에요.'; };
-  el.querySelector('[data-splash-start]').onclick = () => { el.classList.add('out'); setTimeout(() => el.remove(), 650); };
+  const enter = () => { el.classList.add('out'); setTimeout(() => el.remove(), 650); };
+  el.querySelector('[data-splash-start]').onclick = enter;
   el.querySelector('[data-splash-login]').onclick = () => { note.textContent = ''; el.classList.add('login'); };
   el.querySelector('[data-splash-back]').onclick = () => el.classList.remove('login');
-  el.querySelector('[data-splash-form]').onsubmit = e => { e.preventDefault(); soon(); };
+  // a prototype (user request 2026-12-08): anything typed in both fields lets the game in, as 시작하기 does
+  el.querySelector('[data-splash-form]').onsubmit = e => { e.preventDefault();
+    const [id, pw] = el.querySelectorAll('.splash-field');
+    if(id.value.trim() && pw.value){ document.activeElement?.blur?.(); enter(); }
+    else { note.textContent = '아이디와 비밀번호를 넣어 주세요.'; (id.value.trim() ? pw : id).focus(); } };
   el.querySelectorAll('[data-splash-soon]').forEach(b => b.onclick = soon); })();
 // a preview: its part, without the test tools' notes
 if(PREVIEW){ PREVIEW_PARTS.find(([id]) => id === PREVIEW)?.[2](); $('#toast').hidden = true; }
