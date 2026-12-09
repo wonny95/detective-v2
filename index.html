@@ -2865,11 +2865,11 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 </div>
 <script>
 (() => { let seen = false; try { seen = sessionStorage.getItem('detective.splash') === '1'; sessionStorage.setItem('detective.splash', '1'); } catch(e){}
-  // again on a reload (user request 2026-12-08), not when going between cases (those are new pages in the same tab)
-  const reload = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  // once per tab: not on a reload (user request 2026-12-10: every reload was too much; 2026-12-08 it came back on each
+  // reload) nor when going between cases (new pages in the same tab)
   // the test tools' 스테이지 리셋 reloads straight into the case, not the logo (user request 2026-12-09)
   let skip = false; try { skip = sessionStorage.getItem('detective.splashSkip') === '1'; sessionStorage.removeItem('detective.splashSkip'); } catch(e){}
-  if((seen && !reload) || skip || new URLSearchParams(location.search).get('preview')) document.getElementById('splash').remove();
+  if(seen || skip || new URLSearchParams(location.search).get('preview')) document.getElementById('splash').remove();
   else window.SPLASH_AT = Date.now(); })();
 </script>
 
@@ -3947,6 +3947,8 @@ const KITE_CASE = {
    again: Ollie's sneeze; he sneezes and owns up (the questioning, as the violin case's, started from his action). Then
    Ollie hears what happened. One place, the garden (assets/places/flowerbed/, scripts/cut-flowerbed.py; Ollie and Gus
    one Higgsfield sheet, Pablo Panda: scripts/cut-pablo.py, a new character instead of the kite case's Toby, user decision 2026-11-23). Recorded (2026-11-23): the detective, Ollie, Gus and Pablo. */
+const YARD_W = 2752, YARD_H = 1288;   // the neighbours' yard, drawn wide (scripts/cut-flowerbed-yard.py)
+const GARDEN_W = 2752, GARDEN_H = 1288;   // Ollie's garden, drawn wide (scripts/cut-flowerbed.py)
 const FLOWERBED_CASE = {
   noMap:true,   // the garden and the yard joined by arrows (side), no map (user decision 2026-11-30)
   start:'ollie',
@@ -4038,7 +4040,8 @@ const FLOWERBED_CASE = {
   places:[
     // the garden and the yard side by side, no map (user decision 2026-11-30): an arrow at the screen's edge goes next
     // door once the yard is known (side; noMap)
-    { id:'flowerbed', x:54, y:85, label:'Garden', artWidth:1376, artHeight:768, side:{ to:'yard', dir:1 },
+    // drawn wide like stage 1's park (user request 2026-12-10, the Gemini API picture)
+    { id:'flowerbed', x:54, y:85, label:'Garden', artWidth:GARDEN_W, artHeight:GARDEN_H, sizeRef:768, side:{ to:'yard', dir:1 },
       clues:[
         { label:'Round mark', prop:true, audio:'audio/flowerbed/detective-clue-mark.mp3', en:"There's a big round mark in the soil.", ko:'흙에 크고 둥근 자국이 있어.' },   // looked at (no questioning, no photo)
         { label:'Broken flowers', prop:true, audio:'audio/flowerbed/detective-clue-flowers.mp3', en:'These flowers are broken. There is yellow pollen on them.', ko:'꽃들이 꺾여 있어. 노란 꽃가루가 묻어 있네.' },
@@ -4049,14 +4052,15 @@ const FLOWERBED_CASE = {
           { key:'take-flower', en:"I'll take this flower with me.", ko:'이 꽃을 가져가야겠어.' } ] }
       ],
       spots:[
-        { clue:0, x:53, y:56, w:10.5, h:12 },
-        { clue:1, x:42, y:50, w:10.5, h:19 },
-        { clue:2, x:5, y:72, w:14, h:20 },
-        { clue:3, x:37.5, y:79, w:10.5, h:13, unless:['!took:flower'] }
+        { clue:0, x:50.4, y:65.5, w:8, h:10 },
+        { clue:1, x:58.2, y:61, w:7.3, h:12 },
+        { clue:2, x:18, y:69.5, w:9, h:15.5 },
+        { clue:3, x:68.3, y:78.5, w:7.5, h:11.5, unless:['!took:flower'] }
       ] },
     // the neighbours' yard (user request 2026-11-23: the suspects playing ball somewhere else; scripts/cut-flowerbed-yard.py):
     // Gus and Pablo play there (their playing pictures, gus:work / pablo:work), Pablo with a puppy; opened by Ollie's n1
-    { id:'yard', x:65, y:81, label:'Yard', artWidth:1376, artHeight:768, side:{ to:'flowerbed', dir:-1 }, clues:[], spots:[] }
+    // drawn wide like stage 1's park (user request 2026-12-10, the Gemini API picture)
+    { id:'yard', x:65, y:81, label:'Yard', artWidth:YARD_W, artHeight:YARD_H, sizeRef:768, side:{ to:'flowerbed', dir:-1 }, clues:[], spots:[] }
   ],
   thoughts:[
     { when:['ollie:n0', 'ollie:n1'], line:{ key:'think-flowerbed', en:"Let's look at the flowerbed.", ko:'화단을 살펴보자.' } },
@@ -4065,7 +4069,7 @@ const FLOWERBED_CASE = {
   ],
   needed:[],
   // Ollie in the garden; Gus and Pablo in the yard, Pablo throwing to the puppy on the right
-  positions:{ ollie:{ x:24, floor:95, height:42 }, gus:{ x:51, floor:94, height:40 }, pablo:{ x:70, floor:94, height:40 } },
+  positions:{ ollie:{ x:31, floor:96, height:38 }, gus:{ x:43, floor:96, height:38 }, pablo:{ x:57, floor:96, height:38 } },
   items:{
     flower:{ label:'Broken flower', audio:'audio/flowerbed/detective-item-flower.mp3', en:'There is yellow pollen on this flower.', ko:'이 꽃에 노란 꽃가루가 묻어 있어.',
       img:'assets/places/flowerbed/flower.webp', w:420, h:284, crop:[-40, -60, 500, 404], bag:'assets/places/flowerbed/flower.webp' }
@@ -4113,6 +4117,7 @@ const VAL_N = { en:['', 'one', 'two', 'three'][VAL_SHORT], ko:['', '한', '두',
 const VAL_FLOWERS = VAL_SHORT === 1 ? 'one flower chocolate' : `${VAL_N.en} flower chocolates`;
 const valPile = kind => ({ img:`assets/places/valentine/pile-${kind}-${VAL_SHORT}.webp`, w:300, h:240, crop:[-30, -20, 360, 280],
   bag:`assets/places/valentine/pile-${kind}-${VAL_SHORT}.webp` });
+const VAL_W = 2752, VAL_H = 1288;   // the Valentine classroom and shop, drawn wide (scripts/cut-valentine-places.py)
 const VALENTINE_CASE = {
   start:'penny',
   noBoard:true,   // no deduction board: the order slip is the solving
@@ -4194,9 +4199,10 @@ const VALENTINE_CASE = {
     suzy:{ s1:'응, 맞았어. 메모를 볼게… 종류마다 여덟. 모두 서른두 개야. 오늘 아침에 분홍 하트 초콜릿을 많이 만들었거든!' }
   },
   places:[
-    // the classroom (design 장면 1·2): the things only looked at, and the chocolate box on the desk (desk-boxes, ART.classroom)
+    // the classroom (design 장면 1·2): the things only looked at, and the chocolate box on the desk (ART.classroom)
     // opening the packing once Ms. Penny has asked for it
-    { id:'classroom', x:25, y:51, mapArt:{ src:'assets/places/world/map-school.webp', w:36 }, label:'Classroom', artWidth:1376, artHeight:1056,
+    // both drawn wide like stage 1's park (user request 2026-12-10, the Gemini API pictures)
+    { id:'classroom', x:25, y:51, mapArt:{ src:'assets/places/world/map-school.webp', w:36 }, label:'Classroom', artWidth:VAL_W, artHeight:VAL_H, sizeRef:768,
       clues:[
         { label:'Bookshelf', prop:true, audio:'audio/valentine/detective-clue-books.mp3', en:'There are a lot of books on the shelf.', ko:'책장에 책이 많아.' },
         { label:'Flowers', prop:true, audio:'audio/valentine/detective-clue-flowers.mp3', en:'There are some flowers by the window.', ko:'창가에 꽃이 좀 있어.' },
@@ -4204,22 +4210,22 @@ const VALENTINE_CASE = {
         { label:'Chocolate box', inspect:'pack' }
       ],
       spots:[
-        { clue:0, x:0, y:46, w:25, h:28 },
-        { clue:1, x:74, y:30, w:17, h:15 },
-        { clue:2, x:31, y:8, w:40, h:9 },
-        { clue:3, x:32, y:47, w:36, h:19, when:['!pack-open'] }
+        { clue:0, x:14.5, y:63, w:17, h:25 },
+        { clue:1, x:68, y:45.5, w:9.5, h:12.5 },
+        { clue:2, x:37, y:28.5, w:25.5, h:9 },
+        { clue:3, x:41, y:60, w:18.5, h:16, when:['!pack-open'] }
       ] },
     // Suzy's chocolate shop (design 장면 3): the trays on the counter tell the cause, so they cannot be tapped
-    { id:'chocshop', x:73, y:70, mapArt:{ src:'assets/places/world/map-chocshop.webp', w:34 }, label:'Chocolate Shop', artWidth:1376, artHeight:1056,
+    { id:'chocshop', x:73, y:70, mapArt:{ src:'assets/places/world/map-chocshop.webp', w:34 }, label:'Chocolate Shop', artWidth:VAL_W, artHeight:VAL_H, sizeRef:768,
       clues:[
         { label:'Gift boxes', prop:true, audio:'audio/valentine/detective-clue-gift-boxes.mp3', en:'There are a lot of gift boxes on the shelf.', ko:'선반에 선물 상자가 많아.' },
         { label:'Kitchen door', prop:true, audio:'audio/valentine/detective-clue-kitchen-door.mp3', en:'The kitchen is behind this door.', ko:'이 문 뒤에 주방이 있어.' },
         { label:'Sign', prop:true, audio:'audio/valentine/detective-clue-sign.mp3', en:'The sign looks like an acorn!', ko:'간판이 도토리처럼 생겼어!' }
       ],
       spots:[
-        { clue:0, x:50, y:2, w:26, h:46 },
-        { clue:1, x:78, y:9, w:21, h:46 },
-        { clue:2, x:32, y:1, w:15, h:19 }
+        { clue:0, x:50, y:8.5, w:18, h:50.5 },
+        { clue:1, x:69.8, y:23, w:14.4, h:60 },
+        { clue:2, x:38.8, y:11.4, w:7.8, h:19 }
       ] },
     // the packing (packArt, layout B: the eight gift boxes in 4x2 under the bubble's place, the big box low by the thumb)
     { id:'pack', inspect:true, fixed:true, back:'classroom', label:'Classroom', artWidth:1376, artHeight:768, packing:true, clues:[], spots:[] }
@@ -4235,7 +4241,7 @@ const VALENTINE_CASE = {
   ],
   needed:[],
   // Ms. Penny beside the desk (in front of it she would hide the box), Suzy on the tiles beside her counter
-  positions:{ penny:{ x:20, floor:97, height:38 }, suzy:{ x:27, floor:98, height:36 } },
+  positions:{ penny:{ x:34.5, floor:104, height:34 }, suzy:{ x:30, floor:102, height:30 } },
   // (the ids say three, from before the count changed; they hold VAL_SHORT chocolates, shown as the loose pieces,
   // scripts/make-valentine-piles.py; the detective's line on each is recorded once for each count)
   items:{
@@ -4885,6 +4891,7 @@ const MONTAGE_ART = (() => {
   };
 })();
 
+const SHOP_W = 2752, SHOP_H = 1288;   // the robbery case's wide street (scripts/cut-montage-places.py)
 const MONTAGE_CASE = {
   start:'badger',
   autoAsk:true,   // nothing written down: the detective's questions are asked on their own, not chosen (user decision)
@@ -4952,23 +4959,25 @@ const MONTAGE_CASE = {
   answersKo:{},
   // the things only looked at (prop, no photo), saying the case's "has" (user pick 2026-12-02, stage 3); kept to the
   // shop's top half, above the four who stand in the street
-  places:[ { id:'shop', x:50, y:50, label:'Honey Shop', artWidth:1376, artHeight:768,
+  // drawn wide like stage 1's park (2026-12-10, scripts/cut-montage-places.py): the camera never runs past it
+  places:[ { id:'shop', x:50, y:50, label:'Honey Shop', artWidth:SHOP_W, artHeight:SHOP_H, sizeRef:768,
     clues:[
       { label:'Shop sign', prop:true, audio:'audio/montage/detective-shop-sign.mp3', en:'The sign has a honey pot on it.', ko:'간판에 꿀단지가 그려져 있어.' },
       { label:'Awning', prop:true, audio:'audio/montage/detective-shop-awning.mp3', en:'The awning has yellow and white stripes.', ko:'차양에 노란색과 흰색 줄무늬가 있어.' },
       { label:'Round window', prop:true, audio:'audio/montage/detective-shop-window.mp3', en:'The round window has lots of honey jars.', ko:'둥근 창에 꿀단지가 가득해.' }
     ],
     spots:[
-      { clue:0, x:21.5, y:28.5, w:7.6, h:15.5 },
-      { clue:1, x:30, y:22, w:42.5, h:17 },
-      { clue:2, x:49.6, y:39.5, w:17.6, h:16 }   // the window's top: Toby's head is over its bottom
+      { clue:0, x:33.4, y:57.1, w:4.6, h:11.1 },
+      { clue:1, x:38.2, y:53.6, w:23.8, h:11.3 },
+      { clue:2, x:49.2, y:64.9, w:9.8, h:16.8 }   // the round window: everyone stands below it
     ] } ],
   thoughts:[
     { when:['!heard-see'], unlocks:{ people:['bruno', 'toby', 'betty'] }, line:{ key:'think-witness', en:"Let's talk to the witnesses.", ko:'목격자들과 이야기해 보자.' } },
     { when:['!mtdone:bruno', '!mtdone:toby', '!mtdone:betty'], line:{ key:'think-badger', en:"Let's show the picture to Officer Terry.", ko:'테리 경관님께 그림을 보여 드리자.' } }
   ],
   needed:[],
-  positions:{ badger:{ x:14, floor:96, height:46 }, bruno:{ x:38, floor:96, height:46 }, toby:{ x:62, floor:96, height:36 }, betty:{ x:84, floor:96, height:44 } },
+  // the wide street (2026-12-10): sizes are the narrow street's x the shop door's height in both pictures (275/768 → 310/1548), in % of the 1288 band (feet below it, on the floor)
+  positions:{ badger:{ x:27, floor:107, height:30.9 }, bruno:{ x:39, floor:107, height:30.9 }, toby:{ x:54, floor:107, height:24.2 }, betty:{ x:69, floor:107, height:29.6 } },
   items:{},
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   // design 3: the finished sketch handed to the officer (shown big while he looks at it)
@@ -4979,6 +4988,7 @@ const MONTAGE_CASE = {
   ] }
 };
 
+const HALL_W = 2752, HALL_H = 1288;   // the umbrella case's wide village hall (scripts/cut-umbrella-places.py)
 const UMBRELLA_CASE = {
   start:'ella',
   noBoard:true,   // no deduction board: the give is the solving (v2)
@@ -5140,9 +5150,10 @@ const UMBRELLA_CASE = {
     finn:{ f1:'내 거는 작은 접이식 우산이야. 남색이야.', f2:'내 거는 무늬가 없어. 민무늬야.' }
   },
   places:[
-    { id:'hall', x:84, y:28, label:'Village Hall', artWidth:1376, artHeight:768,
+    // drawn wide like stage 1's park (2026-12-09, scripts/cut-umbrella-places.py): the camera never runs past it
+    { id:'hall', x:84, y:28, label:'Village Hall', artWidth:HALL_W, artHeight:HALL_H, sizeRef:768,
       // the things only looked at (prop: the detective's sentence, no photo; user pick 2026-12-01). The spots keep to the
-      // parts no one stands in front of (the board's and the window's tops; the chair behind Ella is left out)
+      // parts no one stands in front of (the board's and the window's tops, the plant's leaves; the door and the chair are left out)
       clues:[
         { label:'Clock', prop:true, audio:'audio/umbrella/detective-hall-clock.mp3', en:"It's four o'clock.", ko:'4시야.' },
         { label:'Window', prop:true, audio:'audio/umbrella/detective-hall-window.mp3', en:"It's sunny outside.", ko:'밖은 맑아.' },
@@ -5151,11 +5162,11 @@ const UMBRELLA_CASE = {
         { label:'Festival poster', prop:true, audio:'audio/umbrella/detective-hall-poster.mp3', en:"It's a poster for the village festival.", ko:'마을 축제 포스터야.' }
       ],
       spots:[
-        { clue:0, x:51.5, y:1.5, w:10.5, h:19 },
-        { clue:1, x:66.5, y:9, w:20, h:36 },
-        { clue:2, x:21, y:21, w:28.5, h:24 },
-        { clue:3, x:10.5, y:34, w:16, h:56 },
-        { clue:4, x:52.3, y:27.5, w:10.8, h:27.7 }
+        { clue:0, x:46, y:7.8, w:8, h:16.8 },
+        { clue:1, x:66, y:18, w:15.6, h:43.3 },
+        { clue:2, x:33, y:28.8, w:21.4, h:30 },
+        { clue:3, x:25.4, y:39.7, w:9, h:49.3 },
+        { clue:4, x:56, y:34.9, w:8.4, h:24 }
       ]},
     // Toy Nest and Windmill Hill left the case 2026-11-18 (everyone in the hall); their pictures stay in ART and on disk
     // the close look (inspect): the umbrella alone, folded or open (S.unfolded); never on the map
@@ -5179,11 +5190,13 @@ const UMBRELLA_CASE = {
   // the umbrella's three photos (kept in the evidence notebook to compare with what each one said, v2)
   needed:['umbrella-0', 'umbrella-1', 'umbrella-2'],
   positions:{
-    // all four in the hall (2026-11-18); Ruby (the owner) on the far left (user request), then Tess and Finn
-    ella:{x:84, floor:94, height:46},
-    ruby:{x:34, floor:93, height:46},
-    tess:{x:49, floor:93, height:43},
-    finn:{x:65, floor:93, height:37}
+    // all four in the hall (2026-11-18); Ruby (the owner) on the far left (user request), then Tess and Finn.
+    // In the wide hall (2026-12-09) they stand in the middle, between the plant and the chair; sizes are the narrow
+    // hall's x 768/1548 x 200/145 (the clock's width in both pictures), in % of the 1288 band (feet below it, on the floor)
+    ella:{x:72, floor:98.6, height:37.9},
+    ruby:{x:40, floor:98.6, height:37.9},
+    tess:{x:51, floor:98.6, height:35.3},
+    finn:{x:61, floor:98.6, height:30.4}
   },
   items:{
     // the title says who gave it, never whose it is (design)
@@ -11795,7 +11808,7 @@ function packArt(){
   const P = packState(), cs = PK.cell * PK.box;
   const bg = `<defs><filter id="packBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>` +
     `<filter id="packShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2E1B10" flood-opacity=".45"/></filter></defs>` +
-    `<image href="${PKV}classroom.webp" y="-180" width="1376" height="1056" filter="url(#packBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>`;
+    `<image href="${PKV}classroom.webp" x="-344" y="-150" width="2064" height="966" filter="url(#packBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>`;
   const boxes = P.b.map((m, n) => {
     const [x, y] = boxXY(n);
     if(boxFull(m)) return `<image class="pk-box" data-box="${n}" href="${PKV}gift-closed.webp" x="${x}" y="${y}" width="${PK.box}" height="${PK.box}" filter="url(#packShadow)"/>`;
@@ -12379,9 +12392,9 @@ const kitesArt = () => KITE_SLOTS.filter(k => k.part || k.ball || !kiteGone(k)).
 const ART = {
   // the flowerbed case (assets/places/flowerbed/, scripts/cut-flowerbed.py): the band of the tall garden picture (Pablo
   // holds his small tennis ball in his own picture; design: each played with a different ball)
-  flowerbed: () => `<image href="assets/places/flowerbed/garden.webp" width="1376" height="768"/>` +
+  flowerbed: () => `<image href="assets/places/flowerbed/garden.webp" width="${GARDEN_W}" height="${GARDEN_H}"/>` +
     // the daisy on the lawn until it is taken (FLOWERBED_CASE clue 'Flower')
-    (FLOWERBED && !S.flags.has('took:flower') ? '<image href="assets/places/flowerbed/flower.webp" x="522" y="612" width="124" height="84" transform="rotate(-8 584 654)"/>' : ''),
+    (FLOWERBED && !S.flags.has('took:flower') ? '<image href="assets/places/flowerbed/flower.webp" x="1900" y="1030" width="166" height="113" transform="rotate(-8 1983 1086)"/>' : ''),
   // the twins case (scripts/cut-twins-places.py)
   outside: () => `<image href="assets/places/twins/outside.webp" width="1376" height="1056"/>`,
   road: () => `<image href="assets/places/twins/road.webp" width="1376" height="1056"/>`,
@@ -12390,12 +12403,11 @@ const ART = {
   van: () => `<image href="assets/places/twins/van-inside.webp" width="1600" height="1195"/>`,
   // the interview pictures (scripts/make-twins-rooms.py): Evan's room, a wall, Milo's room
   station: () => `<image href="assets/places/twins/room-${roomOn() ? 'milo' : 'evan'}.webp" width="896" height="1200"/>`,
-  // the Valentine case (scripts/cut-valentine-places.py): the classroom with the chocolate box on the desk (desk-boxes,
-  // the desk part of the same room drawn with the boxes on it, until the chocolates are handed), Suzy's shop, and the
+  // the Valentine case (scripts/cut-valentine-places.py): the classroom with the chocolate box on the desk (the same room
+  // with the desk empty once the chocolates are handed, classroom-empty), Suzy's shop, and the
   // packing close look (packArt)
-  classroom: () => `<image href="assets/places/valentine/classroom.webp" width="1376" height="1056"/>` +
-    (S.flags.has('handed') ? '' : '<image href="assets/places/valentine/desk-boxes.webp" x="453" y="483" width="468" height="208"/>'),
-  chocshop: () => `<image href="assets/places/valentine/shop.webp" width="1376" height="1056"/>`,
+  classroom: () => `<image href="assets/places/valentine/${S.flags.has('handed') ? 'classroom-empty' : 'classroom'}.webp" width="${VAL_W}" height="${VAL_H}"/>`,
+  chocshop: () => `<image href="assets/places/valentine/shop.webp" width="${VAL_W}" height="${VAL_H}"/>`,
   pack: () => packArt(),
   // the recipe box case (scripts/cut-recipe-places.py): the kitchen, the box on the worktable once Suzy has said it is
   // locked, the recipe book on the shelf once the note is read (each the
@@ -12411,8 +12423,8 @@ const ART = {
   schoolmap: () => capMapArt(), stump: () => capStumpArt(),
   capsuleopen: () => capOpenArt(),
   // the neighbours' yard (scripts/cut-flowerbed-yard.py): the puppy Pablo throws his tennis ball to
-  yard: () => `<image href="assets/places/flowerbed/yard.webp" width="1376" height="768"/>` +
-    '<image href="assets/characters/puppy.webp" x="1104" y="575" width="152" height="154"/>',
+  yard: () => `<image href="assets/places/flowerbed/yard.webp" width="${YARD_W}" height="${YARD_H}"/>` +
+    '<image href="assets/characters/puppy.webp" x="1830" y="992" width="242" height="246"/>',
   /* the Christmas star case (assets/places/christmas/, scripts/cut-christmas-assets.py). The square at night is the day
      picture darkened, then lit (user plan); the scale leaves the storeroom once taken (the picture without it) and
      stands by the sleigh while carried; the opened box shows the star; the table moves on once looked at from the
@@ -12444,11 +12456,11 @@ const ART = {
      banner's, the notice's and the sign's words are drawn over the picture (AI pictures write poorly), and so is the
      bazaar photo on the board, at full size for its evidence photo. The umbrella stands in the hall's stand (put in
      upside down, handle up; the stand's front laid over it) until Ella hands it over at the end */
-  // the redrawn hall (2026-11-18, user pick A): nothing drawn over it (no stand, no bazaar photo, notice or banner words)
-  hall: () => `<image href="assets/places/umbrella/hall.webp" width="1376" height="768"/>`,
+  // the wide hall (2026-12-09): nothing drawn over it (no stand, no bazaar photo, notice or banner words)
+  hall: () => `<image href="assets/places/umbrella/hall.webp" width="${HALL_W}" height="${HALL_H}"/>`,
   // the kite case's park (the full-size band, park-hi.webp, so the close looks stay sharp) and its six hidden kites
   // the robbery case's street by the honey shop (scripts/cut-montage-places.py)
-  shop: () => `<image href="assets/places/montage/shop.webp" width="1376" height="768"/>`,
+  shop: () => `<image href="assets/places/montage/shop.webp" width="${SHOP_W}" height="${SHOP_H}"/>`,
   park: () => `<image href="assets/places/kite/park-v6-bed.webp" width="${KITE_W}" height="${KITE_H}"/>` + kitesArt(),
   toynest: () => `<image href="assets/places/umbrella/toynest.webp" width="1376" height="768"/>
     <text x="1013" y="234" text-anchor="middle" font-size="40" font-weight="700" fill="#FFF8E6" stroke="#5E4630" stroke-width="1.5" paint-order="stroke" font-family="Georgia,serif" transform="rotate(1 1013 220)">Toy Nest</text>`,
@@ -12456,7 +12468,7 @@ const ART = {
   // the close look: the confirmed umbrella picture (assets/places/umbrella/), folded or open (S.unfolded), the cut-out
   // alone over the hall it was taken from, softly blurred and dimmed (user request: no paper behind the umbrella)
   umbrella: () => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <image href="assets/places/umbrella/hall.webp" width="1376" height="768" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
+    <image href="assets/places/umbrella/hall.webp" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
     ? `<image href="assets/places/umbrella/umbrella-open.webp" x="528" y="218" width="320" height="302"/>`
     : `<image href="assets/places/umbrella/umbrella-folded.webp" x="577" y="97" width="221" height="574"/>`),
   interview: () => `<image href="assets/places/station-interview-room.webp" width="1536" height="1536"/>`,
@@ -12554,10 +12566,10 @@ const ART_SKY = {
   tree:{ get src(){ return S.flags?.has('lit') ? 'assets/places/christmas/tree-lit-sky.jpg' : null; }, h:621 }   // the decorated lit picture's sky and gold star
 };
 const ART_FLOOR = {
-  flowerbed:{ src:'assets/places/flowerbed/garden-floor.jpg', h:900 },   // the flowerbed case
-  yard:{ src:'assets/places/flowerbed/yard-floor.jpg', h:900 },
+  flowerbed:{ src:'assets/places/flowerbed/garden-floor.jpg', h:560 },   // the flowerbed case
+  yard:{ src:'assets/places/flowerbed/yard-floor.jpg', h:560 },
   kitchen:{ src:'assets/places/recipe/kitchen-floor.jpg', h:900 },   // the recipe box case (scripts/cut-recipe-places.py)
-  classroom:{ src:'assets/places/valentine/classroom-floor.jpg', h:900 }, chocshop:{ src:'assets/places/valentine/shop-floor.jpg', h:900 },   // the Valentine case (scripts/cut-valentine-places.py)
+  classroom:{ src:'assets/places/valentine/classroom-floor.jpg', h:560 }, chocshop:{ src:'assets/places/valentine/shop-floor.jpg', h:560 },   // the Valentine case (scripts/cut-valentine-places.py)
   ...Object.fromEntries(['outside', 'road', 'hospital', 'workshop'].map(id => [id, { src:`assets/places/twins/${id}-floor.jpg`, h:900 }])),   // the twins case (scripts/cut-twins-places.py)
   library:{ src:'assets/places/library-floor.jpg', h:506 },
   bakery: { src:'assets/places/bakery-floor.jpg', h:518 },
@@ -12574,14 +12586,14 @@ const ART_FLOOR = {
   // drew the planks the other way); h counts only the part below the picture
   lobby:   { src:'assets/places/picnic-storyboard/lobby-floor.webp', h:531, overlap:110 },
   // the umbrella case: one tall picture each, as Betty's home
-  hall:    { src:'assets/places/umbrella/hall-floor.jpg', h:975 },
+  hall:    { src:'assets/places/umbrella/hall-floor.jpg', h:560 },
   park:    { src:'assets/places/kite/park-v6-floor.jpg', h:560 },
   // the time capsule case: wide as the park (scripts/cut-capsule-places.py)
   gate:    { src:'assets/places/capsule/gate-floor.jpg', h:560 },
   field:   { src:'assets/places/capsule/field-floor.jpg', h:560 },
   gym:     { src:'assets/places/capsule/gym-floor.jpg', h:560 },
   stumpyard:{ src:'assets/places/capsule/stumpyard-floor.jpg', h:560 },   // the capsule case's ending place
-  shop:    { src:'assets/places/montage/shop-floor.jpg', h:900 },
+  shop:    { src:'assets/places/montage/shop-floor.jpg', h:560 },
   toynest: { src:'assets/places/umbrella/toynest-floor.jpg', h:1015 },
   windmill:{ src:'assets/places/umbrella/windmill-floor.jpg', h:1025 },
   // the violin case: one tall picture each as well

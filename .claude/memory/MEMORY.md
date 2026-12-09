@@ -1,6 +1,6 @@
 - [v2 GitHub separate](v2-github-separate.md) — origin is wonny95/detective-v2; old wonny95/detective is a frozen backup
 - [Always Korean](wrapup-korean.md) — every reply, table, status line and wrap_up box in Korean (user repeated it 3 times)
-- [Wide place backgrounds](tall-place-backgrounds.md) — new place pictures are drawn wide like stage 1 park (16:9 2K), so no blur at the edges
+- [Wide place backgrounds](tall-place-backgrounds.md) — one 3:2 2K picture per place, wide, floor already drawn in; no script-made floor, no second picture
 - [Listening-test core loop](listening-test-core-loop.md) — 중1 듣기평가 is the main goal; loop = listen → find → assemble → clue → deduce
 - [Infer, don't reveal](infer-not-reveal.md) — answers come from clues the player links; hints say where to look, never name the thing
 - [Use generated art as made](use-generated-art-as-made.md) — don't paint over an approved Higgsfield picture by script without asking
@@ -14,3 +14,4 @@
 - [Player has no voice](player-no-voice.md) — my character never gets recordings; reactions are silent (hop, short text)
 - [Memory in repo](memory-repo-copy.md) — memories mirrored in .claude/memory/; change both and commit
 - [Gemini for pictures](higgsfield-gemini-model.md) — Higgsfield images with nano_banana_3 2K (never auto/GPT), one picture per request, wait for OK
+- [Gemini API credits](gemini-api-credits.md) — after each Gemini API picture report the estimated credits left (prepaid ₩8,000, no auto top-up)

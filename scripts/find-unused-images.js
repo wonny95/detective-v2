@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 process.chdir(path.join(__dirname, '..'));
 const all = cp.execSync('git ls-files -co --exclude-standard', { maxBuffer: 1e8 }).toString().split('\n').filter(Boolean);
-const files = all.filter(f => /\.(png|webp|jpe?g|gif|svg)$/i.test(f) && !f.startsWith('.preview'));
+const files = all.filter(f => /\.(png|webp|jpe?g|gif|svg)$/i.test(f) && !f.startsWith('.preview') && fs.existsSync(f));
 const html = fs.readFileSync('index.html', 'utf8');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

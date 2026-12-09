@@ -1,26 +1,39 @@
 """The flowerbed case's second place, the neighbours' yard where Gus and Pablo play ball (user request 2026-11-23:
 the suspects playing ball somewhere else; Pablo plays with a puppy, since tennis alone is odd).
-- the yard: one tall 3:4 picture (assets/places/flowerbed/yard-higgsfield-original.png, Nano Banana 2.1 2K, job
-  97d6b7b4-3f6a-4837-b26b-7da31d48a96a, the garden as style reference) scaled to 1376 wide; a 1376x768 band from TOP
-  is the place (yard.webp: the back fence with the shed and Ollie's flowerbed beyond, the front fence with tulips,
-  the doghouse, the lawn), the lawn under it the floor (yard-floor.jpg, mirrored on to FLOOR_H, as the garden).
+- the yard, drawn WIDE like stage 1's park (user request 2026-12-10, the first picture made with the Gemini API:
+  scripts/gemini-image.js, Nano Banana 3 16:9 2K, 2720x1530, the tall yard-higgsfield-original.png as the style
+  reference so it was composed anew): assets/places/flowerbed/yard-wide-api-original.jpg scaled to 2752 wide (as the
+  park and the time capsule places); the band is rows 0..BAND (yard.webp, YARD_W x YARD_H), the floor the real lawn
+  under it, then its last rows repeated (faded together, not mirrored: a mirror shows) to FLOOR (yard-floor.jpg).
+  yard-wide-api-v2-original.jpg is that picture with the raised flower bed far behind the fence taken out by the API
+  (user report 2026-12-10: the garden is next door by the side arrows, so a flowerbed far away looked wrong); the first
+  one stays on disk, not cut. The narrow yard it replaces (yard-higgsfield-original.png, Nano Banana 2.1, job 97d6b7b4) stays on disk, not cut;
+  so does the Gemini web try yard-wide-gemini-original.png (1344x756, a logo).
 - playing: one sheet on flat magenta (assets/characters/flowerbed-play-higgsfield-original.png, Nano Banana 2.1 16:9
   2K, job 39110115-6822-4a4f-a790-30cd601c5f0e, Gus's and Pablo's pictures as reference): Gus kicking his soccer ball,
   Pablo throwing his tennis ball, a puppy. Keyed out as scripts/cut-pablo.py, split at the empty columns, 3% margin,
   700 px tall -> gus-play.png/.webp, pablo-play.png/.webp, puppy.png/.webp (assets/characters/).
-Run from the project folder: python -I scripts/cut-flowerbed-yard.py"""
+Run from the project folder: python -I scripts/cut-flowerbed-yard.py   (add yard to cut only the place)"""
 from PIL import Image, ImageFilter
 P = 'assets/places/flowerbed/'; C = 'assets/characters/'
-TOP, FLOOR_H = 360, 900
-im = Image.open(P + 'yard-higgsfield-original.png').convert('RGB')
-im = im.resize((1376, round(im.height * 1376 / im.width)), Image.LANCZOS)
-im.crop((0, TOP, 1376, TOP + 768)).save(P + 'yard.webp', quality=88)
-lawn = im.crop((0, TOP + 768, 1376, im.height))
-floor = Image.new('RGB', (1376, FLOOR_H)); y, flip = 0, False
-while y < FLOOR_H:
-    floor.paste(lawn.transpose(Image.FLIP_TOP_BOTTOM) if flip else lawn, (0, y)); y += lawn.height; flip = not flip
+BAND, FLOOR = 1288, 560
+im = Image.open(P + 'yard-wide-api-v2-original.jpg').convert('RGB')
+im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
+im.crop((0, 0, im.width, BAND)).save(P + 'yard.webp', quality=88)
+lawn = im.crop((0, BAND, im.width, im.height))
+REP, FADE = 150, 40
+floor = Image.new('RGB', (im.width, FLOOR)); floor.paste(lawn, (0, 0))
+strip = lawn.crop((0, lawn.height - REP - FADE, im.width, lawn.height))
+ramp = Image.linear_gradient('L').resize((im.width, FADE))   # 0 at the top, 255 at the bottom
+y = lawn.height
+while y < FLOOR:
+    under = floor.crop((0, y - FADE, im.width, y))
+    floor.paste(Image.composite(strip.crop((0, 0, im.width, FADE)), under, ramp), (0, y - FADE))
+    floor.paste(strip.crop((0, FADE, im.width, FADE + REP)), (0, y)); y += REP
 floor.save(P + 'yard-floor.jpg', quality=85)
 print('yard', im.size, 'lawn h', lawn.height)
+import sys
+if sys.argv[1:] == ['yard']: sys.exit()   # only the place (the playing pictures below are cut already)
 
 src = Image.open(C + 'flowerbed-play-higgsfield-original.png').convert('RGB')
 def key_out(img):

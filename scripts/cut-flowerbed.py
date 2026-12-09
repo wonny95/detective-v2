@@ -1,25 +1,35 @@
 """Flowerbed case (사건 화단, design/case-flowerbed-ball.md, 2026-11-23): Higgsfield pictures cut for the game.
-- the garden: one tall 3:4 picture (assets/places/flowerbed/garden-higgsfield-original.png, Nano Banana 2.1, job
-  94c8c605, the kite park as style reference) scaled to 1376 wide; a 1376x768 band from TOP is the place
-  (garden.webp: the neighbour's yard with its shed, the fence, the flowerbed with the big round mark, the lawn and
-  stepping stones), the lawn under it the floor (garden-floor.jpg, mirrored on to FLOOR_H, as the park).
+- the garden, drawn WIDE like stage 1's park (user request 2026-12-10): garden-wide-api-original.jpg (the Gemini API,
+  scripts/gemini-image.js, Nano Banana 3 16:9 2K, 2720x1530, the tall garden-higgsfield-original.png as the style
+  reference so it was composed anew: Ollie's cottage and the watering can on the left, the long flowerbed with the
+  round mark, the stepping stones, the neighbours' shed and tree beyond the fence on the right, where the yard is)
+  scaled to 2752 wide; the band is rows 0..BAND (garden.webp, GARDEN_W x GARDEN_H), the floor the real lawn under it,
+  then its last rows repeated (faded together, not mirrored) to FLOOR (garden-floor.jpg). The tall picture (Nano
+  Banana 2.1, job 94c8c605) stays on disk, not cut.
 - Ollie and Gus: one sheet on white (assets/characters/gus-ollie-higgsfield-original.png, job c8f27f30, Toby and the
   picnic sheet as reference), background removed by Higgsfield (gus-ollie-cutout.png, job 03d9fdb3), split at the gap
   between them -> ollie-higgsfield.png / gus-higgsfield.png (3% margin, 700 tall) and Gus's 160 px face icon (Ollie keeps the picnic one).
-Prints the sprite sizes and face viewBoxes for SPRITES. Run from the project folder: python -I scripts/cut-flowerbed.py"""
+Prints the sprite sizes and face viewBoxes for SPRITES. Run from the project folder: python -I scripts/cut-flowerbed.py   (add garden to cut only the place)"""
 from PIL import Image, ImageFilter
 D = 'assets/places/flowerbed/'
-TOP, FLOOR_H = 430, 900
-im = Image.open(D + 'garden-higgsfield-original.png').convert('RGB')
-im = im.resize((1376, round(im.height * 1376 / im.width)), Image.LANCZOS)
-im.crop((0, TOP, 1376, TOP + 768)).save(D + 'garden.webp', quality=88)
-lawn = im.crop((0, TOP + 768, 1376, im.height))
-floor = Image.new('RGB', (1376, FLOOR_H))
-y, flip = 0, False
-while y < FLOOR_H:
-    floor.paste(lawn.transpose(Image.FLIP_TOP_BOTTOM) if flip else lawn, (0, y)); y += lawn.height; flip = not flip
+BAND, FLOOR = 1288, 560
+im = Image.open(D + 'garden-wide-api-original.jpg').convert('RGB')
+im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
+im.crop((0, 0, im.width, BAND)).save(D + 'garden.webp', quality=88)
+lawn = im.crop((0, BAND, im.width, im.height))
+REP, FADE = 150, 40
+floor = Image.new('RGB', (im.width, FLOOR)); floor.paste(lawn, (0, 0))
+strip = lawn.crop((0, lawn.height - REP - FADE, im.width, lawn.height))
+ramp = Image.linear_gradient('L').resize((im.width, FADE))   # 0 at the top, 255 at the bottom
+y = lawn.height
+while y < FLOOR:
+    under = floor.crop((0, y - FADE, im.width, y))
+    floor.paste(Image.composite(strip.crop((0, 0, im.width, FADE)), under, ramp), (0, y - FADE))
+    floor.paste(strip.crop((0, FADE, im.width, FADE + REP)), (0, y)); y += REP
 floor.save(D + 'garden-floor.jpg', quality=85)
-print('garden', im.size, 'lawn h', lawn.height, 'floor h', FLOOR_H)
+print('garden', im.size, 'lawn h', lawn.height, 'floor h', FLOOR)
+import sys
+if sys.argv[1:] == ['garden']: sys.exit()   # only the place (the sprites below are cut already)
 
 C = 'assets/characters/'
 sheet = Image.open(C + 'gus-ollie-cutout.png').convert('RGBA')

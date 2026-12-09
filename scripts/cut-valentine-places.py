@@ -1,77 +1,78 @@
-"""Valentine case (design/case-valentine-chocolate.md, "그림 제작 계획" 1·2): the classroom and the chocolate shop as places.
-
-Each is one tall 3:4 picture (Higgsfield Nano Banana 2.1 2K, 1792×2400) scaled to 1376 wide. A 1376×1056 band from TOP
-is the place (taller than 768, as the twins case's places: the classroom's chalkboard and the desk with the floor in
-front of it, the shop's acorn sign and the counter with the tiles beside it, all in one band), the rest under it the
-floor (<place>-floor.jpg, mirrored on to FLOOR_H, as the other places).
-- classroom-v2-higgsfield-original.png  job b08df850-2c2f-4080-97db-560a2c3e4458 (user 2026-11-27: v1 job 85836301 looked
-  bare and not like a school; v2 has books, a notice board, a clock and pupils' desks, one chalk heart)
-- classroom-v2-boxes-higgsfield-original.png  job 2db2b8d7-181c-4cde-8c54-560c30247efc: the same with the chocolate box and
-  small gift boxes on the teacher's desk -> desk-boxes.webp, only the desk part (the two pictures differ a little
-  everywhere in their strokes, so the patch has a soft edge and keeps to where the boxes are)
-- shop-v2-higgsfield-original.png    job b2aecb5f-dc48-4b87-99eb-4385a56d46b0
+"""Valentine case (design/case-valentine-chocolate.md, "그림 제작 계획" 1·2): the classroom and the chocolate shop as places,
+drawn WIDE like stage 1's park (user request 2026-12-10). The Gemini API (scripts/gemini-image.js, Nano Banana 3 16:9
+2K, 2720x1530), each with its tall 3:4 Higgsfield picture as the style reference so it was composed anew:
+- classroom-wide-api-original.jpg        the chalkboard with the paper hearts, the windows (flowers on the right sill),
+  the bookshelf and globe, the notice board, the teacher's desk with the chocolate box and three small gift boxes
+- classroom-wide-api-empty-original.jpg  the same with the boxes taken off the desk by the API (it changed nothing else,
+  the difference stays in the desk's box): classroom-empty.webp, shown once the chocolates are handed (ART.classroom)
+- shop-wide-api-original.jpg             the acorn sign, the gift box shelves, the kitchen door, the counter with the four
+  trays in the design's order (pink hearts, flowers, brown hearts, squares; the pink hearts and the flowers side by side)
+Each scaled to 2752 wide (as the park); the band is rows 0..BAND (<place>.webp, VAL_W x VAL_H), the floor the real floor
+under it, then its last rows repeated (faded together, not mirrored: a mirror shows) to FLOOR (<place>-floor.jpg).
+The tall pictures (classroom-v2*, shop-v2*) and the old desk patch desk-boxes.webp stay on disk, not cut.
 Run from the project folder: python -I scripts/cut-valentine-places.py   (Pillow only)"""
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+import math
+from PIL import Image
+XV_SHOP = 1376
 
 P = 'assets/places/valentine/'
-H, FLOOR_H = 1056, 900
-PLACES = {'classroom': ('classroom-v2-higgsfield-original.png', 300), 'shop': ('shop-v2-higgsfield-original.png', 230)}
+BAND, FLOOR, FADE = 1288, 560, 40
 
-for name, (src, top) in PLACES.items():
+def wide(src):
     im = Image.open(P + src).convert('RGB')
-    im = im.resize((1376, round(im.height * 1376 / im.width)), Image.LANCZOS)
-    im.crop((0, top, 1376, top + H)).save(P + name + '.webp', quality=88)
-    rest = im.crop((0, top + H, 1376, im.height))
-    floor = Image.new('RGB', (1376, FLOOR_H)); y, flip = 0, False
-    while y < FLOOR_H:
-        floor.paste(rest.transpose(Image.FLIP_TOP_BOTTOM) if flip else rest, (0, y)); y += rest.height; flip = not flip
-    floor.save(P + name + '-floor.jpg', quality=85)
-    print(name, im.size, 'band', top, '-', top + H, 'floor from', rest.height)
+    return im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
 
-# the boxes on the teacher's desk: the boxed picture over the plain one, cut where the two differ (desk top), soft-edged.
-# The cream box tops are much the colour of the wall behind them, so the difference leaves holes in them (user 2026-11-30:
-# the boxes looked partly rubbed out): each big piece is filled to its outline and only those kept (the strokes on the wall that
-# differ a little go). The top starts above the stack's bow (it was cut off at 1040).
-BOX = (590, 1020, 1200, 1290)   # in the 1792 originals: the big box and the stack of small boxes on the desk
-k = 1376 / 1792
-a = Image.open(P + 'classroom-v2-higgsfield-original.png').convert('RGB')
-b = Image.open(P + 'classroom-v2-boxes-higgsfield-original.png').convert('RGB')
-a, b = (im.resize((1376, round(im.height * k)), Image.LANCZOS) for im in (a, b))
-x0, y0, x1, y1 = (round(v * k) for v in BOX)
-d = ImageChops.difference(a.crop((x0, y0, x1, y1)), b.crop((x0, y0, x1, y1))).convert('L').point(lambda v: 255 if v > 45 else 0)
-d = d.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(15))
-W, Hh = d.size
-px = d.load()
-# keep the big pieces only
-seen = bytearray(W * Hh); pieces = []
-for sy in range(Hh):
-    for sx in range(W):
-        if px[sx, sy] != 255 or seen[sy * W + sx]: continue
-        comp, stack = [], [(sx, sy)]; seen[sy * W + sx] = 1
-        while stack:
-            x, y = stack.pop(); comp.append((x, y))
-            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if 0 <= nx < W and 0 <= ny < Hh and not seen[ny * W + nx] and px[nx, ny] == 255:
-                    seen[ny * W + nx] = 1; stack.append((nx, ny))
-        if len(comp) >= 3000: pieces.append(comp)
-# each piece filled to its outline (convex hull: the big box and the stack are both about convex, and a hole in them may
-# open to the outside, so a flood fill does not close it)
-def hull(pts):
-    pts = sorted(set(pts))
-    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lo, up = [], []
-    for q in pts:
-        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0: lo.pop()
-        lo.append(q)
-    for q in reversed(pts):
-        while len(up) >= 2 and cross(up[-2], up[-1], q) <= 0: up.pop()
-        up.append(q)
-    return lo[:-1] + up[:-1]
-filled = Image.new('L', d.size); fd = ImageDraw.Draw(filled)
-for comp in pieces: fd.polygon(hull(comp), fill=255)
-filled = filled.filter(ImageFilter.MinFilter(5))   # the 15px grow above, partly given back
-edge = Image.new('L', filled.size); ImageDraw.Draw(edge).rectangle((3, 3, W - 4, Hh - 4), fill=255)
-mask = ImageChops.multiply(filled, edge).filter(ImageFilter.GaussianBlur(3))
-patch = b.crop((x0, y0, x1, y1)).convert('RGBA'); patch.putalpha(mask)
-patch.save(P + 'desk-boxes.webp', quality=90, method=6)
-print('desk-boxes.webp', patch.size, 'at', x0, y0 - PLACES['classroom'][1], 'in the band')
+def cut(im, name, REP=150):
+    im.crop((0, 0, im.width, BAND)).save(P + name + '.webp', quality=88)
+    ground = im.crop((0, BAND, im.width, im.height))
+    floor = Image.new('RGB', (im.width, FLOOR)); floor.paste(ground, (0, 0))
+    strip = ground.crop((0, ground.height - REP - FADE, im.width, ground.height))
+    ramp = Image.linear_gradient('L').resize((im.width, FADE))   # 0 at the top, 255 at the bottom
+    y = ground.height
+    while y < FLOOR:
+        under = floor.crop((0, y - FADE, im.width, y))
+        floor.paste(Image.composite(strip.crop((0, 0, im.width, FADE)), under, ramp), (0, y - FADE))
+        floor.paste(strip.crop((0, FADE, im.width, FADE + REP)), (0, y)); y += REP
+    floor.save(P + name + '-floor.jpg', quality=85)
+    print(name, im.size, 'band', BAND, 'ground', ground.height, 'floor', FLOOR)
+
+def cut_perspective(im, name, xv, yv, lo):
+    """The classroom's boards run to a point far back (user report 2026-12-10: repeated rows brought the pupils' chair
+    legs and a crack in the boards back again and again down the floor). Past the real floor each new row is one of the
+    clean rows lo..bottom (under the legs, below the crack), widened about the vanishing point (xv, yv) by how much
+    nearer it is: a line running to that point goes on straight whichever row it is taken from."""
+    im.crop((0, 0, im.width, BAND)).save(P + name + '.webp', quality=88)
+    floor = Image.new('RGB', (im.width, FLOOR)); floor.paste(im.crop((0, BAND, im.width, im.height)), (0, 0))
+    for y in range(im.height, BAND + FLOOR):
+        ys = round(im.height - 1 - (y - im.height) * (im.height - 1 - lo) / (BAND + FLOOR - im.height))
+        k = (y - yv) / (ys - yv)
+        row = im.crop((0, ys, im.width, ys + 1)).resize((round(im.width * k), 1), Image.BICUBIC)
+        left = round(xv * k - xv)
+        floor.paste(row.crop((left, 0, left + im.width, 1)), (0, y - BAND))
+    floor.save(P + name + '-floor.jpg', quality=85)
+    print(name, im.size, 'band', BAND, 'floor', FLOOR, 'perspective from', (xv, yv))
+
+def cut_tiles(im, name, xv, yv, rows):
+    """The shop's checked tiles (user report 2026-12-10: repeated rows put the tile edges out of line). The floor plane
+    in perspective: a row y is at depth 1 / (y - yv), and the tile edges seen (rows) are evenly spaced in it, which gives
+    yv. Past the picture each new row is the row two tiles (one light, one pink) farther back, widened about (xv, yv) by
+    how much nearer it is, so the edges and the colours go on as the floor would. The real floor is kept only down to
+    the last grout row (rows[-1]): joined in the middle of a tile, the painted light of the tile two rows back showed
+    as a line across it (user report 2026-12-10)."""
+    im.crop((0, 0, im.width, BAND)).save(P + name + '.webp', quality=88)
+    start = rows[-1] + 1
+    floor = Image.new('RGB', (im.width, FLOOR)); floor.paste(im.crop((0, BAND, im.width, start)), (0, 0))
+    d = (1 / (rows[0] - yv) - 1 / (rows[-1] - yv)) / (len(rows) - 1)   # one tile row, in depth
+    ub = 1 / (start - 1 - yv)
+    for y in range(start, BAND + FLOOR):
+        u = 1 / (y - yv); n = math.ceil((ub - u) / (2 * d)); ys = round(yv + 1 / (u + n * 2 * d))
+        k = (y - yv) / (ys - yv)
+        row = im.crop((0, ys, im.width, ys + 1)).resize((round(im.width * k), 1), Image.BICUBIC)
+        left = round(xv * k - xv)
+        floor.paste(row.crop((left, 0, left + im.width, 1)), (0, y - BAND))
+    floor.save(P + name + '-floor.jpg', quality=85)
+    print(name, im.size, 'band', BAND, 'floor', FLOOR, 'tiles from', (xv, yv))
+
+cut_perspective(wide('classroom-wide-api-original.jpg'), 'classroom', 1376, 700, 1468)
+wide('classroom-wide-api-empty-original.jpg').crop((0, 0, 2752, BAND)).save(P + 'classroom-empty.webp', quality=88)   # the floor is the same
+cut_tiles(wide('shop-wide-api-original.jpg'), 'shop', XV_SHOP, 563, [1313, 1386, 1477])   # yv from the tile column spacing (203, 226, 250 px at rows 1340, 1430, 1520), the grout rows found in the picture
