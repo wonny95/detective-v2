@@ -5,6 +5,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 항목 형식:
 
 ```
+## 2026-12-10 · Claude · (이 커밋) — 일본어 글자도 Paperlogy
+- 사용자 질문("일본어 폰트 뭐 사용한거라고?") → 지금까지 일본어는 기기 글꼴(Hiragino Maru Gothic·BIZ UDPGothic·Yu Gothic UI·Meiryo)이었다고 답함. 사용자: 받은 Paperlogy에 일본어가 있다(`Downloads/Paperlogy-1.001`, TTF 9굵기), "페이퍼로지로 다 적용해줘".
+- 확인: 게임의 v1.0 woff2(눈누)에는 가나·한자가 0자, 받은 v1.001 TTF에는 가나·한자가 있음(게임 일본어 696자 중 문장부호 `、。〜！（）：？` 8자만 없음).
+- `scripts/subset-paperlogy-ja.py`(새): v1.001 TTF에서 가나 전부 + `index.html`의 한자만 잘라 `assets/fonts/Paperlogy-ja-{4Regular,6SemiBold,7Bold}.woff2`(각 약 73KB, 716자). `index.html` `@font-face`에 `Paperlogy`(400·700)·`Paperlogy Display`(400·700)로 `unicode-range` U+3000-30FF·4E00-9FFF·FF00-FFEF를 원래 글꼴 뒤에 더함(한국어·영어는 예전 파일 그대로). 없는 문장부호 8자는 기존 기기 글꼴 목록이 받음. 글꼴 README·HANDOFF(새 한자를 넣으면 스크립트 다시 실행).
+- 확인: 5177 `?lang=ja` 폰 크기 학습 홈: 일본어 글꼴 4개 loaded, `今日の目標・復習する、明日`를 Paperlogy 세 굵기와 BIZ UDPGothic으로 나란히 그려 모양이 다름을 봄. 테스트 기록 지움.
+- **다음**: 사용자 지시 대기.
+
 ## YYYY-MM-DD HH:MM · 작업자(Codex / Claude) · 커밋
 - 바뀐 점 (사용자 요청이면 그렇다고 적는다)
 - 확인한 것 / 못 한 것
