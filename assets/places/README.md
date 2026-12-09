@@ -192,4 +192,4 @@ Use case: illustration-story. Create ONE empty background illustration for the w
 - `scripts/cut-capsule-map-objects.py`: 위 물건 시트를 `mapobj/`로 자르고, `--game`이 `schoolmap.webp`·`schoolmap-item.webp`를 씀, `--preview PATH`가 배치 미리보기.
 - `scripts/cut-capsule-stump.py`: `stump-yard.webp`(그림 그대로, 확대 화면에서 높이 768·x 174), `bush-1..4.webp`(자홍을 투명으로, 무더기마다 잘라 냄). 확대 화면 좌표는 `index.html`의 `CAP_BUSHES`.
 
-- `world/map-school-v2-higgsfield-original.png`: Claude 제작(2026-12-10), Higgsfield nano_banana_3 3:4 2K, job `43de65ef-476f-4d10-a713-4dc743fb06bd`. 참조: 지금 지도 표시 `map-school.webp`(스티커 모양)와 타임캡슐 정문 `capsule/gate-v6-higgsfield-original.png`(건물 모양). 크림색 벽·벽돌 모서리 3층 학교, 가운데 시계탑, 유리문·계단, 빨간 깃발, 분홍 배경. 게임에는 아직 안 넣음.
+- `world/map-school-v2-higgsfield-original.png`: Claude 제작(2026-12-10), Higgsfield nano_banana_3 3:4 2K, job `43de65ef-476f-4d10-a713-4dc743fb06bd`. 참조: 지금 지도 표시 `map-school.webp`(스티커 모양)와 타임캡슐 정문 `capsule/gate-v6-higgsfield-original.png`(건물 모양). 크림색 벽·벽돌 모서리 3층 학교, 가운데 시계탑, 유리문·계단, 빨간 깃발, 분홍 배경. 분홍을 지우고 420×387로 줄여 `world/map-school.webp`(발렌타인 지도 Classroom, w 40)로 씀.
