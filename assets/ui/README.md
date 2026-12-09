@@ -95,6 +95,8 @@ Warm dark brown outer band, golden ochre inner band, both strong opaque textured
 - 제작: Nano Banana 2.1, 1K, thinking high, 1.5크레딧. 참조: `notebook-v2-nobg.png`(화풍, 지금은 지운 수첩 그림) + 여섯 인물 `characters/<id>-higgsfield.png`(생김새). 마젠타 배경.
 - 자르기: 마젠타 정도로 알파를 매기고 가장자리 색에서 마젠타를 빼낸 뒤, 칸이 아니라 이어진 덩어리(8방향)별로 잘라 정사각형 여백 4px를 두고 160×160으로 줄였다 → `icons-v2/<이름>.png`. 토끼 귀가 윗줄 칸까지 올라가 있어 칸 자르기는 쓰지 않는다.
 - 적용: 증거 탭 카메라(`cameraIcon`, 30px), 힌트 도토리(`acorns()`, 17px), 작은 얼굴 전부(`miniSVG()`의 `FACE_ICONS`; 둥근 `.mini` 틀 안에서는 아래로 8% 내리고 1.06배).
+`icons-v2/cheese.png`·`.webp`(160×160, 2026-12-10): 게임 재화 치즈(예전 도토리, 달튼이 생쥐가 되어 바꿈, 사용자 요청). 원본 `icons-v2-cheese-higgsfield-original.png`(Nano Banana 3, 2K, job `43b25115-c1aa-4d35-a7ce-9dd899496bbf`, 0.75크레딧, 위 아이콘 시트 `782fc121`을 화풍 참조, 마젠타 배경, 사용자 OK) → `scripts/cut-cheese-icon.py`(마젠타로 알파, 가장자리 마젠타 빼기, 여백 4px, 160). 치즈 칩·가격표·보상 날아가기·신분증 도장에 쓴다. `icons-v2/acorn.*`는 이제 쓰지 않는다.
+
 `icons-v2/hoot.png`(160×160)는 별도 생성 없이 `characters/hoot-higgsfield.png`의 머리·어깨를 잘라 줄인 그림이다. 추리 인물 선택창의 Professor Hoot 얼굴로 쓴다(`DEDUCE.people`, `deducePic()`).
 
 `icons-v2/pending.png`(160×160)은 아직 그림이 없는 인물(소풍 사건의 벤·미아와 올리·노라)의 임시 얼굴이다. Claude가 PIL로 그린 크림색 머리·어깨 점선 실루엣이며 크레딧을 쓰지 않았다. 그 인물의 Higgsfield 아이콘이 생기면 `FACE_ICONS`에 id를 넣고 이 그림은 쓰이지 않는다(`faceSrc()`).
@@ -194,7 +196,7 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 
 ## 미니게임 그림 (Claude 제작, 2026-11-23)
 - 철자 자물쇠: Nano Banana 2.1 16:9 2K, job `3854cbc4-5032-454f-a115-443750f9d371`, 참조 `safe-closed`(media `6d860c34-db85-492f-9de7-f28b20e57c51`), 마젠타 배경, 닫힌·열린 황동 번호 자물쇠(가운데 빈 창) → `padlock-higgsfield-original.png` → `scripts/cut-padlock.py` → `padlock-closed.webp`·`padlock-open.webp`(600×722, 창 left .160 top .626 right .838 bottom .771).
-- 도토리 저금통: job `9f78d2a5-082d-4d88-989d-b619dccb950b`(같은 참조), 유리 단지 빈·반·가득 → `acorn-jar-higgsfield-original.png` → `scripts/cut-acorn-jar.py` → `acorn-jar-0/1/2.webp`(300×417).
+- 도토리 저금통(2026-12-10부터 안 씀: 재화가 치즈로 바뀌고 저금통 없이 칩, 사용자 C안): job `9f78d2a5-082d-4d88-989d-b619dccb950b`(같은 참조), 유리 단지 빈·반·가득 → `acorn-jar-higgsfield-original.png` → `scripts/cut-acorn-jar.py` → `acorn-jar-0/1/2.webp`(300×417).
 - 단어 짝맞추기 아이콘 시안: job `57740533-938e-4db3-b7bd-9801816e569b`(같은 참조), 메모판·퍼즐·집게 카드·수첩 → `match-icons-higgsfield-original.png` → `scripts/cut-match-icons.py` → 아이콘 4장(고르지 않고 시안은 2026-12-09에 지움. 다시 보려면 스크립트로 원본에서 다시 자름).
 - 철자 자물쇠 보물상자(2026-11-23): Nano Banana 2.1 3:4. 넓은 상자 닫힘 job `0fc816a6-ac01-4e53-930b-248b470147bc`(문고리 판 `chest2-closed-higgsfield-original.png`, 안 씀) → 걸쇠판·꺾쇠로 편집 job `a013f07f-900d-45cc-95cc-501cc137303e` → `chest3-closed-higgsfield-original.png`; 빛만 나오는 열림 job `4e7e3802-3647-4e81-8db0-c36fb64db583` → `chest2-open-higgsfield-original.png`. `scripts/cut-chest.py` → `chest-closed.webp`·`chest-open.webp`(896×1200 그대로)·`chest-staple.webp`(꺾쇠만, 그림 x 436–460·y 676–747). 처음 만든 세로로 긴 상자 앞면(job `3dad7808-…`, `9cd336f7-…`) `chest-closed/open-higgsfield-original.png`와 문고리 덮개 `chest-ring.webp`는 안 씀(지울지 승인 대기).
 - 자물쇠 효과음(2026-11-23, `audio/`): Higgsfield Mirelo SFX 2초, 열림 job `58480079-e31d-4789-b221-d691d9ba66f9`, 안 열림 job `927fc282-ea37-4d32-92fa-6649543fa3eb` → `audio/lock-open/fail-higgsfield-original.mp3` → 잘라서 `lock-open.mp3`(0.4초)·`lock-fail.mp3`(0.75초, -3dB).

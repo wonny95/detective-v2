@@ -7,7 +7,7 @@ picture). Nano Banana 2, 16:9 2K (2752x1536), the kite park (job b5548faf) as th
                                    reunion props, "담벼락을 다 막고 앞쪽에 풀숲들이")
   field-v3-higgsfield-original.png the dirt sports ground, the goal, the sunshade; no flagpole or bushes (job 12805995)
   gym-higgsfield-original.png      beside the gym, the bike rack, the small tree (job b9d81241)
-  yard-end-higgsfield-original.png (replaced by yard-end-v2 below) the ending's place: the yard by the stump, bushes cleared, a small dug hole, open ground on
+  yard-end-higgsfield-original.png (replaced by yard-end-v2 below, file removed 2026-12-10) the ending's place: the yard by the stump, bushes cleared, a small dug hole, open ground on
                                    both sides for the four (Nano Banana 3, 16:9 2K 2720x1530, job 21864eeb, an edit of
                                    stump-yard; user OK 2026-12-10); scaled to the others' width 2752 first
 Each band is rows 0..BAND (the sky is thin; the gate's pillars end at 1443); the floor is the ground under it, then

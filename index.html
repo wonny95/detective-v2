@@ -1932,19 +1932,23 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .sgd-go:active{transform:translateY(1px);filter:brightness(.94)}
 .sgd-again{border:0;background:none;padding:8px;font:400 14px/1 var(--f-body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sg-done,.sgd-card{animation:none}}
-/* 도토리 저금통 (user decision 2026-11-23, scripts/cut-acorn-jar.py): a finished word game drops its acorns into the jar */
+/* 치즈 (the game's money; was 도토리 and a jar until 2026-12-10, user pick C안: no jar, a chip): a finished word game's
+   cheese pops up and flies into the chip of the done panel (giveAcorns) */
 .acorn-bank{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-family:var(--f-display);font-size:15px;color:var(--ink);
   border:2px solid transparent;border-radius:0;background:none;padding:0 12px 0 2px;height:30px;
   border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}   /* same drawn cream chip as the streak (user ask 2026-12-04) */
 .acorn-bank img{width:22px;height:22px;object-fit:contain;margin:0 2px 0 4px}
 .ab-reward{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px}
 .ab-reward[hidden]{display:none}
-.ab-jar{width:100px;height:auto;filter:drop-shadow(2px 4px 3px rgba(50,30,15,.3))}
-.ab-count{display:flex;flex-direction:column;align-items:center;margin-top:4px}
-.ab-count .plus{font-family:var(--f-display);font-size:30px;line-height:1.05;color:#8A5A2B}
-.ab-count .total{font-size:13px;color:var(--ink-soft)}
-.ab-drop{position:absolute;width:24px;left:calc(50% - 12px);top:-34px;animation:ab-drop .6s ease-in forwards;opacity:0}
-@keyframes ab-drop{0%{opacity:0;transform:translateY(-10px) rotate(-20deg)}20%{opacity:1}100%{opacity:1;transform:translateY(80px) rotate(25deg)}}
+.ab-count{display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.ab-count .plus{font-family:var(--f-display);font-size:34px;line-height:1.05;color:#8A5A2B}
+.ab-chip{display:inline-flex;align-items:center;gap:2px;margin-top:6px;font-family:var(--f-display);font-size:17px;color:var(--ink);
+  border:2px solid transparent;padding:0 14px 0 2px;height:34px;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch}
+.ab-chip img{width:26px;height:26px;object-fit:contain;margin:0 3px 0 5px}
+.ab-chip.bump{animation:ab-bump .35s ease-out}
+@keyframes ab-bump{40%{transform:scale(1.14)}}
+.ab-total{font-size:12px;color:var(--ink-soft)}
+.ab-fly{position:absolute;width:30px;left:calc(50% - 15px);top:3px;pointer-events:none;z-index:2}
 /* a lock opened in a first round: an acorn pops out of it */
 .sg-lockart img.sg-acorn{position:absolute;z-index:3;left:50%;top:40%;width:34px;margin-left:-17px;pointer-events:none;animation:sg-acorn .9s ease-out forwards}
 @keyframes sg-acorn{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}60%{transform:translateY(-120px) scale(1.1) rotate(-15deg)}100%{transform:translateY(-150px) scale(.9) rotate(10deg);opacity:0}}
@@ -2077,15 +2081,19 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-goals{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13px;color:var(--ink-soft)}.sx-goals span{margin-right:2px}
 .sx-goals .pill[aria-pressed="true"]{--btn:url(assets/ui/parts/btn-honey.webp)}
 .sx-act{margin-top:12px}.sx-act .pill{width:100%;min-height:46px;font-family:var(--f-display);font-size:16px}
-.sx-due{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.sx-due b{font-family:var(--f-display);font-size:15px}.sx-due small{font-size:12.5px;color:var(--ink-soft)}
+.sx-due{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:0;padding:10px 12px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+/* 복습 out of 오늘의 목표 (user pick A 2026-12-10, design/study-home-goal-review.html: "오늘의 목표는 복습개념이 아니게"):
+   a wide line over the four tiles, honey with its count when something is due, faded with when it opens when not */
+.sx-due b{display:block;font-family:var(--f-display);font-size:15px}.sx-due small{display:block;font-size:12.5px;color:var(--ink-soft)}
+.sx-due:not(:disabled){border-image-source:url(assets/ui/parts/btn-honey.webp)}.sx-due:not(:disabled) small{color:var(--ink)}
+.sx-due .sx-arrow{font-size:18px;color:var(--ink-soft)}
 .sx-due:disabled{opacity:.55;cursor:default}
 .sx-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#B4583A;color:#fff;font-style:normal;font-size:12px;font-weight:700;vertical-align:1px}
 .sx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
 .sx-tile{padding:12px 14px;border:2px solid transparent;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font:inherit;color:var(--ink-soft);text-align:left;cursor:pointer;font-size:12.5px;line-height:1.4}
 .sx-tile b{display:block;font-family:var(--f-display);font-size:15px;color:var(--ink)}
 .sx-top{display:flex;align-items:center;gap:10px;margin:-8px 0 14px;font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
-.sx-x{width:34px;height:34px;padding:0;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}
+.sx-x{width:38px;height:38px;cursor:pointer}   /* the game's drawn close button (close-button), on the right as in the word games (user request 2026-12-10: was a ✕ on the left) */
 .sx-bar{flex:1;height:10px;border-radius:5px;background:#E5DAC4;overflow:hidden}.sx-bar i{display:block;height:100%;background:#E0A526;transition:width .3s}
 .sx-play{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:url(assets/ui/icons/play.webp) 58% 50%/46% auto no-repeat,url(assets/ui/buttons/round-cream.webp) center/100% no-repeat;cursor:pointer}
 .sx-play.big{width:76px;height:76px;background-size:42% auto,100%}
@@ -2558,7 +2566,10 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
    tab); more than eight scroll inside. A row: the plate (a quarter of the width less the gaps, + its 4px border) + 3px
    + the 16px label */
 .ward-sheet{container-type:inline-size}
-.ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px;
+/* 4px of room on every side but the bottom for the price tags sticking out of the plates' corner and the plates' drawn
+   edge (user reports 2026-12-10: the scrolling grid cut the tags on the top row and right column, then the left edge of
+   the first column's plates); the negative margin keeps the plates lined up with the tabs */
+.ward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:8px;margin:0 -4px;padding:4px 4px 0;
   height:calc(2 * ((100cqi - 24px) / 4 + 23px) + 8px);overflow-y:auto;scrollbar-width:none}
 /* drawn cream plates (user pick A 2026-12-04): the item on a plate, its name under it; the one worn on honey */
 .ward-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:pointer}
@@ -3169,7 +3180,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <!-- 옷장: the player's character and the outfit pieces they can put on (openWardrobe) -->
   <div class="modal ward" id="wardrobe" hidden>
     <div class="ward-card" role="dialog" aria-labelledby="wardTitle">
-      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">꾸미기</h2><span class="acorn-bank ward-bank" role="img"><img src="assets/ui/icons-v2/acorn.webp" alt=""><b>0</b></span><button class="close-button ward-close" type="button" id="wardClose" aria-label="꾸미기 닫기"></button><span id="wardDoll"></span></div>
+      <div class="ward-stage"><h2 class="ward-title" id="wardTitle">꾸미기</h2><span class="acorn-bank ward-bank" role="img"><img src="assets/ui/icons-v2/cheese.webp" alt=""><b>0</b></span><button class="close-button ward-close" type="button" id="wardClose" aria-label="꾸미기 닫기"></button><span id="wardDoll"></span></div>
       <div class="ward-sheet"><div class="ward-tabs" id="wardTabs" role="tablist"></div><div class="ward-grid" id="wardGrid"></div></div>
     </div>
   </div>
@@ -3195,7 +3206,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <input class="id-name" id="idName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="내 이름">
         <span class="id-line id-title" aria-hidden="true">ASSISTANT DETECTIVE</span>
         <span class="id-line id-town" aria-hidden="true">DALTON'S OFFICE</span>
-        <span class="id-stamp" id="idStamp" hidden aria-hidden="true"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span>
+        <span class="id-stamp" id="idStamp" hidden aria-hidden="true"><img src="assets/ui/icons-v2/cheese.webp" alt=""></span>
       </div>
       <div class="id-actions" id="idActions"><button class="pill" type="button" id="idDice">랜덤 이름</button><button class="pill hint" type="button" id="idStampBtn">확정하기</button></div>
     </div>
@@ -3236,7 +3247,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <button class="devbtn" type="button" id="devSafe">미니게임: 철자 자물쇠</button>
   <button class="devbtn" type="button" id="devMatch">미니게임: 짝맞추기</button>
   <button class="devbtn" type="button" id="devSpell">미니게임: 철자 쓰기</button>
-  <button class="devbtn" type="button" id="devCost">도토리 +10</button>
+  <button class="devbtn" type="button" id="devCost">치즈 +10</button>
 </div>
 <div class="devtools devpreview" id="devPreview" aria-label="미리보기"></div>
 <button class="devbtn devtoggle" type="button" id="devToggle" aria-pressed="false">테스트 도구 숨기기</button>
@@ -4454,7 +4465,7 @@ const CAPSULE_CASE = {
   silent:true,    // a line without a file is read out by the browser's voice (all of Penny's, the classmates' and the detective's lines are recorded, audio/capsule/)
   people:{
     penny: { id:'penny', name:'Ms. Penny', ko:'고슴도치 페니 선생님', job:'의뢰인', place:'gate', witness:true, required:true, pitch:1.1, voice:2, bg:'#F6E3E6', openingQuestion:'p0',
-      audio:Object.fromEntries(['hello', 'p0', 'p1', 'classmates', 'map', 'dig', 'end1', 'end2', 'end3'].map(key => [key, `audio/capsule/penny-${key}.mp3`])),   // Elena, as in the valentine case
+      audio:Object.fromEntries(['hello', 'p0', 'p1', 'classmates', 'map', 'look', 'dig', 'end1', 'end2', 'end3'].map(key => [key, `audio/capsule/penny-${key}.mp3`])),   // Elena, as in the valentine case
       hello:[ { key:'hello', en:'Detective! We need your help!', ko:'탐정! 우리 좀 도와줘!' } ],
       questions:[
         { id:'p0', en:"What's wrong, Penny?", ko:'무슨 일이야, 페니?' },
@@ -4478,9 +4489,10 @@ const CAPSULE_CASE = {
       // 2026-12-10: opening it big again as it landed looked unnatural; 소지품 → 보기 opens it)
       after:{ p1:{ lines:[ { key:'classmates', en:"But there's no big tree now. My classmates are looking for the place around the school, too.", ko:'그런데 지금은 큰 나무가 없어. 내 동창들도 학교 여기저기서 그 자리를 찾고 있어.' },
         { key:'map', en:"Here's a map of our school. The tree was near one of these places.", ko:'우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.', capMap:true, handOver:true } ], give:'schoolmap', fromMap:true } },   // capMap: the map under her bubble while she says it (user request 2026-12-09)
-      // the stump found under the bushes: Penny is told, they dig (the opened capsule's close look), then the ending
-      actions:[ { id:'tell', button:'Penny에게 알리기', when:['!stump-found'], en:"Penny! There's an old tree stump under the bushes.", ko:'페니! 덤불 밑에 오래된 나무 밑동이 있어.',
-        lines:[ { key:'dig', en:"Really? Let's dig there!", ko:'정말? 거기를 파 보자!' } ], flag:'box-open', inspect:'capsuleopen' } ]
+      // the map narrowed to one spot (cap-solved): Penny is told, as the robbery case's sketch is handed to Officer Terry
+      // (user request 2026-12-10: was 여기로 가기 on the map); then the camera to the bush patch by the flagpole (capBush)
+      actions:[ { id:'tell', button:'Penny에게 알리기', when:['!cap-solved'], en:'Penny! The big tree was by the flagpole.', ko:'페니! 큰 나무는 게양대 옆에 있었어.',
+        lines:[ { key:'look', en:"By the flagpole? Let's look under the bushes!", ko:'게양대 옆? 덤불 밑을 살펴보자!' } ], flag:'cap-at-bush', capBush:true } ]
     },
     // the classmates (user decision 2026-12-08, as the robbery case's sketch): their question opens the school map under
     // their bubble (capmap: openCapTalk), they say what they remember and the player marks × there; no note blanks.
@@ -4547,16 +4559,18 @@ const CAPSULE_CASE = {
         { label:'Roof', prop:true, en:"There's a round roof on the gym.", ko:'체육관에 둥근 지붕이 있어.', audio:'audio/capsule/detective-prop-roof.mp3' },
         { label:'Fence', prop:true, en:"There's a tall fence behind the wall.", ko:'담 뒤에 높은 울타리가 있어.', audio:'audio/capsule/detective-prop-fence.mp3' } ],
       spots:[ { clue:0, x:10, y:50.3, w:11.1, h:26 }, { clue:1, x:35.5, y:12, w:26.4, h:27.7 }, { clue:2, x:85.5, y:51, w:14.5, h:11.3 } ] },
-    // Penny's school map, big (design 6절, capMapArt): × on the spots, 여기로 가기; opened from 소지품 anywhere
+    // Penny's school map, big (design 6절, capMapArt): × on the spots, ○ on the last; opened from 소지품 anywhere
     { id:'schoolmap', inspect:true, fixed:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, capMap:true, clues:[], spots:[] },
     // the bushes by the flagpole, close from inside the yard (capStumpArt): each clump cleared by a tap, swept away with leaves flying (clearCover, as the
-    // kite's), then the stump under them, its line said by a tap (stump-found: Penny can be told)
+    // kite's), then the stump under them, its line said by a tap (stump-found)
     // keepOpen (user report 2026-12-10 "자꾸 이 화면에서 나가지는데"): a tap missing a clump said Nothing here.
-    // instead of closing it; once the stump is found and the detective says to tell Penny, it closes on its own (leaveLook)
+    // instead of closing it; once the stump is found, Penny's line and the opened capsule (next)
     { id:'stump', inspect:true, fixed:true, keepOpen:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, focusX:.5,
       clues:[
         ...CAP_BUSHES.map((b, i) => ({ label:'Bushes', take:`!bush-${i}`, lines:[], play:true, cover:`bush-${i}`, side:i % 2 ? 1 : -1 })),
-        { label:'Stump', take:'!stump-found', play:true, lines:[ { key:'stump', en:"There's an old tree stump under the bushes.", ko:'덤불 밑에 오래된 나무 밑동이 있어.' } ] }
+        // Penny is there (she sent the player to the bushes): she answers at once, and the capsule is dug up (user 2026-12-10)
+        { label:'Stump', take:'!stump-found', play:true, flag:'box-open', next:'capsuleopen', lines:[ { key:'stump', en:"There's an old tree stump under the bushes.", ko:'덤불 밑에 오래된 나무 밑동이 있어.' },
+          { who:'penny', key:'dig', en:"Really? Let's dig there!", ko:'정말? 거기를 파 보자!' } ] }
       ],
       spots:[
         ...CAP_BUSHES.map((b, i) => ({ clue:i, unless:[`!bush-${i}`], ...capPct(b) })),
@@ -4571,7 +4585,7 @@ const CAPSULE_CASE = {
   ],
   thoughts:[
     { when:['!heard:max', '!heard:lulu', '!heard:bo'], line:{ key:'think-map', en:"Let's look at the map again.", ko:'지도를 다시 보자.' } },   // the map is Penny's now, in 소지품 (2026-12-09: was "Let's go back to the map by the main gate.")
-    { when:['!stump-found'], unless:['!box-open'], leaveLook:true, line:{ key:'think-penny', en:"Let's tell Penny.", ko:'페니에게 알리자.' } }
+    { when:['!cap-solved'], unless:['!cap-at-bush'], line:{ key:'think-penny', en:"Let's tell Penny.", ko:'페니에게 알리자.' } }
   ],
   needed:[],
   // Penny in the gate's opening (right of the map board), Bo by the left gate pillar (both off the bushes; not nearer the
@@ -4594,7 +4608,7 @@ const CAPSULE_CASE = {
   map:'assets/places/capsule/schoolmap-board.webp', mapRatio:1752 / 1308, mapBoard:true,
   // the magnifier in the map: where to look, never which spot
   // cap-ask0: none of the classmates asked yet, no "again" (user pick 2026-12-09)
-  hints:{ 'cap-ask0':{ en:"Let's ask Penny's classmates.", ko:'페니의 동창들에게 물어보자.' }, 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
+  hints:{ 'cap-ask0':{ en:"Let's ask Penny's classmates.", ko:'페니의 동창들에게 물어보자.' }, 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-tell':{ en:"Let's tell Penny.", ko:'페니에게 알리자.' } },
   previewHandback:[],
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
@@ -8529,6 +8543,7 @@ function doAction(aid){
     if(hold){ holdOut = { who, ...hold, then:a.inspect }; placeHeld(); return; }
     setGreeting(null);
     if(a.flag && !S.flags.has(a.flag)){ S.flags.add(a.flag); saveGame(); checkThoughts(); }
+    if(a.capBush){ renderAsk(); return capToBush(); }   // the time capsule: Penny told, off to the bushes
     // something handed over with the answer (take: the umbrella after Ella's "Here you go.", v2), once
     if(a.take && !S.items.includes(a.take) && !S.handoffRound){ S.items.push(a.take); saveGame(); setTimeout(() => gotItem(a.take), 300); }
     // the owner's yes (ending, v2 umbrella case): the hand-over starts right here
@@ -8854,7 +8869,7 @@ function capTalkCheck(){
   if(!pend.length) return closeCapTalk();   // nothing of theirs left to mark (the others' memories covered it)
   // all right: kept, as the board's map keeps a mark (the last spot circled once one is left)
   const st = capState(); st.x.push(...pend); capTalk.pend = []; capTalk.done = true; saveGame();
-  if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600);
+  if(capLeft().length === 1) setTimeout(() => { capSolve(); capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600);
   playSfx('#correctChime'); renderCapTalk();
   clearTimeout(capSayT);
   const yes = CAP_SAY.yes[0], done = CAP_SAY.done;
@@ -12036,7 +12051,7 @@ function caseLockOpened(){
   setTimeout(() => openInspect('recipeopen', 'kitchen'), 200);
 }
 /* The time capsule case (design/case-time-capsule-promise.md): the school map close look (capMapArt: the map picture with
-   its objects, × on the fourteen spots, 여기로 가기 under the one spot left; Penny's, in 소지품) and the
+   its objects, × on the fourteen spots, ○ on the one spot left; Penny's, in 소지품) and the
    opened capsule (capOpenArt). S.cap: { x:[the spots marked ×], ko:{ memory
    index: its Korean shown }, went:the last spot gone to }. The detective never says which spot is right. */
 const CAP_MAP = { x:498, y:(768 - CAP_MH * .95) / 2, k:.95 };   // the map paper (400 × 300 units) in the 1376 × 768 close look (the phone shows about x 488–888)
@@ -12116,7 +12131,7 @@ function capMark(id, who){
   if(st.x.includes(id)) return 'done';
   const by = (who ? [who] : CAP_MEM.map(([w]) => w).filter(capHeard)).find(w => CAP_RULES[w].includes(id)) || null;
   if(by){ st.x.push(id); capDrawn = id; saveGame(); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400);
-    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600); }
+    if(capLeft().length === 1) setTimeout(() => { capSolve(); capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600); }
   return by;
 }
 function capRedrawAll(){ if(capTalk) renderCapTalk(); if(S.investigate && placeObj()?.capMap) capRedraw(); }
@@ -12126,16 +12141,10 @@ function capMapArt(){
   const bg = capLookBg(capLookAt());   // opened from 소지품 anywhere: that place behind it
   const paper = `<rect x="${M.x - 10}" y="${M.y - 10}" width="${W + 20}" height="${H + 20}" rx="10" fill="#FFF8EA" stroke="${CAP_INK}" stroke-width="3"/>` + capPaper(M);
   const left = CAP_SPOTS.filter(s => !st.x.includes(s.id));
-  // one spot left (circled): 여기로 가기 under the map paper, below that spot (v4: beside it, it covered the next clump)
-  let go = '';
-  // the app's big honey button (user request 2026-12-10: was a drawn yellow box; .pill.big's btn-honey, 293x125, its
-  // 62px ends kept and only the middle stretched, as the buttons' border-image)
-  if(left.length === 1){ const s = left[0], w = 116, h = 38, gx = Math.min(X(400) - w, Math.max(M.x, X(s.x + s.w / 2) - w / 2)), y = M.y + H + 36;
-    const e = 62 * h / 125, art = 'assets/ui/parts/btn-honey.webp', slice = (x, sw, vx, vw) =>
-      `<svg x="${x}" y="${y - h / 2}" width="${sw}" height="${h}" viewBox="${vx} 0 ${vw} 125" preserveAspectRatio="none"><image href="${art}" width="293" height="125"/></svg>`;
-    go = `<g class="cap-go" data-cap="${s.id}">${slice(gx, e, 0, 62)}${slice(gx + e, w - 2 * e, 62, 169)}${slice(gx + w - e, e, 231, 62)}` +
-      `<text x="${gx + w / 2}" y="${y + 5.5}" text-anchor="middle" font-family="Paperlogy Display, Paperlogy, sans-serif" font-size="15" fill="${CAP_INK}">여기로 가기</text></g>`; }
-  return bg + `<g class="look-keep"><g class="cap-board">${paper}</g>${go}</g>`;
+  // one spot left (circled): solved, Penny is told (her action, user request 2026-12-10: was 여기로 가기 under it); a
+  // save from before the flag gets it here
+  if(CAP_SPOTS.filter(s => !st.x.includes(s.id)).length === 1) capSolve();
+  return bg + `<g class="look-keep"><g class="cap-board">${paper}</g></g>`;
 }
 // dug up and opened (design 7절): the tin, Penny's class's letters and their photo under the big tree
 function capOpenArt(){   // the picture (1200 × 896) at the look's height, the tin and the photo in the middle; the yard behind, dimmed
@@ -12144,50 +12153,45 @@ function capOpenArt(){   // the picture (1200 × 896) at the look's height, the 
     `<image href="assets/places/capsule/capsule-open.webp" x="${688 - 830 * k}" width="${1200 * k}" height="768"/>`;   // the capsule and the photo (v2, 2026-12-10) in the middle of a phone
 }
 function capRedraw(){ const art = $('#art'); art.dataset.scene = ''; renderScene(); }
-// 여기로 가기: the map closed, the place with that spot, the camera at it; the bush patch can be looked at there, anywhere
-// else the detective says it does not fit and the map by the gate opens again with its × kept
-function capGo(id){
-  const st = capState(), spot = CAP_SPOTS.find(s => s.id === id);
-  st.went = id; saveGame();
+// the map down to one spot: solved (Penny's tell opens); the detective's thought "Let's tell Penny."
+function capSolve(){ if(S.flags.has('cap-solved')) return; S.flags.add('cap-solved'); saveGame(); checkThoughts();
+  // on the map in 소지품 (a close look): said over it once the O is drawn; under a classmate's bubble, as their map closes
+  setTimeout(() => { if(S.investigate && placeObj()?.capMap && thoughts.length && !linesPlaying()) playThought(); }, 1400); }
+// Penny told (her action capBush): back in the place, the bush patch tappable (cap-at-bush), the camera slid to it
+function capToBush(){
+  const spot = CAP_SPOTS.find(s => s.id === CAP_ANSWER);
   $('#backTab').click();
   setTimeout(() => {
     if(!S.investigate) return;
-    S.known.add(spot.place);
     if(S.place !== spot.place) enterPlace(spot.place);
     setTimeout(() => {
       if(!S.investigate || S.place !== spot.place) return;
-      // the scene drawn first (the bush patch tappable), then the camera; a pan cut short (1 in 2 in a playtest, user
-      // pick 2026-12-09) is finished at once
-      if(id === CAP_ANSWER){ S.flags.add('cap-at-bush'); saveGame(); renderScene(); }
+      renderScene();
+      // a pan cut short (1 in 2 in a playtest, user pick 2026-12-09) is finished at once
       const left = () => Math.min(Math.max(0, spot.px / 100 * artWrap.scrollWidth - artWrap.clientWidth / 2), artWrap.scrollWidth - artWrap.clientWidth);
       requestAnimationFrame(() => {
         if(!S.investigate || S.place !== spot.place) return;
         artWrap.scrollTo({ left:left(), behavior:'smooth' });
         setTimeout(() => { if(S.investigate && S.place === spot.place && Math.abs(artWrap.scrollLeft - left()) > 30) artWrap.scrollLeft = left(); }, 900);
       });
-      if(id === CAP_ANSWER) return;
-      setTimeout(() => placeLines([{ key:'not-here', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 맞지 않아. 다시 보자.' }],
-        () => { if(!S.investigate || S.place !== spot.place) return; enterPlace('gate'); setTimeout(() => { if(S.investigate && S.place === 'gate') openInspect('schoolmap', 'gate'); }, 300); }), 700);
     }, 300);
   }, 250);
 }
 // taps on the map (before the close look's own: the paper and the cards keep it open, look-keep; off them it closes)
 $('#art').addEventListener('click', e => {
   if(!S.investigate || !placeObj()?.capMap) return;
-  const t = e.target.closest('.cap-spot, .cap-go');
+  const t = e.target.closest('.cap-spot');
   if(!t) return;
   e.stopPropagation();
   if(panMoved){ panMoved = false; return; }
-  const st = capState();
-  if(t.matches('.cap-spot')){ const by = capMark(t.dataset.cap);
-    if(by === 'done') return;
-    if(by){ playSfx('#markX'); capRedraw(); return toast(`${PEOPLE[by].name}의 기억과 맞아요.`); }
-    playSfx('#closeClick'); return toast(CAP_MEM.some(([w]) => capHeard(w)) ? '들은 기억으로는 아직 지울 수 없어요.' : '동창들의 기억을 먼저 들어 보세요.'); }
-  if(t.matches('.cap-go')) return capGo(t.dataset.cap);
+  const by = capMark(t.dataset.cap);
+  if(by === 'done') return;
+  if(by){ playSfx('#markX'); capRedraw(); return toast(`${PEOPLE[by].name}의 기억과 맞아요.`); }
+  playSfx('#closeClick'); toast(CAP_MEM.some(([w]) => capHeard(w)) ? '들은 기억으로는 아직 지울 수 없어요.' : '동창들의 기억을 먼저 들어 보세요.');
 }, true);
-// the map's hint (the magnifier): the way out of it once one spot is left; else a memory to hear again, never a spot
+// the map's hint (the magnifier): once one spot is left, tell Penny; else a memory to hear again, never a spot
 function capHintTarget(){
-  const go = $('#art .cap-go'); if(go) return { el:go, key:'cap-go' };
+  if(capLeft().length === 1){ const o = $('#art .cap-board'); return o ? { el:o, key:'cap-tell' } : null; }   // solved: tell Penny
   const el = $('#art .cap-board');   // no cards under the map now: ask the classmates again (user decision 2026-12-08)
   return el ? { el, key:['max', 'lulu', 'bo'].some(id => S.flags.has(`heard:${id}`)) ? 'cap-ask' : 'cap-ask0' } : null;
 }
@@ -13935,6 +13939,15 @@ const idPic = doll => `<span class="id-pic">${doll}</span>`;
 const WARDROBE = [
   // drawn in this order, so a coat is under a bag and glasses under a hat (body pieces: the same place on every animal,
   // their bodies are one; cut by scripts/cut-player-outfits.py from player-outfits-v1-higgsfield-original.png)
+  // 하의 (user request 2026-12-10): laid first, over the drawn navy shorts and under the top, so a top covers the
+  // waistband. From player-bottoms-v1-higgsfield-original.png by scripts/cut-player-bottoms.py, which fits each to the
+  // shorts' width and the short legs (trousers end over the sneakers' top, the skirt below the knee) and prints w, at
+  { part:'bottom', ko:'하의', items:[
+    { id:'plaid', ko:'체크 바지', src:'assets/characters/player/outfit/bottom-plaid.webp', w:50.395, at:[24.934, 72.323] },
+    { id:'jeans', ko:'청바지', src:'assets/characters/player/outfit/bottom-jeans.webp', w:47.105, at:[26.579, 72.287] },
+    { id:'grey', ko:'교복 바지', src:'assets/characters/player/outfit/bottom-grey.webp', w:46.974, at:[26.645, 72.324] },
+    { id:'skirt', ko:'체크 치마', src:'assets/characters/player/outfit/bottom-skirt.webp', w:64.079, at:[18.092, 72.303] },
+  ] },
   { part:'top', ko:'윗옷', items:[
     // the user's own cutouts (user request 2026-12-03: keep only these; the first cut-from-sheet versions deleted),
     // each fitted over the place the earlier piece had (same width and top; shoes keep the bottom)
@@ -13952,7 +13965,16 @@ const WARDROBE = [
     { id:'satchel', ko:'가죽 가방', src:'assets/characters/player/outfit/bag-satchel.webp', w:50.132, at:[32.763, 51.667] },
   ] },
   { part:'glasses', ko:'안경', items:[
-    { id:'round', ko:'동그란 안경', src:'assets/characters/player/outfit/glasses-round.webp', w:64.079, at:[18.158, 32.319] },
+    // sunglasses (user request 2026-12-10: the round glasses fitted only the rabbit's face, their arms stuck out of the
+    // others'; six pairs drawn with no temple arms): from player-sunglasses-v3-higgsfield-original.png by
+    // scripts/cut-player-sunglasses.py, which prints w and at per animal (the eyes are in one place, the squirrel's
+    // face narrower)
+    { id:'round', ko:'동그란 선글라스', src:'assets/characters/player/outfit/sun-round.webp', w:{ rabbit:50.492, fox:50.492, raccoon:50.492, squirrel:43.849 }, at:{ rabbit:[24.789, 32.150], fox:[24.789, 32.150], raccoon:[24.789, 32.150], squirrel:[29.159, 32.878] } },
+    { id:'black', ko:'검은 선글라스', src:'assets/characters/player/outfit/sun-black.webp', w:{ rabbit:50.556, fox:50.556, raccoon:50.556, squirrel:43.904 }, at:{ rabbit:[24.722, 33.123], fox:[24.722, 33.123], raccoon:[24.722, 33.123], squirrel:[29.101, 33.723] } },
+    { id:'heart', ko:'하트 선글라스', src:'assets/characters/player/outfit/sun-heart.webp', w:{ rabbit:50.569, fox:50.569, raccoon:50.569, squirrel:43.915 }, at:{ rabbit:[24.716, 32.501], fox:[24.716, 32.501], raccoon:[24.716, 32.501], squirrel:[29.095, 33.182] } },
+    { id:'star', ko:'별 선글라스', src:'assets/characters/player/outfit/sun-star.webp', w:{ rabbit:50.561, fox:50.561, raccoon:50.561, squirrel:43.908 }, at:{ rabbit:[24.719, 30.617], fox:[24.719, 30.617], raccoon:[24.719, 30.617], squirrel:[29.099, 31.547] } },
+    { id:'aviator', ko:'보잉 선글라스', src:'assets/characters/player/outfit/sun-aviator.webp', w:{ rabbit:50.559, fox:50.559, raccoon:50.559, squirrel:43.906 }, at:{ rabbit:[24.721, 32.744], fox:[24.721, 32.744], raccoon:[24.721, 32.744], squirrel:[29.100, 33.393] } },
+    { id:'cateye', ko:'캣아이 선글라스', src:'assets/characters/player/outfit/sun-cateye.webp', w:{ rabbit:50.559, fox:50.559, raccoon:50.559, squirrel:43.906 }, at:{ rabbit:[24.721, 32.996], fox:[24.721, 32.996], raccoon:[24.721, 32.996], squirrel:[29.100, 33.612] } },
   ] },
   { part:'hat', ko:'모자', items:[
     { id:'deerstalker', ko:'탐정 모자', src:'assets/characters/player/hat-deerstalker.webp', w:35.79,
@@ -13970,9 +13992,10 @@ function playerDoll(id = playerAnimal(), outfit = playerOutfit()){
   const parts = WARDROBE.map(p => {
     const it = p.items.find(i => i.id === outfit[p.part]);
     const at = it && (Array.isArray(it.at) ? it.at : it.at[id]);   // one place for all, or one per animal (the hat)
-    if(!at) return '';
+    const w = it && (typeof it.w === 'number' ? it.w : it.w[id]);   // one width, or one per animal (the sunglasses)
+    if(!at || !w) return '';
     const [l, t] = at;
-    return `<img src="${it.src}" alt="" style="left:${l}%;top:${t}%;width:${it.w}%">`;
+    return `<img src="${it.src}" alt="" style="left:${l}%;top:${t}%;width:${w}%">`;
   });
   // the head goes in before the glasses, only over clothes that reach up to it (a top or a bag)
   if(outfit.top || outfit.bag) parts.splice(WARDROBE.findIndex(p => p.part === 'glasses'), 0, head);
@@ -14420,7 +14443,7 @@ function renderCaseList(){
     const open = ALL_CASES_OPEN || solved.includes(c.id), done = (match ? matchesDone() : spellsDone()).includes(c.id);
     const ic = match ? MATCH_THUMB
       : '<span class="cf-spell" aria-hidden="true"><i>a</i><i>b</i><i>c</i></span>';
-    const note = open ? (done ? '완료 · 다시 하면 도토리 1개' : '도토리 5개') : `${c.no}${'2459'.includes(c.no.slice(-1)) ? '를' : '을'} 해결하면 열려요`;
+    const note = open ? (done ? '완료 · 다시 하면 치즈 1개' : '치즈 5개') : `${c.no}${'2459'.includes(c.no.slice(-1)) ? '를' : '을'} 해결하면 열려요`;
     const foot = !open ? `<span class="cf-gnote">${note}</span>` : done ? '<span class="cf-gnote">완료</span>' : `<span class="cf-gnote acorn">${note}</span>`;
     return `<button class="cf cf-game${open ? '' : ' locked'}${done ? ' solved' : ''}" type="button" ${open ? `${match ? 'data-match' : 'data-spell'}="${c.id}"` : `data-locked="${note}"`} aria-label="${name}${done ? ` (${note})` : open ? '' : ' 잠김'}"><span class="cf-fl"></span><span class="cf-tab">훈련</span>
       ${done ? '<span class="cf-stw"><span class="cf-st" role="img" aria-label="완료"></span></span>' : ''}
@@ -14661,33 +14684,44 @@ function drawBoardString(){
 }
 new ResizeObserver(() => { if(homeTab === 'cases' && !$('#caseList').hidden) drawBoardString(); }).observe($('#caseCards'));
 document.fonts?.ready.then(() => drawBoardString());
-/* ---------- 도토리 저금통 (acorn bank) ----------
-   User decision 2026-11-23: a finished word game (spelling padlock, word matching) puts acorns in a jar kept on this
+/* ---------- 치즈 (the bank; acorns in a jar until 2026-12-10) ----------
+   User decision 2026-11-23: a finished word game (spelling padlock, word matching) puts the game's money on this
    device: 5 the first time that game's slot on the board is done, 1 each time after (and from the test buttons). The
-   notebook's hint uses a case's own three acorns first, then takes from the jar. The jar shows on the case board. */
+   notebook's hint uses a case's own three first, then takes from the bank. Shown as cheese (user pick 2026-12-10: the
+   detective is a mouse now; C안, a chip, no jar); the names in the code and the saved key stay acorn* so counts carry on. */
 const ACORN_BANK_KEY = 'detective.acornBank';
 const REWARD_FIRST = 5, REWARD_AGAIN = 1;
 const acornBank = () => Math.max(0, +readJSON(ACORN_BANK_KEY, 0) || 0);
 function setAcornBank(n){ try { localStorage.setItem(ACORN_BANK_KEY, JSON.stringify(Math.max(0, n))); } catch {} renderAcornBank(); }
-// empty below 3, half full below 15, then full
-const jarPic = n => `assets/ui/acorn-jar-${n < 3 ? 0 : n < 15 ? 1 : 2}.webp`;
 function renderAcornBank(){
   const n = acornBank();
-  document.querySelectorAll('.acorn-bank').forEach(el => { el.querySelector('b').textContent = n; el.setAttribute('aria-label', `도토리 ${n}개`); });
+  document.querySelectorAll('.acorn-bank').forEach(el => { el.querySelector('b').textContent = n; el.setAttribute('aria-label', `치즈 ${n}개`); });
 }
 // a word game's done card opens with the chime of a line written down right
 function doneChime(){ const c = $('#correctChime'); c.currentTime = 0; c.play().catch(() => {}); }
-// the done panel's reward: acorns drop into the jar one by one (a click each), then the totals
+// the done panel's reward (user pick 2026-12-10, C안: no jar): cheese pieces pop up one by one from the middle and fly
+// into the cheese chip below, which counts up and bounces (a click each); +n above it
 function giveAcorns(box, n){
   const before = acornBank(); setAcornBank(before + n);
-  box.innerHTML = `<img class="ab-jar" src="${jarPic(before)}" alt=""><span class="ab-count"><span class="plus">+0</span><span class="total">저금통 ${before}개</span></span>`;
-  const jar = box.querySelector('.ab-jar'), plus = box.querySelector('.plus'), total = box.querySelector('.total');
+  box.innerHTML = `<span class="ab-count"><span class="plus">+0</span></span>` +
+    `<span class="ab-chip" role="img" aria-label="가진 치즈 ${before}개"><img src="assets/ui/icons-v2/cheese.webp" alt=""><b>${before}</b></span>` +
+    `<span class="ab-total">가진 치즈</span>`;
+  const plus = box.querySelector('.plus'), chip = box.querySelector('.ab-chip'), count = chip.querySelector('b');
   for(let i = 0; i < n; i++) setTimeout(() => {
     if(!box.isConnected) return;
-    const a = document.createElement('img'); a.className = 'ab-drop'; a.src = 'assets/ui/icons-v2/acorn.webp'; a.alt = '';
+    const a = document.createElement('img'); a.className = 'ab-fly'; a.src = 'assets/ui/icons-v2/cheese.webp'; a.alt = '';
     box.appendChild(a);
-    setTimeout(() => { a.remove(); plus.textContent = `+${i + 1}`; total.textContent = `저금통 ${before + i + 1}개`; jar.src = jarPic(before + i + 1); sgTick?.(); }, 600);
-  }, 500 + i * 260);
+    const b = box.getBoundingClientRect(), c = chip.querySelector('img').getBoundingClientRect();
+    const dx = c.left + c.width / 2 - (b.left + b.width / 2), dy = c.top + c.height / 2 - (b.top + 18);
+    const land = () => { a.remove(); plus.textContent = `+${i + 1}`; count.textContent = before + i + 1; chip.setAttribute('aria-label', `가진 치즈 ${before + i + 1}개`);
+      chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); sgTick?.(); };
+    if(calmMotion()) return land();
+    a.animate([
+      { transform:'translate(0, 0) scale(.5) rotate(0deg)', opacity:0 },
+      { transform:`translate(${dx * .25}px, -36px) scale(1.15) rotate(-14deg)`, opacity:1, offset:.35 },
+      { transform:`translate(${dx}px, ${dy}px) scale(.8) rotate(8deg)`, opacity:1 }
+    ], { duration:700, easing:'cubic-bezier(.3,.7,.4,1)', fill:'forwards' }).onfinish = land;
+  }, 450 + i * 300);
 }
 /* ---------- 철자 금고 (spelling safe) ----------
    A word game on the case board, after every third case (user decision 2026-11-23, design/minigame-words.html ②,
@@ -14826,7 +14860,7 @@ function sgOpen(){
   sg.lock = true;
   $('#sgSafe').classList.add('open');
   $('#sgLockImg').src = 'assets/ui/padlock-open.webp';
-  if(sg.first && !sg.inCase){ const a = document.createElement('img'); a.className = 'sg-acorn'; a.src = 'assets/ui/icons-v2/acorn.webp'; a.alt = ''; $('.sg-lockart').appendChild(a); setTimeout(() => a.remove(), 950); }
+  if(sg.first && !sg.inCase){ const a = document.createElement('img'); a.className = 'sg-acorn'; a.src = 'assets/ui/icons-v2/cheese.webp'; a.alt = ''; $('.sg-lockart').appendChild(a); setTimeout(() => a.remove(), 950); }
   sgSound(SG_OPEN); if(!sg.inCase) setTimeout(() => { if(sg) pronounceWord(w); }, 350);
   $('#sgTrack').style.width = `${(sg.at + 1) / sg.words.length * 100}%`;
   const last = sg.at === sg.words.length - 1 && !sg.inCase;
@@ -15083,7 +15117,7 @@ $('#devSafe').onclick = () => openSafeGame(null);
 $('#devMatch').onclick = () => openMatchGame(null);
 $('#devSpell').onclick = () => openSpellGame(null);
 // a handful of acorns for trying 꾸미기's shop on this device
-$('#devCost').onclick = () => { setAcornBank(acornBank() + 10); toast(`도토리 ${acornBank()}개`); };
+$('#devCost').onclick = () => { setAcornBank(acornBank() + 10); toast(`치즈 ${acornBank()}개`); };
 function openCaseList(tab = 'cases'){
   if(PACK){ saveGame(); saveOff = true; location.href = location.pathname + (tab === 'cases' ? '#cases' : ''); return; }
   stopVoice(); hideBubble(); openSheet(null); homeTab = tab; renderHome(); $('#caseList').hidden = false;
@@ -15676,7 +15710,7 @@ new ResizeObserver(homeSpot).observe(homePan);
 /* 옷장: opened from 마이's character card (moved from 홈, user decision 2026-12-04); a tab per part, a card per piece (the first is 없음 = the basic
    outfit), each card showing the character's head wearing it. A tap puts it on and saves at once */
 // the tabs from head to feet (the drawing order is WARDROBE's)
-const WARD_TABS = [{ part:'card', ko:'배경' }, ...['hat', 'glasses', 'top', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k))];   // the first: the background in the card's photo
+const WARD_TABS = [{ part:'card', ko:'배경' }, ...['hat', 'glasses', 'top', 'bottom', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k))];   // the first: the background in the card's photo
 let wardPart = WARD_TABS[0].part;
 function openWardrobe(){
   if(!playerAnimal()) return;
@@ -15689,7 +15723,7 @@ function openWardrobe(){
    whatever is worn already (and the card background picked) counts as owned */
 const OWNED_KEY = 'detective.owned';
 const FREE_WEAR = ['card:paper', 'top:trench', 'shoes:brown', 'hat:deerstalker'];
-const WEAR_PRICE = { card:3, glasses:4, shoes:4, top:6, bag:6, hat:8, 'card:park':5, 'card:stars':5 };
+const WEAR_PRICE = { card:3, glasses:4, shoes:4, bottom:5, top:6, bag:6, hat:8, 'card:park':5, 'card:stars':5 };
 const wearPrice = (part, id) => WEAR_PRICE[`${part}:${id}`] ?? WEAR_PRICE[part];
 function ownedWear(){
   let list = readJSON(OWNED_KEY, null);
@@ -15702,20 +15736,20 @@ function ownedWear(){
   return new Set([...FREE_WEAR, ...list]);
 }
 const ownsWear = (part, id) => !id || ownedWear().has(`${part}:${id}`);
-const priceTag = n => `<span class="price"><img src="assets/ui/icons-v2/acorn.webp" alt="">${n}</span>`;
+const priceTag = n => `<span class="price"><img src="assets/ui/icons-v2/cheese.webp" alt="">${n}</span>`;
 let wardBuying = null;   // { price, buy }: what the yes does (a 꾸미기 piece, or a magnifier in a case)
 function askBuy(part, id, ko){
   const price = wearPrice(part, id);
   if(acornBank() < price){
     replayAnim(document.querySelector(`[data-ward-item="${id}"], [data-ward-bg="${id}"]`), 'shake', 600);
-    return toast(`도토리가 ${price}개 필요해요. 지금 ${acornBank()}개예요.`);
+    return toast(`치즈가 ${price}개 필요해요. 지금 ${acornBank()}개예요.`);
   }
   wardBuying = { price, buy:() => {
     try { localStorage.setItem(OWNED_KEY, JSON.stringify([...ownedWear(), `${part}:${id}`])); } catch(e){}
     wearIt(part, id); } };
   const last = ko.charCodeAt(ko.length - 1), batchim = last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 > 0;
   $('#wardBuyText').textContent = `${ko}${batchim ? '을' : '를'} 살까요?`;
-  $('#wardBuySub').textContent = `도토리 ${price}개를 써요. 지금 ${acornBank()}개 있어요.`;
+  $('#wardBuySub').textContent = `치즈 ${price}개를 써요. 지금 ${acornBank()}개 있어요.`;
   $('#wardBuy').hidden = false;
 }
 $('#wardBuy').addEventListener('click', e => {
@@ -15731,10 +15765,10 @@ $('#wardBuy').addEventListener('click', e => {
 // 꾸미기 shop's own popup; bought, the hint the player tapped for is used at once (then: useHint or useFindHint)
 const HINT_PRICE = 2;
 function askHintBuy(then){
-  if(acornBank() < HINT_PRICE){ replayAnim($('#acornHint'), 'shake', 600); return toast(`도토리가 ${HINT_PRICE}개 필요해요. 지금 ${acornBank()}개예요.`); }
+  if(acornBank() < HINT_PRICE){ replayAnim($('#acornHint'), 'shake', 600); return toast(`치즈가 ${HINT_PRICE}개 필요해요. 지금 ${acornBank()}개예요.`); }
   wardBuying = { price:HINT_PRICE, buy:() => { S.hints = Math.max(0, S.hints) + 1; saveGame(); renderHint(); then(); } };
   $('#wardBuyText').textContent = '돋보기 1개를 살까요?';
-  $('#wardBuySub').textContent = `도토리 ${HINT_PRICE}개를 써요. 지금 ${acornBank()}개 있어요.`;
+  $('#wardBuySub').textContent = `치즈 ${HINT_PRICE}개를 써요. 지금 ${acornBank()}개 있어요.`;
   $('#wardBuy').hidden = false;
 }
 // put on a piece (or the card background) that is owned
@@ -15981,7 +16015,8 @@ function makeF(item){
 let sx = null, wbTab = 'all', wbHide = false, goalOpen = false, cardKey = null, cardFrom = 'words', cardKo = {};
 function startLearn(){
   const t = studyToday();
-  if(t.set && t.set.kind === 'learn'){ sx = t.set; return; }
+  // a set kept before 2026-12-10 may stop on an answered question (계속 is gone: asked again) or keep one choice out as a number
+  if(t.set && t.set.kind === 'learn'){ sx = t.set; sx.out = [].concat(sx.out ?? []); if(sx.state){ sx.state = null; sx.tries = 0; sx.out = []; } return; }
   const pool = studyPool(), keys = newWords(pool, srsAll()).slice(0, 5).map(w => w.key);
   if(!keys.length) return;
   sx = { kind:'learn', phase:'cards', keys, card:0, know:{}, qs:[], i:0, tries:0, state:null, first:{}, redo:[], right:0, asked:0, up:0 };
@@ -16012,26 +16047,31 @@ function sxSay(){
   if(q.type === 'C'){ const w = poolWord(studyPool(), q.key); return playMissed(w.cid, `${w.pid}:${w.qid}`); }
   if(q.type !== 'B') pronounceWord(q.key);
 }
-// a choice: right → green and the answer above; wrong the first time → that choice out, the sound again; twice → the answer
+// a choice (user request 2026-12-10: no 계속, and no going on past a wrong one): wrong → that choice out (greyed), the
+// sound again, pick again until it is right (spelling: the tiles back; from the second miss its spelling shown to copy);
+// right → green and the answer above, the word said, then the next question on its own. The level counts the tries:
+// right first 2, after one miss 1, after more 0 (both of these come back once at the end)
+const SX_ON = 1300;   // ms the right answer stays before the next question
 function sxJudge(ok, k){
   const q = sx.qs[sx.i];
-  if(!ok && !sx.tries){ sx.tries = 1; sx.out = k; if(q.type === 'E') sx.spell = []; renderStudy(); if(q.type !== 'B') setTimeout(sxSay, 350); return; }
-  sx.state = ok ? 'ok' : 'bad'; sx.picked = k;
+  if(!ok){ sx.tries++; if(k !== undefined) sx.out = [...[].concat(sx.out ?? []), k]; if(q.type === 'E') sx.spell = []; renderStudy(); if(q.type !== 'B') setTimeout(sxSay, 350); return; }
+  sx.state = 'ok'; sx.picked = k;
   if(!q.redo){
     sx.asked++;
-    if(ok && !sx.tries) sx.right++;
-    const was = sx.first[q.key], now = ok ? (sx.tries ? 1 : 2) : 0;
+    if(!sx.tries) sx.right++;
+    const was = sx.first[q.key], now = !sx.tries ? 2 : sx.tries === 1 ? 1 : 0;
     sx.first[q.key] = was === undefined ? now : Math.min(was, now);
     if(now !== 2) sx.redo.push(q.type === 'F' ? q.item : q.key);
   }
-  if(ok && q.type !== 'F') setTimeout(() => pronounceWord(q.key), 250);
-  if(ok && q.type === 'F') setTimeout(sxSay, 250);
+  if(q.type !== 'F') setTimeout(() => pronounceWord(q.key), 250);
   renderStudy();
+  const at = sx.i, run = sx;
+  setTimeout(() => { if(sx === run && sx.phase === 'quiz' && sx.i === at && sx.state === 'ok') sxNext(); }, SX_ON);
 }
 function sxPick(k){ const q = sx.qs[sx.i]; if(!sx.state) sxJudge(q.choices[k] === q.answer, k); }
 function sxSpellCheck(){ const q = sx.qs[sx.i]; if(!sx.state) sxJudge((sx.spell || []).map(i => q.tiles[i]).join('') === q.answer); }
 function sxNext(){
-  sx.i++; sx.tries = 0; sx.state = null; sx.out = sx.picked = undefined; sx.spell = [];
+  sx.i++; sx.tries = 0; sx.state = null; sx.out = []; sx.picked = undefined; sx.spell = [];
   if(sx.i >= sx.qs.length && sx.redo.length){
     // what was missed comes back once at the end (no level change from these): a word as 듣고 뜻 고르기, a line as itself
     const pool = studyPool();
@@ -16096,11 +16136,11 @@ function studyMain(){
       </div>
       ${goalOpen ? `<div class="sx-goals"><span>하루 새 단어</span>${[3, 5, 10].map(n => `<button class="pill sm" type="button" data-sx-goal="${n}" aria-pressed="${n === goal}">${n}개</button>`).join('')}</div>` : ''}
       ${btn ? `<div class="sx-act">${btn}</div>` : ''}
-      <button class="sx-due" type="button" data-sx="review" ${due ? '' : 'disabled'}>
-        <span><b>복습하기</b>${due ? `<i class="sx-badge">${due}</i>` : ''}</span>
-        <small>${due ? (dueW ? `오늘 복습할 단어${dueW > REVIEW_MAX ? ` · 한 번에 ${REVIEW_MAX}개씩` : ''}` : '틀린 문장 다시 채우기') : `복습할 단어가 없어요${tomorrow ? ` · 내일 ${tomorrow}개` : ''}`}</small></button>
     </section>
     <div class="sx-grid">
+      <button class="sx-due" type="button" data-sx="review" ${due ? '' : 'disabled'}>
+        <span><b>복습하기${due ? `<i class="sx-badge">${due}</i>` : ''}</b>
+        <small>${due ? (dueW ? `오늘 복습할 단어${dueW > REVIEW_MAX ? ` · 한 번에 ${REVIEW_MAX}개씩` : ''}` : '틀린 문장 다시 채우기') : tomorrow ? `내일 ${tomorrow}개를 복습해요` : '배운 단어는 다음 날부터 복습해요'}</small></span>${due ? '<span class="sx-arrow" aria-hidden="true">›</span>' : ''}</button>
       <button class="sx-tile" type="button" data-study="words"><b>단어장</b><span>${learnedAll}개 배움</span></button>
       <button class="sx-tile" type="button" data-study="again"><b>틀린 문장</b><span>${missed ? `${missed}문장` : '없어요'}</span></button>
       <button class="sx-tile" type="button" data-study="grammar"><b>문법 노트</b><span>${bookGrammar().length}개</span></button>
@@ -16109,8 +16149,8 @@ function studyMain(){
     ${solved ? `<h2 class="st-sec">해결한 사건 <small>${solved}</small></h2>${studyReview()}` : ''}`;
 }
 function sxTop(n, of){
-  return `<div class="sx-top"><button class="sx-x" type="button" data-sx="quit" aria-label="그만하기">✕</button>
-    <div class="sx-bar"><i style="width:${Math.round(100 * n / Math.max(1, of))}%"></i></div><span>${n} / ${of}</span></div>`;
+  return `<div class="sx-top"><div class="sx-bar"><i style="width:${Math.round(100 * n / Math.max(1, of))}%"></i></div><span>${n} / ${of}</span>
+    <button class="sx-x close-button" type="button" data-sx="quit" aria-label="그만하기"></button></div>`;
 }
 const ASK = { A:'듣고 뜻을 골라요', B:'눌러서 들어 보고 맞는 소리를 골라요', C:'듣고 빈칸에 들어갈 말을 골라요', D:'들은 말을 골라요', E:'듣고 철자를 써요', F:'틀렸던 빈칸을 다시 채워요' };
 function studySession(){
@@ -16133,20 +16173,18 @@ function studySession(){
     const q = sx.qs[sx.i], total = sx.qs.length, top = sxTop(Math.min(sx.i + (sx.state ? 1 : 0), total), total);
     const w = q.type === 'F' ? null : poolWord(pool, q.key);
     const told = q.type === 'F' ? esc(q.answer) : `${esc(w.word)} = ${esc(WORDS[w.key][1])}`;
-    const cardLink = w ? `<button class="sx-link" type="button" data-sx-card="${esc(w.key)}">단어 카드</button>` : '';
     const res = sx.state === 'ok' ? `<p class="sx-res"><b>${sx.tries ? '다시 들으니 맞았어요' : '맞았어요!'}</b>${told}</p>`
-      : sx.state === 'bad' ? `<p class="sx-res no"><b>정답</b>${told} ${cardLink}</p>`
       : `<p class="sx-ask">${sx.tries && q.type === 'E' ? '다시 들어 보고 써요' : ASK[q.type]}</p>`;
     const head = q.type === 'B'
       ? `<div class="sx-mean">${esc(WORDS[w.key][1])}</div>${res}`
       : `<div class="sx-q"><button class="sx-play big" type="button" data-sx="say" aria-label="다시 듣기"></button>${res}</div>`;
-    const foot = sx.state ? `<div class="sx-foot"><button class="pill big" type="button" data-sx="next">계속</button></div>` : '';
     if(q.type === 'E'){
       const used = sx.spell || [], shown = sx.state ? [...q.answer] : used.map(i => q.tiles[i]);
-      const slots = [...q.answer].map((c, i) => `<button class="sx-slot${sx.state === 'ok' ? ' ok' : sx.state === 'bad' ? ' no' : ''}" type="button" data-sx-unspell="${i}" ${sx.state ? 'disabled' : ''}>${esc(shown[i] || '')}</button>`).join('');
+      const slots = [...q.answer].map((c, i) => `<button class="sx-slot${sx.state === 'ok' ? ' ok' : ''}" type="button" data-sx-unspell="${i}" ${sx.state ? 'disabled' : ''}>${esc(shown[i] || '')}</button>`).join('');
       const tiles = q.tiles.map((c, i) => `<button class="sx-tile-l" type="button" data-sx-spell="${i}" ${sx.state || used.includes(i) ? 'disabled' : ''}>${esc(c)}</button>`).join('');
-      return top + head + `<p class="sx-hint">${esc(WORDS[q.key][1])}</p><div class="sx-slots">${slots}</div>${sx.state ? '' : `<div class="sx-tiles">${tiles}</div>`}
-        ${sx.state ? foot : `<div class="sx-foot"><button class="pill big" type="button" data-sx="spell" ${used.length === q.answer.length ? '' : 'disabled'}>확인</button></div>`}`;
+      // missed twice: its spelling under the meaning, to copy (the only way on is to spell it right)
+      return top + head + `<p class="sx-hint">${esc(WORDS[q.key][1])}${sx.tries >= 2 && !sx.state ? ` · <b>${esc(q.answer)}</b>` : ''}</p><div class="sx-slots">${slots}</div>${sx.state ? '' : `<div class="sx-tiles">${tiles}</div>`}
+        ${sx.state ? '' : `<div class="sx-foot"><button class="pill big" type="button" data-sx="spell" ${used.length === q.answer.length ? '' : 'disabled'}>확인</button></div>`}`;
     }
     let body = '';
     if(q.type === 'C') body = `<p class="sx-sent">${markIn(w.sent, w.ans || w.word, sx.state ? '<mark>$1</mark>' : '<span class="sx-blank"></span>')}</p>`;
@@ -16160,11 +16198,12 @@ function studySession(){
       }).join('')}</p>`).join('')}<small>${esc(CASES.find(c => c.id === q.item.cid)?.title || '')} · ${esc(casePerson(q.item.cid, q.item.pid)?.name || '')}</small></div>`;
     }
     const label = v => q.type === 'A' ? WORDS[v][1] : (q.type === 'D' || q.type === 'F') ? v : wordText(v) === v && WORDS[v]?.[0] === 'n' ? poolWord(pool, v).word : wordText(v);
-    const cls = (v, i) => sx.state && v === q.answer ? 'ok' : sx.state === 'bad' && i === sx.picked ? 'no' : i === sx.out ? 'out' : '';
+    const out = i => [].concat(sx.out ?? []).includes(i);
+    const cls = (v, i) => sx.state && v === q.answer ? 'ok' : out(i) ? 'out' : '';
     return top + head + body +
       `<div class="sx-opts${q.type === 'B' ? ' b' : ''}">${q.choices.map((v, i) => q.type === 'B'
-        ? `<div class="sx-brow"><button class="sx-play" type="button" data-sx-hear="${i}" aria-label="${i + 1}번 소리 듣기"></button><button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${sx.state ? esc(label(v)) : `${i + 1}번 소리`}</button></div>`
-        : `<button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || i === sx.out ? 'disabled' : ''}>${esc(label(v))}</button>`).join('')}</div>${foot}`;
+        ? `<div class="sx-brow"><button class="sx-play" type="button" data-sx-hear="${i}" aria-label="${i + 1}번 소리 듣기"></button><button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || out(i) ? 'disabled' : ''}>${sx.state ? esc(label(v)) : `${i + 1}번 소리`}</button></div>`
+        : `<button class="sx-opt ${cls(v, i)}" type="button" data-sx-pick="${i}" ${sx.state || out(i) ? 'disabled' : ''}>${esc(label(v))}</button>`).join('')}</div>`;
   }
   // 결과
   const t = studyToday(), goal = studyGoal(), srs = srsAll();
@@ -16172,7 +16211,7 @@ function studySession(){
   const learn = sx.kind === 'learn', more = newWords(pool, srs).length;
   return `<div class="sx-result">
       ${learn ? `<small>오늘의 목표</small><div class="sx-big">${t.learned} / ${goal}</div>` : `<small>복습 끝</small><div class="sx-big">${sx.keys.length + (sx.sents || []).length}개</div>`}
-      ${sx.reward ? `<p class="sx-gift">${learn ? '목표 달성!' : '복습 다 했어요!'} 도토리 +${sx.reward}</p>` : ''}
+      ${sx.reward ? `<p class="sx-gift">${learn ? '목표 달성!' : '복습 다 했어요!'} 치즈 +${sx.reward}</p>` : ''}
       <div class="sx-row"><span>한 번에 맞힌 문제</span><b>${sx.right} / ${sx.asked}</b></div>
       ${learn ? `<div class="sx-row"><span>새로 배운 단어</span><b>${sx.keys.length}</b></div>` : `<div class="sx-row"><span>레벨이 오른 단어</span><b>${sx.up}</b></div><div class="sx-row"><span>새로 외운 단어</span><b>${sx.mastered || 0}</b></div>${(sx.sents || []).length ? `<div class="sx-row"><span>익힌 틀린 문장</span><b>${sx.sentsDone || 0}</b></div>` : ''}`}
       <div class="sx-row last"><span>연속 학습</span><b>${studyStreak()}일째</b></div>
@@ -16359,7 +16398,7 @@ function renderMe(){
       <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
       <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">DALTON'S OFFICE</span>
       <button class="me-dress" type="button" data-ward>꾸미기</button>
-      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/acorn.webp" alt=""></span></div>`;
+      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/cheese.webp" alt=""></span></div>`;
   // the four ranks as badges (the one now bigger, the ones ahead faint)
   const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
       `<span class="${i === rank ? 'now' : i > rank ? 'no' : ''}"><img src="assets/ui/me/rank-${i + 1}.webp" alt="">${label}</span>`).join('')}</div>
@@ -16759,7 +16798,45 @@ function renderPreviewTools(){
     `<div class="dev-case-list" id="previewCaseList" hidden>${cases.map(c => `<button class="devbtn" type="button" data-preview-case="${c.id}" aria-pressed="${previewCaseShown === c.id}">${name(c)}</button>`).join('')}</div></div>` +
     parts.map(([id, label]) => `<button class="devbtn" type="button" data-preview="${id}" aria-pressed="${here && id === PREVIEW}">${label}</button>`).join('') +
     (PREVIEW ? '<button class="devbtn" type="button" data-preview-end>미리보기 끝</button>' : '') +
-    '<button class="devbtn" type="button" data-stage-reset>스테이지 리셋</button>';
+    '<button class="devbtn" type="button" data-stage-reset>스테이지 리셋</button>' +
+    '<button class="devbtn" type="button" data-stage-study>학습에 담기</button>';
+}
+// 학습에 담기 (user request 2026-12-10: to see each stage's words and grammar reach 학습): the case picked above is marked
+// solved on the device, as at its end (no acorns, no first-check results), its review's grammar cards go into the
+// grammar book as if each bookmark were pressed (user request 2026-12-10: words came in but not grammar), and 학습 opens
+// on 홈 with how many of its words and grammar came in. 스테이지 리셋 takes the solved mark out again.
+const DEV_STUDY_KEY = 'detective.devStudy';
+// the grammar a case's review shows, as the bookmarks save it: its key grammar (else its three most used), each form
+// apart when the grammar has forms (reviewGrammar)
+function stageGrammar(id){
+  const c = CASES.find(x => x.id === id);
+  let keys = c?.keys || [];
+  if(!keys.length){
+    const n = {};
+    Object.values(packOfCase(id)?.grammarLines || (id === CASE_ID ? GRAMMAR_LINES : {})).flat().forEach(([g]) => n[g] = (n[g] || 0) + 1);
+    keys = Object.keys(n).filter(g => GRAMMAR[g]).sort((a, b) => n[b] - n[a]).slice(0, 3);
+  }
+  return keys.filter(g => GRAMMAR[g]).flatMap(g => GRAMMAR[g].examples ? GRAMMAR[g].examples.map(ex => `${g}#${ex.head}`) : [g]);
+}
+function studyStage(id){
+  try {
+    const ls = window.localStorage, all = JSON.parse(ls.getItem(SOLVED_KEY) || '[]');
+    ls.setItem(SOLVED_KEY, JSON.stringify([...all.filter(c => c !== id), id]));   // last: its words first on 학습
+    const book = JSON.parse(ls.getItem(GRAMMARBOOK_KEY) || '[]').map(x => GRAMMAR_RENAMED[x] || x);
+    ls.setItem(GRAMMARBOOK_KEY, JSON.stringify([...new Set([...book, ...stageGrammar(id)])]));
+    sessionStorage.setItem(DEV_STUDY_KEY, id); sessionStorage.setItem('detective.splashSkip', '1');
+  } catch(e){}
+  if(!PACK && !PREVIEW) return devStudyShow();
+  location.href = location.pathname + '#study';
+}
+// on 홈 after 학습에 담기: 학습, and a toast with the case's words in the pool
+function devStudyShow(){
+  let id = null; try { id = sessionStorage.getItem(DEV_STUDY_KEY); sessionStorage.removeItem(DEV_STUDY_KEY); } catch(e){}
+  if(!id) return;
+  const c = CASES.find(x => x.id === id), n = studyPool().filter(w => w.cid === id).length;
+  const book = new Set(bookGrammar()), g = stageGrammar(id).filter(x => book.has(x)).length;
+  openCaseList('study');
+  toast(`${c ? `${c.no} ${c.title}` : id}: 단어 ${n}개, 문법 ${g}개를 학습에 담았어요.`);
 }
 // 스테이지 리셋 (user request: in this list, for the case being played, not the whole game's 리셋): the case picked above
 // (the one on this page unless another is picked) starts over: its case in progress, its solved mark and its first-check
@@ -16784,6 +16861,7 @@ $('#devPreview').addEventListener('click', e => {
   const pick = e.target.closest('[data-preview-case]');
   if(pick){ previewCaseShown = pick.dataset.previewCase; return renderPreviewTools(); }
   if(e.target.closest('[data-stage-reset]')) return resetStage(previewCaseShown);
+  if(e.target.closest('[data-stage-study]')) return studyStage(previewCaseShown);
   const b = e.target.closest('[data-preview],[data-preview-end]'); if(!b) return;
   const param = CASE_PARAMS[b.dataset.preview ? previewCaseShown : CASE_ID];
   const query = [param && `case=${param}`, b.dataset.preview && `preview=${b.dataset.preview}`].filter(Boolean).join('&');
@@ -16860,9 +16938,9 @@ const JA = {
   '여기서는 찾을 게 없어요. 돌아가서 써 보세요.':'ここでは探すものがありません。もどって使ってみてください。',
   '여기서는 찾을 게 없어요. 다른 장소에 가서 써 보세요.':'ここでは探すものがありません。ほかの場所に行って使ってみてください。',
   '사건 시작':'事件開始', '예문 듣기':'例文を聞く', '준비 중이에요':'準備中です', '수사 중':'捜査中', '해결':'解決',
-  '완료 · 다시 하면 도토리 1개':'完了・もう一度やるとどんぐり1個', '도토리 5개':'どんぐり5個', '잠김':'ロック中', '훈련':'トレーニング',
+  '완료 · 다시 하면 치즈 1개':'完了・もう一度やるとチーズ1個', '치즈 5개':'チーズ5個', '잠김':'ロック中', '훈련':'トレーニング',
   '다시 수사하기':'もう一度捜査する', '이어서 수사':'捜査を続ける', '수사 시작':'捜査開始', '‹ 목록':'‹ リスト', '메모가 비어 있어요':'メモは空っぽです',
-  '잘했어요!':'よくできました！', '정답':'正解', '도토리 비용을 껐어요':'どんぐりの費用をオフにしました', '예문':'例文', '내 질문':'わたしの質問',
+  '잘했어요!':'よくできました！', '정답':'正解', '치즈 비용을 껐어요':'チーズの費用をオフにしました', '예문':'例文', '내 질문':'わたしの質問',
   '이 문법이 나온 문장':'この文法が出てきた文', '문법 노트 닫기':'文法ノートを閉じる', '사건 목록으로':'事件リストへ', '복습하기':'復習する',
   '학습으로':'学習へ', '단어':'単語', '문법':'文法', '다시 들을 문장이 없어요':'もう一度聞く文はありません', '단어를 모으면 열려요':'単語を集めると開きます',
   '아직 없어요':'まだありません', '해결한 사건':'解決した事件', '최근 모은 단어':'最近集めた単語', '오늘의 연습':'今日の練習', '틀린 문장':'まちがえた文',
@@ -16972,15 +17050,15 @@ const JA_RULES = [
   [/^심문 증거 (\d+)개 중 (\d+)개$/, (a, b) => `尋問の証拠 ${a}個中${b}個`],
   [/^용의자 심문에 필요한 증거를 (\d+)개 찾았어요\. \((\d+)\/(\d+)\)$/, (n, a, b) => `容疑者の尋問に必要な証拠を${n}個見つけました。(${a}/${b})`],
   [/^(\d+)개로 수사 시작$/, (n) => `${n}個で捜査開始`],
-  [/^도토리가 (\d+)개 필요해요\. 지금 (\d+)개예요\.$/, (a, b) => `どんぐりが${a}個必要です。いまは${b}個です。`],
-  [/^도토리 (\d+)개를 써요\. 지금 (\d+)개 있어요\.$/, (a, b) => `どんぐりを${a}個使います。いまは${b}個あります。`],
+  [/^치즈가 (\d+)개 필요해요\. 지금 (\d+)개예요\.$/, (a, b) => `チーズが${a}個必要です。いまは${b}個です。`],
+  [/^치즈 (\d+)개를 써요\. 지금 (\d+)개 있어요\.$/, (a, b) => `チーズを${a}個使います。いまは${b}個あります。`],
   [/^돋보기 1개를 살까요\?$/, () => '虫めがねを1個買いますか？'],
   [/^(.+?)[을를] 살까요\?$/, (what) => `${jaOne(what)}を買いますか？`],
-  [/^도토리 (\d+)개$/, (n) => `どんぐり ${n}個`],
-  [/^저금통 (\d+)개$/, (n) => `貯金箱 ${n}個`],
+  [/^치즈 (\d+)개$/, (n) => `チーズ ${n}個`],
+  [/^가진 치즈 (\d+)개$/, (n) => `持っているチーズ ${n}個`],
   [/^메모 (.+)$/, (m) => `メモ  ${m}`],
   [/^(\d+)번째 글자$/, (n) => `${n}文字目`],
-  [/^새 사건을 열 때 도토리 (\d+)개가 들어요$/, (n) => `新しい事件を開くとき、どんぐりが${n}個いります`],
+  [/^새 사건을 열 때 치즈 (\d+)개가 들어요$/, (n) => `新しい事件を開くとき、チーズが${n}個いります`],
   [/^문법 노트 · (.+)$/, (name) => `文法ノート · ${jaOne(name)}`],
   [/^(.+) 발음 듣기$/, (w) => `${jaOne(w)}の発音を聞く`],
   [/^(.+) 듣기$/, (w) => `${jaOne(w)}を聞く`],
@@ -19438,6 +19516,7 @@ Object.assign(JA, {
   "오늘 복습할 단어":"今日復習する単語",
   "틀린 문장 다시 채우기":"まちがえた文をもう一度うめる",
   "복습할 단어가 없어요":"復習する単語はありません",
+  "배운 단어는 다음 날부터 복습해요":"覚えた単語は次の日から復習します",
   "없어요":"ありません",
   "단어장":"単語帳",
   "학습 기록":"学習記録",
@@ -19496,11 +19575,12 @@ JA_RULES.unshift(
   [/^새 단어 (\d+)개 · 약 2분$/, (n) => `新しい単語${n}個・約2分`],
   [/^오늘 복습할 단어 · 한 번에 (\d+)개씩$/, (n) => `今日復習する単語・1回に${n}個ずつ`],
   [/^복습할 단어가 없어요 · 내일 (\d+)개$/, (n) => `復習する単語はありません・明日${n}個`],
+  [/^내일 (\d+)개를 복습해요$/, (n) => `明日${n}個を復習します`],
   [/^(\d+)개 배움$/, (n) => `${n}個習った`],
   [/^(\d+)개 외움$/, (n) => `${n}個おぼえた`],
   [/^(\d+)번 소리$/, (n) => `${n}番の音`],
   [/^(\d+)번 소리 듣기$/, (n) => `${n}番の音を聞く`],
-  [/^(목표 달성!|복습 다 했어요!) 도토리 \+(\d+)$/, (a, n) => `${jaOne(a)} どんぐり+${n}`],
+  [/^(목표 달성!|복습 다 했어요!) 치즈 \+(\d+)$/, (a, n) => `${jaOne(a)} チーズ+${n}`],
   [/^(\d+)일째$/, (n) => `${n}日目`],
   [/^(.+) → (.+) \(과거\)$/, (a, b) => `${a} → ${b}（過去）`],
   [/^(\d+)월 (\d+)일$/, (m, d) => `${m}月${d}日`],
@@ -19612,8 +19692,9 @@ if(PACK){
 } else {
   // the app opens on 홈 (on the case cards when coming back from another case); without a detective name, the first
   // meeting and naming come first (user request)
-  openCaseList(location.hash === '#cases' ? 'cases' : langReturn() ? 'me' : 'home');
+  openCaseList(location.hash === '#cases' ? 'cases' : location.hash === '#study' ? 'study' : langReturn() ? 'me' : 'home');
   if(!detectiveName()) meetDetective(null);
+  else setTimeout(devStudyShow, 300);   // 학습에 담기 from another page
   // ?folder=<case id>: that case's folder opened on the case cards, its key in it (the test tools' 이번 사건의 열쇠)
   const folderId = new URLSearchParams(location.search).get('folder');
   if(folderId && detectiveName()) setTimeout(() => {

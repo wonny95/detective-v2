@@ -9,14 +9,16 @@ Claude 제작, 2026-12-09(사용자 요청 "우선 탐정 목소리부터 녹음
 | `detective-penny-p0.mp3` | What's wrong, Penny? | `9d18378c-5f1b-424f-929b-299621e193ce` |
 | `detective-penny-p1.mp3` | Where did you bury it? | `375d986c-f07a-4ec3-8c14-ad189eec4744` |
 | `detective-max-act-m1.mp3` | What do you remember about the big tree? (`lulu-act-l1`·`bo-act-b1`은 이 파일 복사) | `d385976d-3ffa-46dc-8d5b-bdb5f9645a2e` |
-| `detective-penny-act-tell.mp3` | Penny! There's an old tree stump under the bushes. | `3f7c95f0-fa81-4c15-90bc-022584ec739a` |
+| `detective-penny-act-tell.mp3` | Penny! The big tree was by the flagpole. (2026-12-10 다시 녹음: 지도를 풀면 바로 알림. 예전 "…old tree stump under the bushes."는 `-v1`, 안 씀) | `f7bc5d57-9c7b-427a-a9d2-107f43b7f13d` |
+| `penny-look.mp3` (페니 Elena) | By the flagpole? Let's look under the bushes! (2026-12-10) | `15751584-2792-4054-8ef8-a1e81c010451` |
 | `detective-think-map.mp3` | Let's look at the map again. (2026-12-09 다시 녹음, 지도가 페니 것으로 바뀜) | `3d3526ce-784f-4dce-97ce-8ed343515f2c` |
 | `detective-think-penny.mp3` | Let's tell Penny. | `59a4ed75-5e9b-454d-a400-7609c1993ffd` |
 | `detective-stump.mp3` | There's an old tree stump under the bushes. | `5729f2c3-75ca-4b7e-98a3-5f3e6e26f9aa` |
-| `detective-not-here.mp3` | Hmm… that doesn't fit. Let me look again. | `498ccee1-24ff-4eae-ba16-352e412059f6` |
+| `detective-not-here.mp3` | Hmm… that doesn't fit. Let me look again. (안 씀: 틀린 곳으로 가는 갈래가 없음) | `498ccee1-24ff-4eae-ba16-352e412059f6` |
 | `detective-hint-cap-ask.mp3` | Let's ask Penny's classmates again. | `fe8bd38b-5121-4cf7-ae80-fa4d853da62d` |
 | `detective-hint-cap-ask0.mp3` | Let's ask Penny's classmates. (아직 아무에게도 안 물었을 때, 2026-12-09 추가, 0.15크레딧) | `304977c3-66a7-4adf-a882-ac02421523a7` |
-| `detective-hint-cap-go.mp3` | Let's go and look. | `9cc90d29-b936-404c-b09c-912e671416f7` |
+| `detective-hint-cap-go.mp3` | Let's go and look. (2026-12-10부터 안 씀: `여기로 가기`가 없어짐) | `9cc90d29-b936-404c-b09c-912e671416f7` |
+| `detective-hint-cap-tell.mp3` | Let's tell Penny. (`detective-think-penny.mp3` 복사, 2026-12-10) | — |
 | `../detective-clear-time-capsule.mp3` | We found the time capsule together! (홈, 사건을 마친 뒤) | `9b974db0-04fc-4890-8eed-0227ec7fed50` |
 
 ## 장소 살펴보기 (2026-12-10, 사용자 요청 "배경에 말할 요소들")

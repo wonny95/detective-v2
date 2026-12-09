@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 홈: 오늘의 목표와 복습 나누기 (시안 3)</title>
+<style>
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-4Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Paperlogy";src:url("../assets/fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Paperlogy Display";src:url("../assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400}
+:root{--ink:#4A3628;--soft:#7D6A58;--line:#DDD6C8;--disp:"Paperlogy Display","Paperlogy",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F3EC;font-family:"Paperlogy",system-ui,sans-serif;color:var(--ink);font-size:14.5px;line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:52px 24px 80px}
+h1{margin:0 0 4px;font-size:24px}
+.sub{color:var(--soft);margin:0 0 14px}
+.switch{display:inline-flex;gap:6px;align-items:center;margin:0 0 20px;font-size:13.5px;color:var(--soft)}
+.switch button{padding:6px 14px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 13px 13.5px stretch;background:none;font:inherit;color:var(--ink);cursor:pointer}
+.switch button[aria-pressed="true"]{border-image-source:url(../assets/ui/parts/btn-honey.webp)}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.opt{width:340px}
+.opt h2{margin:0 0 4px;font-size:18px}
+.opt p{margin:0 0 10px;font-size:13px;color:var(--soft)}
+
+/* the phone: the game's own 학습 page parts */
+.phone{width:340px;background:#FBF4E6;border-radius:28px;padding:18px 16px 16px;box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+.head b{font-family:var(--disp);font-size:24px;font-weight:400}
+.today{margin:0 0 14px;padding:16px 16px 12px;border:3px solid transparent;border-image:url(../assets/ui/parts/panel-wide.webp) 80 fill / 30px stretch}
+.goalrow{display:flex;align-items:center;gap:14px}
+.ring{flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(#E0A526 0deg,#E5DAC4 0);display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#FBF3DF}
+.ring b{position:relative;z-index:1;font-family:var(--disp);font-size:16px;font-weight:400}
+.tx b{display:block;font-family:var(--disp);font-size:17px;font-weight:400}.tx small{display:block;font-size:13px;color:var(--soft)}
+.go{display:block;width:100%;margin-top:12px;min-height:46px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 15px 15.5px stretch;background:none;font-family:var(--disp);font-size:16px;color:var(--ink)}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#B4583A;color:#fff;font-style:normal;font-size:12px;font-weight:700;vertical-align:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.tile{padding:12px 14px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-size:12.5px;line-height:1.4;color:var(--soft)}
+.tile b{display:block;font-family:var(--disp);font-size:15px;font-weight:400;color:var(--ink)}
+.tile.wide{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between}
+.tile.on{border-image-source:url(../assets/ui/parts/btn-honey.webp);color:var(--ink)}
+.off{opacity:.55}
+.sec{font-family:var(--disp);font-size:16px;margin:4px 2px 8px}
+.case{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 15px 15.5px stretch;font-size:13px}
+.case b{font-family:var(--disp);font-weight:400;font-size:14.5px}.case span{margin-left:auto;color:var(--soft);font-size:12.5px}
+/* B: the review's own card under the goal */
+.revcard{margin:-4px 0 14px;padding:12px 14px;border:3px solid transparent;border-image:url(../assets/ui/parts/panel-wide.webp) 80 fill / 26px stretch;display:flex;align-items:center;gap:10px}
+.revcard .tx{flex:1}
+.revcard .btn{flex:none;padding:8px 16px;border:2px solid transparent;border-image:url(../assets/ui/parts/btn-honey.webp) 60 62 62 62 fill / 14px 14.5px stretch;font-family:var(--disp);font-size:14.5px}
+.revcard .btn.dim{border-image-source:url(../assets/ui/parts/btn-cream.webp);color:var(--soft)}
+.cap{margin:8px 2px 0;font-size:12.5px;color:var(--soft)}
+body:not(.due) [data-when="due"],body:not(.none) [data-when="none"]{display:none !important}
+</style>
+</head>
+<body class="due">
+<main>
+<h1>학습 홈: 오늘의 목표와 복습 나누기</h1>
+<p class="sub">2026-12-10 사용자: "오늘의 목표는 복습개념이 아니게". 목표 카드에는 오늘 새로 배우는 것(링 · 새 단어 N개 · 학습하기)만 두고, 복습은 따로 둔다. 복습 규칙(배운 다음 날부터 1·3·7·14·30일, 틀린 문장)은 그대로다.</p>
+<div class="switch">복습할 것이
+  <button type="button" data-set="due" aria-pressed="true">있을 때</button>
+  <button type="button" data-set="none" aria-pressed="false">없을 때</button>
+</div>
+
+<div class="row">
+
+<!-- A -->
+<div class="opt">
+  <h2>A. 칸 위에 넓은 복습 줄</h2>
+  <p>목표 카드 바로 아래, 네 칸 위에 복습을 한 줄로. 있으면 꿀색 줄과 개수, 없으면 흐리게 언제 켜지는지.</p>
+  <div class="phone">
+    <div class="head"><b>학습</b></div>
+    <section class="today">
+      <div class="goalrow"><div class="ring"><b>0/5</b></div><div class="tx"><b>오늘의 목표</b><small>새 단어 5개 · 약 2분</small></div></div>
+      <button class="go" type="button">학습하기</button>
+    </section>
+    <div class="grid">
+      <div class="tile wide on" data-when="due"><span><b>복습하기<i class="badge">8</i></b>오늘 복습할 단어 · 틀린 문장</span><span>›</span></div>
+      <div class="tile wide off" data-when="none"><span><b>복습하기</b>배운 단어는 다음 날부터 복습해요</span></div>
+      <div class="tile"><b>단어장</b>12개 배움</div>
+      <div class="tile"><b>틀린 문장</b>없어요</div>
+      <div class="tile"><b>문법 노트</b>1개</div>
+      <div class="tile"><b>학습 기록</b>0개 외움</div>
+    </div>
+    <div class="sec">해결한 사건 1</div>
+    <div class="case"><b>Case 01 사라진 연</b><span>복습 보기 ›</span></div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="opt">
+  <h2>B. 목표 아래 작은 복습 카드</h2>
+  <p>목표 카드와 같은 종이 패널을 작게 하나 더. 목표와 나란한 "오늘 할 일"이지만 링에는 세지 않는다.</p>
+  <div class="phone">
+    <div class="head"><b>학습</b></div>
+    <section class="today">
+      <div class="goalrow"><div class="ring"><b>0/5</b></div><div class="tx"><b>오늘의 목표</b><small>새 단어 5개 · 약 2분</small></div></div>
+      <button class="go" type="button">학습하기</button>
+    </section>
+    <section class="revcard" data-when="due"><div class="tx"><b>복습<i class="badge">8</i></b><small>오늘 복습할 단어 · 틀린 문장</small></div><span class="btn">복습하기</span></section>
+    <section class="revcard off" data-when="none"><div class="tx"><b>복습</b><small>배운 단어는 다음 날부터 복습해요</small></div><span class="btn dim">없어요</span></section>
+    <div class="grid">
+      <div class="tile"><b>단어장</b>12개 배움</div>
+      <div class="tile"><b>틀린 문장</b>없어요</div>
+      <div class="tile"><b>문법 노트</b>1개</div>
+      <div class="tile"><b>학습 기록</b>0개 외움</div>
+    </div>
+    <div class="sec">해결한 사건 1</div>
+    <div class="case"><b>Case 01 사라진 연</b><span>복습 보기 ›</span></div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="opt">
+  <h2>C. 네 칸 중 하나로</h2>
+  <p>복습이 틀린 문장도 다시 채우니, "틀린 문장" 칸 자리에 "복습" 칸. 칸은 그대로 넷, 화면이 가장 짧다.</p>
+  <div class="phone">
+    <div class="head"><b>학습</b></div>
+    <section class="today">
+      <div class="goalrow"><div class="ring"><b>0/5</b></div><div class="tx"><b>오늘의 목표</b><small>새 단어 5개 · 약 2분</small></div></div>
+      <button class="go" type="button">학습하기</button>
+    </section>
+    <div class="grid">
+      <div class="tile on" data-when="due"><b>복습하기<i class="badge">8</i></b>단어 · 틀린 문장</div>
+      <div class="tile off" data-when="none"><b>복습하기</b>배운 다음 날부터</div>
+      <div class="tile"><b>단어장</b>12개 배움</div>
+      <div class="tile"><b>문법 노트</b>1개</div>
+      <div class="tile"><b>학습 기록</b>0개 외움</div>
+    </div>
+    <div class="sec">해결한 사건 1</div>
+    <div class="case"><b>Case 01 사라진 연</b><span>복습 보기 ›</span></div>
+  </div>
+  <p class="cap">틀린 문장 목록은 복습하기 안에서, 또는 단어장처럼 따로 열지 않고 복습 문제로만 나온다.</p>
+</div>
+
+</div>
+</main>
+<script>
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+  document.body.className = b.dataset.set;
+  document.querySelectorAll('[data-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+</body>
+</html>
