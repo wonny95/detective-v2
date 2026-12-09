@@ -314,6 +314,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* the map's crayon marks drawn stroke by stroke (as the deduction board's), a wrong mark shakes the paper */
 .cap-draw image{clip-path:inset(0 100% 0 0);animation:dn-stroke .3s ease-out forwards}
 .cap-draw image + image{animation-delay:.22s}
+/* the last place's crayon loop (capPaper loop) drawn round as a hand would: the masks' strokes run along the loop from
+   its start at the bottom, counter-clockwise (as the deduction board's .ded-o), then its end over the start */
+.cap-o-run,.cap-o-end{stroke-dasharray:1 1;stroke-dashoffset:1}
+.cap-o-run{animation:cap-o .62s ease-in-out forwards}
+.cap-o-end{animation:cap-o .14s linear .62s forwards}
+@keyframes cap-o{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.cap-o-run,.cap-o-end{animation:none;stroke-dashoffset:0}}
 .cap-shake{animation:mt-shake .35s ease}
 /* the map's spot stickers (B3), each popping once as the map opens (user pick 2026-12-09) */
 .cap-ring{transform-box:fill-box;transform-origin:center}
@@ -661,9 +668,6 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .listen .hint .n{position:absolute;right:0;bottom:2px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--ink);color:#FFFDF7;font-family:var(--f-display);font-size:10px;line-height:16px;text-align:center}
 .listen .hint:disabled{opacity:.45}
 .note-page{position:relative}
-.note-page.checked::after{content:"확인됨";position:absolute;top:2px;right:4px;transform:rotate(-10deg);border:3px solid var(--no);border-radius:8px;padding:1px 10px;color:var(--no);font-family:var(--f-display);font-size:18px;opacity:.8;pointer-events:none}
-/* the first question's pin button sits in the page's top-right corner: the stamp goes just left of it */
-.note-page.checked:has(> .nblock:first-child .qlabel .nb-pin)::after{right:38px}
 /* checking a finished conversation: the notebook rises to the top (tabs stay visible above it) */
 .app.note-full .dock{height:calc(100% - 50px)}
 /* typing a blank on a phone (.typing, only when the keyboard really covers the screen): the notebook sits on the
@@ -677,8 +681,6 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .app.typing .bank,.app.typing .dock-foot{display:none}
 .app.notes-open.note-full .note-scrim{background:rgba(43,30,20,.68);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .app.note-full .chip,.app.note-full .bubble{visibility:hidden}
-.note-page.checked::after{animation:stamp-in .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes stamp-in{from{transform:rotate(-10deg) scale(1.8);opacity:0}}
 .replay-q{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;margin-left:6px;padding:0;vertical-align:middle}
 /* review: a full page the player always goes through after solving (user decision), one step at a time —
    result → lines missed at the first check (refill) → the case's grammar → new words (the player picks what goes
@@ -2265,7 +2267,6 @@ html[lang="ja"]{
   --f-body:"Paperlogy","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",system-ui,sans-serif;
   --f-hand:"Paperlogy","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",system-ui,sans-serif}
 html[lang="ja"] *{word-break:normal!important}
-html[lang="ja"] .note-page.checked::after{content:"確認済み"}
 .ja-miss{outline:2px solid #E0245E!important;outline-offset:1px}
 .home-page > .pill{align-self:flex-start}
 .linkbtn{border:0;background:none;padding:4px;text-decoration:underline;font-size:12px;color:var(--ink-soft);align-self:center}
@@ -2677,6 +2678,15 @@ html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%)
   background:url(assets/ui/parts/disc.webp) center/100% no-repeat;font:700 14px/1 var(--f-display);color:var(--ink)}
 .npassage{border:0;border-radius:12px;background:#F3EAD6;padding:10px 12px;margin:6px 0 4px}
 .npassage .np-ko{border-top:1.5px solid rgba(74,54,40,.12)}
+/* a map-marking classmate's page (capMemoHTML): the memory on the ruled line, its translation as a passage's, the small map
+   framed like an evidence photo */
+.cap-memo .cm-ko{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--berry);font-weight:700}
+.cap-memo .np-actions{margin-top:8px}
+.cap-mini{position:relative;display:block;width:100%;margin:12px 0 4px;padding:0;overflow:hidden;border:2px solid var(--ink);border-radius:6px;background:var(--paper-2)}
+.cap-mini .cm-map{display:block;width:100%}
+.cap-mini .cm-x{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.cap-mini .cm-x img{position:absolute;inset:0;width:100%;height:100%}
+button.cap-mini:active{transform:translateY(1px)}
 /* word cards in the notebook: the same hand-drawn button, small; the picked one turns honey (was a berry ring) */
 .word{border:2px solid transparent;border-radius:0;background:none;padding:5px 13px;border-image:url(assets/ui/parts/btn-cream.webp) 60 62 62 62 fill / 14px 14.5px stretch}
 .word.sel{outline:0;border-image-source:url(assets/ui/parts/btn-honey.webp)}
@@ -4406,12 +4416,12 @@ const CAP_SPOTS = [
   { id:'bench', img:'bench', x:43.3, y:227.1, w:23.3, h:12.9, place:'gate', px:18 },
   { id:'board', img:'board', x:149.2, y:234.2, w:21.7, h:5.8, place:'gate', px:28 },
   { id:'fieldtree', img:'tree', x:30.8, y:120.6, w:25, h:29.4, place:'field', px:13 },    // the tree past the sports ground (user request: instead of the sunshade)
-  { id:'bikerack', img:'bikerack', x:281.7, y:109.7, w:30, h:12, place:'gym', px:49 },
-  { id:'gymtree', img:'tree', x:247.5, y:102.2, w:25, h:29.4, place:'gym', px:76 },      // the young tree in its planter by the gym
-  // a goal at each end of the field (one picture turned) and a tree in the field's far corner: spots too (user request
-  // 2026-12-09, the goals were only drawn)
-  { id:'goalleft', img:'goal', x:25.8, y:61.9, w:20, h:31.5, turn:90, place:'field', px:12 },
-  { id:'goalright', img:'goal', x:220.8, y:61.9, w:20, h:31.5, turn:-90, place:'field', px:88 },
+  { id:'bikerack', img:'bikerack', x:262, y:109.7, w:30, h:12, place:'gym', px:49 },
+  { id:'gymtree', img:'tree', x:300, y:104, w:25, h:29.4, place:'gym', px:76 },      // the young tree in its planter by the gym, right of the bike rack (user request 2026-12-10: left of it, by the wall, it looked like a corner)
+  // a goal at each end of the field (one picture turned, its mouth to the field: user report 2026-12-10, they faced the
+  // walls) and a tree in the field's far corner: spots too (user request 2026-12-09, the goals were only drawn)
+  { id:'goalleft', img:'goal', x:32, y:61.9, w:20, h:31.5, turn:-90, place:'field', px:12 },
+  { id:'goalright', img:'goal', x:215, y:61.9, w:20, h:31.5, turn:90, place:'field', px:88 },
   { id:'cornertree', img:'tree', x:212, y:23, w:25, h:29.4, place:'field', px:92 },
   { id:'cornertreeleft', img:'tree', x:30, y:23, w:25, h:29.4, place:'field', px:8 }   // the field's near corner too (user request 2026-12-09)
 ];
@@ -4423,8 +4433,12 @@ const CAP_DECOR = [
 // the hedge by the flagpole; any two leave two or three): Max the soccer field side (the left half), Lulu all not by the
 // front wall, Bo the two corners (user decision 2026-12-09: was "close to the main gate", it ruled out too much and
 // how close was not plain)
-const CAP_RULES = { max:['bushgate', 'bushleft', 'flowerbed', 'bench', 'board', 'fieldtree', 'goalleft', 'goalright', 'cornertree', 'cornertreeleft'],
-  lulu:['flowerbed', 'bench', 'board', 'fieldtree', 'bikerack', 'gymtree', 'goalleft', 'goalright', 'cornertree', 'cornertreeleft'],
+// Max: the soccer field side, the left half, the front yard's left side and its hedges too (most would cross those out
+// first); not the field's right goal and right corner tree, those are toward the gym (user decision 2026-12-10)
+const CAP_RULES = { max:['bushgate', 'bushleft', 'flowerbed', 'bench', 'board', 'fieldtree', 'goalleft', 'cornertreeleft'],
+  // Lulu: only what is plainly away from the front wall (the field, by the gym); the front yard's bench, flower bed and
+  // board are near it, not hers to rule out (user decision 2026-12-10: "right by the front wall" is not clear there)
+  lulu:['fieldtree', 'bikerack', 'gymtree', 'goalleft', 'goalright', 'cornertree', 'cornertreeleft'],
   bo:['bushleft', 'bushcorner', 'cornertree', 'cornertreeleft'] };
 const CAP_MH = 400 * 872 / 1168;
 const CAP_ANSWER = 'bush';
@@ -4460,9 +4474,10 @@ const CAPSULE_CASE = {
       // p1 written down: her classmates, and the places around the school where they are looking (her line after p1)
       unlocks:{ p1:{ people:['max', 'lulu', 'bo'], places:['field', 'gym'] } },
       // then her map of the school (user decision 2026-12-09: she hands it over, the places she narrowed it down to on
-      // it; it was a board by the gate): into 소지품, its close look opening as it lands
+      // it; it was a board by the gate): the map shown under her line flies into 소지품, and stays there (user request
+      // 2026-12-10: opening it big again as it landed looked unnatural; 소지품 → 보기 opens it)
       after:{ p1:{ lines:[ { key:'classmates', en:"But there's no big tree now. My classmates are looking for the place around the school, too.", ko:'그런데 지금은 큰 나무가 없어. 내 동창들도 학교 여기저기서 그 자리를 찾고 있어.' },
-        { key:'map', en:"Here's a map of our school. The tree was near one of these places.", ko:'우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.', capMap:true } ], give:'schoolmap', look:'schoolmap' } },   // capMap: the map under her bubble while she says it (user request 2026-12-09)
+        { key:'map', en:"Here's a map of our school. The tree was near one of these places.", ko:'우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.', capMap:true, handOver:true } ], give:'schoolmap', fromMap:true } },   // capMap: the map under her bubble while she says it (user request 2026-12-09)
       // the stump found under the bushes: Penny is told, they dig (the opened capsule's close look), then the ending
       actions:[ { id:'tell', button:'Penny에게 알리기', when:['!stump-found'], en:"Penny! There's an old tree stump under the bushes.", ko:'페니! 덤불 밑에 오래된 나무 밑동이 있어.',
         lines:[ { key:'dig', en:"Really? Let's dig there!", ko:'정말? 거기를 파 보자!' } ], flag:'box-open', inspect:'capsuleopen' } ]
@@ -4508,17 +4523,37 @@ const CAPSULE_CASE = {
     // the main gate and the front yard (design 4절): the bush patch by the flagpole opens its close look once the map has
     // sent the player there (the map is Penny's now, in 소지품; the board in the picture is only a board)
     { id:'gate', x:50, y:90, mapArt:{ badge:'assets/places/capsule/gate.webp', w:13 }, label:'Main Gate', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
-      clues:[ { label:'Bushes', inspect:'stump' } ],
-      spots:[ { clue:0, x:75.7, y:76.2, w:12.1, h:12.3, when:['!cap-at-bush'] } ] },
+      // looked at (prop: the detective's sentence only, user request 2026-12-10 "배경에 말할 요소들"): There is / There are,
+      // the now beside the case's There was / There were; never a map spot (bushes, bench, flower bed, board) or the
+      // flagpole by the answer
+      clues:[ { label:'Bushes', inspect:'stump' },
+        { label:'Clock', prop:true, en:"There's a big clock on the school. It's four o'clock.", ko:'학교에 큰 시계가 있어. 4시야.', audio:'audio/capsule/detective-prop-clock.mp3' },
+        { label:'Doors', prop:true, en:'There are two glass doors.', ko:'유리문이 두 개 있어.', audio:'audio/capsule/detective-prop-doors.mp3' },
+        { label:'Gate', prop:true, en:"The gate is open. There's a stone path to the school.", ko:'교문이 열려 있어. 학교까지 돌길이 있어.', audio:'audio/capsule/detective-prop-gate.mp3' } ],
+      spots:[ { clue:0, x:75.7, y:76.2, w:12.1, h:12.3, when:['!cap-at-bush'] },
+        { clue:1, x:49.3, y:7.5, w:6.4, h:12.1 }, { clue:2, x:46.8, y:47.1, w:11.4, h:13.5 }, { clue:3, x:22.3, y:70.2, w:6.4, h:26.9 } ] },
+    // the ending's place (user request 2026-12-10 "엔딩장면엔 모두 밑동이 있는곳에 모여야"): the yard by the stump, the bushes
+    // cleared, the hole dug (yard-end, scripts/cut-capsule-places.py); never on the map (doorOnly), only the ending goes there
+    { id:'stumpyard', doorOnly:true, label:'Main Gate', artWidth:CAP_W, artHeight:1548, sizeRef:768, floorShow:.08, clues:[], spots:[] },
     // the sports ground: one of the map's spots (the sunshade), nothing to tap
-    { id:'field', x:33, y:36, mapArt:{ badge:'assets/places/capsule/field.webp', w:13 }, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'field', x:33, y:36, mapArt:{ badge:'assets/places/capsule/field.webp', w:13 }, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
+      clues:[ { label:'Sunshade', prop:true, en:"There's a small sunshade. The cloth is white.", ko:'작은 차양이 있어. 천이 하얘.', audio:'audio/capsule/detective-prop-sunshade.mp3' },
+        { label:'Lines', prop:true, en:'There are white lines on the ground.', ko:'땅에 하얀 선이 있어.', audio:'audio/capsule/detective-prop-lines.mp3' },
+        { label:'Hills', prop:true, en:'There are hills behind the school.', ko:'학교 뒤에 언덕이 있어.', audio:'audio/capsule/detective-prop-hills.mp3' } ],
+      spots:[ { clue:0, x:3.5, y:39.5, w:18.5, h:29.8 }, { clue:1, x:34.5, y:57, w:21.8, h:12 }, { clue:2, x:54.5, y:16.5, w:22.7, h:6 } ] },
     // beside the gym: two of the map's spots, nothing to tap
-    { id:'gym', x:79, y:40, mapArt:{ badge:'assets/places/capsule/gym.webp', w:13 }, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'gym', x:79, y:40, mapArt:{ badge:'assets/places/capsule/gym.webp', w:13 }, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, 
+      clues:[ { label:'Gym doors', prop:true, en:"There are two big doors. They're closed.", ko:'큰 문이 두 개 있어. 닫혀 있어.', audio:'audio/capsule/detective-prop-gymdoors.mp3' },
+        { label:'Roof', prop:true, en:"There's a round roof on the gym.", ko:'체육관에 둥근 지붕이 있어.', audio:'audio/capsule/detective-prop-roof.mp3' },
+        { label:'Fence', prop:true, en:"There's a tall fence behind the wall.", ko:'담 뒤에 높은 울타리가 있어.', audio:'audio/capsule/detective-prop-fence.mp3' } ],
+      spots:[ { clue:0, x:10, y:50.3, w:11.1, h:26 }, { clue:1, x:35.5, y:12, w:26.4, h:27.7 }, { clue:2, x:85.5, y:51, w:14.5, h:11.3 } ] },
     // Penny's school map, big (design 6절, capMapArt): × on the spots, 여기로 가기; opened from 소지품 anywhere
     { id:'schoolmap', inspect:true, fixed:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, capMap:true, clues:[], spots:[] },
     // the bushes by the flagpole, close from inside the yard (capStumpArt): each clump cleared by a tap, swept away with leaves flying (clearCover, as the
     // kite's), then the stump under them, its line said by a tap (stump-found: Penny can be told)
-    { id:'stump', inspect:true, fixed:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, focusX:.5,
+    // keepOpen (user report 2026-12-10 "자꾸 이 화면에서 나가지는데"): a tap missing a clump said Nothing here.
+    // instead of closing it; once the stump is found and the detective says to tell Penny, it closes on its own (leaveLook)
+    { id:'stump', inspect:true, fixed:true, keepOpen:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, focusX:.5,
       clues:[
         ...CAP_BUSHES.map((b, i) => ({ label:'Bushes', take:`!bush-${i}`, lines:[], play:true, cover:`bush-${i}`, side:i % 2 ? 1 : -1 })),
         { label:'Stump', take:'!stump-found', play:true, lines:[ { key:'stump', en:"There's an old tree stump under the bushes.", ko:'덤불 밑에 오래된 나무 밑동이 있어.' } ] }
@@ -4536,7 +4571,7 @@ const CAPSULE_CASE = {
   ],
   thoughts:[
     { when:['!heard:max', '!heard:lulu', '!heard:bo'], line:{ key:'think-map', en:"Let's look at the map again.", ko:'지도를 다시 보자.' } },   // the map is Penny's now, in 소지품 (2026-12-09: was "Let's go back to the map by the main gate.")
-    { when:['!stump-found'], unless:['!box-open'], line:{ key:'think-penny', en:"Let's tell Penny.", ko:'페니에게 알리자.' } }
+    { when:['!stump-found'], unless:['!box-open'], leaveLook:true, line:{ key:'think-penny', en:"Let's tell Penny.", ko:'페니에게 알리자.' } }
   ],
   needed:[],
   // Penny in the gate's opening (right of the map board), Bo by the left gate pillar (both off the bushes; not nearer the
@@ -4553,8 +4588,10 @@ const CAPSULE_CASE = {
   items:{ schoolmap:{ label:"Penny's school map", en:"Penny's map of the school.", ko:'페니의 학교 지도.',
     img:'assets/places/capsule/schoolmap-item.webp', w:600, h:448, crop:[0, -76, 600, 600], use:{ anywhere:true, inspect:'schoolmap', label:'보기' } } },
   // the case map as the other stages' (user request 2026-12-08), its ground now Penny's school map itself (user request
-  // 2026-12-09: the round places as they were, only the background): wider than the screen, it slides sideways
-  map:'assets/places/capsule/schoolmap.webp', mapRatio:1752 / 1308, mapBoard:true,
+  // 2026-12-09: the round places as they were, only the background): wider than the screen, it slides sideways; the
+  // things on it drawn in, as part of the map, not stickers (user request 2026-12-10, scripts/make-capsule-board-map.py
+  // from CAP_SPOTS / CAP_DECOR; run it again when they move), the place badges over it
+  map:'assets/places/capsule/schoolmap-board.webp', mapRatio:1752 / 1308, mapBoard:true,
   // the magnifier in the map: where to look, never which spot
   // cap-ask0: none of the classmates asked yet, no "again" (user pick 2026-12-09)
   hints:{ 'cap-ask0':{ en:"Let's ask Penny's classmates.", ko:'페니의 동창들에게 물어보자.' }, 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
@@ -4563,11 +4600,14 @@ const CAPSULE_CASE = {
   ending:{
     // design 7절: the capsule out of the ground, opened together
     handoff:[
-      // everyone at the gate, by the bushes (the opened tin's lines are over its close look, capsuleopen)
-      { to:'penny', visit:{ max:{ place:'gate', x:53, floor:101, height:29 }, lulu:{ place:'gate', x:31, floor:100, height:32 } },
+      // everyone round the stump in the yard (the opened tin's lines are over its close look, capsuleopen): two on each side
+      // (close together: a phone's wide shot takes in about a third of the picture; Lulu and Bo a step behind)
+      { to:'penny', visit:{ lulu:{ place:'stumpyard', x:38.5, floor:84, height:31 }, penny:{ place:'stumpyard', x:44, floor:89, height:32 },
+        max:{ place:'stumpyard', x:57, floor:89, height:31 }, bo:{ place:'stumpyard', x:62.5, floor:84, height:34 } },
         open:{ who:'penny', key:'end2', en:'There was a big tree here. I remember now.', ko:'여기 큰 나무가 있었지. 이제 기억나.' },
         lines:[
-          { key:'end3', en:'Thank you, Detective!', ko:'고마워, 탐정!' }
+          // the camera pulls back to all four round the stump (user request 2026-12-10: everyone gathered there)
+          { key:'end3', wide:{ x:50.5, w:34 }, en:'Thank you, Detective!', ko:'고마워, 탐정!' }
         ] }
     ]
   }
@@ -7298,6 +7338,7 @@ const newSpeakerState = () => ({ phase:'wait', order:[], recording:null, notes:{
 const S = {
   cur:START, view:START, slow:(() => { try { return localStorage.getItem('detective.slowDefault') === 'on'; } catch(e){ return false; } })(), sel:null,   // 마이's 처음 듣기 속도 investigate:false,
   hints:3,           // acorn hints left for the whole case (shared by everyone)
+  hintKeys:[],       // the place hints already paid for: the same one again is free (user request 2026-12-10)
   findHints:3,       // no longer used: 단서 찾기 힌트 spends the same acorns as the notebook (acornHint)
   place:null, found:Object.fromEntries(PLACES.map(p => [p.id, new Set()])), evidence:[],
   known:new Set(PACK ? [PACK.people[START].place] : []),   // places someone has mentioned — only these appear on the map
@@ -7360,8 +7401,20 @@ const recordLocked = () => talkLocked() && per(S.cur).phase === 'record';
 let ending = null, endingRound = 0, endTimer;
 
 let toastT;
+// The toast and the new-people notices sit at the top, where a speech bubble is too (user report 2026-12-10: they
+// covered each other): while a bubble is up they move to just under it (its tail), and back up when it goes.
+function placeTopNotes(){
+  const bubble = $('#sayBubble'), r = !bubble.hidden && bubble.getBoundingClientRect();
+  ['#toast', '#discovery'].forEach(sel => {
+    const el = $(sel), host = el.offsetParent || el.parentElement;
+    if(!r || !r.height || !host){ el.style.top = ''; return; }
+    el.style.top = `${Math.round(r.bottom - host.getBoundingClientRect().top + 30)}px`;
+  });
+}
+new MutationObserver(placeTopNotes).observe($('#sayBubble'), { attributes:true, childList:true, subtree:true, characterData:true });
+if(window.ResizeObserver) new ResizeObserver(placeTopNotes).observe($('#sayBubble'));
 function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  const t = $('#toast'); t.textContent = msg; t.hidden = false; placeTopNotes();
   clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2400);
 }
 // new people and places, one ribbon each: [{ img, name, rest }] (rest: the Korean that follows the name; a place has no img)
@@ -7376,7 +7429,7 @@ function showDiscovery(items){
 }
 function popDiscovery(box, items){
   box.innerHTML = items.map((it, i) => `<div class="dv${it.img ? '' : ' place'}${it.item ? ' item' : ''}" style="--i:${i}">${it.img ? `<img src="${it.img}" alt="">` : ''}<span class="new">NEW</span><b>${esc(it.name)}</b><span class="rest">${esc(it.rest)}</span></div>`).join('');
-  box.classList.remove('out'); box.hidden = false;
+  box.classList.remove('out'); box.hidden = false; placeTopNotes();
   // one low marimba as the first ribbon pops in, however many there are
   const chime = $('#discoveryChime'); chime.currentTime = 0; chime.play().catch(() => {});
   clearTimeout(discoveryT);
@@ -7779,6 +7832,24 @@ $('#dockBody').addEventListener('click', e => {
 $('#dockBody').addEventListener('scroll', hideGloss);
 document.addEventListener('pointerdown', e => { if(!e.target.closest('.gw, .blank.ok[readonly]')) hideGloss(); }, true);
 
+// A classmate who marks the map (capmap actions: the capsule case) has nothing to write down, and their page stood
+// empty (user pick A1, 2026-12-10): the question and the memory heard on the ruled line, ▶ and 해석 under it as on
+// every page, and a small map of the menu map's picture with the × kept that this memory rules out (CAP_RULES);
+// a tap on it opens the big map (Penny's map in 소지품).
+function capMemoHTML(id){
+  const s = spk(id), heard = (s.actions || []).filter(a => a.capmap && S.flags.has(a.mark || a.flag));
+  if(!heard.length || typeof CAP_SPOTS === 'undefined') return '';
+  const kept = capState().x.filter(x => (CAP_RULES[id] || []).includes(x)), look = itemLook('schoolmap');
+  const marks = CAP_SPOTS.filter(o => kept.includes(o.id)).map(o => `<span class="cm-x" style="left:${(o.x + o.w / 2) / 4}%;top:${(o.y + o.h / 2) / CAP_MH * 100}%"><img src="assets/ui/crayon-x-thin-1.webp" alt=""><img src="assets/ui/crayon-x-thin-2.webp" alt=""></span>`).join('');
+  const map = `<img class="cm-map" src="${PACK.map}" alt="">${marks}`;
+  return heard.map(a => { const ref = `${id}:${a.id}`, ko = ANSWERS_KO[id]?.[a.id] || '';
+    return `<div class="nblock cap-memo" data-q="${a.id}"><span class="qlabel"><span class="qtext">${keyHtml(a.en)}</span></span>` +
+      `<div class="nline">${keyHtml(s.answers[a.id])}</div>` +
+      `<p class="cm-ko"${openPassageKo.has(ref) ? '' : ' hidden'}>${esc(ko)}</p>` +
+      `<div class="np-actions"><button class="replay-q" type="button" data-replay="${ref}" aria-label="다시 듣기">${playIcon}</button>` +
+      `<button class="pill sm ko-btn" type="button" data-cap-ko="${ref}" aria-pressed="${openPassageKo.has(ref)}" aria-label="해석">가</button></div>` +
+      (look ? `<button class="cap-mini" type="button" data-cap-mini aria-label="학교 지도 보기">${map}</button>` : `<div class="cap-mini">${map}</div>`) + `</div>`; }).join('');
+}
 function blockHTML(sIdx, qid, now){
   const s = spk(sIdx), p = per(sIdx), q = qs(s).find(x => x.id === qid);
   let n = 0;   // blank order, for the one-by-one light-up of a fresh check
@@ -8020,7 +8091,7 @@ function renderDock(){
   html += `<div class="note-page${vp.checked && !(live && p.feedback) ? ' checked' : ''}" id="notePage">${
     shown.length
       ? shown.map(qid => blockHTML(S.view, qid, live && qid === p.recording)).join('')
-      : `<div class="empty-note">${vp.order.length ? '기록을 완료한 질문이 여기에 모여요.' : '질문을 고르면 받아 적을 줄이 여기에 생겨요.'}</div>`
+      : capMemoHTML(S.view) || `<div class="empty-note">${vp.order.length ? '기록을 완료한 질문이 여기에 모여요.' : '질문을 고르면 받아 적을 줄이 여기에 생겨요.'}</div>`
   }</div>`;
 
   if(live && p.phase === 'record'){
@@ -8104,6 +8175,17 @@ function bindDock(){
     ko.hidden = !ko.hidden;
     openPassageKo[ko.hidden ? 'delete' : 'add'](button.dataset.passageKo);
     button.setAttribute('aria-pressed', !ko.hidden);
+  }));
+  body.querySelectorAll('[data-cap-ko]').forEach(button => button.addEventListener('click', () => {
+    const ko = button.closest('.cap-memo').querySelector('.cm-ko');
+    ko.hidden = !ko.hidden;
+    openPassageKo[ko.hidden ? 'delete' : 'add'](button.dataset.capKo);
+    button.setAttribute('aria-pressed', !ko.hidden);
+  }));
+  body.querySelectorAll('[data-cap-mini]').forEach(button => button.addEventListener('click', () => {
+    const look = itemLook('schoolmap'); if(!look) return;
+    const from = lookFrom(); setNotes(false);
+    if(S.place !== look || !S.investigate) openInspect(look, from);
   }));
   body.querySelectorAll('[data-present]').forEach(button => button.addEventListener('click', () => present(button.dataset.present)));
   body.querySelectorAll('[data-face]').forEach(button => button.addEventListener('click', () => { S.view = button.dataset.face; renderDock(); }));
@@ -8236,11 +8318,12 @@ function playGreeting(id){
 function playLines(id, lines, onDone, i = 0){
   const line = lines[i];
   if(S.investigate || S.cur !== id) return capPeekSet(false);
-  if(!line){ capPeekSet(false); return onDone?.(); }
+  if(!line){ if(!lines[i - 1]?.handOver) capPeekSet(false); return onDone?.(); }   // a map handed over goes as it is given (playBeats)
   const next = () => { greetingTimer = setTimeout(() => playLines(id, lines, onDone, i + 1), 400); };
   // a person's line, once said, waits for a tap too; it shows in the bubble at the top, its tail to them (user pick A,
   // the words with the voice): lines that are not written down in the notebook
-  const tapNext = () => waitTap(() => { if(S.investigate || S.cur !== id) return; capPeekSet(false); if(!ending) renderSay(null); next(); });
+  // handOver: the map under the bubble stays a moment after the line, until what follows hands it over (it flies from there)
+  const tapNext = () => waitTap(() => { if(S.investigate || S.cur !== id) return; if(!line.handOver) capPeekSet(false); if(!ending) renderSay(null); next(); });
   const theirs = (en, key, as) => {
     const say = () => speak(en, key, id, tapNext, null, as);
     if(!ending) renderSay({ who:id, en, ko:line.ko, photo:line.photo, replay:() => { dropTap(); say(); } });
@@ -8676,7 +8759,18 @@ $('#montage').addEventListener('click', e => {
    action's flag). capPeek: the same map with no button and no marking, under Penny's bubble as she hands it over. */
 let capTalk = null, capPeek = false, capPaperN = 0;   // capTalk: { who, a, pend } while open; pend: the × not checked yet
 function openCapTalk(who, a){ capTalk = { who, a, pend:[] }; capBlink(); renderCapTalk(); capTalkSay(); }
-function capPeekSet(on){ if(capPeek === on) return; capPeek = on; if(on) capBlink(); renderCapTalk(); }
+// capPeekLast: where the map under Penny's bubble was as it went (the map she hands over flies into 소지품 from there)
+let capPeekLast = null;
+function capPeekSet(on){
+  if(capPeek === on) return;
+  if(!on && !$('#capTalk').hidden) capPeekLast = { r:$('#ctArt').getBoundingClientRect(), at:Date.now() };
+  capPeek = on; if(on) capBlink(); renderCapTalk();
+}
+// the map just put away, as a place to fly from (flyFromHands): its middle, its height, upright; only right after it went
+function capPeekFrom(){
+  const p = capPeekLast; if(!p || Date.now() - p.at > 2500 || !p.r.width) return null;
+  return { x:p.r.left + p.r.width / 2, y:p.r.top + p.r.height / 2, len:p.r.height, rot:0, ratio:p.r.width / p.r.height };
+}
 function renderCapTalk(){
   const el = $('#capTalk'), on = !!capTalk || capPeek;
   if(el.hidden && on) el.dataset.placed = '';   // to be placed under the bubble before it is seen (fitCapTalk)
@@ -8760,7 +8854,7 @@ function capTalkCheck(){
   if(!pend.length) return closeCapTalk();   // nothing of theirs left to mark (the others' memories covered it)
   // all right: kept, as the board's map keeps a mark (the last spot circled once one is left)
   const st = capState(); st.x.push(...pend); capTalk.pend = []; capTalk.done = true; saveGame();
-  if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600);
+  if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600);
   playSfx('#correctChime'); renderCapTalk();
   clearTimeout(capSayT);
   const yes = CAP_SAY.yes[0], done = CAP_SAY.done;
@@ -9367,7 +9461,9 @@ function playThought(){
   const t = thoughts.shift(); if(!t) return;
   const revealed = unlock(t.unlocks) || {};
   pendingPins.push(...(revealed.places || [])); pendingPeople.push(...(revealed.people || []));
-  const after = () => { revealDiscoveries(); if(thoughts.length) playThought(); };
+  const after = () => { revealDiscoveries(); if(thoughts.length) return playThought();
+    // PACK.thoughts[].leaveLook: said in a close look with nothing left in it (the stump found): back to the place
+    if(t.leaveLook && S.investigate && placeObj()?.inspect) setTimeout(() => { if(S.investigate && placeObj()?.inspect && !linesPlaying()) $('#backTab').click(); }, 450); };
   // in a conversation: the detective's own bubble over the scene (violin case thoughts)
   if(!S.investigate){
     if(ending) return after();
@@ -9517,10 +9613,11 @@ function playBeats(){
     snap(beat.snap || []);
     let shown = (beat.snap || []).length ? 1400 : 0;
     if(beat.give && !S.items.includes(beat.give) && !S.handoffRound){
-      // held out in their pose (beat.from): it leaves their hands from there, and they stand as before
-      const from = beat.from && heldRect(beat.id, beat.from);
+      // held out in their pose (beat.from): it leaves their hands from there, and they stand as before; shown under their
+      // bubble (fromMap, Penny's school map, user request 2026-12-10: it only vanished): it flies into 소지품 from there
+      const from = beat.from && heldRect(beat.id, beat.from) || beat.fromMap && capPeekFrom();
       S.items.push(beat.give); saveGame();
-      if(from) renderScene(placeIdOf(S.cur));   // the pose without it (carry)
+      if(beat.from && from) renderScene(placeIdOf(S.cur));   // the pose without it (carry)
       if(from) gotItem(beat.give, from); else setTimeout(() => gotItem(beat.give), 300);
       shown = 2800;   // after the toast has gone
       // look: once it has landed in 소지품, its close look opens (the picnic bag, as the umbrella); no zooming out before
@@ -11976,6 +12073,16 @@ function capPaper(M, pend = []){
   // stroke by stroke the first time (capDrawn)
   const strokes = (a, b, x, y, w, h, id) => { const d = capDrawn === id ? ' class="cap-draw"' : '';
     return `<g${d} pointer-events="none"><image href="assets/ui/${a}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/><image href="assets/ui/${b}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/></g>`; };
+  // the red crayon loop round the one place left (user request 2026-12-10: its own shape as the × keep theirs, not
+  // squeezed to the hedge; drawn round like a real circle). The picture (crayon-o-1 the loop, -2 its end; 200x315, a
+  // tall loop) turned on its side and scaled evenly to the box's width; the first time, masks with a stroke along the
+  // loop (centre 100,157, radii 92x150, angles from the top, clockwise) bring it in from its start at 205deg.
+  const loop = (cx, cy, wide, id) => { const sc = wide / 315, draw = capDrawn === id, m1 = `capO${u}a`, m2 = `capO${u}b`;
+    const pt = d => { const r = d * Math.PI / 180; return `${(100 + 92 * Math.sin(r)).toFixed(1)} ${(157 - 150 * Math.cos(r)).toFixed(1)}`; };
+    const mask = (mid, cls, d) => `<mask id="${mid}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="320" height="435"><path class="${cls}" pathLength="1" d="${d}" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="butt"/></mask>`;
+    const masks = draw ? mask(m1, 'cap-o-run', `M${pt(205)} A92 150 0 0 0 ${pt(25)} A92 150 0 0 0 ${pt(205)}`) + mask(m2, 'cap-o-end', `M${pt(214)} A92 150 0 0 0 ${pt(138)}`) : '';
+    return `<g pointer-events="none" transform="translate(${cx} ${cy}) rotate(-82) scale(${sc}) translate(-100 -157.5)">${masks}` +
+      `<image href="assets/ui/crayon-o-1.webp" width="200" height="315"${draw ? ` mask="url(#${m1})"` : ''}/><image href="assets/ui/crayon-o-2.webp" width="200" height="315"${draw ? ` mask="url(#${m2})"` : ''}/></g>`; };
   // an object in its box (turn: a goal turned to face along the field, its picture's width the box's height)
   const obj = o => { const x = X(o.x), y = Y(o.y), w = o.w * k, h = o.h * k, cx = x + w / 2, cy = y + h / 2;
     return o.turn ? `<image href="${CAP_OBJ}${o.img}.webp" x="${cx - h / 2}" y="${cy - w / 2}" width="${h}" height="${w}" preserveAspectRatio="none" transform="rotate(${o.turn} ${cx} ${cy})"/>`
@@ -11995,7 +12102,7 @@ function capPaper(M, pend = []){
       const hit = `<rect x="${cx - hw / 2}" y="${cy - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>`;
       const sticker = `<g class="cap-ring${blink ? ' blink' : ''}" style="animation-delay:${i * .09}s" pointer-events="none"><g filter="url(#${stk})"${on ? ' opacity=".55"' : ''}>${obj(s)}</g></g>`;
       const mark = on ? strokes('crayon-x-thin-1', 'crayon-x-thin-2', cx - 17 * k, cy - 17 * k, 34 * k, 34 * k, s.id)
-        : last ? strokes('crayon-o-1', 'crayon-o-2', cx - (s.w / 2 + 12) * k, cy - 20 * k, (s.w + 24) * k, 40 * k, 'O') : '';
+        : last ? loop(cx, cy, (tw + 12) * k, 'O') : '';
       return `<g class="cap-spot" data-cap="${s.id}">${sticker}${hit}${mark}</g>`; }).join('');
 }
 // the spots not marked yet; the spot just marked (drawn stroke by stroke once)
@@ -12009,7 +12116,7 @@ function capMark(id, who){
   if(st.x.includes(id)) return 'done';
   const by = (who ? [who] : CAP_MEM.map(([w]) => w).filter(capHeard)).find(w => CAP_RULES[w].includes(id)) || null;
   if(by){ st.x.push(id); capDrawn = id; saveGame(); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400);
-    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600); }
+    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 900); }, 600); }
   return by;
 }
 function capRedrawAll(){ if(capTalk) renderCapTalk(); if(S.investigate && placeObj()?.capMap) capRedraw(); }
@@ -12021,16 +12128,20 @@ function capMapArt(){
   const left = CAP_SPOTS.filter(s => !st.x.includes(s.id));
   // one spot left (circled): 여기로 가기 under the map paper, below that spot (v4: beside it, it covered the next clump)
   let go = '';
-  if(left.length === 1){ const s = left[0], w = 92, gx = Math.min(X(400) - w, Math.max(M.x, X(s.x + s.w / 2) - w / 2)), y = M.y + H + 34;
-    go = `<g class="cap-go" data-cap="${s.id}"><rect x="${gx}" y="${y - 14}" width="${w}" height="28" rx="8" fill="#F1CE75" stroke="${CAP_INK}" stroke-width="2.5"/>` +
-      `<text x="${gx + w / 2}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${CAP_INK}">여기로 가기</text></g>`; }
+  // the app's big honey button (user request 2026-12-10: was a drawn yellow box; .pill.big's btn-honey, 293x125, its
+  // 62px ends kept and only the middle stretched, as the buttons' border-image)
+  if(left.length === 1){ const s = left[0], w = 116, h = 38, gx = Math.min(X(400) - w, Math.max(M.x, X(s.x + s.w / 2) - w / 2)), y = M.y + H + 36;
+    const e = 62 * h / 125, art = 'assets/ui/parts/btn-honey.webp', slice = (x, sw, vx, vw) =>
+      `<svg x="${x}" y="${y - h / 2}" width="${sw}" height="${h}" viewBox="${vx} 0 ${vw} 125" preserveAspectRatio="none"><image href="${art}" width="293" height="125"/></svg>`;
+    go = `<g class="cap-go" data-cap="${s.id}">${slice(gx, e, 0, 62)}${slice(gx + e, w - 2 * e, 62, 169)}${slice(gx + w - e, e, 231, 62)}` +
+      `<text x="${gx + w / 2}" y="${y + 5.5}" text-anchor="middle" font-family="Paperlogy Display, Paperlogy, sans-serif" font-size="15" fill="${CAP_INK}">여기로 가기</text></g>`; }
   return bg + `<g class="look-keep"><g class="cap-board">${paper}</g>${go}</g>`;
 }
 // dug up and opened (design 7절): the tin, Penny's class's letters and their photo under the big tree
 function capOpenArt(){   // the picture (1200 × 896) at the look's height, the tin and the photo in the middle; the yard behind, dimmed
   const k = 768 / 896;
   return capYard() + '<rect width="1376" height="768" fill="#2E2219" opacity=".45"/>' +
-    `<image href="assets/places/capsule/capsule-open.webp" x="${688 - 760 * k}" width="${1200 * k}" height="768"/>`;
+    `<image href="assets/places/capsule/capsule-open.webp" x="${688 - 830 * k}" width="${1200 * k}" height="768"/>`;   // the capsule and the photo (v2, 2026-12-10) in the middle of a phone
 }
 function capRedraw(){ const art = $('#art'); art.dataset.scene = ''; renderScene(); }
 // 여기로 가기: the map closed, the place with that spot, the camera at it; the bush patch can be looked at there, anywhere
@@ -12276,7 +12387,7 @@ const ART = {
   recipebook: () => recipeArt(),
   recipeopen: () => recipeOpenArt(),
   // the time capsule case, drawn by code until its pictures come
-  gate: () => capPlace('gate'), field: () => capPlace('field'), gym: () => capPlace('gym'),
+  gate: () => capPlace('gate'), field: () => capPlace('field'), gym: () => capPlace('gym'), stumpyard: () => `<image href="assets/places/capsule/stumpyard.webp" width="${CAP_W}" height="1548"/>`,   // the whole yard-end-v2 (2026-12-10)
   schoolmap: () => capMapArt(), stump: () => capStumpArt(),
   capsuleopen: () => capOpenArt(),
   // the neighbours' yard (scripts/cut-flowerbed-yard.py): the puppy Pablo throws his tennis ball to
@@ -12449,6 +12560,7 @@ const ART_FLOOR = {
   gate:    { src:'assets/places/capsule/gate-floor.jpg', h:560 },
   field:   { src:'assets/places/capsule/field-floor.jpg', h:560 },
   gym:     { src:'assets/places/capsule/gym-floor.jpg', h:560 },
+  stumpyard:{ src:'assets/places/capsule/stumpyard-floor.jpg', h:560 },   // the capsule case's ending place
   shop:    { src:'assets/places/montage/shop-floor.jpg', h:900 },
   toynest: { src:'assets/places/umbrella/toynest-floor.jpg', h:1015 },
   windmill:{ src:'assets/places/umbrella/windmill-floor.jpg', h:1025 },
@@ -12990,7 +13102,7 @@ $('#art').addEventListener('click', e => {
   // the Valentine packing: the gift boxes, the big box and its chocolates keep it open; only the room around closes it
   // (user request 2026-12-02: a tap on a box closed it)
   else if(S.investigate && placeObj().packing && e.target.closest('.pk-box, .pk-big, .pk-choc')) return;
-  else if(S.investigate && placeObj().inspect && !placeObj().balance && !placeObj().search && !e.target.closest('button, a')) $('#backTab').click();
+  else if(S.investigate && placeObj().inspect && !placeObj().balance && !placeObj().search && !placeObj().keepOpen && !e.target.closest('button, a')) $('#backTab').click();
   else tapFx(x, y, 'miss', 'Nothing here.');
 });
 
@@ -13272,7 +13384,7 @@ function findHintTarget(){
   };
   const npcs = [...$('#art').querySelectorAll('.scene-npc')].map(el => ({ el, kind:npcTodo(el.dataset.talk, refs) }));
   const npcHint = (kind, all) => { const els = npcs.filter(n => n.kind === kind).map(n => n.el); if(!els.length) return null;
-    const el = els.find(onScreen) || els[0]; return { el, also:all ? els.filter(e => e !== el) : [], key:`talk-${el.dataset.talk}` }; };
+    const el = els.find(onScreen) || els[0]; return { el, also:all ? els.filter(e => e !== el) : [], key:`talk-${el.dataset.talk}`, kind }; };
   const side = pl.side && !pl.rooms && S.known.has(pl.side.to) && placeTodo(pl.side.to, refs) && $(`[data-room="${pl.side.dir}"]:not([hidden])`);
   return spotHint(s => refs.has(`${pl.id}-${s.clue}`) || !!pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, new Set([pl.id])))
     || npcHint('ask') || npcHint('need')
@@ -13286,34 +13398,54 @@ function sayFindHint(key){
   if(line) placeLines([{ key:`hint-${key}`, en:line.en, ko:line.ko }]);
 }
 function wiggle(el){ el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle'); setTimeout(() => el.classList.remove('wiggle'), 700); }
+// A place hint is paid for once (user request 2026-12-10: when the same hint has to come again, the count stays): its
+// key (what it points at, and why for a person) kept in S.hintKeys. Run: whether it can go ahead (a magnifier left, or
+// paid before); it spends one only the first time.
+const hintPaid = key => !!key && (S.hintKeys ||= []).includes(key);
+function payHint(key){
+  if(hintPaid(key)) return;
+  spendAcorn();
+  if(key) S.hintKeys.push(key);
+}
+// the hint said in a toast as well (user request 2026-12-10: the glow alone is soft and short, easy to miss): what the
+// glowing thing does, as its button says it (Bushes 살펴보기, Bo와 대화), else only that something glows
+function hintToast(el){
+  const label = (el?.getAttribute('aria-label') || el?.textContent || '').replace(/\s+/g, ' ').trim();
+  toast(label && label.length <= 30 ? `돋보기 힌트: ${label}` : '돋보기 힌트: 반짝이는 곳을 살펴보세요.');
+}
 function useFindHint(){
   const pl = placeObj();
   if(!S.investigate || !pl || ending || $('#art .hinted, #foldBtn.hinted, .find-edge, .art-stage .think-place')) return;
-  if(acornsLeft() <= 0) return askHintBuy(useFindHint);
   const first = !pl.inspect && (PACK?.hintFirst || []).find(h => h.when.every(cond) && !(h.unless || []).some(cond) && (!h.at || h.at === S.place) && h.not !== S.place);
+  // no magnifier left: only a hint paid for before still shows (free); any other asks to get one
+  const target = first ? null : findHintTarget();
+  const key = first ? `first-${first.key}` : target ? `${target.key}${target.kind ? `:${target.kind}` : ''}` : null;
+  if(acornsLeft() <= 0 && !(key && hintPaid(key)) && (first || target)) return askHintBuy(useFindHint);
   if(first){
-    spendAcorn(); saveGame(); renderSceneHead(); closePropSay(); cancelCapture();
+    payHint(key); saveGame(); renderSceneHead(); closePropSay(); cancelCapture();
     placeLines([{ key:`hint-${first.key}`, en:first.en, ko:first.ko }]);
     const el = $(first.el); if(el){ el.classList.add('hinted'); wiggle(el); setTimeout(() => el.classList.remove('hinted'), 1800); }
+    hintToast(el);
     // glow: what sparkles with it (the sleigh's boxes, a tap on one opens the weighing too, user request 2026-12-07)
     if(first.glow) document.querySelectorAll(first.glow).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
     return;
   }
-  const target = findHintTarget();
   if(!target){
-    // nothing here and nothing anywhere, the deduction open: its button (a hint spent)
+    // nothing here and nothing anywhere, the deduction open: its button (a hint spent, once)
     const there = todoSomewhere(), go = !there && $('#accuseFoot:not([hidden]) button');
-    if(go){ spendAcorn(); saveGame(); renderSceneHead(); wiggle(go); return; }
+    if(go){ if(acornsLeft() <= 0 && !hintPaid('accuse')) return askHintBuy(useFindHint);
+      payHint('accuse'); saveGame(); renderSceneHead(); wiggle(go); hintToast(go); return; }
     // something elsewhere: the way out wiggles, a short note says where to try (user request 2026-11-17), no hint spent
     if(there && (pl.inspect || !ONE_PLACE)) wiggle(pl.inspect ? $('#backTab') : $('#mapTab'));
     sayFindHint('none');
     toast(!there ? '여기서는 찾을 게 없어요.' : pl.inspect ? '여기서는 찾을 게 없어요. 돌아가서 써 보세요.' : ONE_PLACE ? '여기서는 찾을 게 없어요.' : '여기서는 찾을 게 없어요. 다른 장소에 가서 써 보세요.');
     return;
   }
-  const { el, also = [], key } = target;
-  spendAcorn(); saveGame(); renderSceneHead();
+  const { el, also = [] } = target;
+  payHint(key); saveGame(); renderSceneHead();
   closePropSay(); cancelCapture();
-  sayFindHint(key);
+  sayFindHint(target.key);
+  hintToast(el);
   // (the side arrow already glowing while its place is new keeps its glow)
   [el, ...also].filter(e => e && !e.classList.contains('hinted')).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
   if(!el.closest('#art')) return;
@@ -14134,6 +14266,7 @@ const CASES = [
   // decided yet (the design suggests near Case 06), so last for now; pictures drawn by code until the Higgsfield ones
   { id:'time-capsule', no:'Case 12', title:'10년 전의 약속', en:'The Ten-Year Promise', art:'gate', cover:{ src:'assets/places/capsule/cover.jpg', alt:'시계가 달린 학교 건물과 정문 앞마당' }, playable:true,
     focus:'예전에 있던 것의 위치 듣기', keys:['there-was'],
+    photo:{ img:'assets/places/capsule/review-photo.webp', pos:'50% 50%' },   // the opened capsule and the class photo, cut from capsule-open-v2 (user request 2026-12-10)
     summary:'동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 구석은 아니었다고 기억했다. 학교 지도의 후보 열네 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.' },
   { id:'case04', no:'Case 13' }
 ];
@@ -16703,7 +16836,7 @@ const JA = {
   '인물':'人物', '메모':'メモ', '메모에 붙이기':'メモにはる', '떼기':'はがす', '내 생각':'わたしの考え', '빈칸':'空欄',
   '✓ 확인됨':'✓ 確認済み', '다시 확인':'もう一度確認', '계속':'続ける', '현장 사진':'現場の写真', '내밀기':'つきつける',
   '아직 수집한 증거가 없어요.':'まだ集めた証拠がありません。', '사건 브리핑':'事件の説明',
-  '질문을 고르면 받아 적을 줄이 여기에 생겨요.':'質問を選ぶと、書き取る行がここにできます。', '지문 보기':'本文を見る', '지문 접기':'本文を閉じる',
+  '질문을 고르면 받아 적을 줄이 여기에 생겨요.':'質問を選ぶと、書き取る行がここにできます。', '학교 지도 보기':'学校の地図を見る', '지문 보기':'本文を見る', '지문 접기':'本文を閉じる',
   'BGM 켜기':'BGMオン', 'BGM 끄기':'BGMオフ', '음… 다시 생각해 보자.':'うーん…もう一度考えてみよう。', '돋보기를 다 썼어요.':'虫めがねを使い切りました。',
   '더 채울 칸이 없어요.':'もううめる空欄がありません。', '발음을 재생하지 못했어요. 다시 눌러 주세요.':'発音を再生できませんでした。もう一度押してください。',
   '예문을 재생하지 못했어요. 다시 눌러 주세요.':'例文を再生できませんでした。もう一度押してください。', '완료':'完了',
@@ -19158,6 +19291,233 @@ Object.assign(JA, {
 });
 // ---- /단어 뜻·문법 (3단계) ----
 // a grammar point is shown cut in two (grammarPoint): the Korean, then its English example in a span of its own
+// 일본어 빠짐 (user request 2026-12-10 "일본어 개발 안된부분들 찾아내서 일본어 개발도 다해줘"): the time capsule case, the study tab,
+// the wardrobe and a few lines found missing by a scan of every Korean text
+Object.assign(JA, {
+  "탐정! 우리 좀 도와줘!":"探偵さん！わたしたちを助けて！",
+  "무슨 일이야, 페니?":"どうしたの、ペニー？",
+  "어디에 묻었는데?":"どこに埋めたの？",
+  "그런데 지금은 큰 나무가 없어. 내 동창들도 학교 여기저기서 그 자리를 찾고 있어.":"でも、今は大きな木がないの。わたしの同級生たちも、学校のあちこちでその場所をさがしているわ。",
+  "우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.":"これがわたしたちの学校の地図よ。木はこの中のどこか1か所の近くにあったの。",
+  "Penny에게 알리기":"ペニーに知らせる",
+  "페니! 덤불 밑에 오래된 나무 밑동이 있어.":"ペニー！しげみの下に古い木の切り株があるよ。",
+  "정말? 거기를 파 보자!":"本当？そこをほってみましょう！",
+  "하마 맥스":"カバのマックス",
+  "레서판다 룰루":"レッサーパンダのルル",
+  "알파카 보":"アルパカのボー",
+  "동창":"同級生",
+  "안녕, 탐정! 학교에 다시 오니 좋다.":"やあ、探偵さん！また学校に来られてうれしいな。",
+  "큰 나무에 대해 뭐가 기억나?":"大きな木について、何をおぼえてる？",
+  "어머! 네가 그 탐정이야?":"あら！あなたがあの探偵さん？",
+  "응? 뭐 도와줄까?":"ん？何か手伝おうか？",
+  "우리 타임캡슐을 찾고 있어. 10년 전에 친구들이랑 학교에 묻었거든. 도와줄래?":"わたしたちのタイムカプセルをさがしているの。10年前に友だちと学校に埋めたのよ。手伝ってくれる？",
+  "하나만 기억나. 큰 나무 밑에 묻었어. 학교에 큰 나무는 하나뿐이었어.":"ひとつだけおぼえているわ。大きな木の下に埋めたの。学校に大きな木は1本だけだったわ。",
+  "음, 생각해 볼게… 축구장 쪽이 아니라 체육관 쪽이었어.":"うーん、考えてみるね…サッカー場のほうじゃなくて、体育館のほうだったよ。",
+  "아, 이건 기억나! 앞 담 바로 옆이었어. 방과 후에 그 아래 앉아 있었지.":"あ、これはおぼえてる！前のへいのすぐそばだったわ。放課後にその下にすわっていたの。",
+  "딱 하나만 기억나. 구석은 아니었어.":"ひとつだけおぼえてる。すみっこじゃなかったよ。",
+  "학교에 큰 시계가 있어. 4시야.":"学校に大きな時計がある。4時だ。",
+  "유리문이 두 개 있어.":"ガラスのドアが2つある。",
+  "교문이 열려 있어. 학교까지 돌길이 있어.":"校門が開いている。学校まで石の道がある。",
+  "작은 차양이 있어. 천이 하얘.":"小さな日よけがある。布は白い。",
+  "땅에 하얀 선이 있어.":"地面に白い線がある。",
+  "학교 뒤에 언덕이 있어.":"学校のうしろに丘がある。",
+  "큰 문이 두 개 있어. 닫혀 있어.":"大きなドアが2つある。しまっている。",
+  "체육관에 둥근 지붕이 있어.":"体育館に丸い屋根がある。",
+  "담 뒤에 높은 울타리가 있어.":"へいのうしろに高いフェンスがある。",
+  "덤불 밑에 오래된 나무 밑동이 있어.":"しげみの下に古い木の切り株がある。",
+  "저기 있다! 우리 타임캡슐!":"あったわ！わたしたちのタイムカプセル！",
+  "봐! 우리 반 사진이야! 나무 밑에 우리 열두 명이 있었어.":"見て！ぼくたちのクラスの写真だ！木の下にぼくたち12人がいたんだ。",
+  "여기 큰 나무가 있었지. 이제 기억나.":"ここに大きな木があったのね。やっと思い出したわ。",
+  "지도를 다시 보자.":"地図をもう一度見よう。",
+  "페니에게 알리자.":"ペニーに知らせよう。",
+  "페니의 학교 지도.":"ペニーの学校の地図。",
+  "보기":"見る",
+  "학교 지도":"学校の地図",
+  "다 표시했어요":"全部しるしをつけました",
+  "페니의 동창들에게 물어보자.":"ペニーの同級生たちに聞いてみよう。",
+  "페니의 동창들에게 다시 물어보자.":"ペニーの同級生たちにもう一度聞いてみよう。",
+  "가서 보자.":"行って見てみよう。",
+  "맞아! 거기는 아니었어.":"そう！そこじゃなかったよ。",
+  "응, 거기는 아니야.":"うん、そこじゃないよ。",
+  "음… 거기는 잘 모르겠어.":"うーん…そこはよくわからないな。",
+  "내가 기억나는 건 그게 다야.":"わたしがおぼえているのはそれだけ。",
+  "잠깐! 지도를 다시 봐.":"待って！地図をもう一度見て。",
+  "음… 맞지 않아. 다시 보자.":"うーん…合わない。もう一度見よう。",
+  "들은 기억으로는 아직 지울 수 없어요.":"聞いた記憶だけでは、まだ消せません。",
+  "동창들의 기억을 먼저 들어 보세요.":"先に同級生たちの記憶を聞いてみましょう。",
+  "타임캡슐을 함께 찾았어!":"いっしょにタイムカプセルを見つけたね！",
+  "10년 전의 약속":"10年前の約束",
+  "시계가 달린 학교 건물과 정문 앞마당":"時計のある校舎と正門の前庭",
+  "동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 구석은 아니었다고 기억했다. 학교 지도의 후보 열네 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.":"同窓会の日、ペニー先生とクラスメートたちは、10年前に大きな木の下に埋めたタイムカプセルを掘り出そうとしたが、大きな木は切られてなくなっていた。マックスは木がサッカー場のほうではなく体育館のほうにあったと、ルルは前のへいのすぐそばだったと、ボーはすみっこではなかったとおぼえていた。学校の地図の候補14か所から合わない場所を消していくと、正門の右、旗ざおの横のへいの下のしげみが1つ残り、しげみをどけると古い木の切り株があった。みんなでいっしょにほって、タイムカプセルを開けた。",
+  "타임캡슐":"タイムカプセル",
+  "묻었다 (bury의 과거)":"埋めた（buryの過去）",
+  "학교":"学校",
+  "해, 년 (year의 복수)":"年（yearの複数）",
+  "큰 나무":"大きな木",
+  "정문":"正門",
+  "체육관":"体育館",
+  "골대":"ゴール",
+  "국기 게양대":"国旗のポール",
+  "(나무) 밑동, 그루터기":"（木の）切り株",
+  "반 친구들, 동창들":"クラスメート、同級生",
+  "쪽, 편":"側、ほう",
+  "축구장":"サッカー場",
+  "앞 담":"前のへい",
+  "방과 후에":"放課後に",
+  "눈썹":"まゆ毛",
+  "굵은, 두꺼운":"太い、厚い",
+  "이, 이빨":"歯",
+  "(챙 달린) 모자":"（つばのある）ぼうし",
+  "반창고, 붕대":"ばんそうこう、包帯",
+  "주머니들":"ポケット（複数）",
+  "목도리, 스카프":"マフラー、スカーフ",
+  "물방울무늬, 점들":"水玉もよう、点（複数）",
+  "그때 있었던 것":"そのときにあったもの",
+  "\"(그때) ~이 있었다\"를 말할 때 써요. 하나면 There was, 여럿이면 There were. 지금 있는 것은 There is / There are로 말해요.":"「（そのとき）〜があった」と言うときに使います。ひとつならThere was、いくつもならThere were。今あるものはThere is / There areで言います。",
+  "(그때) ~이 하나 있었다":"（そのとき）〜がひとつあった",
+  "고양이가 한 마리 있었다.":"ねこが1ぴきいた。",
+  "뒤에 오는 것이 하나일 때 was를 써요. 지난 일이라 is 대신 was예요.":"あとに来るものがひとつのときはwasを使います。過去のことなので、isのかわりにwasです。",
+  "There is a tree. = 지금 나무가 있다.":"There is a tree. = 今、木がある。",
+  "There was a tree. = 그때 나무가 있었다.":"There was a tree. = そのとき、木があった。",
+  "물어볼 때는 Was there ~?":"たずねるときはWas there 〜?",
+  "물어볼 때는":"たずねるときは",
+  "그만하기":"やめる", "다음 달":"来月", "오늘의 목표 바꾸기":"今日の目標を変える", "발음":"発音", "발음 듣기":"発音を聞く",
+  "벤치 위에 고양이가 있었어.":"ベンチの上にねこがいた。",
+  "우리 집 근처에 공원이 있었어.":"わたしの家の近くに公園があった。",
+  "어젯밤에 큰 폭풍이 있었어.":"きのうの夜、大きなあらしがあった。",
+  "(그때) ~이 여럿 있었다":"（そのとき）〜がいくつもあった",
+  "컵이 두 개 있었다.":"コップが2つあった。",
+  "뒤에 오는 것이 둘 이상이면 were를 써요.":"あとに来るものが2つ以上ならwereを使います。",
+  "There are three cups. = 지금 컵이 세 개 있다.":"There are three cups. = 今、コップが3つある。",
+  "There were three cups. = 그때 컵이 세 개 있었다.":"There were three cups. = そのとき、コップが3つあった。",
+  "탁자 위에 컵이 두 개 있었어.":"テーブルの上にコップが2つあった。",
+  "상자 안에 달걀이 세 개 있었어.":"箱の中にたまごが3つあった。",
+  "동물원에 사람이 많았어.":"動物園に人がたくさんいた。",
+  "페니 선생님이 분홍 하트 하나, 갈색 하트 하나라고 했어.":"ペニー先生は、ピンクのハート1つ、茶色のハート1つと言っていた。",
+  "비밀번호부터 찾자.":"まずパスワードを見つけよう。",
+  "기록을 완료한 질문이 여기에 모여요.":"記録を終えた質問がここに集まります。",
+  "달튼":"ダルトン",
+  "돋보기 힌트: 반짝이는 곳을 살펴보세요.":"虫めがねヒント：きらきら光るところを調べてみましょう。",
+  "~했니?":"〜した？",
+  "~하니?":"〜する？",
+  "문법 노트":"文法ノート",
+  "사건을 푼 뒤 복습의 문법 카드에서 책갈피":"事件を解いたあと、復習の文法カードでしおり",
+  "를 누르면 여기에 모여요.":"を押すと、ここに集まります。",
+  "꾸미기":"着せかえ",
+  "꾸미기 닫기":"着せかえを閉じる",
+  "배경":"背景",
+  "윗옷":"トップス",
+  "신발":"くつ",
+  "꿀 줄무늬":"はちみつのしましま",
+  "나뭇잎":"木の葉",
+  "별밤":"星空",
+  "나무결":"木目",
+  "트렌치코트":"トレンチコート",
+  "교복 조끼":"制服のベスト",
+  "초록 니트":"緑のニット",
+  "노란 우비":"黄色いレインコート",
+  "빨간 장화":"赤い長ぐつ",
+  "갈색 부츠":"茶色のブーツ",
+  "갈색 구두":"茶色のかわぐつ",
+  "가죽 가방":"革のかばん",
+  "안경":"めがね",
+  "동그란 안경":"丸いめがね",
+  "탐정 모자":"探偵のぼうし",
+  "아직 안 배움":"まだ習っていない",
+  "외움":"おぼえた",
+  "레벨":"レベル",
+  "사건을 해결하면 그 사건의 단어로 학습할 수 있어요":"事件を解決すると、その事件の単語で学習できます",
+  "사건 보러 가기":"事件を見に行く",
+  "이어서 학습하기":"続きを学習する",
+  "새 단어를 모두 배웠어요. 새 사건을 풀면 단어가 더 들어와요":"新しい単語を全部習いました。新しい事件を解くと、単語がふえます",
+  "더 학습하기":"もっと学習する",
+  "학습하기":"学習する",
+  "오늘 목표 달성!":"今日の目標達成！",
+  "오늘의 목표":"今日の目標",
+  "하루 새 단어":"1日の新しい単語",
+  "오늘 복습할 단어":"今日復習する単語",
+  "틀린 문장 다시 채우기":"まちがえた文をもう一度うめる",
+  "복습할 단어가 없어요":"復習する単語はありません",
+  "없어요":"ありません",
+  "단어장":"単語帳",
+  "학습 기록":"学習記録",
+  "듣고 뜻을 골라요":"聞いて意味を選びます",
+  "눌러서 들어 보고 맞는 소리를 골라요":"押して聞いて、合う音を選びます",
+  "듣고 빈칸에 들어갈 말을 골라요":"聞いて空欄に入ることばを選びます",
+  "들은 말을 골라요":"聞いたことばを選びます",
+  "듣고 철자를 써요":"聞いてスペルを書きます",
+  "틀렸던 빈칸을 다시 채워요":"まちがえた空欄をもう一度うめます",
+  "처음 봐요":"はじめて見ます",
+  "알아요":"知っています",
+  "다시 들으니 맞았어요":"もう一度聞いたら正解しました",
+  "다시 들어 보고 써요":"もう一度聞いて書きましょう",
+  "복습 끝":"復習おわり",
+  "목표 달성!":"目標達成！",
+  "복습 다 했어요!":"復習を全部しました！",
+  "새로 배운 단어":"新しく習った単語",
+  "익힌 틀린 문장":"なおせた文",
+  "레벨이 오른 단어":"レベルが上がった単語",
+  "새로 외운 단어":"新しくおぼえた単語",
+  "다시 볼 단어":"もう一度見る単語",
+  "한 세트 더":"もう1セット",
+  "한 번에 맞힌 문제":"1回で正解した問題",
+  "연속 학습":"連続学習",
+  "학습 홈으로":"学習ホームへ",
+  "전치사":"前置詞",
+  "색깔":"色",
+  "부정":"否定",
+  "동사 · 과거":"動詞・過去",
+  "동사":"動詞",
+  "동사 · -ing":"動詞・-ing",
+  "형용사":"形容詞",
+  "부사":"副詞",
+  "명사":"名詞",
+  "아직 안 배운 단어":"まだ習っていない単語",
+  "사건에서 들은 문장":"事件で聞いた文",
+  "전체":"全部",
+  "학습 중":"学習中",
+  "저장한 단어가 없어요.":"保存した単語がありません。",
+  "아직 외운 단어가 없어요.":"まだおぼえた単語がありません。",
+  "아직 배운 단어가 없어요.":"まだ習った単語がありません。",
+  "단어 옆 책갈피를 누르면 여기에 모여요.":"単語の横のしおりを押すと、ここに集まります。",
+  "학습하기로 새 단어를 배워 보세요.":"「学習する」で新しい単語を習ってみましょう。",
+  "뜻 가리기":"意味をかくす",
+  "사건별 단어":"事件ごとの単語",
+  "외움 / 전체":"おぼえた / 全部",
+  "외운 단어":"おぼえた単語",
+  "이번 주 푼 문제":"今週といた問題",
+  "이번 달":"今月"
+});
+JA_RULES.unshift(
+  [/^레벨 (\d+)$/, (n) => `レベル${n}`],
+  [/^(\d+)개$/, (n) => `${n}個`],
+  [/^새 단어 (\d+)개를 배우는 중이에요$/, (n) => `新しい単語${n}個を学習中です`],
+  [/^새 단어 (\d+)개를 배웠어요$/, (n) => `新しい単語を${n}個習いました`],
+  [/^새 단어 (\d+)개 · 약 2분$/, (n) => `新しい単語${n}個・約2分`],
+  [/^오늘 복습할 단어 · 한 번에 (\d+)개씩$/, (n) => `今日復習する単語・1回に${n}個ずつ`],
+  [/^복습할 단어가 없어요 · 내일 (\d+)개$/, (n) => `復習する単語はありません・明日${n}個`],
+  [/^(\d+)개 배움$/, (n) => `${n}個習った`],
+  [/^(\d+)개 외움$/, (n) => `${n}個おぼえた`],
+  [/^(\d+)번 소리$/, (n) => `${n}番の音`],
+  [/^(\d+)번 소리 듣기$/, (n) => `${n}番の音を聞く`],
+  [/^(목표 달성!|복습 다 했어요!) 도토리 \+(\d+)$/, (a, n) => `${jaOne(a)} どんぐり+${n}`],
+  [/^(\d+)일째$/, (n) => `${n}日目`],
+  [/^(.+) → (.+) \(과거\)$/, (a, b) => `${a} → ${b}（過去）`],
+  [/^(\d+)월 (\d+)일$/, (m, d) => `${m}月${d}日`],
+  [/^외움 · (.+)에 한 번 확인$/, (md) => `おぼえた・${jaOne(md)}に1回確認`],
+  [/^레벨 (\d+) · 다음 복습 (.+)$/, (n, md) => `レベル${n}・次の復習 ${jaOne(md)}`],
+  [/^아직 안 배운 단어 (\d+)개 · 학습하기에서 나와요$/, (n) => `まだ習っていない単語${n}個・「学習する」で出てきます`],
+  [/^(\d+)개 · 최근 순$/, (n) => `${n}個・新しい順`],
+  [/^최장 연속 (\d+)일 · 지금까지 공부한 날 (\d+)일$/, (a, b) => `最長連続${a}日・これまで勉強した日${b}日`],
+  [/^이번 주 (\d+)문제$/, (n) => `今週${n}問`],
+  [/^([A-Za-z][A-Za-z' .-]*) = ([^=]*[가-힣][^=]*)$/, (w, m) => `${w} = ${jaOne(m)}`],
+  [/^([월화수목금토일])요일 (\d+)문제$/, (d, n) => `${jaOne(d)}曜日 ${n}問`],
+  [/^(\d+)년 (\d+)월$/, (y, m) => `${y}年${m}月`],
+  [/^(.+)의 기억과 맞아요\.$/, (who) => `${jaOne(who)}の記憶と合っています。`],
+  [/^돋보기 힌트: (.+)$/, (l) => `虫めがねヒント：${jaOne(l)}`],
+  [/^아니\. (.+)$/, (x) => `ううん。${jaOne(x)}`],
+  [/^(.+)\. 상자에 넣어 보자!$/, (x) => `${x}。箱に入れてみよう！`]
+);
 let JA_HEADS = null;
 function jaHead(t){
   if(!JA_HEADS){

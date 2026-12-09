@@ -19,6 +19,22 @@ Claude 제작, 2026-12-09(사용자 요청 "우선 탐정 목소리부터 녹음
 | `detective-hint-cap-go.mp3` | Let's go and look. | `9cc90d29-b936-404c-b09c-912e671416f7` |
 | `../detective-clear-time-capsule.mp3` | We found the time capsule together! (홈, 사건을 마친 뒤) | `9b974db0-04fc-4890-8eed-0227ec7fed50` |
 
+## 장소 살펴보기 (2026-12-10, 사용자 요청 "배경에 말할 요소들")
+
+탐정 Grady, `text2speech_v2` MiniMax(`variant:'minimax'`), 9줄 약 1.4크레딧. 정문 앞 시계·현관·교문, 운동장 차양·하얀 선·언덕, 체육관 옆 문·지붕·울타리.
+
+| 파일 | 대사 | job |
+|---|---|---|
+| `detective-prop-clock.mp3` | There's a big clock on the school. It's four o'clock. | `4e282a98-8997-4060-ae76-acf2196d3479` |
+| `detective-prop-doors.mp3` | There are two glass doors. | `091893cd-fe06-4551-8a18-439f563d7542` |
+| `detective-prop-gate.mp3` | The gate is open. There's a stone path to the school. | `02a78263-9fd4-41a1-ab8b-47e195501442` |
+| `detective-prop-sunshade.mp3` | There's a small sunshade. The cloth is white. | `7c7f7177-166c-401a-835d-9d4f2af8700f` |
+| `detective-prop-lines.mp3` | There are white lines on the ground. | `81da72c9-a3c2-451d-b485-c0f3166edc42` |
+| `detective-prop-hills.mp3` | There are hills behind the school. | `39102077-21f9-40e3-b98f-a242d99e414f` |
+| `detective-prop-gymdoors.mp3` | There are two big doors. They're closed. | `e9d4dc3f-98eb-4b51-a7b8-c767178c13be` |
+| `detective-prop-roof.mp3` | There's a round roof on the gym. | `4060599d-5a24-48de-a69e-ff2d2963aaea` |
+| `detective-prop-fence.mp3` | There's a tall fence behind the wall. | `7759680a-f085-4802-9ce6-33b711c6d3ba` |
+
 열쇠 카드 예문(There was / There were, 6문장과 형태 2개)은 `audio/examples/there-was-*.wav`(Windows Zira, `scripts/generate-example-audio.ps1 -Missing`, 0크레딧).
 
 ## 페니·동창 (2026-12-09, 사용자 요청 "페니와 동창 셋의 목소리")

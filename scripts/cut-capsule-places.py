@@ -7,6 +7,9 @@ picture). Nano Banana 2, 16:9 2K (2752x1536), the kite park (job b5548faf) as th
                                    reunion props, "담벼락을 다 막고 앞쪽에 풀숲들이")
   field-v3-higgsfield-original.png the dirt sports ground, the goal, the sunshade; no flagpole or bushes (job 12805995)
   gym-higgsfield-original.png      beside the gym, the bike rack, the small tree (job b9d81241)
+  yard-end-higgsfield-original.png (replaced by yard-end-v2 below) the ending's place: the yard by the stump, bushes cleared, a small dug hole, open ground on
+                                   both sides for the four (Nano Banana 3, 16:9 2K 2720x1530, job 21864eeb, an edit of
+                                   stump-yard; user OK 2026-12-10); scaled to the others' width 2752 first
 Each band is rows 0..BAND (the sky is thin; the gate's pillars end at 1443); the floor is the ground under it, then
 mirrored and again, to FLOOR px (as scripts/cut-kite-park-v6.py). Also the case card's cover from the gate.
 Also the school map and the opened capsule as webp (end of this file).
@@ -16,6 +19,7 @@ D = 'assets/places/capsule/'
 BAND, FLOOR = 1444, 560
 for name, src in [('gate', 'gate-v6'), ('field', 'field-v3'), ('gym', 'gym')]:
     im = Image.open(D + src + '-higgsfield-original.png').convert('RGB')
+    if im.width != 2752: im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
     im.crop((0, 0, im.width, BAND)).save(D + name + '.webp', quality=88)
     ground = im.crop((0, BAND, im.width, im.height))
     floor = Image.new('RGB', (im.width, FLOOR)); y, flip = 0, True
@@ -26,8 +30,28 @@ for name, src in [('gate', 'gate-v6'), ('field', 'field-v3'), ('gym', 'gym')]:
     if name == 'gate':   # the school's front, for the case list
         im.crop((280, 30, 2480, 1259)).resize((688, 384), Image.LANCZOS).save(D + 'cover.jpg', quality=86)
 
+# The ending's place, redrawn by the stage 1 way (user 2026-12-10: the first yard-end had 104 px of marked ground under
+# the band, so its flipped floor showed a V pattern in the wide shot; "연 스테이지때 정했잖아"): yard-end-v2, Nano Banana 3,
+# 16:9 2K 2720x1530 (job 05d73a4c, the yard-end as the reference): little sky, the wall, bushes and stump in the upper
+# half, plain dirt down to the bottom. Scaled to 2752 wide; the whole picture is the band (STUMP_H 1548, so the camera
+# keeps the most picture above the four), the floor the plain bottom FLOOR rows mirrored once
+# (no repeated seam: all of them are plain dirt).
+im = Image.open(D + 'yard-end-v2-higgsfield-original.png').convert('RGB')
+im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
+im.save(D + 'stumpyard.webp', quality=88)
+ImageOps.flip(im.crop((0, im.height - FLOOR, im.width, im.height))).save(D + 'stumpyard-floor.jpg', quality=85)   # once, no repeat
+print('stumpyard', im.width, im.height, 'floor', FLOOR)
+
 # The school map (the board's close look and the case map, job b9c2f868: top-down, no text; the labels are the game's)
-# and the opened capsule (its close look, job 9ed2aa82), both 1200 × 896 as drawn
-for name in ('schoolmap', 'capsule-open'):
-    Image.open(D + name + '-higgsfield-original.png').convert('RGB').save(D + name + '.webp', quality=90)
+# and the opened capsule (its close look; v2 2026-12-10, Nano Banana 2.1 job 6a82bfb1, 2400 x 1792: the capsule, the
+# photo with the four as children, the stump and bushes where they were), both 1200 × 896
+# (schoolmap.webp itself is made by its own scripts now, from schoolmap-v6: not redone here)
+for name, src in (('capsule-open', 'capsule-open-v2'),):
+    Image.open(D + src + '-higgsfield-original.png').convert('RGB').resize((1200, 896), Image.LANCZOS).save(D + name + '.webp', quality=90)
     print(name + '.webp')
+
+# The review's photo (the case card at COMPLETE, user request 2026-12-10 "엔딩 타임캡슐 이미지로"): the stump, the capsule
+# and the class photo, cut from the same picture (no painting), 740 × 460
+im = Image.open(D + 'capsule-open-v2-higgsfield-original.png').convert('RGB'); s = im.width / 1200
+im.crop((int(400 * s), int(400 * s), int(1140 * s), int(860 * s))).resize((740, 460), Image.LANCZOS).save(D + 'review-photo.webp', quality=88)
+print('review-photo.webp')
