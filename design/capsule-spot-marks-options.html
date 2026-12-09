@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10년 전의 약속 · 지도 후보 표시 시안 2 (새 지도, B 다듬기)</title>
+<style>
+  body{margin:0;padding:24px;background:#F3EAD8;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;color:#4A3628}
+  h1{font-size:20px;margin:0 0 4px}
+  p.lead{margin:0 0 20px;font-size:14px;color:#7A6450;line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px}
+  .card{background:#FFF8EA;border:2px solid #4A3628;border-radius:14px;padding:14px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .card p{font-size:13px;margin:0 0 10px;color:#7A6450;line-height:1.5}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#E9DCC0;margin-left:6px;vertical-align:2px}
+  .map{position:relative;width:100%;aspect-ratio:2400/1792;border-radius:8px;overflow:hidden;background:#FBF4E4}
+  .map > img.base{position:absolute;inset:0;width:100%;height:100%}
+  .obj{position:absolute;transform:translate(-50%,-50%)}
+  .obj img{display:block;width:100%}
+  .x{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;pointer-events:none}
+  .x img{position:absolute;inset:0;width:100%;height:100%}
+  /* the map and the objects that are not candidates ("rest"), per option */
+  .b0 .base, .b0 .rest{filter:grayscale(.85) brightness(1.08) contrast(.8)}
+  .b1 .base, .b1 .rest, .b5 .base, .b5 .rest{filter:sepia(.55) saturate(.5) brightness(1.06) contrast(.78)}
+  .b2 .base, .b2 .rest{filter:grayscale(1) contrast(1.9) brightness(1.3);opacity:.7}
+  .b3 .base, .b3 .rest{filter:sepia(.45) saturate(.5) brightness(1.06) contrast(.78)}
+  .b4 .base, .b4 .rest{filter:sepia(.35) saturate(.55) brightness(.6) contrast(.9)}
+  /* the candidates */
+  .b3 .cand img{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 2px rgba(74,54,40,.45))}
+  .b4 .cand img{filter:brightness(1.08) drop-shadow(0 0 6px rgba(255,226,140,.95)) drop-shadow(0 0 12px rgba(255,226,140,.6))}
+  .b5 .cand img{animation:breathe 2.4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) drop-shadow(0 0 5px rgba(255,214,110,.95))}}
+</style>
+</head>
+<body>
+<h1>지도 후보 표시 — 새 지도에서 B 다듬기</h1>
+<p class="lead">새 지도(정면이 약간 보이는 것) 위에 물건을 따로 올렸어요. 물건은 위에서 본 그림(풀숲은 담을 따라 긴 생울타리)이고, 자리는 임시예요. 모두 "후보만 원래 색, 나머지는 흐리게"가 바탕이고, 물건이 따로라 후보 가장자리가 물건 모양대로 또렷해요. 후보는 페니가 간추린 10곳(풀숲 4·화단·벤치·게시판·운동장 옆 나무·자전거 거치대·체육관 옆 나무), 흐린 것은 골대 둘·게양대. 운동장 옆 나무에 × 하나. 크레딧 0.</p>
+<div class="grid">
+  <div class="card"><h2>B · 회색으로 흐리게<span class="tag">지금 방식</span></h2><p>나머지를 회색으로. 깔끔하지만 지도가 차가워요.</p><div class="map b0"></div></div>
+  <div class="card"><h2>B1 · 빛바랜 옛 지도</h2><p>회색 대신 누렇게 바랜 종이색. 10년 전 지도 느낌이 나고 따뜻해요.</p><div class="map b1"></div></div>
+  <div class="card"><h2>B2 · 연필 밑그림</h2><p>나머지는 색이 빠진 연필 선만, 후보만 물감으로 칠한 모양. 후보가 가장 또렷하게 튀어요.</p><div class="map b2"></div></div>
+  <div class="card"><h2>B3 · 스티커처럼 떠 있게</h2><p>바랜 지도 위에 후보만 하얀 테두리와 작은 그림자로 살짝 떠 있어요. 누를 곳이 분명해요.</p><div class="map b3"></div></div>
+  <div class="card"><h2>B4 · 손전등 불빛</h2><p>지도를 어둡게, 후보만 불빛이 비친 듯 밝게. 탐정 느낌은 강하지만 화면이 어두워요.</p><div class="map b4"></div></div>
+  <div class="card"><h2>B5 · B1 + 숨 쉬듯 반짝</h2><p>B1에 후보가 하나씩 천천히 밝아졌다 어두워져요. 가만히 보면 거의 B1 그대로예요.</p><div class="map b5"></div></div>
+</div>
+<script>
+// tentative spots on the 2400 x 1792 map: [name, centre x, bottom y, width, candidate, turn]
+const OBJ = [
+  ['bush-1', 410, 1645, 430, true], ['bush-2', 870, 1645, 420, true], ['bush-3', 1530, 1645, 420, true], ['bush-4', 1990, 1645, 430, true],
+  ['flowerbed', 640, 1470, 150, true], ['bench', 330, 1440, 140, true], ['board', 960, 1440, 130, true],
+  ['tree', 260, 900, 150, true], ['bikerack', 1780, 730, 180, true], ['tree', 1560, 790, 150, true],
+  ['flagpole', 1400, 1540, 110, false], ['goal', 215, 560, 120, false, 90], ['goal', 1385, 560, 120, false, -90]
+];
+document.querySelectorAll('.map').forEach(map => {
+  map.innerHTML = '<img class="base" src="../assets/places/capsule/schoolmap-v6.webp" alt="">';
+  for(const [name, x, y, w, cand, turn = 0] of OBJ){
+    const el = document.createElement('div');
+    el.className = 'obj ' + (cand ? 'cand' : 'rest');
+    Object.assign(el.style, { left:x / 24 + '%', top:y / 17.92 + '%', width:w / 24 + '%', transform:`translate(-50%,-100%) rotate(${turn}deg)` });
+    el.innerHTML = `<img src="../assets/places/capsule/mapobj/${name}.png" alt="">`;
+    map.appendChild(el);
+  }
+  const x = document.createElement('div');
+  x.className = 'x'; Object.assign(x.style, { left:260 / 24 + '%', top:830 / 17.92 + '%' });
+  x.innerHTML = '<img src="../assets/ui/crayon-x-thin-1.webp" alt=""><img src="../assets/ui/crayon-x-thin-2.webp" alt="">';
+  map.appendChild(x);
+});
+</script>
+</body>
+</html>

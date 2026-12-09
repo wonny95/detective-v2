@@ -186,6 +186,11 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `scripts/cut-crayon-o.py`: 흰색에서 먼 정도로 투명도를 만들고, 아래쪽 두 획 중 안쪽(끝 획, x 265–600, 따라 그린 경계선 위)을 `crayon-o-2.png`로, 나머지를 `crayon-o-1.png`로 나눈다. 원본 (121,79)–(780,1116)을 200×315로 줄였다. 고리 가운데가 잘라 낸 그림의 50%·50%다.
 - 게임에서는 80×100 상자에 늘려 겹치고, 원뿔 마스크로 시작 각도(205°, 끝 획 211°)에서 시계 반대 방향으로 드러낸다(`.ded-o`).
 
+# 지도 후보 연필 점선 동그라미 (`spot-circle.png`, `spot-circle.webp`)
+
+- Claude Code 제작(2026-12-09, 사용자 결정 "A+B": 10년 전의 약속 학교 지도에서 표시할 수 있는 곳이 보이게): Nano Banana 2.1 · 1:1 · 1K, 흰 바탕 위 갈색 색연필 점선 원 한 개(job `63ee6ca3-6e21-4887-ae12-0c7ed53dcd65`, 원본 `spot-circle-higgsfield-original.png`, 1.5크레딧).
+- `scripts/cut-spot-circle.py`: 어두운 정도로 투명도를 만들고 색은 연필 갈색(92,66,48) 하나로, 원에 맞게 잘라 765×768 → webp 256폭. 게임은 후보마다 크기에 맞게 늘려 두르고(`.cap-ring`), 지도가 열릴 때 차례로 튀어나오게 한다.
+
 # 철자 금고 (`safe-closed.png`, `safe-open.png`)
 
 - Claude Code 제작(2026-11-23, 사용자 요청: 사건판 금고를 사건 사진만큼 크게, 그림으로): Nano Banana 2.1 · 16:9 · 2K, 그림체 참고 `assets/props/ball-basket.png`. 한 장에 닫힌 금고(왼쪽)와 문이 열린 금고(오른쪽, 안에 단어 카드와 별)를 나란히 그림(job `3562f58e-d65e-432e-8169-12cd344c6f7f`, 원본 `safe-higgsfield-original.png`, 약 2크레딧). 배경 제거(job `63a21025-615f-4eab-a23e-2daf71997c73`, `safe-cutout-original.png`).
@@ -195,7 +200,7 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 ## 미니게임 그림 (Claude 제작, 2026-11-23)
 - 철자 자물쇠: Nano Banana 2.1 16:9 2K, job `3854cbc4-5032-454f-a115-443750f9d371`, 참조 `safe-closed`(media `6d860c34-db85-492f-9de7-f28b20e57c51`), 마젠타 배경, 닫힌·열린 황동 번호 자물쇠(가운데 빈 창) → `padlock-higgsfield-original.png` → `scripts/cut-padlock.py` → `padlock-closed.webp`·`padlock-open.webp`(600×722, 창 left .160 top .626 right .838 bottom .771).
 - 도토리 저금통: job `9f78d2a5-082d-4d88-989d-b619dccb950b`(같은 참조), 유리 단지 빈·반·가득 → `acorn-jar-higgsfield-original.png` → `scripts/cut-acorn-jar.py` → `acorn-jar-0/1/2.webp`(300×417).
-- 단어 짝맞추기 아이콘 시안: job `57740533-938e-4db3-b7bd-9801816e569b`(같은 참조), 메모판·퍼즐·집게 카드·수첩 → `match-icons-higgsfield-original.png` → `scripts/cut-match-icons.py` → `design/match-icon-options/1–4.png`(고르는 중, 게임 미적용).
+- 단어 짝맞추기 아이콘 시안: job `57740533-938e-4db3-b7bd-9801816e569b`(같은 참조), 메모판·퍼즐·집게 카드·수첩 → `match-icons-higgsfield-original.png` → `scripts/cut-match-icons.py` → 아이콘 4장(고르지 않고 시안은 2026-12-09에 지움. 다시 보려면 스크립트로 원본에서 다시 자름).
 - 철자 자물쇠 보물상자(2026-11-23): Nano Banana 2.1 3:4. 넓은 상자 닫힘 job `0fc816a6-ac01-4e53-930b-248b470147bc`(문고리 판 `chest2-closed-higgsfield-original.png`, 안 씀) → 걸쇠판·꺾쇠로 편집 job `a013f07f-900d-45cc-95cc-501cc137303e` → `chest3-closed-higgsfield-original.png`; 빛만 나오는 열림 job `4e7e3802-3647-4e81-8db0-c36fb64db583` → `chest2-open-higgsfield-original.png`. `scripts/cut-chest.py` → `chest-closed.webp`·`chest-open.webp`(896×1200 그대로)·`chest-staple.webp`(꺾쇠만, 그림 x 436–460·y 676–747). 처음 만든 세로로 긴 상자 앞면(job `3dad7808-…`, `9cd336f7-…`) `chest-closed/open-higgsfield-original.png`와 문고리 덮개 `chest-ring.webp`는 안 씀(지울지 승인 대기).
 - 자물쇠 효과음(2026-11-23, `audio/`): Higgsfield Mirelo SFX 2초, 열림 job `58480079-e31d-4789-b221-d691d9ba66f9`, 안 열림 job `927fc282-ea37-4d32-92fa-6649543fa3eb` → `audio/lock-open/fail-higgsfield-original.mp3` → 잘라서 `lock-open.mp3`(0.4초)·`lock-fail.mp3`(0.75초, -3dB).
 - `case-page-folder.webp`(630×688)·`case-page-paper.webp`(541×689, 투명): 사건 페이지(시안 4-C)의 열린 서류철 뒷판(위쪽 왼편에 높은 인덱스 탭, 한 겹)과 매끈한 크림 종이. 사용자 요청으로 얇은 갈색 테두리. 모두 nano_banana_2_1 16:9 1K, 장당 1.5크레딧. v1(job `37bd5ce8-5e82-4a59-a7fd-798df22ad1b0`, `case-page-folder-higgsfield-original.png`): 서류철에 앞판 선이 있어 탭이 2단처럼 보이고 종이 가장자리가 구불구불해 둘 다 안 씀. v2(job `205d57a8-a8e6-4d18-881e-fc556522e01f`, `case-page-folder-v2-higgsfield-original.png`): 종이만 씀(서류철은 탭이 옆에 나옴). v3(job `4d8f3e91-64b1-40b6-8b01-8c07d6e421f6`, `case-page-folder-v3-higgsfield-original.png`): Claude가 PIL로 그린 모양 밑그림(위 탭 + 몸통 한 겹)과 v2 종이를 참조로 넣어 서류철만 그림. 자르기 `scripts/cut-case-page-folder.py`. 시안에서는 9조각 `border-image`(서류철 130 30 30 420, 종이 28)로 늘려 쓴다.
@@ -216,7 +221,6 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `parts/panel-wide.webp` (1073×384): 사용자 라벨 시트 `paper-labels-higgsfield-original.png`(job `b824d795`)의 넓은 종이 카드를 원본 크기로 자름. 팝업·철자 쓰기 판. `parts/panel-top.webp` (1039×300): 그 양옆·아래 테두리를 자른 것(`scripts/cut-drawer-panel.py`), 서랍 판.
 - `panel-paper-higgsfield-original.png`(job `68f66e93`): 예전 세로 종이 판 원본. 지금은 안 씀.
 - `arrows-v1-higgsfield-original.png` (2크레딧, 닫기 X 버튼 참고): 화살표 8종 시트. `scripts/cut-arrows.py`로 꼬리 화살표만 `arrows/arrow-tail.webp`(장소 좌우 이동·문 화살표).
-- `bag-open-higgsfield-original.png` (nano_banana_2_1 4:3 2k, 2크레딧, job `f5f23ed3-d575-4774-9fda-5efaafbba3e3`): 열린 탐정 가방 시험. 되돌려서 안 씀(원본만 보관).
 
 ## 신분증 (2026-12-04)
 - `idcard/idcard-frame-higgsfield-original.png`(3:2 2K, 2크레딧, job `93fa7d71`, 참조 `ff14130a`·`b824d795`): 9조각용 빈 창 신분증 테두리(왼쪽 위 도토리, 오른쪽 아래 도장 동그라미). Claude 제작. `idcard/idcard-frame-filled-user.png`: 사용자가 그 안쪽을 채운 그림(다운로드 폴더에서 가져옴). `scripts/cut-idcard.py` → `idcard/idcard-frame.webp`(2286×1494, 바깥 투명; 9조각 340 536 544 330).
