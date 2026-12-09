@@ -2,7 +2,7 @@
 
 Claude 제작, 2026-12-09(사용자 요청 "우선 탐정 목소리부터 녹음해서 개발해 줘"). Higgsfield `text2speech_v2` MiniMax, 감정 없음. 탐정 **Grady**(`e2a2d2e6-9ed2-59cd-82af-feaa27f8a678`). 11줄 새로(약 1.7크레딧) + 복사 2. 대본은 `design/case-time-capsule-promise.md`.
 
-페니·동창 셋의 대사는 아직 녹음 전이라 브라우저 음성으로 읽는다(`CAPSULE_CASE.silent`). 탐정 줄도 파일이 없으면 브라우저 음성으로 읽는다(`detectiveSay`의 `text`).
+페니·동창 셋의 대사 31줄은 2026-12-09 녹음(아래 표). 파일이 없는 줄만 브라우저 음성으로 읽는다(`CAPSULE_CASE.silent`, `detectiveSay`의 `text`).
 
 | 파일 | 대사 | job |
 |---|---|---|
@@ -15,7 +15,46 @@ Claude 제작, 2026-12-09(사용자 요청 "우선 탐정 목소리부터 녹음
 | `detective-stump.mp3` | There's an old tree stump under the bushes. | `5729f2c3-75ca-4b7e-98a3-5f3e6e26f9aa` |
 | `detective-not-here.mp3` | Hmm… that doesn't fit. Let me look again. | `498ccee1-24ff-4eae-ba16-352e412059f6` |
 | `detective-hint-cap-ask.mp3` | Let's ask Penny's classmates again. | `fe8bd38b-5121-4cf7-ae80-fa4d853da62d` |
+| `detective-hint-cap-ask0.mp3` | Let's ask Penny's classmates. (아직 아무에게도 안 물었을 때, 2026-12-09 추가, 0.15크레딧) | `304977c3-66a7-4adf-a882-ac02421523a7` |
 | `detective-hint-cap-go.mp3` | Let's go and look. | `9cc90d29-b936-404c-b09c-912e671416f7` |
 | `../detective-clear-time-capsule.mp3` | We found the time capsule together! (홈, 사건을 마친 뒤) | `9b974db0-04fc-4890-8eed-0227ec7fed50` |
 
 열쇠 카드 예문(There was / There were, 6문장과 형태 2개)은 `audio/examples/there-was-*.wav`(Windows Zira, `scripts/generate-example-audio.ps1 -Missing`, 0크레딧).
+
+## 페니·동창 (2026-12-09, 사용자 요청 "페니와 동창 셋의 목소리")
+
+Higgsfield `text2speech_v2` MiniMax, 감정 없음, 31줄 약 5.85크레딧. 목소리(사용자 결정): 페니 **Elena**(`ca83ca7f-c186-493d-bd69-0d765fa861b2`, 발렌타인과 같음), 맥스 **Brooks**(`c2acff45-84b2-4974-892d-89fa2d4e5598`), 룰루 **Kaia**(`bb9db352-f345-59f3-90b3-fa9432bcff91`), 보 **Benji**(`e6f9b893-51b1-51d3-afe9-9e0482cb7ac1`; 처음엔 Landon이었으나 탐정과 비슷하다는 지적으로 2026-12-09 바꿈, 예전 녹음은 `backup-bo-landon/`). 지도 반응 다섯 줄(`yes1`·`yes2`·`no`·`done`·`more`, `CAP_SAY`)은 동창마다 자기 목소리로.
+
+| 파일 | 대사 | job |
+|---|---|---|
+| `penny-hello.mp3` | Detective! We need your help! | `80f7c58c-1e32-4be3-9f57-6615b8ed993e` |
+| `penny-p0.mp3` | We're looking for our time capsule. My friends and I buried it at school ten years ago. Can you help us? | `30a904be-17c4-4660-ab8e-186321dd763b` |
+| `penny-p1.mp3` | I only remember one thing. We buried it under the big tree. There was only one big tree at school. | `dac44ab5-c6e7-436e-8ca0-9a29fe5d1f49` |
+| `penny-classmates.mp3` | But there's no big tree now. My classmates are looking for the place around the school, too. | `0b591ee8-771f-49f7-83dd-eb99412cc14c` |
+| `penny-map.mp3` | Here's a map of our school. The tree was near one of these places. | `d83d2bd0-ddf1-41b4-87d9-17eca6e5b379` |
+| `penny-dig.mp3` | Really? Let's dig there! | `afbd7243-98f1-4244-8a97-6b44d206c846` |
+| `penny-end1.mp3` | There it is! Our time capsule! | `606cae75-69f6-4b04-9dcb-91325c8d3cd7` |
+| `penny-end2.mp3` | There was a big tree here. I remember now. | `0daf6e40-4570-4600-9d88-00e9af493334` |
+| `penny-end3.mp3` | Thank you, Detective! | `6a988aed-dabc-4f0b-bc92-080d5eb94a12` |
+| `max-hello.mp3` | Hey, Detective! It's good to be back at school. | `2553bd9b-a1c4-479f-985e-a9a3dc08b5ee` |
+| `max-m1.mp3` | Let me think… It was on the gym side, not the soccer field side. | `cb97c024-a1f9-4445-b256-be47cb89f870` |
+| `max-end.mp3` | Look! Our class photo! There were twelve of us under the tree. | `f368df1e-c112-4ea4-8e94-e1f042513ddf` |
+| `max-yes1.mp3` | Right! It wasn't there. | `72e03d81-33ed-4e4a-8e3d-f0a0a2693d45` |
+| `max-yes2.mp3` | Yes, not there. | `9e0ad698-c526-439f-80f1-7dccc6b6045c` |
+| `max-no.mp3` | Hmm… I'm not sure about there. | `453bec33-07f4-4a97-ad5b-ea08b8bba456` |
+| `max-done.mp3` | That's all I remember. | `0e77f481-a1de-4d3d-b331-eb5bfb312ebf` |
+| `max-more.mp3` | Wait! Look at the map again. | `62f04518-be12-4e19-8cd5-64b16fb30201` |
+| `lulu-hello.mp3` | Oh! You're the detective? | `772feb12-328d-40d5-abc1-f6ad7f81ba92` |
+| `lulu-l1.mp3` | Oh, I remember this! It was right by the front wall. We sat under it after school. | `ce4a9e6b-1ada-4080-88c1-5778784ed023` |
+| `lulu-yes1.mp3` | Right! It wasn't there. | `64a4759a-0566-4a33-b73d-b70ad1f9675f` |
+| `lulu-yes2.mp3` | Yes, not there. | `55f22429-d676-4c6c-9fcd-a2d5033ed4ee` |
+| `lulu-no.mp3` | Hmm… I'm not sure about there. | `24b21683-d560-45b4-8b25-64d9691a0a10` |
+| `lulu-done.mp3` | That's all I remember. | `e9cc58f7-5111-4f08-a5ce-1fc3bfc4dd96` |
+| `lulu-more.mp3` | Wait! Look at the map again. | `1b0bd990-ce6c-4e9e-88f7-bb0187c64476` |
+| `bo-hello.mp3` | Hmm? Can I help you? | `456424bd-6ccb-47dc-aa2b-d771d19e178c` |
+| `bo-b1.mp3` | Just one thing. It wasn't in a corner. | `bd0519dc-411a-4a84-bad8-79ce4b1474e8` |
+| `bo-yes1.mp3` | Right! It wasn't there. | `4c781b16-0690-41c0-a0bb-e01c8474ff18` |
+| `bo-yes2.mp3` | Yes, not there. | `336ec548-07f6-4ec9-98d9-e198f1eefe84` |
+| `bo-no.mp3` | Hmm… I'm not sure about there. | `276a0340-9995-4bb8-a0ff-2ae526af78ec` |
+| `bo-done.mp3` | That's all I remember. | `c1fae595-8bc4-4e01-a779-0554a5806e08` |
+| `bo-more.mp3` | Wait! Look at the map again. | `7e117232-d07f-4e4a-9ca3-9f09c32f59ab` |

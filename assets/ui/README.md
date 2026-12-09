@@ -186,11 +186,6 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `scripts/cut-crayon-o.py`: 흰색에서 먼 정도로 투명도를 만들고, 아래쪽 두 획 중 안쪽(끝 획, x 265–600, 따라 그린 경계선 위)을 `crayon-o-2.png`로, 나머지를 `crayon-o-1.png`로 나눈다. 원본 (121,79)–(780,1116)을 200×315로 줄였다. 고리 가운데가 잘라 낸 그림의 50%·50%다.
 - 게임에서는 80×100 상자에 늘려 겹치고, 원뿔 마스크로 시작 각도(205°, 끝 획 211°)에서 시계 반대 방향으로 드러낸다(`.ded-o`).
 
-# 지도 후보 연필 점선 동그라미 (`spot-circle.png`, `spot-circle.webp`)
-
-- Claude Code 제작(2026-12-09, 사용자 결정 "A+B": 10년 전의 약속 학교 지도에서 표시할 수 있는 곳이 보이게): Nano Banana 2.1 · 1:1 · 1K, 흰 바탕 위 갈색 색연필 점선 원 한 개(job `63ee6ca3-6e21-4887-ae12-0c7ed53dcd65`, 원본 `spot-circle-higgsfield-original.png`, 1.5크레딧).
-- `scripts/cut-spot-circle.py`: 어두운 정도로 투명도를 만들고 색은 연필 갈색(92,66,48) 하나로, 원에 맞게 잘라 765×768 → webp 256폭. 게임은 후보마다 크기에 맞게 늘려 두르고(`.cap-ring`), 지도가 열릴 때 차례로 튀어나오게 한다.
-
 # 철자 금고 (`safe-closed.png`, `safe-open.png`)
 
 - Claude Code 제작(2026-11-23, 사용자 요청: 사건판 금고를 사건 사진만큼 크게, 그림으로): Nano Banana 2.1 · 16:9 · 2K, 그림체 참고 `assets/props/ball-basket.png`. 한 장에 닫힌 금고(왼쪽)와 문이 열린 금고(오른쪽, 안에 단어 카드와 별)를 나란히 그림(job `3562f58e-d65e-432e-8169-12cd344c6f7f`, 원본 `safe-higgsfield-original.png`, 약 2크레딧). 배경 제거(job `63a21025-615f-4eab-a23e-2daf71997c73`, `safe-cutout-original.png`).

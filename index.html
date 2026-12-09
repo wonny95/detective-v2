@@ -56,7 +56,10 @@ img{max-width:100%}
 html,body{height:100%}
 body{background:var(--ground);color:var(--ink);font-family:var(--f-body);display:flex;justify-content:center;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px dashed var(--berry);outline-offset:2px}
+/* no ring on buttons: after any key press the browser counts a click as keyboard focus, and the dashed ring stayed around
+   the tapped button (the magnifier, user request 2026-12-09 "빨간 점선 안나오게 해줘"); the typing blanks keep theirs */
+input:focus-visible{outline:3px dashed var(--berry);outline-offset:2px}
+button:focus-visible{outline:none}
 .hidden-svg{position:absolute;width:0;height:0}
 
 .app{position:relative;width:100%;max-width:var(--app-w, none);height:100%;display:flex;flex-direction:column;overflow:hidden;overflow:clip;background:var(--paper)}
@@ -318,6 +321,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @keyframes cap-ring-pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 .ct-close{position:absolute;top:-14px;right:-12px;z-index:2}
 .ct-foot{display:flex;justify-content:center;margin-top:10px}
+.captalk.peek .ct-foot,.captalk.peek .ct-close{display:none}
+.captalk.peek .cap-spot{cursor:auto}
 .slip{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:4;display:flex;justify-content:center;align-items:flex-start;padding:70px 14px 16px;box-sizing:border-box}
 .slip[hidden]{display:none}
 .sl-paper{position:relative;width:min(100%,360px);padding:16px 14px 14px;box-sizing:border-box;background:#FBF4E4;border:3px solid #5E4630;border-radius:8px;box-shadow:0 10px 22px rgba(40,26,16,.38);animation:item-show-in .3s cubic-bezier(.2,.9,.3,1.15) both}
@@ -1134,7 +1139,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
    after a tap on a phone, the tape picture kept */
 .scene-npc span{transition:transform .12s ease-out}
 .scene-npc:active span{transform:translateX(-50%) scale(.9)}
-.scene-npc:focus-visible{outline:3px dashed var(--berry);outline-offset:4px;border-radius:18px}
+.scene-npc:focus-visible{outline:none}
 /* whoever has something to talk about now carries a hand-drawn ! in a speech bubble over their head, like a quest
    giver (user decision: 느낌표 2, assets/ui/nudge-bang.webp; always shown, user decision 2026-11-24, no longer only
    after a quiet while); it pops up, gives a little jump every few seconds, and goes once there is nothing left (nudgeTick) */
@@ -2863,6 +2868,9 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <audio id="correctChime" src="audio/note-correct.mp3" preload="auto" hidden></audio>
   <audio id="retryBuzz" src="audio/note-retry.mp3" preload="auto" hidden></audio>
   <audio id="wordPlace" src="audio/word-place.wav" preload="auto" hidden></audio>
+  <!-- the time capsule map's marker: × drawn (two strokes), the last spot circled (user's freesound clips, audio/capsule/sfx) -->
+  <audio id="markX" src="audio/capsule/sfx/mark-x.mp3" preload="auto" hidden></audio>
+  <audio id="markO" src="audio/capsule/sfx/mark-o.mp3" preload="auto" hidden></audio>
   <audio id="stampThud" src="audio/stamp.mp3" preload="auto" hidden></audio>
   <!-- any close button (an x, or one that reads 닫기) and the case key cards' 이전·다음·사건 시작: a soft wooden tap
        (user pick E of the click mockups; scripts/make-ui-click-sfx.py) -->
@@ -4387,7 +4395,7 @@ const RECIPE_CASE = {
 // laid out as the user's sketch, the soccer field top left, the gym top right behind a low wall, the long building in
 // the middle with its clock, the gate in the middle of the front wall, grass only along the inside of the front wall;
 // seen from high up, the buildings' fronts a little; no labels yet) is drawn bare (schoolmap-v6, job 6d30d8b0) and the
-// objects (seen from above, job 75d79747) on it, cut by scripts/cut-capsule-map-objects.py. The ten spots are the ones
+// objects (seen from above, job 75d79747) on it, cut by scripts/cut-capsule-map-objects.py. The fourteen spots are the ones
 // Penny narrowed it down to (her map, handed over after p1): drawn as stickers (B3), the rest of the map faded.
 const CAP_SPOTS = [
   { id:'bush', img:'bush-3', x:220, y:262.5, w:70, h:11.7, place:'gate', px:81 },        // the answer: the hedge right of the gate, by the flagpole
@@ -4399,20 +4407,25 @@ const CAP_SPOTS = [
   { id:'board', img:'board', x:149.2, y:234.2, w:21.7, h:5.8, place:'gate', px:28 },
   { id:'fieldtree', img:'tree', x:30.8, y:120.6, w:25, h:29.4, place:'field', px:13 },    // the tree past the sports ground (user request: instead of the sunshade)
   { id:'bikerack', img:'bikerack', x:281.7, y:109.7, w:30, h:12, place:'gym', px:49 },
-  { id:'gymtree', img:'tree', x:247.5, y:102.2, w:25, h:29.4, place:'gym', px:76 }       // the young tree in its planter by the gym
+  { id:'gymtree', img:'tree', x:247.5, y:102.2, w:25, h:29.4, place:'gym', px:76 },      // the young tree in its planter by the gym
+  // a goal at each end of the field (one picture turned) and a tree in the field's far corner: spots too (user request
+  // 2026-12-09, the goals were only drawn)
+  { id:'goalleft', img:'goal', x:25.8, y:61.9, w:20, h:31.5, turn:90, place:'field', px:12 },
+  { id:'goalright', img:'goal', x:220.8, y:61.9, w:20, h:31.5, turn:-90, place:'field', px:88 },
+  { id:'cornertree', img:'tree', x:212, y:23, w:25, h:29.4, place:'field', px:92 },
+  { id:'cornertreeleft', img:'tree', x:30, y:23, w:25, h:29.4, place:'field', px:8 }   // the field's near corner too (user request 2026-12-09)
 ];
-// drawn, faded, never a spot: the flagpole by the answer, a goal at each end of the field (one picture turned, user request)
+// drawn, faded, never a spot: the flagpole by the answer
 const CAP_DECOR = [
-  { img:'flagpole', x:224.2, y:245.8, w:18.3, h:10.9 },
-  { img:'goal', x:25.8, y:61.9, w:20, h:31.5, turn:90 }, { img:'goal', x:220.8, y:61.9, w:20, h:31.5, turn:-90 }
+  { img:'flagpole', x:224.2, y:245.8, w:18.3, h:10.9 }
 ];
 // which spots each classmate's memory rules out (user request 2026-12-08: no one memory gives it away; all three leave
 // the hedge by the flagpole; any two leave two or three): Max the soccer field side (the left half), Lulu all not by the
 // front wall, Bo the two corners (user decision 2026-12-09: was "close to the main gate", it ruled out too much and
 // how close was not plain)
-const CAP_RULES = { max:['bushgate', 'bushleft', 'flowerbed', 'bench', 'board', 'fieldtree'],
-  lulu:['flowerbed', 'bench', 'board', 'fieldtree', 'bikerack', 'gymtree'],
-  bo:['bushleft', 'bushcorner'] };
+const CAP_RULES = { max:['bushgate', 'bushleft', 'flowerbed', 'bench', 'board', 'fieldtree', 'goalleft', 'goalright', 'cornertree', 'cornertreeleft'],
+  lulu:['flowerbed', 'bench', 'board', 'fieldtree', 'bikerack', 'gymtree', 'goalleft', 'goalright', 'cornertree', 'cornertreeleft'],
+  bo:['bushleft', 'bushcorner', 'cornertree', 'cornertreeleft'] };
 const CAP_MH = 400 * 872 / 1168;
 const CAP_ANSWER = 'bush';
 const CAP_W = 2752, CAP_H = 1444;   // the places' bands (scripts/cut-capsule-places.py)
@@ -4424,9 +4437,10 @@ const capPct = ([x, y, w, h]) => ({ x:x / 13.76, y:y / 7.68, w:w / 13.76, h:h / 
 const CAPSULE_CASE = {
   start:'penny',
   noBoard:true,   // no deduction board: the marked map is the solving
-  silent:true,    // the people's lines not recorded yet: the browser's voice (the detective's are, audio/capsule/; a line without a file is read out)
+  silent:true,    // a line without a file is read out by the browser's voice (all of Penny's, the classmates' and the detective's lines are recorded, audio/capsule/)
   people:{
     penny: { id:'penny', name:'Ms. Penny', ko:'고슴도치 페니 선생님', job:'의뢰인', place:'gate', witness:true, required:true, pitch:1.1, voice:2, bg:'#F6E3E6', openingQuestion:'p0',
+      audio:Object.fromEntries(['hello', 'p0', 'p1', 'classmates', 'map', 'dig', 'end1', 'end2', 'end3'].map(key => [key, `audio/capsule/penny-${key}.mp3`])),   // Elena, as in the valentine case
       hello:[ { key:'hello', en:'Detective! We need your help!', ko:'탐정! 우리 좀 도와줘!' } ],
       questions:[
         { id:'p0', en:"What's wrong, Penny?", ko:'무슨 일이야, 페니?' },
@@ -4437,17 +4451,18 @@ const CAPSULE_CASE = {
         p1:'I only remember one thing. We buried it under the big tree. There was only one big tree at school.'
       },
       notes:{
-        p0:["- We're looking for our {{a|time capsule}}.", '- My friends and I {{b|buried}} it at {{c|school}} ten {{d|years}} ago.', '- Can you help us?'],
+        p0:["- We're looking for our {{a|time capsule}}.", '- My friends and I {{b|buried}} it at school ten {{d|years}} ago.', '- Can you help us?'],
         p1:['- I only {{e|remember}} one thing.', '- We buried it {{f|under}} the {{g|big tree}}.', '- There was only one big tree at school.']
       },
-      bank:{ p0:['time capsule', 'buried', 'school', 'years', 'found', 'days'], p1:['remember', 'under', 'big tree', 'forget', 'next to', 'small tree'] },
+      bank:{ p0:['time capsule', 'buried', 'years', 'time machine', 'found', 'days'],   // school no longer a blank, still six words: each blank one look-alike (user request 2026-12-09)
+            p1:['remember', 'under', 'big tree', 'forget', 'next to', 'small tree'] },
       needs:{ p1:['penny:p0'] },
       // p1 written down: her classmates, and the places around the school where they are looking (her line after p1)
       unlocks:{ p1:{ people:['max', 'lulu', 'bo'], places:['field', 'gym'] } },
       // then her map of the school (user decision 2026-12-09: she hands it over, the places she narrowed it down to on
       // it; it was a board by the gate): into 소지품, its close look opening as it lands
       after:{ p1:{ lines:[ { key:'classmates', en:"But there's no big tree now. My classmates are looking for the place around the school, too.", ko:'그런데 지금은 큰 나무가 없어. 내 동창들도 학교 여기저기서 그 자리를 찾고 있어.' },
-        { key:'map', en:"Here's a map of our school. The tree was near one of these places.", ko:'우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.' } ], give:'schoolmap', look:'schoolmap' } },
+        { key:'map', en:"Here's a map of our school. The tree was near one of these places.", ko:'우리 학교 지도야. 나무는 이 중 한 곳 근처에 있었어.', capMap:true } ], give:'schoolmap', look:'schoolmap' } },   // capMap: the map under her bubble while she says it (user request 2026-12-09)
       // the stump found under the bushes: Penny is told, they dig (the opened capsule's close look), then the ending
       actions:[ { id:'tell', button:'Penny에게 알리기', when:['!stump-found'], en:"Penny! There's an old tree stump under the bushes.", ko:'페니! 덤불 밑에 오래된 나무 밑동이 있어.',
         lines:[ { key:'dig', en:"Really? Let's dig there!", ko:'정말? 거기를 파 보자!' } ], flag:'box-open', inspect:'capsuleopen' } ]
@@ -4456,18 +4471,21 @@ const CAPSULE_CASE = {
     // their bubble (capmap: openCapTalk), they say what they remember and the player marks × there; no note blanks.
     // answers: the line said (and shown on the board's map), heard: flag once the map is closed
     max: { id:'max', name:'Max', ko:'하마 맥스', job:'동창', place:'gym', witness:true, pitch:.9, voice:1, bg:'#E9DCCB',
+      audio:Object.fromEntries(['hello', 'm1', 'end', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/max-${key}.mp3`])),   // Brooks (user pick 2026-12-09)
       hello:[ { key:'hello', en:"Hey, Detective! It's good to be back at school.", ko:'안녕, 탐정! 학교에 다시 오니 좋다.' } ],   // was "Great party, right?" (user report 2026-12-09: no party on screen)
       questions:[], notes:{}, bank:{},
       answers:{ m1:'Let me think… It was on the gym side, not the soccer field side.' },
       actions:[ { id:'m1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:max', lines:[] } ]
     },
     lulu: { id:'lulu', name:'Lulu', ko:'레서판다 룰루', job:'동창', place:'field', witness:true, pitch:1.2, voice:3, bg:'#DCEBD6',
+      audio:Object.fromEntries(['hello', 'l1', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/lulu-${key}.mp3`])),   // Kaia (user pick 2026-12-09)
       hello:[ { key:'hello', en:"Oh! You're the detective?", ko:'어머! 네가 그 탐정이야?' } ],
       questions:[], notes:{}, bank:{},
       answers:{ l1:'Oh, I remember this! It was right by the front wall. We sat under it after school.' },
       actions:[ { id:'l1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:lulu', lines:[] } ]
     },
     bo: { id:'bo', name:'Bo', ko:'알파카 보', job:'동창', place:'gate', witness:true, pitch:.8, voice:4, bg:'#E4E0EE',
+      audio:Object.fromEntries(['hello', 'b1', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/bo-${key}.mp3`])),   // Benji (user pick 2026-12-09; Landon at first, too close to the detective)
       hello:[ { key:'hello', en:'Hmm? Can I help you?', ko:'응? 뭐 도와줄까?' } ],
       questions:[], notes:{}, bank:{},
       answers:{ b1:"Just one thing. It wasn't in a corner." },   // user decision 2026-12-09: was close to the main gate
@@ -4489,13 +4507,13 @@ const CAPSULE_CASE = {
   places:[
     // the main gate and the front yard (design 4절): the bush patch by the flagpole opens its close look once the map has
     // sent the player there (the map is Penny's now, in 소지품; the board in the picture is only a board)
-    { id:'gate', x:62, y:71, mapArt:{ badge:'assets/places/capsule/gate.webp', w:26 }, label:'Main Gate', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
+    { id:'gate', x:50, y:90, mapArt:{ badge:'assets/places/capsule/gate.webp', w:13 }, label:'Main Gate', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08,
       clues:[ { label:'Bushes', inspect:'stump' } ],
       spots:[ { clue:0, x:75.7, y:76.2, w:12.1, h:12.3, when:['!cap-at-bush'] } ] },
     // the sports ground: one of the map's spots (the sunshade), nothing to tap
-    { id:'field', x:32, y:42, mapArt:{ badge:'assets/places/capsule/field.webp', w:26 }, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'field', x:33, y:36, mapArt:{ badge:'assets/places/capsule/field.webp', w:13 }, label:'Playground', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
     // beside the gym: two of the map's spots, nothing to tap
-    { id:'gym', x:68, y:21, mapArt:{ badge:'assets/places/capsule/gym.webp', w:26 }, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
+    { id:'gym', x:79, y:40, mapArt:{ badge:'assets/places/capsule/gym.webp', w:13 }, label:'By the Gym', mapLabel:'Gym', artWidth:CAP_W, artHeight:CAP_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
     // Penny's school map, big (design 6절, capMapArt): × on the spots, 여기로 가기; opened from 소지품 anywhere
     { id:'schoolmap', inspect:true, fixed:true, back:'gate', label:'Main Gate', artWidth:1376, artHeight:768, capMap:true, clues:[], spots:[] },
     // the bushes by the flagpole, close from inside the yard (capStumpArt): each clump cleared by a tap, swept away with leaves flying (clearCover, as the
@@ -4534,9 +4552,12 @@ const CAPSULE_CASE = {
   // Penny's map (after p1): opened from 소지품 anywhere (its close look, capMapArt)
   items:{ schoolmap:{ label:"Penny's school map", en:"Penny's map of the school.", ko:'페니의 학교 지도.',
     img:'assets/places/capsule/schoolmap-item.webp', w:600, h:448, crop:[0, -76, 600, 600], use:{ anywhere:true, inspect:'schoolmap', label:'보기' } } },
-  map:'assets/places/world/board-capsule.webp', mapRatio:688 / 1024, mapBoard:true,   // the case map as the other stages' (user request 2026-12-08): school grounds, each place a round picture on a clearing
+  // the case map as the other stages' (user request 2026-12-08), its ground now Penny's school map itself (user request
+  // 2026-12-09: the round places as they were, only the background): wider than the screen, it slides sideways
+  map:'assets/places/capsule/schoolmap.webp', mapRatio:1752 / 1308, mapBoard:true,
   // the magnifier in the map: where to look, never which spot
-  hints:{ 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
+  // cap-ask0: none of the classmates asked yet, no "again" (user pick 2026-12-09)
+  hints:{ 'cap-ask0':{ en:"Let's ask Penny's classmates.", ko:'페니의 동창들에게 물어보자.' }, 'cap-ask':{ en:"Let's ask Penny's classmates again.", ko:'페니의 동창들에게 다시 물어보자.' }, 'cap-go':{ en:"Let's go and look.", ko:'가서 보자.' } },
   previewHandback:[],
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   ending:{
@@ -7259,7 +7280,7 @@ const fullSVG = id => { const k = spriteKey(id), sp = SPRITES[k]; return sp
 // ollie are PEOPLE.mia.faces
 const FACE_ICONS = ['badger', 'mole', 'fiona', 'ray', 'rosie', 'duck', 'betty', 'ben', 'nora', 'mia', 'mia-solo', 'ollie',
   'tess', 'ruby', 'ella', 'finn', 'tara', 'owen', 'ivo', 'momo', 'pip', 'holly', 'mae', 'nico', 'toby', 'bruno', 'gus', 'pablo',
-  'iris', 'victor', 'ada'];   // Christmas: scripts/make-christmas-face-icons.py; bruno: scripts/cut-bruno.py; the twins case: scripts/make-twins-face-icons.py
+  'iris', 'victor', 'ada', 'penny', 'max', 'lulu', 'bo'];   // the time capsule case: scripts/make-capsule-face-icons.py; Christmas: scripts/make-christmas-face-icons.py; bruno: scripts/cut-bruno.py; the twins case: scripts/make-twins-face-icons.py
 // a small face as a picture file (the deduction board, the drawer): the pending one for someone not drawn yet
 const FACE_FILES = { badger:'terry' };   // Officer Terry keeps the id 'badger'
 const faceSrc = id => `assets/ui/icons-v2/${FACE_ICONS.includes(id) ? FACE_FILES[id] || id : 'pending'}.webp`;
@@ -8214,17 +8235,18 @@ function playGreeting(id){
 // Asking a question (it clears greetingTimer) or leaving the conversation cuts them off; onDone once all are said.
 function playLines(id, lines, onDone, i = 0){
   const line = lines[i];
-  if(S.investigate || S.cur !== id) return;
-  if(!line) return onDone?.();
+  if(S.investigate || S.cur !== id) return capPeekSet(false);
+  if(!line){ capPeekSet(false); return onDone?.(); }
   const next = () => { greetingTimer = setTimeout(() => playLines(id, lines, onDone, i + 1), 400); };
   // a person's line, once said, waits for a tap too; it shows in the bubble at the top, its tail to them (user pick A,
   // the words with the voice): lines that are not written down in the notebook
-  const tapNext = () => waitTap(() => { if(S.investigate || S.cur !== id) return; if(!ending) renderSay(null); next(); });
+  const tapNext = () => waitTap(() => { if(S.investigate || S.cur !== id) return; capPeekSet(false); if(!ending) renderSay(null); next(); });
   const theirs = (en, key, as) => {
     const say = () => speak(en, key, id, tapNext, null, as);
     if(!ending) renderSay({ who:id, en, ko:line.ko, photo:line.photo, replay:() => { dropTap(); say(); } });
     say();
   };
+  capPeekSet(!!line.capMap);   // the time capsule case: the school map shown under the bubble with this line (capPeek)
   if(typeof line === 'string') return theirs(line, 'hello');
   if(line.react) offerReact(id, line.react);   // to the thing held up to their nose (offer)
   if(line.mood !== undefined) setMood(id, line.mood);   // a pose with the line (Ella holding the umbrella out)
@@ -8386,7 +8408,10 @@ function ask(qid){
 // an action that hands a thing over (hold) goes once the thing is taken or handed on (user request 2026-11-18: no
 // asking Ella for the umbrella again; the close look is then in 소지품, ITEMS[].use)
 const actionOpen = a => (a.when || []).every(cond) && !(a.unless || []).some(cond) && !(a.flag && S.flags.has(a.flag)) &&
-  !(a.hold && (S.items.includes(a.hold.item) || S.handoffRound));
+  !(a.hold && (S.items.includes(a.hold.item) || S.handoffRound)) &&
+  // the time capsule case's classmates: the question gone once all their × are kept (user request 2026-12-09: it
+  // came back after they said "That's all I remember.")
+  !(a.capmap && S.flags.has(a.mark) && !capTheirsLeft(a.mark.slice(6)).length);
 // One of the person's actions: the detective asks, they answer (or the lines it has), then what it opens (inspect: the
 // close look) and what it marks done (flag). A choice that is not said (say:false) starts with its lines.
 function doAction(aid){
@@ -8413,7 +8438,9 @@ function doAction(aid){
     ran = true; greetingCut?.stop();
     // a witness's sketch (montage): it opens under their bubble, the greeting held until it closes
     if(a.montage) return openMontage(who, a);
-    if(a.capmap) return openCapTalk(who, a);   // the time capsule case's classmates: the school map under their bubble
+    // the time capsule case's classmates: the school map under their bubble; once all their × are kept, asked again,
+    // only the memory (user request 2026-12-09: the map came up again every time)
+    if(a.capmap) return capTheirsLeft(who).length ? openCapTalk(who, a) : capSayAgain(who, a);
     if(a.slip) return openSlip(who, a);   // the Valentine case's order slip
     // the thing stays in their hands until it is tapped; the questions stay away meanwhile (the greeting goes on)
     if(hold){ holdOut = { who, ...hold, then:a.inspect }; placeHeld(); return; }
@@ -8643,14 +8670,20 @@ $('#montage').addEventListener('click', e => {
 });
 /* The time capsule case's classmates (action with capmap, user decision 2026-12-08: as the robbery case's sketch, no
    note blanks): the school map opens under their bubble, they say what they remember (▶ in the bubble again), and the
-   player marks × on it (the same × as the board's map, S.cap.x). Nothing is checked here: 여기로 가기 on the board's
-   map is. 다 표시했어요 or the X: heard (the action's flag), the memory then shown under the board's map. */
-let capTalk = null;   // { who, a } while open
-function openCapTalk(who, a){ capTalk = { who, a }; capBlink(); renderCapTalk(); capTalkSay(); }
+   player marks × on it. A tap puts a × or takes it off again, nothing said (user request 2026-12-09: no answer to each
+   mark); 다 표시했어요 checks them all against what this classmate remembers (capTalkCheck), and only then are they kept
+   (S.cap.x, the same × as the board's map). The X: put away, the marks not checked are dropped; heard either way (the
+   action's flag). capPeek: the same map with no button and no marking, under Penny's bubble as she hands it over. */
+let capTalk = null, capPeek = false, capPaperN = 0;   // capTalk: { who, a, pend } while open; pend: the × not checked yet
+function openCapTalk(who, a){ capTalk = { who, a, pend:[] }; capBlink(); renderCapTalk(); capTalkSay(); }
+function capPeekSet(on){ if(capPeek === on) return; capPeek = on; if(on) capBlink(); renderCapTalk(); }
 function renderCapTalk(){
-  const el = $('#capTalk'); el.hidden = !capTalk;
-  if(!capTalk) return;
-  $('#ctArt').innerHTML = capPaper({ x:0, y:0, k:1 });
+  const el = $('#capTalk'), on = !!capTalk || capPeek;
+  if(el.hidden && on) el.dataset.placed = '';   // to be placed under the bubble before it is seen (fitCapTalk)
+  el.hidden = !on;
+  el.classList.toggle('peek', !capTalk && capPeek);
+  if(!on) return;
+  $('#ctArt').innerHTML = capPaper({ x:0, y:0, k:1 }, capTalk?.pend);
   fitCapTalk();
 }
 // under the bubble (its height changes with the line)
@@ -8658,7 +8691,12 @@ function fitCapTalk(){
   const el = $('#capTalk'), bubble = $('#sayBubble');
   if(el.hidden) return;
   // well clear of the bubble's tail (user request 2026-12-09: was 16px, the tail touched the map), but never under the menu
-  if(bubble.hidden || bubble.classList.contains('det')){ el.style.top = '58px'; return; }
+  // the bubble gone a moment (between two lines): the map stays where it is (user report 2026-12-09: it jumped to the
+  // top now and then)
+  // newly shown with no bubble yet: kept out of sight until it has its place (it flashed at the top a moment)
+  if(bubble.hidden){ if(el.dataset.placed !== '1') el.style.visibility = 'hidden'; return; }
+  el.dataset.placed = '1'; el.style.visibility = '';
+  if(bubble.classList.contains('det')){ el.style.top = '58px'; return; }
   const below = bubble.offsetTop + bubble.offsetHeight, paper = el.querySelector('.ct-paper'), nav = $('nav[aria-label="메뉴"]');
   const room = el.offsetParent && paper && nav ? nav.getBoundingClientRect().top - el.offsetParent.getBoundingClientRect().top - paper.offsetHeight - 8 : below + 40;
   // as low as it goes, just over the menu (user request 2026-12-09: was at most 40px under the bubble; lower, the face
@@ -8673,6 +8711,20 @@ function capTalkSay(){
   renderSay({ who, en, ko, replay:() => { dropTap(); say(); } });
   say();
 }
+// asked again once all their × are kept: the memory in the bubble (▶ again), no map; a tap and the questions are back
+function capSayAgain(who, a){
+  const en = PEOPLE[who].answers[a.id], ko = PACK.answersKo?.[who]?.[a.id];
+  const after = () => waitTap(() => {
+    renderSay(null);
+    const heard = a.mark || a.flag;
+    if(heard && !S.flags.has(heard)){ S.flags.add(heard); saveGame(); }
+    if(greetingId === who) setGreeting(null);
+    if(S.cur === who && !S.investigate){ renderAsk(); checkThoughts(); if(thoughts.length) playThought(); }
+  });
+  const say = () => speak(en, a.id, who, after);
+  renderSay({ who, en, ko, replay:() => { dropTap(); say(); } });
+  say();
+}
 function closeCapTalk(){
   if(!capTalk) return;
   const { who, a } = capTalk;
@@ -8682,32 +8734,50 @@ function closeCapTalk(){
   if(greetingId === who) setGreeting(null);
   if(S.cur === who && !S.investigate){ renderAsk(); checkThoughts(); if(thoughts.length) playThought(); }
 }
-// a mark answered by the classmate (user request 2026-12-08: right or wrong, they say so): a spot their memory rules
-// out gets the X and a yes; any other spot no X and a "not sure"; all of theirs marked: that's all. Then their memory
-// is back in the bubble (not said again)
+// 다 표시했어요 answered by the classmate (user request 2026-12-09, was each mark answered as it was made): a mark
+// their memory does not rule out, "not sure" (the marks stay to be fixed); one of theirs left, "look again"; all of
+// theirs and nothing else, a yes, the marks kept, that's all. Their memory then back in the bubble (not said again)
 const CAP_SAY = {
-  yes:[ { en:"Right! It wasn't there.", ko:'맞아! 거기는 아니었어.' }, { en:"Yes, not there.", ko:'응, 거기는 아니야.' } ],
-  no:{ en:"Hmm… I'm not sure about there.", ko:'음… 거기는 잘 모르겠어.' },
-  done:{ en:"That's all I remember.", ko:'내가 기억나는 건 그게 다야.' },
-  more:{ en:'Wait! Look at the map again.', ko:'잠깐! 지도를 다시 봐.' } };
+  yes:[ { key:'yes1', en:"Right! It wasn't there.", ko:'맞아! 거기는 아니었어.' }, { key:'yes2', en:"Yes, not there.", ko:'응, 거기는 아니야.' } ],
+  no:{ key:'no', en:"Hmm… I'm not sure about there.", ko:'음… 거기는 잘 모르겠어.' },
+  done:{ key:'done', en:"That's all I remember.", ko:'내가 기억나는 건 그게 다야.' },
+  more:{ key:'more', en:'Wait! Look at the map again.', ko:'잠깐! 지도를 다시 봐.' } };   // each classmate says these in their own voice (audio/capsule/<who>-<key>.mp3)
 let capSayT = 0;
 function capTalkReply(line){
   if(!capTalk) return;
   const { who } = capTalk;
   clearTimeout(capSayT);
   renderSay({ who, en:line.en, ko:line.ko });
-  speak(line.en, 'cap-reply', who);
+  speak(line.en, line.key, who);
   capSayT = setTimeout(() => { if(capTalk?.who === who){ const { a } = capTalk; renderSay({ who, en:PEOPLE[who].answers[a.id], ko:PACK.answersKo?.[who]?.[a.id], replay:() => { dropTap(); speak(PEOPLE[who].answers[a.id], a.id, who); } }); } }, 2600);
 }
 const capTheirsLeft = who => CAP_RULES[who].filter(id => !capState().x.includes(id));
+function capTalkCheck(){
+  if(!capTalk || capTalk.done) return;
+  const { who, pend } = capTalk, left = capTheirsLeft(who);
+  if(pend.some(id => !CAP_RULES[who].includes(id))){ playSfx('#retryBuzz'); capShake($('#capTalk .ct-paper')); return capTalkReply(CAP_SAY.no); }
+  if(left.some(id => !pend.includes(id))){ playSfx('#retryBuzz'); capShake($('#capTalk .ct-paper')); return capTalkReply(CAP_SAY.more); }
+  if(!pend.length) return closeCapTalk();   // nothing of theirs left to mark (the others' memories covered it)
+  // all right: kept, as the board's map keeps a mark (the last spot circled once one is left)
+  const st = capState(); st.x.push(...pend); capTalk.pend = []; capTalk.done = true; saveGame();
+  if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600);
+  playSfx('#correctChime'); renderCapTalk();
+  clearTimeout(capSayT);
+  const yes = CAP_SAY.yes[0], done = CAP_SAY.done;
+  renderSay({ who, en:yes.en, ko:yes.ko });
+  speak(yes.en, yes.key, who, () => { if(capTalk?.who !== who) return;
+    renderSay({ who, en:done.en, ko:done.ko, replay:() => { dropTap(); speak(done.en, done.key, who); } });
+    speak(done.en, done.key, who, () => waitTap(() => { if(capTalk?.who === who) closeCapTalk(); })); });
+}
 $('#capTalk').addEventListener('click', e => {
   const t = e.target.closest('.cap-spot');
-  if(t && capTalk){ const { who } = capTalk, id = t.dataset.cap, by = capMark(id, who);
-    if(by === 'done') return;
-    if(by){ playSfx('#wordPlace'); renderCapTalk(); capTalkReply(capTheirsLeft(who).length ? CAP_SAY.yes[capState().x.length % 2] : CAP_SAY.done); }
-    else { playSfx('#closeClick'); capShake($('#capTalk .ct-paper')); capTalkReply(CAP_SAY.no); }
-    return; }
-  if(e.target.closest('#ctOk')){ if(capTalk && capTheirsLeft(capTalk.who).length) return capTalkReply(CAP_SAY.more); return closeCapTalk(); }
+  if(t && capTalk){ const { pend } = capTalk, id = t.dataset.cap;
+    if(capTalk.done || capState().x.includes(id)) return;   // kept already (checked here or by another's memory)
+    const i = pend.indexOf(id);
+    if(i >= 0){ pend.splice(i, 1); playSfx('#closeClick'); }
+    else { pend.push(id); capDrawn = id; playSfx('#markX'); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400); }
+    renderCapTalk(); return; }
+  if(e.target.closest('#ctOk')) return capTalkCheck();
   if(e.target.closest('[data-ct-close]')) return closeCapTalk();
   tapGo();
 });
@@ -8767,6 +8837,9 @@ $('#slip').addEventListener('click', e => {
 });
 // the close look (a place with inspect: never on the map): folded first; 〈 goes back to the person who handed it over
 let inspectFrom = null;   // the place a close look was opened from (a clue there), where 〈 goes back to
+// the time capsule case's map: the place it was opened at, behind it and in the title (user report 2026-12-09: it said
+// Main Gate on the playground too); anywhere else (a conversation, the map screen) the gate
+const capLookAt = () => ['gate', 'field', 'gym'].includes(inspectFrom) ? inspectFrom : 'gate';
 function openInspect(id = PLACES.find(p => p.inspect)?.id, from = null){
   if(!id) return;
   inspectFrom = from;
@@ -9425,7 +9498,7 @@ function playBeats(){
   // what it gives comes once the lines are said, or when they are cut off (the player went on); away from that person
   // by now, it still comes, without the lines
   const end = () => {
-    if(over) return; over = true; cut?.stop(); beatOn = null;
+    if(over) return; over = true; cut?.stop(); beatOn = null; capPeekSet(false);
     // what the beat marks done or undone and takes from 소지품 (the Valentine case: Ms. Penny goes to teach, the hearts
     // swapped for the flowers bring her back)
     [].concat(beat.flag || []).forEach(f => S.flags.add(f));
@@ -10210,6 +10283,7 @@ function setMood(id, mood){
 let sayReplay = null;
 function renderSay(line){
   const b = $('#sayBubble');
+  if(!$('#capTalk').hidden) requestAnimationFrame(fitCapTalk);   // the time capsule map under it follows the new bubble
   dropTap();   // a line that was waiting for a tap is gone (another line, or the conversation went on)
   renderTalkPhoto(line?.photo);
   if(!line){ b.hidden = true; return; }
@@ -11865,7 +11939,7 @@ function caseLockOpened(){
   setTimeout(() => openInspect('recipeopen', 'kitchen'), 200);
 }
 /* The time capsule case (design/case-time-capsule-promise.md): the school map close look (capMapArt: the map picture with
-   its objects, × on the ten spots, 여기로 가기 under the one spot left; Penny's, in 소지품) and the
+   its objects, × on the fourteen spots, 여기로 가기 under the one spot left; Penny's, in 소지품) and the
    opened capsule (capOpenArt). S.cap: { x:[the spots marked ×], ko:{ memory
    index: its Korean shown }, went:the last spot gone to }. The detective never says which spot is right. */
 const CAP_MAP = { x:498, y:(768 - CAP_MH * .95) / 2, k:.95 };   // the map paper (400 × 300 units) in the 1376 × 768 close look (the phone shows about x 488–888)
@@ -11886,14 +11960,17 @@ function capStumpArt(){
 // behind the map (the gate) and the opened tin (the sports ground): the place dimmed, not blurred (user request
 // 2026-12-08: no blur in this stage), its band fitted to the close look's height
 const capLookBg = id => { const k = 768 / CAP_H; return `<image href="assets/places/capsule/${id}.webp" x="${(1376 - CAP_W * k) / 2}" width="${CAP_W * k}" height="768"/><rect width="1376" height="768" fill="#2E2219" opacity=".45"/>`; };
-// the map picture, its objects and the ten spots (× on those marked), in a box at (M.x, M.y), M.k per map unit: the
+// the map picture, its objects and the fourteen spots (× on those marked), in a box at (M.x, M.y), M.k per map unit: the
 // map's close look and the classmates' map under their bubble (openCapTalk) draw the same.
-// B3 (user pick 2026-12-09, design/capsule-spot-marks-options.html): the map and the objects that are not spots faded
+// B3 (user pick 2026-12-09, from a mockup now removed): the map and the objects that are not spots faded
 // to an old yellowed paper (capFade), each spot in its own colours as a sticker, a white rim and a small shadow
 // (capSticker); a spot marked × dimmed under it. The stickers pop one after another as the map opens (capBlinkUntil).
 const CAP_OBJ = 'assets/places/capsule/mapobj/';
-function capPaper(M){
+function capPaper(M, pend = []){
   const st = capState(), k = M.k, X = v => M.x + v * k, Y = v => M.y + v * k, W = 400 * k, H = CAP_MH * k;
+  // its own filter ids each time it is drawn: with two maps on the page (Penny's map under her bubble, the big map),
+  // url(#…) finds the first in the page, which may sit in a hidden panel, and the white rim came out black (2026-12-09)
+  const u = ++capPaperN, fade = `capFade${u}`, stk = `capSticker${u}`;
   const left = capLeft(), one = left.length === 1 && left[0] === CAP_ANSWER;
   // the red crayon marks of the deduction board (assets/ui/crayon-x-thin, crayon-o: user request 2026-12-08), drawn
   // stroke by stroke the first time (capDrawn)
@@ -11903,19 +11980,20 @@ function capPaper(M){
   const obj = o => { const x = X(o.x), y = Y(o.y), w = o.w * k, h = o.h * k, cx = x + w / 2, cy = y + h / 2;
     return o.turn ? `<image href="${CAP_OBJ}${o.img}.webp" x="${cx - h / 2}" y="${cy - w / 2}" width="${h}" height="${w}" preserveAspectRatio="none" transform="rotate(${o.turn} ${cx} ${cy})"/>`
       : `<image href="${CAP_OBJ}${o.img}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`; };
-  const defs = '<defs><filter id="capFade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".32"/>' +
+  const defs = `<defs><filter id="${fade}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".32"/>` +
     '<feColorMatrix type="matrix" values="1 0 0 0 .05  0 .97 0 0 .03  0 0 .86 0 0  0 0 0 1 0"/>' +
     '<feComponentTransfer><feFuncR type="linear" slope=".78" intercept=".2"/><feFuncG type="linear" slope=".78" intercept=".18"/><feFuncB type="linear" slope=".78" intercept=".14"/></feComponentTransfer></filter>' +
-    `<filter id="capSticker" x="-30%" y="-60%" width="160%" height="220%"><feMorphology in="SourceAlpha" operator="dilate" radius="${1.7 * k}" result="d"/>` +
+    `<filter id="${stk}" x="-30%" y="-60%" width="160%" height="220%"><feMorphology in="SourceAlpha" operator="dilate" radius="${1.7 * k}" result="d"/>` +
     '<feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="rim"/>' +
     `<feGaussianBlur in="d" stdDeviation="${1.3 * k}"/><feOffset dy="${1.8 * k}" result="o"/><feFlood flood-color="#4A3628" flood-opacity=".4"/><feComposite in2="o" operator="in" result="sh"/>` +
     '<feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   const blink = Date.now() < capBlinkUntil;
-  return defs + `<g filter="url(#capFade)"><image href="assets/places/capsule/schoolmap.webp" x="${M.x}" y="${M.y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${CAP_DECOR.map(obj).join('')}</g>` +
-    CAP_SPOTS.map((s, i) => { const on = st.x.includes(s.id), last = one && s.id === CAP_ANSWER;
-      const cx = X(s.x + s.w / 2), cy = Y(s.y + s.h / 2), hw = Math.max(s.w + 6, 24) * k, hh = Math.max(s.h + 6, 20) * k;
+  return defs + `<g filter="url(#${fade})"><image href="assets/places/capsule/schoolmap.webp" x="${M.x}" y="${M.y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${CAP_DECOR.map(obj).join('')}</g>` +
+    CAP_SPOTS.map((s, i) => { const on = st.x.includes(s.id) || pend.includes(s.id), last = one && s.id === CAP_ANSWER;
+      const tw = s.turn ? s.h : s.w, th = s.turn ? s.w : s.h;   // a turned goal: its box on its side
+      const cx = X(s.x + s.w / 2), cy = Y(s.y + s.h / 2), hw = Math.max(tw + 6, 24) * k, hh = Math.max(th + 6, 20) * k;
       const hit = `<rect x="${cx - hw / 2}" y="${cy - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>`;
-      const sticker = `<g class="cap-ring${blink ? ' blink' : ''}" style="animation-delay:${i * .09}s" pointer-events="none"><g filter="url(#capSticker)"${on ? ' opacity=".55"' : ''}>${obj(s)}</g></g>`;
+      const sticker = `<g class="cap-ring${blink ? ' blink' : ''}" style="animation-delay:${i * .09}s" pointer-events="none"><g filter="url(#${stk})"${on ? ' opacity=".55"' : ''}>${obj(s)}</g></g>`;
       const mark = on ? strokes('crayon-x-thin-1', 'crayon-x-thin-2', cx - 17 * k, cy - 17 * k, 34 * k, 34 * k, s.id)
         : last ? strokes('crayon-o-1', 'crayon-o-2', cx - (s.w / 2 + 12) * k, cy - 20 * k, (s.w + 24) * k, 40 * k, 'O') : '';
       return `<g class="cap-spot" data-cap="${s.id}">${sticker}${hit}${mark}</g>`; }).join('');
@@ -11931,14 +12009,14 @@ function capMark(id, who){
   if(st.x.includes(id)) return 'done';
   const by = (who ? [who] : CAP_MEM.map(([w]) => w).filter(capHeard)).find(w => CAP_RULES[w].includes(id)) || null;
   if(by){ st.x.push(id); capDrawn = id; saveGame(); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400);
-    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600); }
+    if(capLeft().length === 1) setTimeout(() => { capDrawn = 'O'; capRedrawAll(); playSfx('#markO'); setTimeout(() => { if(capDrawn === 'O') capDrawn = null; }, 400); }, 600); }
   return by;
 }
 function capRedrawAll(){ if(capTalk) renderCapTalk(); if(S.investigate && placeObj()?.capMap) capRedraw(); }
 const capHeard = who => S.flags.has(`heard:${who}`);
 function capMapArt(){
   const st = capState(), M = CAP_MAP, X = v => M.x + v * M.k, Y = v => M.y + v * M.k, W = 400 * M.k, H = CAP_MH * M.k;
-  const bg = capLookBg(['gate', 'field', 'gym'].includes(inspectFrom) ? inspectFrom : 'gate');   // opened from 소지품 anywhere: that place behind it
+  const bg = capLookBg(capLookAt());   // opened from 소지품 anywhere: that place behind it
   const paper = `<rect x="${M.x - 10}" y="${M.y - 10}" width="${W + 20}" height="${H + 20}" rx="10" fill="#FFF8EA" stroke="${CAP_INK}" stroke-width="3"/>` + capPaper(M);
   const left = CAP_SPOTS.filter(s => !st.x.includes(s.id));
   // one spot left (circled): 여기로 가기 under the map paper, below that spot (v4: beside it, it covered the next clump)
@@ -11967,8 +12045,16 @@ function capGo(id){
     if(S.place !== spot.place) enterPlace(spot.place);
     setTimeout(() => {
       if(!S.investigate || S.place !== spot.place) return;
-      artWrap.scrollTo({ left:Math.max(0, spot.px / 100 * artWrap.scrollWidth - artWrap.clientWidth / 2), behavior:'smooth' });
-      if(id === CAP_ANSWER){ S.flags.add('cap-at-bush'); saveGame(); renderScene(); return; }
+      // the scene drawn first (the bush patch tappable), then the camera; a pan cut short (1 in 2 in a playtest, user
+      // pick 2026-12-09) is finished at once
+      if(id === CAP_ANSWER){ S.flags.add('cap-at-bush'); saveGame(); renderScene(); }
+      const left = () => Math.min(Math.max(0, spot.px / 100 * artWrap.scrollWidth - artWrap.clientWidth / 2), artWrap.scrollWidth - artWrap.clientWidth);
+      requestAnimationFrame(() => {
+        if(!S.investigate || S.place !== spot.place) return;
+        artWrap.scrollTo({ left:left(), behavior:'smooth' });
+        setTimeout(() => { if(S.investigate && S.place === spot.place && Math.abs(artWrap.scrollLeft - left()) > 30) artWrap.scrollLeft = left(); }, 900);
+      });
+      if(id === CAP_ANSWER) return;
       setTimeout(() => placeLines([{ key:'not-here', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 맞지 않아. 다시 보자.' }],
         () => { if(!S.investigate || S.place !== spot.place) return; enterPlace('gate'); setTimeout(() => { if(S.investigate && S.place === 'gate') openInspect('schoolmap', 'gate'); }, 300); }), 700);
     }, 300);
@@ -11984,7 +12070,7 @@ $('#art').addEventListener('click', e => {
   const st = capState();
   if(t.matches('.cap-spot')){ const by = capMark(t.dataset.cap);
     if(by === 'done') return;
-    if(by){ playSfx('#wordPlace'); capRedraw(); return toast(`${PEOPLE[by].name}의 기억과 맞아요.`); }
+    if(by){ playSfx('#markX'); capRedraw(); return toast(`${PEOPLE[by].name}의 기억과 맞아요.`); }
     playSfx('#closeClick'); return toast(CAP_MEM.some(([w]) => capHeard(w)) ? '들은 기억으로는 아직 지울 수 없어요.' : '동창들의 기억을 먼저 들어 보세요.'); }
   if(t.matches('.cap-go')) return capGo(t.dataset.cap);
 }, true);
@@ -11992,7 +12078,7 @@ $('#art').addEventListener('click', e => {
 function capHintTarget(){
   const go = $('#art .cap-go'); if(go) return { el:go, key:'cap-go' };
   const el = $('#art .cap-board');   // no cards under the map now: ask the classmates again (user decision 2026-12-08)
-  return el ? { el, key:'cap-ask' } : null;
+  return el ? { el, key:['max', 'lulu', 'bo'].some(id => S.flags.has(`heard:${id}`)) ? 'cap-ask' : 'cap-ask0' } : null;
 }
 // what happens as a close look is closed: the ending after the opened box (closeEnd); a person's line once, back in the
 // place (closeSay: Suzy says where the recipe book is, after the note)
@@ -12956,6 +13042,7 @@ function enterPlace(id, fromConversation = false){
   dropOffer(true);
   if(mt && !mt.view) closeMontage(false);   // the sketch goes with the conversation (matched parts kept)
   dropHold();
+  capPeekSet(false);   // Penny's map under her bubble goes with the conversation (left in the middle of her line)
   if(!S.known.has(id) && !(fromConversation && id === cur().place) && !placeOf(id)?.inspect && !placeOf(id)?.doorOnly) return;
   const fromRect = !S.investigate && id === cur().place ? $('#art').getBoundingClientRect() : null;
   cameraMotion?.cancel();
@@ -13017,7 +13104,7 @@ function evidenceNeed(){
 let evShown = null;
 function renderSceneHead(){
   const pl = placeObj(), { got, of } = evidenceNeed(), chip = $('#evCount');
-  $('#sceneTitle').textContent = pl ? pl.label : '';
+  $('#sceneTitle').textContent = pl ? (pl.capMap ? placeOf(capLookAt()).label : pl.label) : '';
   $('#foldFoot').hidden = !(S.investigate && pl?.inspect && pl.spots.some(s => s.folded || s.open));
   // flip: one word both ways (the toy star), or [shut, open] (the violin case: 열기, 닫기)
   $('#foldBtn').textContent = Array.isArray(pl?.flip) ? pl.flip[+S.unfolded] : pl?.flip || (S.unfolded ? '접기' : '펼치기');
@@ -14047,7 +14134,7 @@ const CASES = [
   // decided yet (the design suggests near Case 06), so last for now; pictures drawn by code until the Higgsfield ones
   { id:'time-capsule', no:'Case 12', title:'10년 전의 약속', en:'The Ten-Year Promise', art:'gate', cover:{ src:'assets/places/capsule/cover.jpg', alt:'시계가 달린 학교 건물과 정문 앞마당' }, playable:true,
     focus:'예전에 있던 것의 위치 듣기', keys:['there-was'],
-    summary:'동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 정문 가까이였다고 기억했다. 학교 지도의 후보 열한 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.' },
+    summary:'동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 구석은 아니었다고 기억했다. 학교 지도의 후보 열네 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.' },
   { id:'case04', no:'Case 13' }
 ];
 // the case this page plays (CASE_ID)

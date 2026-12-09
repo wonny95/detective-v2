@@ -52,6 +52,7 @@ for i in range(1, n):
 pieces = {}
 for row in NAMES:
     for name in row:
+        if name == 'sunshade': continue   # the sheet's sunshade is not used (a tree stands there instead)
         mask = np.isin(lab, groups[name])
         cell = rgba.copy(); cell[~mask, 3] = 0
         ys, xs = np.nonzero(cell[..., 3] > 10)
