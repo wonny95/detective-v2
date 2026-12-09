@@ -558,15 +558,18 @@ button.chip:disabled{cursor:default;box-shadow:none}
    at the top) is laid as 9 pieces (border-image: corners kept, the cover's edges and the cream stretch; user request
    2026-12-04, it blurred on wide screens). --k is 1% of the dock's width up to a 420px dock (phones look as before);
    past that the frame, tabs and header keep their phone size and only the paper grows. Picture px x --f = screen px:
-   cover 50px each side, the top 172px down to the header line; sheet top 7.9k, header strip 13.6k. */
-.dock{--k:min(1cqw,4.2px);--f:calc(var(--k) * 100 / 728);position:absolute;left:6px;right:6px;bottom:-4px;height:65%;z-index:11;container-type:inline-size;display:flex;flex-direction:column;box-sizing:border-box;padding:min(7.9%,33.2px) min(9%,37.8px) 0 min(9.5%,39.9px);transform:translateY(calc(100% + 48px));transition:transform .55s cubic-bezier(.2,.9,.3,1.05),height .5s cubic-bezier(.3,.9,.3,1)}
+   cover 50px each side, the top 172px down to the header line; the sheet starts at row 58 and its pencil line at 156 (.dock-head). */
+.dock{--k:min(1cqw,4.2px);--f:calc(var(--k) * 100 / 728);position:absolute;left:6px;right:6px;bottom:-4px;height:65%;z-index:11;container-type:inline-size;display:flex;flex-direction:column;box-sizing:border-box;padding:0 min(9%,37.8px) 0 min(9.5%,39.9px);transform:translateY(calc(100% + 48px));transition:transform .55s cubic-bezier(.2,.9,.3,1.05),height .5s cubic-bezier(.3,.9,.3,1)}
 /* the picture is a ::before layer so the index tabs (z-index -1) can sit behind it and peek over the folder */
 .dock::before{content:"";position:absolute;inset:0;z-index:0;border-style:solid;border-color:transparent;border-width:calc(172 * var(--f)) calc(50 * var(--f)) 0;
   border-image:url(assets/ui/casefile-panel.webp) 172 50 0 fill / calc(172 * var(--f)) calc(50 * var(--f)) 0 stretch;pointer-events:none}
 .dock-head,.dock-body{position:relative;z-index:1}
 .app.notes-open .dock{transform:translateY(0)}
 .app.investigate .dock{height:80%}
-.dock-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;height:calc(13.6 * var(--k));padding:0 2px}
+/* the head strip is the picture's own: from the sheet's top (row 58) to just over its pencil line (rows 156-161), in the
+   picture's --f (user report 2026-12-10: the line ran through the buttons; the head had been placed by the dock's padding,
+   a % of the screen, while the picture scales with the dock's inside width, so on a phone the 36px buttons sat 4px over it) */
+.dock-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;margin-top:calc(58 * var(--f));height:calc(97 * var(--f));padding:0 2px}
 .dock-head h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:18px;display:flex;align-items:center;gap:6px}
 .dock-head h2 svg{width:24px;height:24px}
 .dock-head h2[hidden]{display:none}
@@ -1246,6 +1249,11 @@ button.chip:active{transform:translateY(1px);filter:brightness(.94)}
 .chip,.inv-head h2{font-size:18px;line-height:1.4}
 .chip{max-width:calc(100% - 82px)}
 .dock-head .listen .pill{padding:0 12px 0 6px;font-size:13px}
+/* a narrow phone's head strip is under 36px (33px on a 320px screen): the listening tools shrink with it so they stay over
+   the pencil line (36px from a 390px screen up) */
+.dock-head .listen .pill,.dock-head .ev-back{min-height:min(36px,calc(92 * var(--f)))}
+.dock-head .listen .hint{width:min(36px,calc(92 * var(--f)));height:min(36px,calc(92 * var(--f)))}
+.dock-head .spd{height:min(32px,calc(84 * var(--f)))}
 
 /* ---------- sheets ---------- */
 .sheet{position:absolute;left:0;right:0;bottom:0;height:86%;z-index:10;background:var(--paper);border-top:3px solid var(--ink);border-radius:28px 32px 0 0/26px 30px 0 0;box-shadow:none;transform:translateY(104%);transition:transform .32s cubic-bezier(.3,1.2,.5,1);display:flex;flex-direction:column}
@@ -2464,9 +2472,10 @@ html[lang="ja"] *{word-break:normal!important}
 .id-line{position:absolute;left:var(--tx);width:calc(100% - var(--tx) - 10 * var(--u));box-sizing:border-box;white-space:nowrap;transform:translateY(-100%);padding-bottom:calc(1.8 * var(--u));line-height:1.1;background:url(assets/ui/idcard/underline.webp) left bottom/100% calc(1.6 * var(--u)) no-repeat;font-family:var(--f-display);font-size:11px;letter-spacing:.06em;opacity:.8}
 .id-title{top:50%}
 .id-town{top:60%}   /* rows and their lines close (user request 2026-12-04: the gaps were too wide) */
-.id-stamp{position:absolute;left:calc(100% - 15.14 * var(--u));top:calc(100% - 15.05 * var(--u));width:calc(12.6 * var(--u));aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;border:3px solid #B9473A;border-radius:50%;opacity:.88;transform:translate(-50%,-50%) rotate(-14deg);animation:id-stamp .4s cubic-bezier(.2,1.6,.4,1) both}
+.id-stamp{position:absolute;left:calc(100% - 15.14 * var(--u));top:calc(100% - 15.05 * var(--u));width:calc(12.6 * var(--u));aspect-ratio:1;box-sizing:border-box;display:block;opacity:.88;transform:translate(-50%,-50%) rotate(-14deg);animation:id-stamp .4s cubic-bezier(.2,1.6,.4,1) both}
 .id-stamp[hidden]{display:none}
-.id-stamp img{width:64%;filter:sepia(1) saturate(4) hue-rotate(-30deg) brightness(.75)}
+/* a drawn red ink stamp, ring and mouse paw in one picture (user pick 2026-12-10, "생쥐 발자국으로"; was the money icon in a CSS ring) */
+.id-stamp img{display:block;width:100%;height:100%}
 @keyframes id-stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}}
 .id-actions{display:flex;gap:10px}
 /* the naming card grows with the screen (user request 2026-12-04: too small on a wide screen): as wide as the room left
@@ -2477,7 +2486,6 @@ html[lang="ja"] *{word-break:normal!important}
 .office:has(.vkb:not([hidden])) .id-wrap .id-card{width:min(90%,640px,calc((100cqh - 336px - 190px) * 1.5))}
 .id-wrap .id-name{font-size:calc(6.3 * var(--u))}
 .id-wrap .id-line{font-size:calc(3.15 * var(--u))}
-.id-wrap .id-stamp{border-width:max(3px,calc(.85 * var(--u)))}
 .id-wrap .id-guide{font-size:clamp(19px,2.6vw,26px);line-height:1.35}
 .id-actions[hidden]{display:none}
 /* On a computer (no keyboard of its own on screen) 이름 짓기 shows an iPhone-sized keyboard in the phone frame (user
@@ -3214,7 +3222,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <input class="id-name" id="idName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="내 이름">
         <span class="id-line id-title" aria-hidden="true">ASSISTANT DETECTIVE</span>
         <span class="id-line id-town" aria-hidden="true">DALTON'S OFFICE</span>
-        <span class="id-stamp" id="idStamp" hidden aria-hidden="true"><img src="assets/ui/icons-v2/cheese.webp" alt=""></span>
+        <span class="id-stamp" id="idStamp" hidden aria-hidden="true"><img src="assets/ui/idcard/stamp-paw.webp" alt=""></span>
       </div>
       <div class="id-actions" id="idActions"><button class="pill" type="button" id="idDice">랜덤 이름</button><button class="pill hint" type="button" id="idStampBtn">확정하기</button></div>
     </div>
@@ -16406,7 +16414,7 @@ function renderMe(){
       <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
       <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">DALTON'S OFFICE</span>
       <button class="me-dress" type="button" data-ward>꾸미기</button>
-      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/icons-v2/cheese.webp" alt=""></span></div>`;
+      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/idcard/stamp-paw.webp" alt=""></span></div>`;
   // the four ranks as badges (the one now bigger, the ones ahead faint)
   const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
       `<span class="${i === rank ? 'now' : i > rank ? 'no' : ''}"><img src="assets/ui/me/rank-${i + 1}.webp" alt="">${label}</span>`).join('')}</div>
