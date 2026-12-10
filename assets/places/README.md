@@ -215,3 +215,6 @@ Use case: illustration-story. Create ONE empty background illustration for the w
 - `scripts/cut-capsule-stump.py`: `stump-yard.webp`(그림 그대로, 확대 화면에서 높이 768·x 174), `bush-1..4.webp`(자홍을 투명으로, 무더기마다 잘라 냄). 확대 화면 좌표는 `index.html`의 `CAP_BUSHES`.
 
 - `world/map-school-v2-higgsfield-original.png`: Claude 제작(2026-12-10), Higgsfield nano_banana_3 3:4 2K, job `43de65ef-476f-4d10-a713-4dc743fb06bd`. 참조: 지금 지도 표시 `map-school.webp`(스티커 모양)와 타임캡슐 정문 `capsule/gate-v6-higgsfield-original.png`(건물 모양). 크림색 벽·벽돌 모서리 3층 학교, 가운데 시계탑, 유리문·계단, 빨간 깃발, 분홍 배경. 분홍을 지우고 420×387로 줄여 `world/map-school.webp`(발렌타인 지도 Classroom, w 40)로 씀.
+
+- `kite/toby-fly-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 3:2 2K, 약 ₩90. 공원에서 연을 날리며 웃는 토비(참조 `toby-happy`·공원). → `kite/toby-fly-cover.webp`(800, 1.42 가운데 자름, 해결한 사건 목록 사진)·`kite/toby-fly.webp`(1200×800, 복습 첫 사진). `kite/toby-sad-cover.webp`(800×563): 공원 `park-v6.webp` 위에 우는 토비 `toby-sad.png`를 합성(해결 전 목록 사진). 모두 `scripts/make-kite-cover.py`.
+- `lostchild/bookstore-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 3:2 2K(2496×1664), 약 ₩90, 참조 발렌타인 가게 넓은 그림. 눈 오는 날 시내 서점(왼쪽 책장·그림책 탁자, 가운데 둥근 창, 오른쪽 종 달린 문·계산대), 벽 밑동 약 64%. 사용자 확인 대기, 아직 자르지 않음.

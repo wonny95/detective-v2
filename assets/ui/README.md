@@ -225,3 +225,5 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `idcard/stamp-paw-higgsfield-original.png`(1:1 2K, Nano Banana 3, 약 0.75크레딧, job `231ab57e-cd38-4069-808f-ad13cfeb960e`, 참조 `ff14130a`, 2026-12-10): 사원증 도장 — 빨간 잉크 둥근 테 안에 생쥐 발자국(사용자 선택 "생쥐 발자국으로", 예전: CSS 빨간 테 안의 재화 아이콘) → `scripts/cut-idcard-stamp.py` → `idcard/stamp-paw.png`·`.webp`(240×240).
 - `idcard/photo-box.webp`(356×396, 9조각 20)·`idcard/underline.webp`(500×22): 예전 신분증 `detective-id-card.webp`의 사진 칸 선과 밑줄을 선만 남겨 자른 것(사용자 요청: 그대로 유지).
 - `brand/logo-temp.svg`: 사용자가 만든 임시 브랜드 로고(Detective Dalton, 사용자 제공 2026-12-08). 시작 화면에는 같은 그림을 `index.html`에 인라인으로 넣어 글자별로 움직인다. `design/logo-temp.svg`는 시안용 사본.
+- `case-locked-mark-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 2K, 약 ₩90. 잠긴 사건 사진 뒷면의 손그림 "?". → `case-locked-mark.webp`(480×320, `scripts/make-locked-mark.py`: 물음표를 0.8배로 줄이고 둘레는 원본 종이로 채움, 채도 0.55·밝기 0.96으로 서류철에 맞춤).
+- `pick-elements-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API 2K. 흰 바탕 수채 요소 시트(발자국·별·반짝이·치즈·도토리 등). → `pick-pattern.webp`(캐릭터 고르기 화면 흐르는 타일, 수채 종이 + 발자국 2·도토리 2·별 3·치즈, `scripts/make-pick-pattern.py`).

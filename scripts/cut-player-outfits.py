@@ -66,19 +66,5 @@ for pid, i, box, th, fill in PIECES:
     canvas.crop(bb).save(D + f'outfit/{pid}.png')
     print(pid, 'box on canvas', bb)
 
-# the satchel (the squirrel's, over its vest): what changed and is the bag's leather brown, joined to the bag itself,
-# holes in it filled; the shirt collar's strokes by the neck (brown too) cleared
-D_ = d
-Bn = np.array(B)[..., :3].astype(int); r, g, b = Bn[..., 0], Bn[..., 1], Bn[..., 2]
-brown = (r > 55) & (r < 175) & (g > 35) & (g < 125) & (b < 100) & (r > g + 12) & (g >= b - 5)
-x0, y0, x1, y1 = 2200, 780, 2600, 1230
-m = np.zeros(d.shape, bool); m[y0:y1, x0:x1] = (d[y0:y1, x0:x1] > 60) & brown[y0:y1, x0:x1]
-c3 = CENTERS[3] - HALF
-m[700 + TOP:812 + TOP, 300 + c3:440 + c3] = False
-im = Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
-c = im.copy(); ImageDraw.floodfill(c, (2490, 1130), 128); im = Image.fromarray(np.where(np.array(c) == 128, 255, 0).astype('uint8'))
-c = im.copy(); ImageDraw.floodfill(c, (0, 0), 100); im = Image.fromarray(np.where(np.array(c) == 100, 0, 255).astype('uint8'))
-piece = B.copy(); piece.putalpha(im.filter(ImageFilter.GaussianBlur(.8)))
-canvas = Image.new('RGBA', (W, H)); canvas.alpha_composite(piece.crop((c3, TOP, c3 + W, TOP + H)))
-bb = canvas.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-canvas.crop(bb).save(D + 'outfit/bag-satchel.png'); print('bag-satchel box on canvas', bb)
+# the satchel: cut by scripts/cut-player-satchel.py (user report 2026-12-11: this colour-only cut left holes and
+# took bits of the tail along)
