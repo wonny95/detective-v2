@@ -14,4 +14,4 @@
 - [Player has no voice](player-no-voice.md) — my character never gets recordings; reactions are silent (hop, short text)
 - [Memory in repo](memory-repo-copy.md) — memories mirrored in .claude/memory/; change both and commit
 - [Gemini for pictures](higgsfield-gemini-model.md) — Higgsfield images with nano_banana_3 2K (never auto/GPT), one picture per request, wait for OK
-- [Gemini API credits](gemini-api-credits.md) — after each Gemini API picture report the estimated credits left (prepaid ₩8,000, no auto top-up)
+- [Gemini API credits](gemini-api-credits.md) — Gemini API only for pictures the user asked for (ask before any other use); report estimated credits left after each

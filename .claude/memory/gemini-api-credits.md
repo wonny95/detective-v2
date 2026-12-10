@@ -10,3 +10,5 @@ Pictures can be made with the Gemini API (`scripts/gemini-image.js`, Nano Banana
 **Why:** the user asked (2026-12-10) to see what is left each time; the API key cannot read the real balance, so it is an estimate and the real figure is on the AI Studio billing page.
 
 **How to apply:** say the cost before generating (as with Higgsfield, [[higgsfield-gemini-model]]), then report "남은 크레딧(추정) ₩…" after it. If the user says they topped up, run `--topup`. Never put the API key in files or chat.
+
+**Only for what the user asked (2026-12-10):** use the Gemini API only for the pictures the user asked for. Never for anything else on my own (e.g. transcribing the recordings to audit voice lines: the user asked "제미니가 여기서 왜나와?", "제미니로 음성 만들라고 내가 했어?"). If another use would help, ask first and wait for a yes.

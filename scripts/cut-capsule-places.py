@@ -14,6 +14,10 @@ picture). Nano Banana 2, 16:9 2K (2752x1536), the kite park (job b5548faf) as th
                                    and school posters, no text; Gemini API nano-banana-3 16:9 2K 2720x1530, an edit of
                                    gate-v6). Only the board's inner panel is laid on gate-v6 (BOARD below), so the rest of
                                    the gate (the bushes, the stump) stays as it was (user OK "게시판 포스터 그림도 게임에 넣어줘")
+  gate-board-v2-api-original.jpg   the same board with the reunion poster's children drawn as animal classmates (hedgehog,
+                                   hippo, alpaca, bunnies, a fox; user 2026-12-10 "동물마을인데 사람들로 되어있는 것 이상함",
+                                   A안, Gemini API edit of gate-board-api-original, OK "포스터 만든것도 게임에 넣어줘"); used now
+                                   The clock's hour hand is moved from 8 to 4 by mirroring the face (below), no new picture.
 Each band is rows 0..BAND (the sky is thin; the gate's pillars end at 1443); the floor is the ground under it, then
 mirrored and again, to FLOOR px (as scripts/cut-kite-park-v6.py). Also the case card's cover from the gate.
 Also the school map and the opened capsule as webp (end of this file).
@@ -26,9 +30,16 @@ for name, src in [('gate', 'gate-v6'), ('field', 'field-v3'), ('gym', 'gym')]:
     im = Image.open(D + src + '-higgsfield-original.png').convert('RGB')
     if im.width != 2752: im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
     if name == 'gate':   # the posters on the notice board
-        board = Image.open(D + 'gate-board-api-original.jpg').convert('RGB').resize(im.size, Image.LANCZOS)
+        board = Image.open(D + 'gate-board-v2-api-original.jpg').convert('RGB').resize(im.size, Image.LANCZOS)
         mask = Image.new('L', im.size, 0); ImageDraw.Draw(mask).polygon(BOARD, fill=255)
         im = Image.composite(board, im, mask.filter(ImageFilter.GaussianBlur(2)))
+        # the clock at 4:00 (the detective's line "It's four o'clock"; user 2026-12-10 "4시로, 이미지 만들지 말고"): the face
+        # mirrored about the minute hand (x 1444) gives a 4 o'clock hour hand and a clean face where the 8 o'clock one was
+        CLOCK = (1334, 85, 1555, 305)
+        mir = im.copy(); mir.paste(ImageOps.mirror(im.crop(CLOCK)), CLOCK[:2])
+        mask = Image.new('L', im.size, 0); d = ImageDraw.Draw(mask)
+        d.line([(1441, 197), (1418, 213)], fill=255, width=14); d.line([(1447, 197), (1470, 213)], fill=255, width=14)
+        im = Image.composite(mir, im, mask.filter(ImageFilter.GaussianBlur(1.5)))
     im.crop((0, 0, im.width, BAND)).save(D + name + '.webp', quality=88)
     ground = im.crop((0, BAND, im.width, im.height))
     floor = Image.new('RGB', (im.width, FLOOR)); y, flip = 0, True

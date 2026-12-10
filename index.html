@@ -1513,9 +1513,12 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 /* a new place on a board map: no honey ring, the building itself grows and shrinks a few times (user request) */
 .pin.bld.fresh::after{display:none}
 .pin.bld.fresh .pin-art{animation:bld-pulse .7s ease-in-out 1.1s 5;transform-origin:50% 90%}
-/* a place with a new person not met yet: the building keeps growing and shrinking until it is entered */
-.pin.bld.wait:not(.fresh) .pin-art{animation:bld-pulse 1.2s ease-in-out infinite;transform-origin:50% 90%}
-.pin.wait:not(.bld):not(.fresh) .pin-label{display:inline-block;animation:bld-pulse 1.2s ease-in-out infinite}
+/* someone in this place has something to ask: the person's ! (nudge-bang) over the building, popping up and hopping
+   on the people's beat (mapBangs; user decision 2026-12-10, in place of the bouncing building) */
+.pin-bang{position:absolute;left:50%;bottom:86%;height:52px;width:auto;pointer-events:none;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(1px 2px 1px rgba(52,32,17,.25));animation:nudge-in .45s cubic-bezier(.3,1.6,.5,1) both,nudge-hop 4s ease-in-out .5s infinite;z-index:2}
+.pin:not(.bld) > .pin-bang{bottom:100%;height:40px}
+.pin.bld.badge .pin-bang{bottom:92%}
+@media(prefers-reduced-motion:reduce){.pin-bang{animation:none}}
 @keyframes bld-pulse{50%{transform:scale(1.14)}}
 /* where the detective is: the detective stands by the building (user request; Dalton alone, user decision 2026-12-02:
    with the player's character too it looked too busy) */
@@ -5224,7 +5227,8 @@ const UMBRELLA_CASE = {
    `unlocks` = what hearing an answer reveals: { places:[…], people:[…] } (a person brings their place along).
    Each answer has its own note lines and word cards. {{id|answer/alt}} marks a blank. */
 // the detective's sentence for each photo and object: audio/umbrella/detective-<place>-<n>.mp3
-UMBRELLA_CASE.places.forEach(pl => pl.clues.forEach((c, i) => c.audio = `audio/umbrella/detective-${pl.id}-${i}.mp3`));
+// (a clue that names its own recording keeps it: the hall's things re-said 2026-12-01 had been played the old hall-<n> lines)
+UMBRELLA_CASE.places.forEach(pl => pl.clues.forEach((c, i) => { c.audio ||= `audio/umbrella/detective-${pl.id}-${i}.mp3`; }));
 /* Case 03 사라진 음악 대회 바이올린 (?case=violin, design/case-04-missing-violin.md): Tara's violin case went missing
    before the contest. The same engine as the other cases, with what this case adds (case-04-review.md 엔진 점검):
    - needs: a question waits for conditions (cond()): another answer written down, a thing carried, something done
@@ -6224,7 +6228,7 @@ Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-che
   holly:['h1', 'h2', 'h3', 'h4', 'hello', 'ready'],
   mae:['hello', 'm0', 'm1', 'm3', 'm4', 'ready', 'star'],
   tess:['hello', 'ready', 'star', 'storeroom', 't5', 't1', 't3'],
-  nico:['admit', 'any-box', 'blame', 'claim-gift', 'claim-storeroom', 'dont-know', 'claim-may', 'claim-star', 'claim-tess-hid', 'claim-tess-star', 'hello', 'motive', 'n1', 'n2', 'n3', 'n4', 'n5', 'ready', 'refuse-open', 'storeroom', 'toy-reply', 'weight', 'stole'] })
+  nico:['admit', 'any-box', 'blame', 'claim-gift', 'claim-storeroom', 'dont-know', 'claim-may', 'claim-star', 'claim-tess-hid', 'claim-tess-star', 'hello', 'motive', 'n1', 'n2', 'n3', 'n4', 'n5', 'ready', 'refuse-open', 'storeroom', 'toy-reply', 'weight', 'stole', 'wrong'] })   // wrong: ending.miss, recorded 2026-12-10 (was the browser's voice)
   .forEach(([id, keys]) => { CHRISTMAS_CASE.people[id].audio = Object.fromEntries(keys.map(k => [k, `audio/christmas/${id}-${k}.mp3`])); });
 const PACK = KITE ? KITE_CASE : MONTAGE_ON ? MONTAGE_CASE : PICNIC ? PICNIC_CASE : UMBRELLA ? UMBRELLA_CASE : VIOLIN ? VIOLIN_CASE : CHRISTMAS ? CHRISTMAS_CASE : FLOWERBED ? FLOWERBED_CASE : TWINS ? TWINS_CASE : VALENTINE ? VALENTINE_CASE : RECIPE ? RECIPE_CASE : CAPSULE ? CAPSULE_CASE : null;
 // the button once every conversation is done: the deduction board, or in a case without one that has handoffGo (the
@@ -9430,7 +9434,7 @@ function openSheet(name){
     centerMap();
     setMapNew(false);
     clearTimeout(freshTimer);
-    freshTimer = setTimeout(() => { freshPins.clear(); document.querySelectorAll('.pin.fresh').forEach(pin => pin.classList.remove('fresh')); }, 4200);
+    freshTimer = setTimeout(() => { freshPins.clear(); focusPins.clear(); document.querySelectorAll('.pin.fresh').forEach(pin => pin.classList.remove('fresh')); }, 4200);
   }
 }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
@@ -9891,7 +9895,9 @@ function renderPlaces(){
     b.type = 'button';
     // a board map's sticky note: its colour and tilt by the place's order (the same every time the map opens)
     const n = PLACES.indexOf(pl);
-    b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') + ` pc${n % 4}` + (n % 2 ? ' tilt' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '') + (ids.some(x => S.flags.has('map-new:' + x)) ? ' wait' : '');
+    b.className = 'pin' + (art ? ' bld' + (art.badge ? ' badge' : '') + (ids.includes(S.place) ? ' here' : '') + ` pc${n % 4}` + (n % 2 ? ' tilt' : '') : '') + (pl.crime ? ' crime' : '') + (freshPins.has(pl.id) ? ' fresh' : '');
+    // the ! over the building (mapBangs): who stands there, the place itself left out (its people carry their own !)
+    b.dataset.people = ids.includes(S.place) ? '' : people.join(' ');
     b.style.left = pl.x + '%'; b.style.top = pl.y + '%';
     if(art) b.style.width = art.w + '%';
     if(art) b.style.zIndex = Math.round(pl.y);   // the lower on the board, the nearer: a name over a building is not hidden behind the one above
@@ -9901,11 +9907,12 @@ function renderPlaces(){
     b.onclick = () => enterPlace(pl.id);
     map.appendChild(b);
   });
+  mapBangs();
 }
 // the map opens on the newest pins, else on the place the detective is at, else on the middle of the known places
 function centerMap(){
   const stage = $('.map-stage'), map = $('#map'), known = PLACES.filter(onMap);
-  const fresh = known.filter(pl => freshPins.has(pl.id)), here = known.filter(pl => pl.id === S.place);
+  const fresh = known.filter(pl => focusPins.has(pl.id)), here = known.filter(pl => pl.id === S.place);
   const look = fresh.length ? fresh : here.length ? here : known;
   const mid = k => look.length ? look.reduce((t, pl) => t + pl[k], 0) / look.length : 50;
   stage.scrollLeft = map.offsetWidth * mid('x') / 100 - stage.clientWidth / 2;
@@ -9957,14 +9964,14 @@ function unlock(u){
   return { newPlace, newPerson, places, people };
 }
 // New places and people wait until the notebook closes, then appear in one small notice.
-let pendingPins = [], pendingPeople = [], freshPins = new Set(), freshTimer;
+let pendingPins = [], pendingPeople = [], freshPins = new Set(), focusPins = new Set(), freshTimer;
 function revealDiscoveries(){
   if(!pendingPins.length && !pendingPeople.length) return;
   const places = [...new Set(pendingPins)], people = [...new Set(pendingPeople)];
   pendingPins = []; pendingPeople = [];
-  freshPins = new Set([...places, ...people.map(id => spk(id).place)]);
-  // no faces on the map (user decision 2026-12-03): a new person's place bounces on the map until it is entered
-  people.forEach(id => { const at = spk(id).place; if(at && !(S.investigate && at === S.place)) S.flags.add('map-new:' + at); });
+  // a new place pops up and grows a few times; a new person's place only gets its ! (mapBangs; user decision
+  // 2026-12-10 "느낌표만": no bouncing building any more), but the map still opens on it
+  freshPins = new Set(places); focusPins = new Set([...places, ...people.map(id => spk(id).place)]);
   renderPlaces(); sideArrows();
   // a new person standing in the place on screen: the view turns to them, in the middle (entering the place: at once,
   // under its zoom-out; already there: a smooth pan)
@@ -13197,11 +13204,23 @@ function coverNudge(){
 const nudgeAt = id => { const k = spriteKey(id), at = HEAD_AT[SPRITES[k]?.src]; if(!at) return '';   // by picture file: a case's own sprites reuse names for other pictures
   const x = SPRITES[k]?.flip ? 1 - at[0] : at[0];
   return `left:${(x * 100).toFixed(1)}%;bottom:${((1 - at[1]) * 100).toFixed(1)}%`; };
+// who carries the ! now: something to ask, the case not ending (in a place view the person, on the map the building)
+function talkDue(id){ return !ending && (per(id).phase !== 'done' || lookDue(id) || pickDue(id)) && hasNext(spk(id)); }
+// the same ! over a building on the map while someone there has something to ask (user request 2026-12-10 "캐릭터위에
+// 뜨는 느낌표가 지도메뉴의 건물 위에도"); not over the place the detective is in. Put on or taken off as it changes.
+function mapBangs(){
+  document.querySelectorAll('#map .pin').forEach(b => {
+    const on = !!b.dataset.people && b.dataset.people.split(' ').some(id => talkDue(id) && (S.investigate || id !== S.cur)), mark = b.querySelector('.pin-bang');   // not the one talking now
+    if(on && !mark) (b.querySelector('.pin-art') || b).insertAdjacentHTML('beforeend', '<img class="pin-bang" src="assets/ui/nudge-bang.webp" alt="">');
+    else if(!on && mark) mark.remove();
+  });
+}
 setInterval(function nudgeTick(){
   const look = S.investigate && !!$('#art .kite-look');
+  mapBangs();
   // the people: put on or taken off as what they have to ask changes
   $('#art').querySelectorAll('.scene-npc').forEach(b => {
-    const on = S.investigate && !ending && (per(b.dataset.talk).phase !== 'done' || lookDue(b.dataset.talk) || pickDue(b.dataset.talk)) && hasNext(spk(b.dataset.talk)), mark = b.querySelector('.nudge');
+    const on = S.investigate && talkDue(b.dataset.talk), mark = b.querySelector('.nudge');
     if(on && !mark) b.insertAdjacentHTML('beforeend', `<img class="nudge" src="assets/ui/nudge-bang.webp" alt="" style="${nudgeAt(b.dataset.talk)}">`);
     else if(!on && mark) mark.remove();
     else if(mark && mark.getAttribute('style') !== nudgeAt(b.dataset.talk)) mark.setAttribute('style', nudgeAt(b.dataset.talk));   // a new pose
@@ -13223,7 +13242,7 @@ function enterPlace(id, fromConversation = false){
   cameraMotion?.cancel();
   // a detective's line left over the last place (a close look left by 〈 while its line was up) goes with it
   if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) S.flags.delete('pick-again');
-  S.flags.delete('map-new:' + id);   // its new person is found: the building on the map stops bouncing
+  S.flags.delete('map-new:' + id);   // (old saves: the flag of the bouncing building, gone since 2026-12-10)
   if(S.place !== id) roomAt = 0;
   document.querySelectorAll('[data-room]').forEach(b => b.hidden = !placeOf(id).rooms);
   roomArrows(placeOf(id));
