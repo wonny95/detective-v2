@@ -12,3 +12,6 @@
 | `food/<이름>.webp` 16개 | 위 시트를 `scripts/cut-recipe-food.py`로 자름(0크레딧) | rice-cake, jam-roll, scones, muffins, nut-cookies, gingerbread, egg-tart, honey-cake, oatmeal-bread, lollipops, cookies, apple-pie, toffee, pancakes, brownies(레시피북 15쪽) + lemon-cake(상자 속 레시피 카드). 긴 변 약 350–550. 미리보기 `design/recipe-preview/food-cut.jpg`(펼친 책 18·19쪽 예시, 글꼴은 시험값) |
 
 2026-11-30: 상자 속 레시피는 `recipe-card.webp` 대신 `book-open.webp`의 오른쪽 쪽을 들쭉날쭉한 왼쪽 가장자리로 잘라 코드로 그림(`recipeOpenArt`, 레시피북에서 뜯어낸 쪽, 사용자 요청: 카드가 엽서 같음). `recipe-card.webp`는 이제 안 씀.
+| `kitchen-wide-api-original.jpg` | Claude 제작, 제미나이 API(`scripts/gemini-image.js`, Nano Banana 3, 3:2 2K, 2496×1664), 약 ₩90, 2026-12-10, 사용자 OK | 넓은 주방(장소 배경 한 장 규칙). 참조: 세로 원본 `kitchen-higgsfield-original.png`. 왼쪽부터 주걱·밀대 고리, 레인지와 구리 냄비, 벽 선반(요리책 다섯 권 + 책 두 권 빈자리 + 허브 화분), 가운데 앞치마, 작업대(왼쪽 절반 비움, 오른쪽에 밀가루 병·거품기, 아래 그릇 둘), 오른쪽 창(눈 덮인 나무). 벽 아래 끝이 높이의 약 72%로 규칙(55–60%)보다 낮음 |
+| `kitchen-wide.webp`(2752×1288)·`kitchen-wide-floor.jpg`(2752×547) | 위 원본을 `scripts/cut-recipe-wide.py`로 자름(0크레딧) | 2752 폭으로 키워 위 1288줄이 띠, 나머지가 그대로 바닥(뒤집거나 잇지 않음) |
+| `scene-box-wide.webp`(239×203, 띠의 1720,812)·`scene-book-wide.webp`(166×296, 945,226) | `scene-box`·`scene-book`을 1.2배로 키우고 `scripts/cut-recipe-wide.py`가 조각 둘레의 예전 벽·탁자 색을 지움(가장자리에서 비슷한 색을 채워 지우기), 책은 옆 흰 책 끝과 예전 선반 줄도 잘라 냄 | 넓은 주방의 작업대 왼쪽·선반 빈자리에 코드로 얹음 |

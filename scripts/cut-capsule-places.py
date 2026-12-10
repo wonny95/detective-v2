@@ -10,16 +10,25 @@ picture). Nano Banana 2, 16:9 2K (2752x1536), the kite park (job b5548faf) as th
   yard-end-higgsfield-original.png (replaced by yard-end-v2 below, file removed 2026-12-10) the ending's place: the yard by the stump, bushes cleared, a small dug hole, open ground on
                                    both sides for the four (Nano Banana 3, 16:9 2K 2720x1530, job 21864eeb, an edit of
                                    stump-yard; user OK 2026-12-10); scaled to the others' width 2752 first
+  gate-board-api-original.jpg      the notice board with posters (user pick 2026-12-10, "1,3번으로": a class reunion poster
+                                   and school posters, no text; Gemini API nano-banana-3 16:9 2K 2720x1530, an edit of
+                                   gate-v6). Only the board's inner panel is laid on gate-v6 (BOARD below), so the rest of
+                                   the gate (the bushes, the stump) stays as it was (user OK "게시판 포스터 그림도 게임에 넣어줘")
 Each band is rows 0..BAND (the sky is thin; the gate's pillars end at 1443); the floor is the ground under it, then
 mirrored and again, to FLOOR px (as scripts/cut-kite-park-v6.py). Also the case card's cover from the gate.
 Also the school map and the opened capsule as webp (end of this file).
 Run from the project folder: python -I scripts/cut-capsule-places.py"""
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw, ImageFilter
 D = 'assets/places/capsule/'
 BAND, FLOOR = 1444, 560
+BOARD = [(802, 780), (999, 778), (997, 938), (802, 999)]   # the board's inner panel in gate-v6 (2752 wide), inside its frame
 for name, src in [('gate', 'gate-v6'), ('field', 'field-v3'), ('gym', 'gym')]:
     im = Image.open(D + src + '-higgsfield-original.png').convert('RGB')
     if im.width != 2752: im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
+    if name == 'gate':   # the posters on the notice board
+        board = Image.open(D + 'gate-board-api-original.jpg').convert('RGB').resize(im.size, Image.LANCZOS)
+        mask = Image.new('L', im.size, 0); ImageDraw.Draw(mask).polygon(BOARD, fill=255)
+        im = Image.composite(board, im, mask.filter(ImageFilter.GaussianBlur(2)))
     im.crop((0, 0, im.width, BAND)).save(D + name + '.webp', quality=88)
     ground = im.crop((0, BAND, im.width, im.height))
     floor = Image.new('RGB', (im.width, FLOOR)); y, flip = 0, True

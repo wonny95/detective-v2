@@ -34,4 +34,12 @@
 - job: picnic `7ac5bc59-52f8-4fa5-aac1-feb4c2ce023e`, daycafe `9f68fb08-e9ed-4896-9522-26e8481b6cf1`, benhome `7ef736a7-ef3d-4ff2-aeea-47d386066f34`, garden `9d9acc9c-d7a5-4b29-a14d-3f2272318ec1`, lobby `832e5bf3-3a01-4592-8dc1-e8fba40c2b1a`.
 - 로비는 outpaint가 판자를 세로 원근으로 다시 그려 이음새에 선이 생겼다. 그래서 바닥을 원본 아래 110px 위에서 시작해 알파로 서서히 나타나게 한 `lobby-floor.webp`를 쓰고, 게임은 `ART_FLOOR.lobby.overlap`만큼 올려 붙인다.
 - 장소 그림을 바꾸면 바닥도 다시 만들어야 이음새가 맞는다.
-
+| `picnic-wide-api-original.jpg` | Claude 제작, 제미나이 API(`scripts/gemini-image.js`, Nano Banana 3, 3:2 2K, 2496×1664), 약 ₩90, 2026-12-10, 사용자 OK | 넓은 소풍 탁자(장소 배경 한 장 규칙). 참조: `picnic-wide.png`. 숲·호수·피크닉 탁자(체크무늬 천과 바구니만, 배낭 없음). 호숫가·덤불 밑동·탁자 다리가 높이 55–61%, 아래 약 40%는 빈 잔디 |
+| `picnic-table-wide.webp`(2752×1288)·`picnic-table-wide-floor.jpg`(2752×547) | 위 원본을 `scripts/cut-picnic-wide.py`로 자름(0크레딧) | 위 1288줄이 띠, 나머지가 그대로 바닥. 장소 화면·가방 확대 뒤 흐린 배경·지도 배지·사건 카드 표지(`pos:'70% 50%'`)에 씀. `picnic-wide.*`·`picnic-nobag.*`·`picnic-floor.jpg`는 튜토리얼 7장 시연 그림에만 남음 |
+| `daycafe-wide-api-original.jpg` | Claude 제작, 제미나이 API(Nano Banana 3, 3:2 2K, 2496×1664), 약 ₩90, 2026-12-10, 사용자 OK("이대로 넣어줘") | 넓은 낮 호수 카페, 정면. 참조: `cafe-day.png`. 왼쪽 호수 창·문, 선반(커피 주전자, 파랑·빨강·회색 컵, 원두 병), 카운터·의자, 분홍 무대·마이크·기대 선 기타, 오른쪽 둥근 탁자. 뒷벽 아래 끝 약 65%, 카운터 다리 약 75%로 규칙(55–60%)보다 낮고 왼쪽 문이 아래까지 내려옴(사용자에게 알리고 그대로 씀) |
+| `daycafe-wide.webp`(2752×1288)·`daycafe-wide-floor.jpg`(2752×547) | 위 원본을 `scripts/cut-daycafe-wide.py`로 자름(0크레딧) | 위 1288줄이 띠, 나머지가 그대로 바닥. `cafe-day.webp`·`daycafe-floor.jpg`는 튜토리얼 시연 그림에만 남음 |
+| `benhome-wide-api-original.jpg` | 제미나이 API, `ben-home.png` 참조, 약 ₩90, 2026-12-10 — **쓰지 않음** | 예전 GPT 그림 구도(비스듬한 옆벽, 낮은 벽 아래 끝)를 따라가서 다시 만듦 |
+| `benhome-wide-v2-api-original.jpg` | Claude 제작, 제미나이 API(Nano Banana 3, 3:2 2K, 2496×1664), **참조 그림 없이 글로만**(사용자 요청: 예전 그림이 GPT로 만든 것이라 요소만 같게, 이 앱 느낌으로), 약 ₩90, 2026-12-10, 사용자 OK | 넓은 벤의 집, 정면 평평한 뒷벽. 기둥, 선반(책·접시·컵), 둥근 강가 창, 통나무 더미와 나무 말, 둥근 탁자·화분·의자, 옷걸이(모자·목도리), 아치 문, 둥근 러그. 벽 아래 끝 약 62%, 러그 66–75%. 다른 배경보다 색이 연함 |
+| `benhome-wide.webp`(2752×1288)·`benhome-wide-floor.jpg`(2752×547) | 위 v2 원본을 `scripts/cut-benhome-wide.py`로 자름(0크레딧) | 위 1288줄이 띠, 나머지가 그대로 바닥. `ben-home.*`·`benhome-floor.jpg`는 이제 안 씀 |
+| `garden-wide-api-original.jpg` | Claude 제작, 제미나이 API(Nano Banana 3, 3:2 2K, 2496×1664), 참조 `garden.webp`(Higgsfield), 약 ₩90, 2026-12-10, 사용자 OK | 넓은 정원. 장미 덮인 하얀 울타리와 가운데 문, 왼쪽 빨강·노랑·파랑 꽃덤불, 문에서 왼쪽 아래로 휘는 돌길(높이 약 85%까지, 왼쪽 끝 밖으로), 오른쪽 벤치(열린 파란 가방·초록 장갑·씨앗 봉투, 빨간 가방·모종삽), 나무. 울타리 아래 끝 약 58% |
+| `garden-wide.webp`(2752×1288)·`garden-wide-floor.jpg`(2752×547) | 위 원본을 `scripts/cut-garden-wide.py`로 자름(0크레딧) | 위 1288줄이 띠, 나머지가 그대로 바닥. 예전 `garden.webp`·`garden-floor*.jpg`·`backpack-*.png`는 이제 안 씀 |
