@@ -4032,19 +4032,20 @@ const KITE_CASE = {
    (scripts/cut-lostchild.py), the new people's pictures and mouths scripts/make-lostchild-mouths.py. */
 const LC_W = 2752, LC_H = 1288;   // the six places' bands (scripts/cut-lostchild.py)
 // the poster's parts (design 6절; user decision 2026-12-11: made while Mrs. Pebble tells it, no note blanks and then the
-// same again): pictures of assets/poster/ (scripts: cut from poster-parts-gemini-original.jpg), in the kitten's own pixels
-// (467×713), the hat over the head and the scarf at the neck; the first of each (0) is Poppy's. POSTER_HAT, POSTER_SCARF:
+// same again): pictures of assets/poster/ (hats, scarves cut from poster-parts-gemini-original.jpg; the kittens, dressed as
+// Poppy is, from poster-furs-v2-gemini-original.jpg by scripts/cut-poster-furs.py, user request 2026-12-11), in the
+// kitten's own pixels (467×865), the hat over the head and the scarf at the neck; the first of each (0) is Poppy's. POSTER_HAT, POSTER_SCARF:
 // where they go, also for the poster's own picture (posterSrc)
 const POSTER_HAT = { cx:208, bottom:175, s:.78, w:403, h:324 }, POSTER_SCARF = { cx:204, top:292, s:.85, w:329, h:304 };
 const POSTER_ART = (() => {
-  const boxes = { fur:[0, 0, 467, 713],
+  const boxes = { fur:[0, 0, 467, 865],
     hat:[POSTER_HAT.cx - POSTER_HAT.w * POSTER_HAT.s / 2, POSTER_HAT.bottom - POSTER_HAT.h * POSTER_HAT.s, POSTER_HAT.w * POSTER_HAT.s, POSTER_HAT.h * POSTER_HAT.s],
     scarf:[POSTER_SCARF.cx - POSTER_SCARF.w * POSTER_SCARF.s / 2, POSTER_SCARF.top, POSTER_SCARF.w * POSTER_SCARF.s, POSTER_SCARF.h * POSTER_SCARF.s] };
   // the order ‹ › goes through the four: shuffled once a visit, never starting on hers (user request 2026-12-11)
   const order = () => { const o = [1, 2, 3]; for(let i = 2; i; i--){ const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } o.splice(1 + Math.floor(Math.random() * 3), 0, 0); return o; };
   const P = part => { const [x, y, w, h] = boxes[part]; return { answer:0, opts:order().map(k => { const src = `assets/poster/${part}-${k}.webp`;
     return { id:k, src, svg:`<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}"/>` }; }) }; };
-  return { view:'-50 -100 567 833', base:{}, layers:['fur', 'scarf', 'hat'], parts:{ fur:P('fur'), hat:P('hat'), scarf:P('scarf') } };
+  return { view:'-50 -90 567 960', base:{}, layers:['fur', 'scarf', 'hat'], parts:{ fur:P('fur'), hat:P('hat'), scarf:P('scarf') } };
 })();
 const KIT_ASK = { en:'Did you see this little kitten?', ko:'이 아기 고양이 봤어?' };
 const KITTEN_CASE = {
@@ -4052,22 +4053,16 @@ const KITTEN_CASE = {
   noBoard:true,   // no deduction board: walking the way and finding her is the solving
   silent:true,    // no recordings yet: the browser's voice
   people:{
-    pebble: { id:'pebble', name:'Mrs. Pebble', ko:'고양이 페블 아주머니', job:'의뢰인', place:'kbooks', witness:true, required:true, pitch:1.1, voice:2, bg:'#F4E3D3', openingQuestion:'p0',
+    pebble: { id:'pebble', name:'Mrs. Pebble', ko:'고양이 페블 아주머니', job:'의뢰인', place:'kbooks', witness:true, required:true, pitch:1.1, voice:2, bg:'#F4E3D3',
       hello:[ { key:'hello', en:'Detective! Please help me!', ko:'탐정! 제발 도와줘요!' } ],
-      questions:[
-        { id:'p0', en:"What's wrong?", ko:'무슨 일이에요?' }
-      ],
-      answers:{
-        p0:"I can't find my daughter, Poppy. She was right here a minute ago!"
-      },
-      notes:{
-        p0:["- I can't find my {{a|daughter}}, Poppy.", '- She was right here a minute ago!']
-      },
-      bank:{ p0:['daughter', 'son', 'sister'] },
-      // Betty, behind the counter, is there to ask once there is something to show her
-      unlocks:{ p0:{ quiet:['betty'] } },
-      // what she looks like: the poster opens under her bubble (PACK.montage), done it goes into 소지품
-      actions:[ { id:'look', en:'What does she look like?', ko:'어떻게 생겼어요?', when:['pebble:p0'], montage:true, take:'poster', flag:'mtdone:pebble', lines:[] } ]
+      questions:[], notes:{}, bank:{}, answers:{},
+      actions:[
+        // her request is only heard, not written down (user decision 2026-12-11: nothing in it is a clue); Betty, behind
+        // the counter, is there to ask once there is something to show her
+        { id:'p0', en:"What's wrong?", ko:'무슨 일이에요?', flag:'heard:p0', unlocks:{ quiet:['betty'] },
+          lines:[ { key:'p0', en:"I can't find my daughter, Poppy. She was right here a minute ago!", ko:'우리 딸 포피가 안 보여요. 방금 전까지 바로 여기 있었는데!' } ] },
+        // what she looks like: the poster opens under her bubble (PACK.montage), done it goes into 소지품
+        { id:'look', en:'What does she look like?', ko:'어떻게 생겼어요?', when:['!heard:p0'], montage:true, take:'poster', flag:'mtdone:pebble', lines:[] } ]
     },
     // the bookstore's owner (the robbery case's Betty, her picture; no recordings of these lines yet)
     betty: { id:'betty', name:'Betty Bear', ko:'곰 베티', job:'서점 주인', place:'kbooks', witness:true, required:true, pitch:1.1, voice:2, bg:'#E9DCC8',
@@ -4115,8 +4110,8 @@ const KITTEN_CASE = {
       hello:[], questions:[], notes:{}, bank:{}, answers:{},
       actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', en:"No, I didn't see a kitten. I only see letters here!", ko:'아니, 아기 고양이는 못 봤어. 여긴 편지뿐이야!' } ] } ] }
   },
-  // the poster's lines (design 5절 p1): each first only heard (listen), its words shown once a pick was wrong
-  montage:{ ...POSTER_ART, listen:true, solid:true, close:'전단 닫기',
+  // the poster's lines (design 5절 p1): shown as they are said, as the robbery case's (user decision 2026-12-11; was heard only)
+  montage:{ ...POSTER_ART, solid:true, close:'전단 닫기',
     lines:{ pebble:[
       { part:'fur', key:'fur', en:"She's white and orange, just like me.", ko:'저처럼 하얀색에 주황색이에요.' },
       { part:'hat', key:'hat', en:"She's wearing a pink hat.", ko:'분홍 모자를 쓰고 있어요.' },
@@ -4132,7 +4127,6 @@ const KITTEN_CASE = {
   reviewWords:[['white', 'pebble', 'fur'], ['orange', 'pebble', 'fur'], ['pink', 'pebble', 'hat'], ['striped', 'pebble', 'scarf'], ['look like', 'pebble', 'look'],
     ['kitten', 'betty', 'b1'], ['corner', 'gray', 'd1']],
   answersKo:{
-    pebble:{ p0:'우리 딸 포피가 안 보여요. 방금 전까지 바로 여기 있었는데!' },
     betty:{ b1:'응! 조금 전에 밖으로 나갔어. 왼쪽으로 가서 한 블록 쭉 가. 또 왼쪽으로 돌아. 오른쪽 가게로 들어갔어.' },
     gray:{ d1:'응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 거기서 또 오른쪽으로 돌아. 왼쪽 가게로 들어갔어, 우체국 건너편이야.' }
   },
@@ -4147,7 +4141,7 @@ const KITTEN_CASE = {
   ],
   thoughts:[
     // design 9절: Poppy is lost, so a poster (kept first: S.thought numbers); then what she looks like is asked
-    { when:['pebble:p0'], line:{ key:'think-poster', en:"Let's make a poster of Poppy.", ko:'포피 전단을 만들자.' } },
+    { when:['!heard:p0'], line:{ key:'think-poster', en:"Let's make a poster of Poppy.", ko:'포피 전단을 만들자.' } },
     // the way heard: out into the street (the 지도 tab's walk opens after the line)
     { when:['betty:b1'], walk:true, line:{ key:'think-go1', en:"Let's go!", ko:'가 보자!' } },
     { when:['gray:d1'], walk:true, line:{ key:'think-go2', en:"Let's go!", ko:'가 보자!' } },
@@ -17265,7 +17259,7 @@ const previewDeduced = () => {
 /* The lost kitten case's poster in 소지품 (design/case-lost-child.md 6절): Poppy's own parts (assets/poster/<part>-0.webp,
    as matched on PACK.montage) put together on a card. The card is the game's own case paper (assets/ui/case-page-paper.webp,
    user pick 2026-12-11), drawn in nine pieces so its hand-drawn edge keeps its width on the taller poster. */
-const POSTER_W = 600, POSTER_H = 960, POSTER_KIT = [92, 214], posterImg = {};
+const POSTER_W = 600, POSTER_H = 960, POSTER_KIT = [127, 118, .85], posterImg = {};   // the kitten's place and size on the card
 let posterMade = '';
 if(KITTEN) Object.entries({ paper:'assets/ui/case-page-paper.webp', fur:'assets/poster/fur-0.webp', hat:'assets/poster/hat-0.webp', scarf:'assets/poster/scarf-0.webp' })
   .forEach(([k, src]) => { posterImg[k] = new Image(); posterImg[k].src = src; });
@@ -17276,14 +17270,16 @@ function posterSrc(){
   const { paper, fur, hat, scarf } = posterImg;
   if(![paper, fur, hat, scarf].every(im => im?.complete && im.naturalWidth)) return '';
   const c = document.createElement('canvas'); c.width = POSTER_W; c.height = POSTER_H;
-  const g = c.getContext('2d'), [x, y] = POSTER_KIT;
+  const g = c.getContext('2d'), [kx, ky, k] = POSTER_KIT, x = 0, y = 0;
   { const z = 2.6, p = document.createElement('canvas'); p.width = POSTER_W / z; p.height = POSTER_H / z;   // drawn small and enlarged, so its thin
     paper9(p.getContext('2d'), paper, p.width, p.height, 40); g.drawImage(p, 0, 0, POSTER_W, POSTER_H); }   // hand-drawn edge still shows on the small card
+  g.save(); g.translate(kx, ky); g.scale(k, k);
   g.drawImage(fur, x, y);
   const sw = scarf.naturalWidth * POSTER_SCARF.s, sh = scarf.naturalHeight * POSTER_SCARF.s;
   g.drawImage(scarf, x + POSTER_SCARF.cx - sw / 2, y + POSTER_SCARF.top, sw, sh);
   const hw = hat.naturalWidth * POSTER_HAT.s, hh = hat.naturalHeight * POSTER_HAT.s;
   g.drawImage(hat, x + POSTER_HAT.cx - hw / 2, y + POSTER_HAT.bottom - hh, hw, hh);
+  g.restore();
   return posterMade = c.toDataURL('image/webp', .9);
 }
 
@@ -17910,10 +17906,19 @@ function stageGrammar(id){
   }
   return keys.filter(g => GRAMMAR[g]).flatMap(g => GRAMMAR[g].examples ? GRAMMAR[g].examples.map(ex => `${g}#${ex.head}`) : [g]);
 }
-function studyStage(id){
+// the test tools' 복습 and 학습에 담기 count the case as cleared on the device (user request 2026-12-11): solved, last in
+// the list (its words first on 학습), and three stars if it has no result yet, so the case list shows it done
+function devClear(id){
   try {
-    const ls = window.localStorage, all = JSON.parse(ls.getItem(SOLVED_KEY) || '[]');
-    ls.setItem(SOLVED_KEY, JSON.stringify([...all.filter(c => c !== id), id]));   // last: its words first on 학습
+    const ls = window.localStorage, all = JSON.parse(ls.getItem(SOLVED_KEY) || '[]'), stats = JSON.parse(ls.getItem(STATS_KEY) || '{}');
+    ls.setItem(SOLVED_KEY, JSON.stringify([...all.filter(c => c !== id), id]));
+    if(!stats[id]){ stats[id] = { ok:1, total:1, stars:3, missed:[], wrong:{} }; ls.setItem(STATS_KEY, JSON.stringify(stats)); }
+  } catch(e){}
+}
+function studyStage(id){
+  devClear(id);
+  try {
+    const ls = window.localStorage;
     const book = JSON.parse(ls.getItem(GRAMMARBOOK_KEY) || '[]').map(x => GRAMMAR_RENAMED[x] || x);
     ls.setItem(GRAMMARBOOK_KEY, JSON.stringify([...new Set([...book, ...stageGrammar(id)])]));
     sessionStorage.setItem(DEV_STUDY_KEY, id); sessionStorage.setItem('detective.splashSkip', '1');
@@ -17955,6 +17960,7 @@ $('#devPreview').addEventListener('click', e => {
   if(e.target.closest('[data-stage-reset]')) return resetStage(previewCaseShown);
   if(e.target.closest('[data-stage-study]')) return studyStage(previewCaseShown);
   const b = e.target.closest('[data-preview],[data-preview-end]'); if(!b) return;
+  if(b.dataset.preview === 'review') devClear(previewCaseShown);
   const param = CASE_PARAMS[b.dataset.preview ? previewCaseShown : CASE_ID];
   const query = [param && `case=${param}`, b.dataset.preview && `preview=${b.dataset.preview}`].filter(Boolean).join('&');
   location.href = location.pathname + (query ? `?${query}` : '');
