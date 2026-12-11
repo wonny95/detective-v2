@@ -15,3 +15,5 @@
 - [Memory in repo](memory-repo-copy.md) — memories mirrored in .claude/memory/; change both and commit
 - [Gemini for pictures](higgsfield-gemini-model.md) — Higgsfield images with nano_banana_3 2K (never auto/GPT), one picture per request, wait for OK
 - [Gemini API credits](gemini-api-credits.md) — Gemini API only for pictures the user asked for (ask before any other use); report estimated credits left after each
+- [Guide on screen](guide-on-screen.md) — teach controls on the real screen (dark, one thing lit, paw), not popup tutorial pages
+- [예습 page rules](preview-page-rules.md) — 3 examples a page, real dictionary meaning, one expression a page

@@ -207,3 +207,4 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 - `player/outfit/bag-satchel.webp`·`bag-satchel-vest.webp`·`bag-satchel-raincoat.webp`: 가죽 어깨 가방 누끼를 다시 자름(`scripts/cut-player-satchel.py`, 외곽선·광택까지 남기고 다람쥐 꼬리·발 제외). 교복 조끼·노란 우비에서는 끈 윗부분을 같은 무늬로 늘려 어깨선에서 끝나게 함(`scripts/fit-satchel-shoulders.py`).
 
 - `dalton-turnaround-gemini-original.jpg`: 달튼 앞·옆·뒷모습 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-turnaround-prompt.txt`). `scripts/cut-dalton-turnaround.py`로 `dalton-map-front|side|back.webp`를 만든다. 시내 지도에서 걷는 달튼용, 왼쪽은 옆모습을 뒤집어 쓴다.
+- `dalton-walk-gemini-original.jpg`: 달튼 걷는 자세 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-walk-prompt.txt`). `scripts/cut-dalton-walk.py`로 `dalton-map-side-walk1|side-walk2|front-walk|back-walk.webp`(400×520)를 자른다. 앞·뒷모습은 서 있는 그림의 머리를 얹는다.
