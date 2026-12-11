@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포피 사건 길 찾기 플레이 시안</title>
+<style>
+:root{--paper:#F8EED8;--ink:#4A2F24;--soft:#8A6B58;--line:#C9A982;--go:#B4562C;--bg:#B5BFA8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 Pretendard,"Malgun Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid #2E6F86;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.bar button{background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.phone{position:relative;width:min(400px,100%);flex:1 0 480px;max-height:780px;background:#EDF0F1;border-radius:22px;overflow:hidden;isolation:isolate}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#map text{font:800 25px Pretendard,"Malgun Gothic",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.bld{cursor:pointer}
+.arrow{cursor:pointer}
+.arrow circle{fill:var(--paper);stroke:var(--go);stroke-width:5}
+.arrow path{fill:none;stroke:var(--go);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.note{position:absolute;top:12px;left:12px;right:12px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;z-index:3}
+.note .row{display:flex;align-items:center;gap:8px}
+.note b{flex:1;font-size:14px}
+.chip{background:#fff8;border:2px solid var(--line);border-radius:10px;padding:5px 11px;font-weight:700;font-size:14px;min-height:36px;white-space:nowrap}
+.note p{margin:8px 0 0;font-size:16px;font-weight:600}
+.pad{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:grid;grid-template-columns:repeat(3,92px);gap:8px;justify-content:center}
+.pad button{height:58px;border-radius:14px;background:var(--paper);border:2px solid var(--line);font-weight:800;font-size:26px;line-height:1}
+.pad button small{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-top:2px}
+.say{position:absolute;left:14px;right:14px;bottom:88px;z-index:4;background:#fffaf0;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;font-weight:700;font-size:16px}
+.padded .say{bottom:160px}
+.say small,.bub small{display:block;font-weight:500;font-size:14px;color:var(--soft);margin-top:3px}
+.whole{position:absolute;right:12px;bottom:14px;z-index:3;background:var(--paper)}
+.back{position:absolute;left:12px;bottom:14px;z-index:3;background:var(--paper)}
+.padded .whole,.padded .back{bottom:auto;top:84px}
+.scene{position:absolute;inset:0;z-index:6;background:#d8c9ae}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene .who{position:absolute;left:50%;bottom:22%;height:50%;transform:translateX(-50%)}
+.scene .who.little{height:29%;bottom:25.5%}
+.bub{position:absolute;left:14px;right:14px;bottom:14px;background:#fffaf0;border:2px solid var(--ink);border-radius:16px;padding:14px}
+.bub h2{margin:0 0 4px;font-size:14px;color:var(--go)}
+.bub p{margin:0;font-size:17px;font-weight:700}
+.bub .row{display:flex;gap:8px;margin-top:12px}
+.bub .next{margin-left:auto;background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 18px;font-weight:700;min-height:40px}
+@media (max-width:480px){body{padding-top:44px}.bar button{padding:6px 10px;font-size:14px;min-height:36px}}
+.street-view{display:none}
+.street-view[hidden]{display:none!important}
+.street .street-view{display:block;position:absolute;inset:0;width:100%;height:100%}
+.street #map{inset:auto auto 12px 12px;width:124px;height:93px;z-index:4;border:3px solid var(--ink);border-radius:12px;background:#F2F5F6;cursor:pointer}
+.street #map *{pointer-events:none}
+.street.mapbig #map{width:calc(100% - 24px);height:auto;aspect-ratio:4/3;z-index:5}
+.street canvas.street-view{touch-action:pan-y;cursor:grab}
+.street.looking canvas.street-view{cursor:grabbing}
+#gos{transition:opacity .15s}
+.looking #gos{opacity:0;pointer-events:none}
+.street .whole{display:none}
+.street .back{left:auto;right:12px}
+.me{left:50%;bottom:13%;height:23%!important;width:auto!important;inset:auto auto 13% 50%!important;transform:translateX(-50%);pointer-events:none}
+.go{position:absolute;z-index:3;width:96px;height:58px;padding:0;transform:translate(-50%,-50%)}
+.go svg{display:block;width:100%;height:100%;overflow:visible}
+.told{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:#FFFDF6;border:3px solid var(--ink);border-radius:999px;padding:5px 20px;font-weight:800;font-size:19px;white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar" role="group" aria-label="조작 방법">
+  <button type="button" data-mode="road" aria-pressed="false">A. 길을 눌러 걷기</button>
+  <button type="button" data-mode="pad" aria-pressed="false">B. 화살표로 걷기</button>
+  <button type="button" data-mode="act" aria-pressed="true">C. 누르면 영어로</button>
+  <button type="button" data-mode="street" aria-pressed="false">D. 거리뷰</button>
+  <button type="button" data-mode="art" aria-pressed="false">E. 거리뷰 + 그림</button>
+  <button type="button" id="restart">처음부터</button>
+</div>
+<div class="phone" id="phone">
+  <svg id="map" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-label="임시 시내 지도"></svg>
+  <canvas class="street-view" id="street" aria-label="거리 모습"></canvas>
+  <canvas class="street-view" id="streetGL" aria-hidden="true" hidden></canvas>
+  <img class="street-view me" id="me" src="../assets/characters/dalton-map-back.webp" alt="달튼의 뒷모습">
+  <div id="gos"></div>
+  <div class="told" id="told" role="status" hidden></div>
+  <div class="note" id="note"><div class="row"><b id="noteWho"></b><button class="chip" id="hear" type="button">▶ 다시 듣기</button><button class="chip" id="text" type="button" aria-expanded="false">글 보기</button></div><p id="noteText" hidden></p></div>
+  <div class="say" id="say" role="status" hidden></div>
+  <button class="chip whole" id="whole" type="button" aria-pressed="false">전체 지도</button>
+  <button class="chip back" id="back" type="button" hidden>출발한 곳으로</button>
+  <div class="pad" id="pad" hidden></div>
+  <div class="scene" id="scene" hidden><img class="bg" id="bg" alt=""><img class="who" id="who" alt=""><div class="bub"><h2 id="name"></h2><p id="en"></p><small id="ko" hidden></small><div class="row"><button class="chip" id="again" type="button">▶</button><button class="chip" id="koBtn" type="button">해석</button><button class="next" id="next" type="button"></button></div></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+// directions: 0 north, 1 east, 2 south, 3 west. A step's left is (dir + 3) % 4, its right (dir + 1) % 4
+const V = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+// walking spots: go = the next spot in each direction, door = the building beside the spot
+const SPOTS = {
+  start:{ x:130, y:866, go:[, 'sw'] },
+  sw:{ x:555, y:866, go:['midW', 'se', 'southW', 'start'] },
+  midW:{ x:555, y:685, go:['nw', , 'sw'], door:{ 1:'CAFE', 3:'TOYS' } },
+  nw:{ x:555, y:376, go:['northW', 'north', 'midW', 'west'] },
+  north:{ x:840, y:376, go:[, 'ne', , 'nw'], door:{ 0:'FLOWERS', 2:'POST OFFICE' } },
+  ne:{ x:1105, y:376, go:['northE', 'east', 'midE', 'north'] },
+  midE:{ x:1105, y:685, go:['ne', , 'se'], door:{ 1:'BANK', 3:'house' } },
+  se:{ x:1105, y:866, go:['midE', 'eastS', 'southE', 'sw'] },
+  // the ends of the roads: every road can be walked, so no closed road gives the way away
+  west:{ x:130, y:376, go:[, 'nw'], door:{ 0:'SCHOOL', 2:'house' } },
+  northW:{ x:555, y:256, go:[, , 'nw'], door:{ 1:'house', 3:'house' } },
+  northE:{ x:1105, y:256, go:[, , 'ne'], door:{ 1:'house', 3:'house' } },
+  east:{ x:1480, y:376, go:[, , , 'ne'], door:{ 0:'LIBRARY', 2:'house' } },
+  eastS:{ x:1480, y:866, go:[, , , 'se'], door:{ 0:'house' } },
+  southW:{ x:555, y:1060, go:['sw'], door:{ 1:'BAKERY', 3:'house' } },
+  southE:{ x:1105, y:1060, go:['se'], door:{ 1:'HOSPITAL', 3:'house' } }
+};
+const SHOPS = { BOOKS:[30,620,200,145], TOYS:[300,600,170,165], CAFE:[640,600,170,165], FLOWERS:[740,120,200,150], 'POST OFFICE':[740,440,200,140], BANK:[1190,600,180,165] };
+const CLOSED = { SCHOOL:[30,90,210,180], LIBRARY:[1390,110,180,160], BAKERY:[640,930,200,150], HOSPITAL:[1190,930,180,160] };
+const HOUSES = [[265,130,205,140],[265,20,200,90],[640,130,80,140],[640,20,150,85],[810,15,220,85],[955,120,75,150],[1190,120,180,150],[1190,15,180,85],[30,440,120,150],[165,440,120,150],[300,440,170,140],[245,620,45,145],[640,440,85,140],[955,440,75,140],[830,600,200,165],[1190,440,180,140],[1390,440,180,150],[1390,610,180,155],[30,930,200,140],[250,930,220,150],[30,1085,200,100],[250,1095,220,90],[860,930,170,150],[640,1095,180,90],[840,1095,190,90],[1390,930,180,150],[1190,1105,180,80],[1390,1095,180,90]];
+const ASK = ['달튼', 'Did you see this little kitten?', '이 아기 고양이 봤어?'];
+const BETTY = ['베티', 'She went outside a minute ago. Go straight one block and turn left. She went into the shop on your right.', '조금 전에 밖으로 나갔어. 한 블록 쭉 가서 왼쪽으로 돌아. 오른쪽 가게로 들어갔어.'];
+const GRAY = ['그레이 아주머니', "Turn right and go to the corner. Turn right again. She went into the shop on your left, across from the post office.", '오른쪽으로 가서 모퉁이까지 가. 거기서 또 오른쪽으로 돌아. 왼쪽 가게로 들어갔어, 우체국 건너편이야.'];
+const A = '../assets/characters/', P = 'lost-child-walk/';
+const PLACE = {
+  BOOKS:{ bg:'bookstore', who:A + 'betty-higgsfield.webp', talk:[BETTY] },
+  CAFE:{ bg:'cafe', who:P + 'gray.webp', talk:[['그레이 아주머니', 'Welcome! Some hot chocolate?', '어서 와요! 핫초코 한 잔?'], ASK, ['그레이 아주머니', 'Yes! She was here a minute ago.', '응! 조금 전에 여기 있었어.'], GRAY] },
+  FLOWERS:{ bg:'flowershop', who:P + 'flora.webp', talk:[['플로라', 'Hello! Look at all my winter flowers.', '안녕! 내 겨울 꽃들 좀 봐.'], ASK, ['플로라', "This little kitten? She's right here! She's picking some flowers.", '이 아기 고양이? 바로 여기 있어! 꽃을 고르고 있어.'], ['포피', "Shh! It's a surprise. It's Mommy's birthday today!", '쉿! 깜짝 선물이야. 오늘 엄마 생일이거든!', P + 'poppy.webp']] },
+  TOYS:{ bg:'toyshop', who:A + 'tess-higgsfield.webp', talk:[ASK, ['테스', "No, I didn't see her. Many kids came today, but no kittens.", '아니, 못 봤어. 오늘 아이들이 많이 왔지만 아기 고양이는 없었어.']] },
+  BANK:{ bg:'bank', who:A + 'nora-higgsfield.webp', talk:[ASK, ['노라', "Sorry, I didn't see her. It's very busy today.", '미안해요, 못 봤어요. 오늘은 정말 바쁘거든요.']] },
+  'POST OFFICE':{ bg:'postoffice', who:A + 'pip-higgsfield.webp', talk:[ASK, ['핍', "No, I didn't see a kitten. I only see letters here!", '아니, 아기 고양이는 못 봤어. 여긴 편지뿐이야!']] }
+};
+// the two walks: where it starts, which way the detective faces, whose directions, and the shops whose doors stay shut for now
+const WALK = [{ at:'start', dir:1, line:BETTY, goal:'CAFE', shut:['FLOWERS', 'POST OFFICE'] }, { at:'midW', dir:3, line:GRAY, goal:'FLOWERS', shut:[] }];
+let leg = 0, at = 'start', dir = 1, busy = false, mode = 'street', whole = false, pos = { x:130, y:866 }, cam = null, sayT, talk = [], ti = 0, after = null;
+
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for(const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
+const map = $('map');
+el('rect', { width:1600, height:1200, fill:'#F2F5F6' }, map);
+const ROADS = [[0,790,1600,110],[0,300,1600,110],[500,0,110,1200],[1050,0,110,1200]];
+ROADS.forEach(([x,y,w,h]) => el('rect', { x:x-16, y:y-16, width:w+32, height:h+32, fill:'#E2D4BC' }, map));
+ROADS.forEach(([x,y,w,h]) => el('rect', { x, y, width:w, height:h, fill:'#858C95' }, map));
+[555,1105].forEach(cx => [355,845].forEach(cy => { for(let k = 0; k < 5; k++){ const o = -46 + k*20; [-1,1].forEach(s => { el('rect', { x:cx+s*78-12, y:cy+o, width:24, height:11, fill:'#fff' }, map); el('rect', { x:cx+o, y:cy+s*78-12, width:11, height:24, fill:'#fff' }, map); }); } }));
+// a stand-in building: roof above, front wall below (the real map picture comes after the play is settled)
+const ROOF = { BOOKS:'#B5563F', TOYS:'#4C86B8', CAFE:'#8C5A3A', FLOWERS:'#8FB59B', 'POST OFFICE':'#9C4A3C', BANK:'#9A9A96', SCHOOL:'#C08A4A', LIBRARY:'#6E7C93', BAKERY:'#C9975B', HOSPITAL:'#C5CDD2' };
+function build(id, [x,y,w,h], sign){
+  const g = el('g', { class:'bld' }, map), r = h * .5;
+  el('rect', { x:x+6, y:y+r-4, width:w-12, height:h-r+4, fill:sign ? '#FBEFD6' : '#E9E6E0', stroke:'#6A4A3C', 'stroke-width':4 }, g);
+  el('rect', { x, y, width:w, height:r, rx:6, fill:sign ? ROOF[id] : '#B9BEC3', stroke:'#6A4A3C', 'stroke-width':4 }, g);
+  if(sign) id.split(' ').forEach((t, i, a) => el('text', { x:x+w/2, y:y+r+(h-r)/2+9+(i-(a.length-1)/2)*26 }, g).textContent = t);
+  g.addEventListener('click', () => tapBuilding(id));
+}
+HOUSES.forEach(b => build('house', b));
+Object.entries(CLOSED).forEach(([k, b]) => build(k, b, true));
+Object.entries(SHOPS).forEach(([k, b]) => build(k, b, true));
+const arrows = el('g', {}, map), team = el('g', { style:'pointer-events:none' }, map);
+// Dalton on the map: he turns to the way he faces (back, side, front; the left side is the right one mirrored) and hops along
+const shade = el('ellipse', { cy:1, rx:31, ry:9, fill:'#0003' }, team), body = el('g', {}, team), H = 128;
+const LOOK = [['back', 86], ['side', 64], ['front', 86], ['side', 64]].map(([n, w], d) => el('image', { href:A + `dalton-map-${n}.webp`, x:-w / 2, y:-H + 4, width:w, height:H, transform:d === 3 ? 'scale(-1 1)' : '' }, body));
+
+const KEEP = 'lost-child-walk-4';   // the mockup server reloads this page when a file changes: stay where we were
+const act = el('g', { style:'pointer-events:none', visibility:'hidden' }, team), actBox = el('rect', { y:-186, height:52, rx:26, fill:'#FFFDF6', stroke:'#4A2F24', 'stroke-width':4 }, act), actText = el('text', { y:-151, 'text-anchor':'middle', 'font-size':28, 'font-weight':800, fill:'#4A2F24' }, act);
+function showAct(d){ actText.textContent = ['Go straight.', 'Turn right.', 'Go back.', 'Turn left.'][(d - dir + 4) % 4]; act.setAttribute('transform', `translate(0 ${SPOTS[linkOf(d)].y < 300 ? 206 : 0})`); act.setAttribute('visibility', 'visible'); const w = actText.getComputedTextLength() + 48; actBox.setAttribute('width', w); actBox.setAttribute('x', -w / 2); }
+const linkOf = d => SPOTS[at].go[d];
+function say(en, ko){ $('say').innerHTML = ''; $('say').append(en, Object.assign(document.createElement('small'), { textContent:ko })); $('say').hidden = false; clearTimeout(sayT); sayT = setTimeout(() => $('say').hidden = true, 3200); }
+function speak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u); }
+function view(){ const w = map.clientWidth || 400, h = map.clientHeight || 780;
+  if(whole || mode === 'street') return { x:0, y:0, w:1600, h:1200 };
+  const vw = Math.min(760, 1200 * w / h), vh = vw * h / w;
+  return { x:Math.max(0, Math.min(1600 - vw, pos.x - vw / 2)), y:Math.max(0, Math.min(1200 - vh, pos.y - vh * .52)), w:vw, h:vh }; }
+function paint(t = 0){ team.setAttribute('transform', `translate(${pos.x} ${pos.y})${mode !== 'street' || $('phone').classList.contains('mapbig') ? '' : ' scale(2.6)'}`); if(mode === 'street') street(t); LOOK.forEach((im, d) => im.setAttribute('display', d === dir ? 'inline' : 'none'));
+  const up = t ? Math.abs(Math.sin(t / 34)) : 0, sq = t ? 1 - .07 * (1 - up) : 1;   // a soft squash each time he lands
+  body.setAttribute('transform', `translate(0 ${-22 * up}) scale(${2 - sq} ${sq})`); shade.setAttribute('rx', 31 - 8 * up);
+  const v = view(); map.setAttribute('preserveAspectRatio', whole || mode === 'street' ? 'xMidYMid meet' : 'xMidYMid slice'); map.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`); }
+function choices(){
+  arrows.replaceChildren(); $('pad').replaceChildren(); $('gos').replaceChildren();
+  if(mode === 'street' && !busy){ look = 0; backAt++; $('phone').classList.remove('looking'); yaw = dir * 90; gap = gapOf(dir); paint(); }
+  $('pad').hidden = mode !== 'pad' || busy; $('phone').classList.toggle('padded', mode === 'pad');
+  $('back').hidden = busy || at === WALK[leg].at;
+  if(busy) return;
+  try { sessionStorage.setItem(KEEP, JSON.stringify({ leg, at, dir, mode:art ? 'art' : mode })); } catch {}
+  if(mode === 'street') return goButtons();
+  if(mode !== 'pad') V.forEach(([dx, dy], d) => { const door = (SPOTS[at].door || {})[d]; if(!linkOf(d) && !door) return;
+    const far = [198, 158, 92, 158][d];
+    if(pos.x + dx * far < 30) return;
+    const g = el('g', { class:'arrow', transform:`translate(${pos.x + dx * far} ${pos.y + dy * far - (dx ? 40 : 0)}) rotate(${d * 90})`, role:'button', 'aria-label':['위', '오른쪽', '아래', '왼쪽'][d] + ' 길로 가기' }, arrows);
+    el('circle', { r:38 }, g); el('path', { d:'M0 18 V-18 M-15 -3 L0 -18 L15 -3' }, g); g.addEventListener('click', () => door ? enter(d, door) : step(d)); });
+  else [['←', 3, '왼쪽', '왼쪽 문'], ['↑', 0, '앞으로', '앞쪽 문'], ['→', 1, '오른쪽', '오른쪽 문'], null, ['↓', 2, '뒤로', '뒤쪽 문']].forEach(b => { const n = document.createElement('button'); n.type = 'button';
+    if(!b){ n.style.visibility = 'hidden'; $('pad').append(n); return; }
+    const d = (dir + b[1]) % 4, door = SPOTS[at].door && SPOTS[at].door[d]; n.innerHTML = `${b[0]}<small>${door ? b[3] : b[2]}</small>`; n.disabled = !linkOf(d) && !door; n.style.opacity = n.disabled ? .35 : 1;
+    n.addEventListener('click', () => door ? enter(d, door) : step(d)); $('pad').append(n); });
+}
+/* ---------- street view (mode D): the same town seen from the road, drawn with simple shapes ---------- */
+const EYE = 74, NEAR = 5, SKY = [214, 226, 232];
+let yaw = 90, gap = 130, g2 = null, SW = 0, SH = 0, HOR = 0, FOC = 0, eye = { x:0, y:0 }, fw = [1, 0], rt = [0, 1];
+const gapOf = d => (SPOTS[at].door || {})[(d + 2) % 4] ? 58 : 130;   // the camera stands behind him: close when a building is at his back
+const inRoad = (x, y) => ROADS.some(([a, b, w, h]) => (w > h || (x > a - 16 && x < a + w + 16)) && (h > w || (y > b - 16 && y < b + h + 16)) );
+const TONE = ['#E9DFCB', '#DCE3DA', '#E6D6C4', '#D9DEE6', '#EAE3D2', '#DDD3C6'], TOPS = ['#8A8F98', '#9C8577', '#7D8B86', '#93857E', '#848A9A'];
+const BOX = [];
+Object.entries({ ...SHOPS, ...CLOSED }).forEach(([id, b]) => BOX.push({ b, id, h:200, wall:'#FBF0DA', top:ROOF[id] }));
+HOUSES.forEach((b, i) => BOX.push({ b, h:150 + i * 37 % 60, wall:TONE[i % 6], top:TOPS[i % 5] }));
+for(const y of [150, 440, 640, 930]) for(const x of [-190, -380, -570, 1620, 1810, 2000]) BOX.push({ b:[x, y, 165, 140], h:150 + Math.abs(x + y) % 60, wall:TONE[Math.abs(x) % 6], top:TOPS[y % 5] });
+for(const x of [330, 630, 880, 1180]) for(const y of [-190, -370, 1215, 1400]) BOX.push({ b:[x, y, 155, 160], h:150 + Math.abs(x + y) % 60, wall:TONE[Math.abs(y) % 6], top:TOPS[x % 5] });
+// which of the four house pictures each house wears: never the one its nearest neighbours have
+BOX.filter(o => !o.id).forEach((o, i, all) => { const mid = v => [v.b[0] + v.b[2] / 2, v.b[1] + v.b[3] / 2], [x, y] = mid(o), near = all.slice(0, i).map(v => [Math.hypot(mid(v)[0] - x, mid(v)[1] - y), v.look]);
+  const free = k => Math.min(9999, ...near.filter(v => v[1] === k).map(v => v[0])); o.look = [0, 1, 2, 3].sort((a, b) => free((b + i) % 4) - free((a + i) % 4)).map(k => (k + i) % 4)[0]; });
+BOX.forEach(o => { const [x, y, w, h] = o.b; o.faces = [[[x, y], [x + w, y], [0, -1]], [[x + w, y], [x + w, y + h], [1, 0]], [[x + w, y + h], [x, y + h], [0, 1]], [[x, y + h], [x, y], [-1, 0]]]
+  .map(([p, q, n]) => ({ p, q, n, len:Math.hypot(q[0] - p[0], q[1] - p[1]), road:inRoad((p[0] + q[0]) / 2 + n[0] * 42, (p[1] + q[1]) / 2 + n[1] * 42) })); });
+const ROADX = [[500, 110], [1050, 110]], ROADY = [[790, 110], [300, 110]], ZEBRA = [], DASH = [];
+for(const [rx, rw] of ROADX) for(const [ry, rh] of ROADY) for(let k = 0; k < 5; k++){ const u = 8 + k * 21;
+  ZEBRA.push([rx + u, ry - 34, 11, 28], [rx + u, ry + rh + 6, 11, 28], [rx - 34, ry + u, 28, 11], [rx + rw + 6, ry + u, 28, 11]); }
+
+const cam3 = (x, y, h) => { const a = x - eye.x, b = y - eye.y; return [a * rt[0] + b * rt[1], h - EYE, a * fw[0] + b * fw[1]]; };
+const scr = ([X, Y, Z]) => [SW / 2 + FOC * X / Z, HOR - FOC * Y / Z];
+const mist = (hex, z) => { const t = Math.max(0, Math.min(.78, (z - 420) / 1300)), n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]; return `rgb(${c.map((v, i) => Math.round(v + (SKY[i] - v) * t))})`; };
+function poly(pts, fill, line){   // pts in the world; cut at the near plane, then drawn
+  const c = pts.map(p => cam3(...p)), out = [];
+  c.forEach((p, i) => { const q = c[(i + 1) % c.length], a = p[2] >= NEAR, b = q[2] >= NEAR; if(a) out.push(p); if(a !== b){ const t = (NEAR - p[2]) / (q[2] - p[2]); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, NEAR]); } });
+  if(out.length < 3) return; g2.beginPath(); out.forEach((p, i) => g2[i ? 'lineTo' : 'moveTo'](...scr(p))); g2.closePath(); if(fill){ g2.fillStyle = fill; g2.fill(); } if(line){ g2.strokeStyle = line; g2.lineWidth = 2; g2.lineJoin = 'round'; g2.stroke(); } }
+const flat = (x, y, w, h, fill) => poly([[x, y, 0], [x + w, y, 0], [x + w, y + h, 0], [x, y + h, 0]], fill);
+function building(o){
+  const line = '#6A4A3C';
+  o.faces.forEach(F => { const { p, q, n, len } = F; if((eye.x - p[0]) * n[0] + (eye.y - p[1]) * n[1] <= 0) return;
+    const at3 = (u, v) => [p[0] + (q[0] - p[0]) * u / len, p[1] + (q[1] - p[1]) * u / len, v], part = (a, b, c, d, fill, l) => poly([at3(a, b), at3(c, b), at3(c, d), at3(a, d)], fill, l);
+    const z = Math.max(0, cam3(...at3(len / 2, 0))[2]), col = h => mist(h, z), edge = z < 900 ? col(line) : null, H = o.h;
+    part(0, 0, len, H, col(o.wall), edge); part(0, 0, len, 10, col('#B9A78F'));
+    const cols = Math.max(1, Math.floor((len - 20) / 52)), step = len / cols, rows = H > 165 ? [96] : [92];
+    if(z < 1100){ for(let i = 0; i < cols; i++){ const m = step * (i + .5); if(!(o.id && F.road)) rows.forEach(v => part(m - 13, v, m + 13, v + 32, col('#9FC0CC'), edge));
+        if(F.road && i === Math.floor(cols / 2)){ part(m - 14, 0, m + 14, 56, col(o.id ? '#8A4B2E' : '#7A6A5C'), edge); } else part(m - 16, 22, m + 16, 56, col('#BFD6DC'), edge); } }
+    if(o.id && F.road){ part(4, 62, len - 4, 80, col(o.top), edge); for(let u = 4; u < len - 14; u += 30) part(u + 15, 62, Math.min(len - 4, u + 30), 80, col('#FFF6E2')); }
+    part(-6, H - 44, len + 6, H, col(o.top), edge); part(-8, H - 8, len + 8, H + 7, col('#F7FAFB'), edge); });
+  if(o.id) o.faces.forEach(F => { if(!F.road) return; const { p, q, n } = F, hw = Math.max(...o.id.split(' ').map(w => w.length)) * 8.4 + 9, side = Math.abs(n[0] * rt[0] + n[1] * rt[1]);
+    if((eye.x - p[0]) * n[0] + (eye.y - p[1]) * n[1] <= 0) return;   // the sign hangs out over the pavement, so it can be read from along the road
+    const fit = 1 - side * (1 - Math.min(1, 37 / hw)), out = 6 + side * hw * fit, c = cam3((p[0] + q[0]) / 2 + n[0] * out, (p[1] + q[1]) / 2 + n[1] * out, 122); if(c[2] < 40) return;
+    const [sx, sy] = scr(c), k = FOC / c[2] * fit, words = o.id.split(' '), hh = words.length > 1 ? 23 : 15; const seen = Math.min(1, (c[2] - 40) / 40); if(seen <= 0) return; g2.globalAlpha = seen;
+    g2.fillStyle = '#FFF6E2'; g2.strokeStyle = o.top; g2.lineWidth = Math.max(1.5, 4 * k); g2.beginPath(); g2.roundRect(sx - hw * k, sy - hh * k, 2 * hw * k, 2 * hh * k, 5 * k); g2.fill(); g2.stroke();
+    g2.fillStyle = '#4A2F24'; g2.font = `800 ${17 * k}px Pretendard,"Malgun Gothic",sans-serif`; g2.textAlign = 'center'; g2.textBaseline = 'middle'; words.forEach((w, i) => g2.fillText(w, sx, sy + (i - (words.length - 1) / 2) * 19 * k)); g2.globalAlpha = 1; });
+}
+/* ---------- mode E: the painted town, drawn by the graphics chip (WebGL 2) ----------
+   Walls are flat front pictures, roofs are real sloping shapes, the ground is painted shapes lying on the world. */
+let art = false;
+const $gl = $('streetGL'), gl = $gl.getContext('webgl2', { antialias:true, alpha:false });
+// how each picture's roof is built. eave/top: heights as parts of the picture. lr: how far the roof sticks out past the wall.
+// hip: the painted roof leans back along [height, side inset] steps. gable: the front stands, a tiled roof runs behind it.
+// parapet: a flat roof; the front rises in solid blocks [u0, u1, top], the other sides end in a straight, snowy cornice.
+// tower: a part of the picture [u0,u1] from height v that stands as a box; cap: where its own roof starts and its tip is.
+const PIC = {
+  books:   { lr:[.049, .046], ratio:683/600, eave:.585, hip:[[.585, 0], [.85, .105], [1, .115]], under:'#9C4436' },
+  toys:    { lr:[.059, .059], ratio:648/600, eave:.6, gable:.95, tiles:'toys' },
+  cafe:    { lr:[.046, .046], ratio:639/600, eave:.66, hip:[[.66, 0], [.885, .13]], under:'#8A4A30', tower:{ u:[.213, .347], v:.8, d:.085 } },
+  flowers: { lr:[.049, .037], ratio:562/600, eave:.65, hip:[[.65, .02], [.735, .05], [.805, .115], [.867, .22], [1, .22]], under:'#D3E2E1' },
+  post:    { lr:[.034, .032], ratio:701/600, eave:.585, hip:[[.585, 0], [.615, .03], [.71, .125]], under:'#5B626B', tower:{ u:[.365, .64], v:.585, d:0, cap:[.825, .957] } },
+  bank:    { lr:[.059, .057], ratio:576/600, eave:.72, gable:.95, tiles:'bank' },
+  school:  { lr:[.048, .042], ratio:773/546, eave:.555, hip:[[.555, 0], [.735, .14]], under:'#B9542F', tower:{ u:[.375, .625], v:.69, d:.1, cap:[.875, .985] } },
+  library: { lr:[.04, .04], ratio:558/548, eave:.805, hip:[[.805, 0], [.845, 0], [.85, .03], [1, .03]], under:'#56667C' },
+  hospital:{ lr:[.046, .044], ratio:562/547, eave:.88, hip:[[.88, 0], [1, 0]], under:'#8DBBA8' },
+  bakery:  { lr:[.053, .053], ratio:661/551, eave:.66, gable:.93, tiles:'bakery' },
+  house1:  { lr:[.052, .052], ratio:573/547, eave:.53, gable:.96, tiles:'house1' },
+  house2:  { lr:[.016, .018], ratio:574/510, eave:.845, parapet:[[.018, .15, .925], [.255, .74, .97], [.85, .982, .925]], trim:'#B8946F', wall:'#DCC4A0' },
+  house3:  { lr:[.046, .046], ratio:601/552, eave:.725, hip:[[.725, 0], [1, .095]], under:'#59626C' },
+  house4:  { lr:[.041, .04], ratio:649/534, eave:.685, hip:[[.685, 0], [.9, .18]], under:'#5E5048', tower:{ u:[.622, .77], v:.8, d:.09 } } };
+const picOf = o => o.id ? o.id.split(' ')[0].toLowerCase() : 'house' + (1 + o.look);
+const rgb = hex => { const n = parseInt(hex.slice(1, 7), 16), a = hex.length > 7 ? parseInt(hex.slice(7), 16) / 255 : 1; return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, a]; };
+
+/* the painted ground: hand-drawn edges, paving stones, cracks; made once */
+let seed = 11; const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (a - b) * (seed / 2147483647); };
+const GV = [], tri = (out, a, b, c, col) => { for(const [p, uv] of [a, b, c]) out.push(p[0], p[1], p[2], uv[0], uv[1], ...col); };
+// a flat shape: a fan from its middle; it fades away at the distance `far`
+const lay = (pts, fill, far = 900) => { const n = pts.length, m = [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n, 0], col = rgb(fill), uv = [far, 0]; pts.forEach((p, i) => { const q = pts[(i + 1) % n]; tri(GV, [m, uv], [[p[0], p[1], 0], uv], [[q[0], q[1], 0], uv], col); }); };
+const slab = (x, y, w, h, fill) => lay([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill, 1e5);
+const blob = (x, y, rx, ry, fill, far, n = 18) => { const p1 = rnd(6), p2 = rnd(6); lay(Array.from({ length:n }, (_, i) => { const a = i / n * 2 * Math.PI, k = 1 + Math.sin(a * 2 + p1) * .12 + Math.sin(a * 3 + p2) * .1; return [x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]; }), fill, far); };
+// along(): walks a street's edge in short steps; u runs along the street, v is the place across it; skips the crossings
+const STREETS = [...ROADX.map(([x, w]) => ({ at:x, w, flip:true, from:-420, to:1640, gaps:ROADY })), ...ROADY.map(([y, h]) => ({ at:y, w:h, flip:false, from:-500, to:2100, gaps:ROADX }))];
+const put = (S, u, v) => S.flip ? [v, u] : [u, v];
+function along(S, m, len, fn){ const ends = [S.from, ...S.gaps.map(g => [g[0] - m, g[0] + g[1] + m]).sort((a, b) => a[0] - b[0]).flat(), S.to]; for(let i = 0; i < ends.length; i += 2){ const n = Math.max(1, Math.round((ends[i + 1] - ends[i]) / len)), st = (ends[i + 1] - ends[i]) / n; for(let k = 0; k < n; k++) fn(ends[i] + k * st, ends[i] + (k + 1) * st, k === 0, k === n - 1); } }
+function ink(S, v, m, wide, fill, far){ let a = 0, wa = wide; along(S, m, 34, (u0, u1, first) => { if(first) a = 0; const b = rnd(1.1, -1.1), wb = wide * rnd(1.4, .6); lay([put(S, u0, v + a - wa / 2), put(S, u1, v + b - wb / 2), put(S, u1, v + b + wb / 2), put(S, u0, v + a + wa / 2)], fill, far); a = b; wa = wb; }); }
+slab(-6000, -6000, 13000, 13000, '#F6F7F5');
+for(let i = 0; i < 260; i++){ const x = rnd(2000, -400), y = rnd(1500, -300); if(!STREETS.some(S => { const v = S.flip ? x : y; return v > S.at - 40 && v < S.at + S.w + 40; })) blob(x, y, rnd(34, 12), rnd(20, 8), '#DFE9EF', 900); }
+ROADX.forEach(([x, rw]) => slab(x - 16, -900, rw + 32, 3000, '#E3D5BD')); ROADY.forEach(([y, rh]) => slab(-900, y - 16, 3400, rh + 32, '#E3D5BD'));
+ROADX.forEach(([x, rw]) => slab(x, -900, rw, 3000, '#B5B3B1')); ROADY.forEach(([y, rh]) => slab(-900, y, 3400, rh, '#B5B3B1'));
+STREETS.forEach(S => along(S, 30, 150, (u0, u1) => { if(rnd() < .75){ let u = rnd(u1 - 30, u0), v = S.at + rnd(S.w - 18, 18), a = rnd(.9, -.9); const n = 3 + (rnd() * 3 | 0);   // thin cracks in the road
+  for(let i = 0; i < n; i++){ const l = rnd(11, 5), u2 = u + Math.cos(a) * l, v2 = v + Math.sin(a) * l, k = .55 * (1 - i / n) + .2; lay([put(S, u, v - k), put(S, u2, v2 - k * .7), put(S, u2, v2 + k * .7), put(S, u, v + k)], '#7F7C7B', 420); u = u2; v = v2; a += rnd(.9, -.9); } } }));
+ZEBRA.forEach(([x, y, w, h]) => { const j = () => rnd(1.3, -1.3); lay([[x + j(), y + j()], [x + w / 2, y + j()], [x + w + j(), y + j()], [x + w + j(), y + h / 2], [x + w + j(), y + h + j()], [x + w / 2, y + h + j()], [x + j(), y + h + j()], [x + j(), y + h / 2]], '#FBFAF5', 2400); });
+STREETS.forEach(S => [-1, 1].forEach(side => { const kerb = side < 0 ? S.at : S.at + S.w, out = v => kerb + side * v;
+  along(S, 16, 44, (u0, u1) => { if(rnd() < .3) lay([put(S, u0, out(5)), put(S, u1, out(5)), put(S, u1, out(16)), put(S, u0, out(16))], rnd() < .5 ? '#D9C9AE' : '#EBDFCA', 900); const u = u1 + rnd(2, -2); lay([put(S, u - .5, out(5)), put(S, u + .5, out(5)), put(S, u + .6, out(16)), put(S, u - .4, out(16))], '#A58C72', 520); });   // paving stones
+  along(S, 0, 60, (u0, u1) => lay([put(S, u0, out(0)), put(S, u1, out(0)), put(S, u1, out(4.6)), put(S, u0, out(4.6))], '#F1E8D8', 1400));   // kerb stone
+  ink(S, out(5), 5, .8, '#A58C72', 600); ink(S, out(-.2), 0, 1.15, '#6B5348', 1100);
+}));
+
+/* the buildings: for each one a list of parts { tex, from, n } in one big buffer */
+const BV = [], MAINDOOR = {}; Object.values(SPOTS).forEach(s => Object.entries(s.door || {}).forEach(([d, id]) => MAINDOOR[id] = [[0, 1], [-1, 0], [0, -1], [1, 0]][d]));
+function raise(o){
+  const name = picOf(o), K = PIC[name], [l, r] = K.lr, [, , bw, bh] = o.b, H = Math.max(140, Math.min(K.tower && K.tower.cap ? 262 : 226, (bw + bh) / 2 * K.ratio * 1.08)), parts = o.parts = [];
+  const start = tex => parts.push({ tex, from:BV.length / 9, n:0 }), end = () => { const p = parts.at(-1); p.n = BV.length / 9 - p.from; };
+  const quad = (a, b, c, d, col = [1, 1, 1, 1]) => { tri(BV, a, b, c, col); tri(BV, a, c, d, col); };
+  const road = o.faces.filter(F => F.road), want = MAINDOOR[o.id], main = road.find(F => want && F.n[0] === want[0] && F.n[1] === want[1]) || road.sort((a, b) => b.len - a.len)[0] || o.faces[0];
+  o.H = H; o.main = main;
+  // a place on a face: u, v in the picture, d = how far inside the wall
+  const spot = F => { const other = F.n[0] ? bw : bh, wide = F.len / (1 - l - r), deep = other / (1 - l - r), e = [(F.p[0] - F.q[0]) / F.len, (F.p[1] - F.q[1]) / F.len]; return { deep, wide, at:(u, v, d = 0) => { const t = (u - l) * wide; return [[F.q[0] + e[0] * t - F.n[0] * d, F.q[1] + e[1] * t - F.n[1] * d, v * H], [u, 1 - v]]; } }; };
+  const recolor = (P, uv) => [P[0], uv];
+  if(K.hip){ start(null); const col = rgb(K.under), dark = [col[0] * .5 + .26, col[1] * .5 + .2, col[2] * .5 + .16, 1];   // the body under the painted roof, and the dark underside of the eaves
+    o.faces.forEach(F => { const { at, deep } = spot(F); for(let i = 0; i < K.hip.length - 1; i++){ const [v0, s0] = K.hip[i], [v1, s1] = K.hip[i + 1]; if(s1 - s0 < .02 && i) break; const a = (s0 - l) * deep + 2.5, b = (s1 - l) * deep + 2.5; quad(at(s0 + .015, v0, a), at(1 - s0 - .015, v0, a), at(1 - s1 - .015, v1, b), at(s1 + .015, v1, b), col); }
+      quad(at(l, K.eave - .004, 0), at(1 - r, K.eave - .004, 0), at(1, K.eave, -l * deep), at(0, K.eave, -l * deep), dark); }); end(); }
+  if(K.gable){ // tiled slopes from the front to the back, with a snowy edge; the eaves stick out a little
+    start('roof-' + K.tiles); const F = main, side = F.n[0] ? bh : bw, deep = F.n[0] ? bw : bh, e = [(F.p[0] - F.q[0]) / F.len, (F.p[1] - F.q[1]) / F.len], P = (t, d, h) => [F.q[0] + e[0] * t - F.n[0] * d, F.q[1] + e[1] * t - F.n[1] * d, h], E = K.eave * H, R = K.gable * H, over = 9, drop = (R - E) / (side / 2) * over, n = Math.max(1, Math.round(deep / 110));
+    for(const s of [0, 1]){ const edge = s ? side + over : -over, shade = s ? .93 : 1, c = [shade, shade, shade, 1]; quad([P(edge, 1.5, E - drop), [0, 1]], [P(edge, deep - 1.5, E - drop), [n, 1]], [P(side / 2, deep - 1.5, R), [n, 0]], [P(side / 2, 1.5, R), [0, 0]], c); } end();
+    start(null); for(const s of [0, 1]){ const edge = s ? side + over : -over; quad([P(edge, 1.5, E - drop - 5), [0, 0]], [P(edge, deep - 1.5, E - drop - 5), [0, 0]], [P(edge, deep - 1.5, E - drop + 1), [0, 0]], [P(edge, 1.5, E - drop + 1), [0, 0]], rgb('#7A5A48')); quad([P(edge, 1.5, E - drop - 5), [0, 0]], [P(edge, deep - 1.5, E - drop - 5), [0, 0]], [P(s ? side : 0, deep - 1.5, E - drop), [0, 0]], [P(s ? side : 0, 1.5, E - drop), [0, 0]], rgb('#4E3A30')); } end(); }
+  if(K.parapet){ start(null); const none = [0, 0], flatQ = (a, b, c, d, hex, k = 1) => { const x = rgb(hex); quad([a, none], [b, none], [c, none], [d, none], [x[0] * k, x[1] * k, x[2] * k, 1]); };
+    o.faces.forEach(F => { if(F === main) return; const side = F.n[0] * main.n[0] + F.n[1] * main.n[1] === 0, e = [(F.p[0] - F.q[0]) / F.len, (F.p[1] - F.q[1]) / F.len], E = K.eave * H, P = (t, d, h) => [F.q[0] + e[0] * t + F.n[0] * d, F.q[1] + e[1] * t + F.n[1] * d, h], out = 3.5, t0 = -out, t1 = F.len + out, cut = t => side ? (([x, y]) => { const k = (x - main.p[0]) * main.n[0] + (y - main.p[1]) * main.n[1]; return k > -1 ? t + (t < 1 ? 1 : -1) * (k + 1) : t; })(P(t, 0, 0)) : t, a = cut(t0), b = cut(t1);
+      for(const [h0, h1, d, c] of [[E - 2, E - 1, out, '#8A6A50'], [E - 1, E + 6, out, K.trim], [E + 6, E + 10, out + .8, '#F5F9FB'], [E + 5.4, E + 6.2, out + 1, '#A9BFCE']]) flatQ(P(a, d, h0), P(b, d, h0), P(b, d, h1), P(a, d, h1), c); flatQ(P(a, 0, E - 2), P(b, 0, E - 2), P(b, out, E - 2), P(a, out, E - 2), '#7A5D47'); });
+    const { at } = spot(main); for(const [u0, u1, v] of K.parapet){ const B = (u, v, d) => at(u, v, d)[0], v0 = K.eave - .02; flatQ(B(u0, v0, 11), B(u1, v0, 11), B(u1, v, 11), B(u0, v, 11), K.wall, .9); for(const u of [u0, u1]){ flatQ(B(u, v0, 1), B(u, v0, 11), B(u, v - .02, 11), B(u, v - .02, 1), K.wall, .94); flatQ(B(u, v - .02, 1), B(u, v - .02, 11), B(u, v + .012, 11), B(u, v + .012, 1), '#F5F9FB'); } } end(); }
+  start('front-' + name);
+  o.faces.forEach(F => { const { at, deep, wide } = spot(F), full = !K.eave || (K.parapet && F === main) || (K.gable && (F === main || (F.n[0] === -main.n[0] && F.n[1] === -main.n[1])));
+    if(full) return quad(at(0, 0), at(1, 0), at(1, 1), at(0, 1));
+    quad(at(0, 0), at(1, 0), at(1, K.eave), at(0, K.eave)); if(!K.hip) return;
+    const T = K.tower, d = s => (s - l) * deep;
+    for(let i = 0; i < K.hip.length - 1; i++){ const [v0, s0] = K.hip[i], [v1, s1] = K.hip[i + 1], a = d(s0), b = d(s1);
+      if(!T || F === main) quad(at(0, v0, a), at(1, v0, a), at(1, v1, b), at(0, v1, b));
+      else { const A = (u, v, dd, pu) => recolor(at(u, v, dd), [pu, 1 - v]); const [e0, m] = T.u[0] > 1 - T.u[1] ? [0, T.u[0]] : [1, T.u[1]]; for(const u of [0, 1]) quad(A(u, v0, a, e0), A(.5, v0, a, m), A(.5, v1, b, m), A(u, v1, b, e0)); } }   // without the tower's foot: the wider half of the roof, twice
+    if(T && F === main){ const [u0, u1] = T.u, w = (u1 - u0) * wide, z = T.d * deep, levels = T.cap ? [[T.v, 0], [T.cap[0], 0], [T.cap[1], .5], [1, .5]] : [[T.v, 0], [1, 0]];
+      for(let i = 0; i < levels.length - 1; i++){ const [v0, k0] = levels[i], [v1, k1] = levels[i + 1];
+        const box = [(u, v, k) => at(u, v, z + k * w), (u, v, k) => at(u, v, z + w - k * w), (u, v, k) => { const q = at(u0, v, z + (u - u0) / (u1 - u0) * w); const s = at(u0 + k * (u1 - u0), v, z + (u - u0) / (u1 - u0) * w); return [s[0], [u, 1 - v]]; }, (u, v, k) => [at(u1 - k * (u1 - u0), v, z + (u - u0) / (u1 - u0) * w)[0], [u, 1 - v]]];
+        [1, 2, 3, 0].forEach(b => quad(box[b](u0, v0, k0), box[b](u1, v0, k0), box[b](u1, v1, k1), box[b](u0, v1, k1), b ? [.9, .9, .9, 1] : [1, 1, 1, 1])); } } });
+  end();
+  o.faces.forEach(F => { if(F.road) for(const [m, c] of [[10, '#8FA6B83C'], [4, '#7E95A850']]) lay([F.p, F.q, [F.q[0] + F.n[0] * m, F.q[1] + F.n[1] * m], [F.p[0] + F.n[0] * m, F.p[1] + F.n[1] * m]], c, 900); });   // soft shade on the snow
+}
+BOX.forEach(raise);
+
+/* the painted snow (cut by scripts/cut-street-snow.py). FLAT: pictures lying on the ground, in one buffer. THINGS: heaps,
+   plants and lamps that stand up and turn to the viewer; they stand where two buildings meet or at a corner, never at a door. */
+const FV = [], FLAT = [], THINGS = [], SNOW = ['bank', 'heap1', 'heap2', 'heap3', 'bush', 'hedge', 'tree', 'patch1', 'patch2', 'patch3', 'lamp'];
+const onGround = (tex, pts, u0 = 0, u1 = 1) => { const uv = [[u0, 1], [u1, 1], [u1, 0], [u0, 0]], [a, b, c, d] = pts.map((p, i) => [[p[0], p[1], 0], uv[i]]), w = [1, 1, 1, 1], last = FLAT.at(-1); if(!last || last.tex !== tex) FLAT.push({ tex, from:FV.length / 9, n:0 }); tri(FV, a, b, c, w); tri(FV, a, c, d, w); FLAT.at(-1).n += 6; };
+let strip = 0; STREETS.forEach(S => [-1, 1].forEach(side => { const kerb = side < 0 ? S.at : S.at + S.w, out = v => kerb + side * v; along(S, 13, 130, (u0, u1) => { const n = (u1 - u0) / 150; onGround('bank', [put(S, u0, out(29)), put(S, u1, out(29)), put(S, u1, out(12)), put(S, u0, out(12))], strip, strip + n); strip += n; }); }));
+STREETS.forEach(S => [-1, 1].forEach(side => { const kerb = side < 0 ? S.at : S.at + S.w; along(S, 14, 96, (u0, u1) => { if(rnd() > .5) return; const k = 1 + (rnd() * 3 | 0), l = [34, 30, 20][k - 1] * rnd(1.15, .75), b = l * [.25, .32, .4][k - 1], u = rnd(u1 - l / 2, u0 + l / 2), v = kerb - side * rnd(b * .45, -b * .1); onGround('patch' + k, [put(S, u - l / 2, v - side * b / 2), put(S, u + l / 2, v - side * b / 2), put(S, u + l / 2, v + side * b / 2), put(S, u - l / 2, v + side * b / 2)]); }); }));   // left in the gutter
+{ const SIZE = { heap1:[17, 16], heap2:[18, 11], heap3:[12, 9], bush:[14, 23], hedge:[19, 16], tree:[12, 41], lamp:[18.5, 140] }, kerbOf = (c, n, R) => n > 0 ? Math.min(...R.map(g => g[0]).filter(v => v >= c - 1)) : Math.max(...R.map(g => g[0] + g[1]).filter(v => v <= c + 1));
+  const ends = BOX.flatMap(o => o.faces.filter(F => F.road).flatMap(F => [F.p, F.q].map(p => ({ o, p, n:F.n })))), used = [], free = (x, y, d) => used.every(p => Math.hypot(p[0] - x, p[1] - y) > d);
+  const stand = (tex, x, y, n, reach = 1) => { const [hw, h] = SIZE[tex], k = tex === 'lamp' ? 1 : rnd(1.1, .9); used.push([x, y]); THINGS.push({ tex:'snow-' + tex, x, y, n, reach, hw:hw * k, h:h * k, flip:rnd() < .5 }); };
+  let c = 0, g = 0; ends.forEach((a, i) => ends.slice(i + 1).forEach(b => { if(a.o === b.o){ if(a.n[0] === b.n[0] || Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) > 1 || !free(...a.p, 30)) return;   // a corner of a block: a lamp at every other one, heaps at the rest
+      const n = [a.n[0] + b.n[0], a.n[1] + b.n[1]]; if(n[0] * n[1] > 0) stand('lamp', kerbOf(a.p[0], n[0], ROADX) - n[0] * 10, kerbOf(a.p[1], n[1], ROADY) - n[1] * 10, n, 0); else stand(['heap1', 'bush', 'heap2'][c++ % 3], a.p[0] + n[0] * 3, a.p[1] + n[1] * 3, n, .6); return; }
+    if(a.n[0] !== b.n[0] || a.n[1] !== b.n[1]) return; const t = a.n[0] ? 1 : 0, d = 1 - t; if(Math.abs(a.p[t] - b.p[t]) > 24 || Math.abs(a.p[d] - b.p[d]) > 14) return; const m = [0, 0]; m[t] = (a.p[t] + b.p[t]) / 2; m[d] = a.n[d] > 0 ? Math.max(a.p[d], b.p[d]) : Math.min(a.p[d], b.p[d]); if(!free(...m, 40)) return;   // where two buildings meet
+    const kind = ['tree', 'heap3', 'lamp', 'bush', 'heap2', 'tree', 'hedge', 'heap1'][g++ % 8]; if(kind === 'lamp') m[d] = kerbOf(m[d], a.n[d], d ? ROADY : ROADX) - a.n[d] * 9; else m[d] += a.n[d] * 2; stand(kind, ...m, a.n, kind === 'lamp' ? 0 : 1); })); }
+
+const TEX = {}; let glReady = false, prog, U, groundVAO, flatVAO, buildVAO, signVAO, signBuf;
+if(gl){
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if(!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec3 pos; layout(location=1) in vec2 uv; layout(location=2) in vec4 col;
+uniform vec2 eye, fw, rt; uniform vec4 lens; uniform int kind; out vec2 vUv; out vec4 vCol; out float vZ; out vec2 vW;
+void main(){ vUv = uv; vCol = col; vW = pos.xy; if(kind == 3){ vZ = 0.; gl_Position = vec4(pos.xy, .9999, 1.); return; }
+  vec2 d = pos.xy - eye; float X = dot(d, rt), Z = dot(d, fw), Y = pos.z - ${EYE}.; vZ = Z; gl_Position = vec4(X * lens.x, lens.z * Z + Y * lens.y, Z * 1.002 - 8.008, Z); }`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float; precision highp int; in vec2 vUv; in vec4 vCol; in float vZ; in vec2 vW; uniform sampler2D tex; uniform int kind; uniform float fade; out vec4 o;
+const vec3 SKY = vec3(${SKY.map(v => (v / 255).toFixed(4))});
+void main(){ vec4 c;   // kind 0 plain colour, 1 picture, 2 ground, 3 sky
+  if(kind == 3){ o = vec4(texture(tex, vUv).rgb, 1.); return; }
+  if(kind == 2){ float a = vCol.a * (1. - smoothstep(vUv.x * .6, vUv.x, vZ)); vec3 g = vCol.rgb * mix(texture(tex, vW / 256.).rgb, vec3(.94), smoothstep(500., 1300., vZ)); g = mix(g, SKY, clamp((vZ - 520.) / 1600., 0., .78)); o = vec4(g * a, a); return; }
+  c = kind == 1 ? texture(tex, vUv) : vec4(1.); if(c.a < .3) discard; c = vec4(c.rgb * vCol.rgb, c.a); c.rgb = mix(c.rgb, SKY * c.a, clamp((vZ - 420.) / 1400., 0., .72)); o = c * fade; }`));
+  gl.linkProgram(prog); if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); U = Object.fromEntries(['eye', 'fw', 'rt', 'lens', 'kind', 'fade'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  const vao = (data, use) => { const v = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); if(data) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), use); [[0, 3, 0], [1, 2, 12], [2, 4, 20]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 36, at); }); return [v, b]; };
+  [groundVAO] = vao(GV, gl.STATIC_DRAW); [flatVAO] = vao(FV, gl.STATIC_DRAW); [buildVAO] = vao(BV, gl.STATIC_DRAW); [signVAO, signBuf] = vao();
+  const fine = gl.getExtension('EXT_texture_filter_anisotropic');
+  const load = (name, src, wrap) => { const t = TEX[name] = { t:gl.createTexture(), ok:false }; gl.bindTexture(gl.TEXTURE_2D, t.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    const fill = im => { gl.bindTexture(gl.TEXTURE_2D, t.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap === 2 ? gl.REPEAT : gl.CLAMP_TO_EDGE); if(fine) gl.texParameterf(gl.TEXTURE_2D, fine.TEXTURE_MAX_ANISOTROPY_EXT, 8); t.ok = true; t.w = im.width; t.h = im.height; if(art && !busy) paint(); };
+    if(typeof src !== 'string') return fill(src); const im = new Image(); im.onload = () => fill(im); im.src = src; };
+  load('sky', P + 'street-sky.webp', 1); load('wash', P + 'ground-wash.webp', 2); Object.keys(PIC).forEach(n => load('front-' + n, P + 'front-' + n + '.webp')); ['toys', 'bakery', 'house1', 'bank'].forEach(n => load('roof-' + n, P + 'roof-' + n + '.webp', 1));
+  SNOW.forEach(n => load('snow-' + n, P + 'snow-' + n + '.webp', n === 'bank' ? 1 : 0));
+  glReady = true;
+}
+function streetArt(w, h){
+  const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(w * dpr), T = Math.round(h * dpr); if($gl.width !== W || $gl.height !== T){ $gl.width = W; $gl.height = T; }
+  gl.viewport(0, 0, W, T); gl.clearColor(.95, .97, .98, 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform2f(U.eye, eye.x, eye.y); gl.uniform2f(U.fw, ...fw); gl.uniform2f(U.rt, ...rt); gl.uniform4f(U.lens, FOC * 2 / w, FOC * 2 / h, 1 - 2 * HOR / h, 0); gl.uniform1f(U.fade, 1);
+  const bind = n => gl.bindTexture(gl.TEXTURE_2D, TEX[n].t), one = v => { gl.bindVertexArray(signVAO); gl.bindBuffer(gl.ARRAY_BUFFER, signBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, 6); }, white = [1, 1, 1, 1];
+  gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+  if(TEX.sky.ok){ const u0 = yaw / 360, u1 = u0 + 74 / 360, tall = Math.max(HOR + 2, w / 74 * 360 / TEX.sky.w * TEX.sky.h), y0 = 1 - 2 * (HOR + 2) / h, v0 = 1 - (HOR + 2) / tall, q = [], a = [[-1, y0, 0], [u0, 1]], b = [[1, y0, 0], [u1, 1]], c = [[1, 1, 0], [u1, v0]], d = [[-1, 1, 0], [u0, v0]]; tri(q, a, b, c, white); tri(q, a, c, d, white); gl.uniform1i(U.kind, 3); bind('sky'); one(q); }
+  gl.uniform1i(U.kind, 2); bind('wash'); gl.bindVertexArray(groundVAO); gl.drawArrays(gl.TRIANGLES, 0, GV.length / 9);
+  gl.uniform1i(U.kind, 1); gl.bindVertexArray(flatVAO); FLAT.forEach(p => { bind('snow-' + p.tex); gl.drawArrays(gl.TRIANGLES, p.from, p.n); });
+  gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+  const reach = o => { const [x, y, bw, bh] = o.b, nx = Math.max(x, Math.min(eye.x, x + bw)), ny = Math.max(y, Math.min(eye.y, y + bh)); return Math.hypot(nx - eye.x, ny - eye.y); };
+  BOX.map(o => [reach(o), o]).filter(([, o]) => { const [x, y, bw, bh] = o.b; return (x + bw / 2 - eye.x) * fw[0] + (y + bh / 2 - eye.y) * fw[1] > -160 && !(eye.x > x - 8 && eye.x < x + bw + 8 && eye.y > y - 8 && eye.y < y + bh + 8); }).sort((p, q) => q[0] - p[0]).forEach(([, o]) => {
+    gl.bindVertexArray(buildVAO); o.parts.forEach(p => { gl.uniform1i(U.kind, p.tex ? 1 : 0); if(p.tex) bind(p.tex); gl.drawArrays(gl.TRIANGLES, p.from, p.n); });
+  });
+  gl.uniform1i(U.kind, 1); THINGS.map(o => { const side = Math.abs(o.n[0] * rt[0] + o.n[1] * rt[1]) * o.hw * o.reach, x = o.x + o.n[0] * side, y = o.y + o.n[1] * side; return { o, x, y, z:(x - eye.x) * fw[0] + (y - eye.y) * fw[1] }; }).filter(q => q.z > 62 && q.z < 1500).sort((p, q) => q.z - p.z).forEach(({ o, x, y, z }) => {
+    const c = (s, t) => [[x + rt[0] * o.hw * s, y + rt[1] * o.hw * s, t * o.h], [o.flip ? (1 - s) / 2 : (s + 1) / 2, 1 - t]], v = []; tri(v, c(-1, 0), c(1, 0), c(1, 1), white); tri(v, c(-1, 0), c(1, 1), c(-1, 1), white); gl.uniform1f(U.fade, Math.min(1, (z - 62) / 20)); bind(o.tex); one(v); }); gl.uniform1f(U.fade, 1);
+}
+
+function street(t = 0){
+  const c = $('street'), dpr = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if(!w) return;
+  if(c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)){ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  g2 = c.getContext('2d'); g2.setTransform(dpr, 0, 0, dpr, 0, 0); SW = w; SH = h; HOR = h * .46; FOC = w / 2 / Math.tan(37 * Math.PI / 180);
+  const a = yaw * Math.PI / 180; fw = [Math.sin(a), -Math.cos(a)]; rt = [Math.cos(a), Math.sin(a)]; eye = { x:pos.x - fw[0] * gap, y:pos.y - fw[1] * gap };
+  const hop = () => { const up = t ? Math.abs(Math.sin(t / 34)) : 0; $('me').style.transform = `translate(-50%, ${-up * 16}px) scale(${1 + (t ? .04 * (1 - up) : 0)}, ${1 - (t ? .04 * (1 - up) : 0)})`; }; hop();
+  $gl.hidden = !(art && glReady); if(art && glReady) return streetArt(w, h);
+  const sky = g2.createLinearGradient(0, 0, 0, HOR); sky.addColorStop(0, '#A9C6D6'); sky.addColorStop(1, `rgb(${SKY})`); g2.fillStyle = sky; g2.fillRect(0, 0, w, HOR + 1); g2.fillStyle = '#EDF2F4'; g2.fillRect(0, HOR, w, h);
+  ROADX.forEach(([x, rw]) => flat(x - 16, -700, rw + 32, 2600, '#E2D4BC')); ROADY.forEach(([y, rh]) => flat(-800, y - 16, 3200, rh + 32, '#E2D4BC'));
+  ROADX.forEach(([x, rw]) => flat(x, -700, rw, 2600, '#858C95')); ROADY.forEach(([y, rh]) => flat(-800, y, 3200, rh, '#858C95'));
+  ZEBRA.forEach(z => flat(...z, '#FFFFFF'));
+  BOX.map(o => { const [x, y, bw, bh] = o.b, nx = Math.max(x, Math.min(eye.x, x + bw)), ny = Math.max(y, Math.min(eye.y, y + bh)); return [Math.hypot(nx - eye.x, ny - eye.y), o]; }).sort((p, q) => q[0] - p[0]).forEach(([, o]) => building(o));
+}
+/* looking around: drag sideways for a glance at the buildings beside him (LOOK_MAX degrees at most, softer towards the
+   end). Dalton stays as he stands, so left and right keep their meaning; let go and the view comes back behind him. */
+const LOOK_MAX = 48; let look = 0, held = null, backAt = 0;
+function lookTo(a){ look = a; yaw = dir * 90 + look; const g = gapOf(dir); gap = g - (g - 48) * Math.min(1, Math.abs(a) / LOOK_MAX); paint(); }
+function lookBack(){ const a0 = look, t0 = performance.now(), ms = 220 + Math.abs(a0) * 3, me = ++backAt; (function f(now){ if(me !== backAt || busy || mode !== 'street') return; const t = Math.min(1, Math.max(0, now - t0) / ms), e = t * t * (3 - 2 * t); lookTo(a0 * (1 - e)); if(t < 1) requestAnimationFrame(f); else $('phone').classList.remove('looking'); })(t0); }
+$('phone').addEventListener('pointerdown', e => { if(mode !== 'street' || busy || held || e.button || !/^street/.test(e.target.id)) return; backAt++; held = { id:e.pointerId, x:e.clientX, from:LOOK_MAX * Math.atanh(Math.max(-.98, Math.min(.98, look / LOOK_MAX))), el:e.target }; e.target.setPointerCapture(e.pointerId); });
+$('phone').addEventListener('pointermove', e => { if(!held || e.pointerId !== held.id) return; const dx = e.clientX - held.x; if(!held.on && Math.abs(dx) < 6) return; if(!held.on){ held.on = true; held.x += Math.sign(dx) * 6; $('phone').classList.add('looking'); $('say').hidden = true; } lookTo(LOOK_MAX * Math.tanh((held.from - (e.clientX - held.x) / held.el.clientWidth * 100) / LOOK_MAX)); });
+['pointerup', 'pointercancel'].forEach(n => $('phone').addEventListener(n, e => { if(!held || e.pointerId !== held.id) return; held = null; if(look) lookBack(); else $('phone').classList.remove('looking'); }));
+function turnTo(d, done){ backAt++; look = 0; $('phone').classList.remove('looking'); busy = true; choices(); const y0 = yaw, g0 = gap, g1 = gapOf(d), dy = ((d * 90 - yaw) % 360 + 540) % 360 - 180, ms = Math.abs(dy) * 5.5, t0 = performance.now(); dir = d; if(!ms) return done();
+  (function f(now){ const t = Math.min(1, (now - t0) / ms), e = t * t * (3 - 2 * t); yaw = y0 + dy * e; const mid = g0 + (g1 - g0) * e; gap = mid - (mid - 48) * Math.sin(Math.PI * e); paint(); t < 1 ? requestAnimationFrame(f) : done(); })(t0); }
+function streetStep(d, to){ $('told').textContent = ['Go straight.', 'Turn right.', 'Go back.', 'Turn left.'][(d - dir + 4) % 4]; $('told').hidden = false; $('phone').classList.remove('mapbig');
+  turnTo(d, () => walk(SPOTS[to], () => { at = to; busy = false; $('told').hidden = true; choices(); }, Math.max(950, 3.4 * Math.hypot(SPOTS[to].x - pos.x, SPOTS[to].y - pos.y)))); }
+// flat arrows on the road, like a street map: ahead, right, back, left
+function goButtons(){ [[50, 53, 0, '앞으로'], [85, 71, 90, '오른쪽으로'], [50, 93, 180, '뒤로'], [15, 71, 270, '왼쪽으로']].forEach(([x, y, r, name], k) => { const d = (dir + k) % 4, door = (SPOTS[at].door || {})[d]; if(!linkOf(d) && !door) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'go'; b.style.left = x + '%'; b.style.top = (k === 0 && door ? 59 : y) + '%'; b.setAttribute('aria-label', name);
+  b.innerHTML = `<svg viewBox="-48 -29 96 58"><ellipse rx="45" ry="26" fill="#FFFDF6" fill-opacity=".82" stroke="#4A2F24" stroke-width="3"/><g transform="scale(1 .58)"><path transform="rotate(${r})" d="M-24 14 L0 -14 L24 14" fill="none" stroke="#B4562C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  b.onclick = () => door ? enter(d, door) : step(d); $('gos').append(b); }); }
+
+function step(d){
+  if(busy) return; $('say').hidden = true; const to = linkOf(d); if(!to) return;
+  if(mode === 'street') return streetStep(d, to);
+  const told = mode === 'act'; if(told) showAct(d);
+  dir = d; walk(SPOTS[to], () => { at = to; const end = () => { act.setAttribute('visibility', 'hidden'); busy = false; choices(); }; told ? setTimeout(end, 450) : end(); }, told ? 950 : 350);
+}
+function walk(to, done, least){
+  busy = true; choices(); const from = { ...pos }, len = Math.hypot(to.x - from.x, to.y - from.y), ms = Math.max(least, len * 2.4), t0 = performance.now();
+  (function f(now){ const t = Math.min(1, (now - t0) / ms); pos = { x:from.x + (to.x - from.x) * t, y:from.y + (to.y - from.y) * t }; t < 1 ? (paint(t * len + 1), requestAnimationFrame(f)) : (paint(), done()); })(t0);
+}
+const shut = id => !PLACE[id] || WALK[leg].shut.includes(id);
+function enter(d, id){ if(busy) return; if(shut(id)) return tapBuilding(id); $('say').hidden = true; if(mode === 'street') return turnTo(d, () => { busy = false; open(id); }); dir = d; paint(); open(id); }
+function tapBuilding(id){
+  if(busy) return;
+  if(id === 'house') return say("This is someone's house. We can't go in.", '여긴 누군가의 집이야. 들어갈 수 없어.');
+  if(shut(id)) return say("We can't go in here now.", '지금은 여기 들어갈 수 없어.');
+  if(id === 'BOOKS') return say('We already talked to Betty.', '베티하고는 벌써 이야기했어.');
+  const door = SPOTS[at].door || {}, d = Object.keys(door).find(k => door[k] === id);
+  if(d === undefined) return say("It's too far. Let's walk there first.", '너무 멀어. 먼저 그 앞까지 걸어가자.');
+  enter(+d, id);
+}
+function open(id){ const p = PLACE[id]; talk = p.talk; ti = 0; $('bg').src = P + p.bg + '.webp'; $('scene').hidden = false;
+  after = () => { $('scene').hidden = true; if(id === 'FLOWERS') return finish(); if(id === WALK[leg].goal){ leg++; return begin(); } leave(id); }; line(p); }
+// out of a shop: stand in front of it, back to the door
+function leave(id){ const door = Object.keys(SPOTS[at].door).find(k => SPOTS[at].door[k] === id); dir = (+door + 2) % 4; paint(); choices(); }
+function line(p){ const [n, en, ko, img] = talk[ti]; $('who').src = img || p.who; $('who').classList.toggle('little', n === '포피'); $('name').textContent = n; $('en').textContent = en; $('ko').textContent = ko; $('ko').hidden = true;
+  $('next').textContent = ti < talk.length - 1 ? '다음' : talk === PLACE.FLOWERS.talk ? '찾았다!' : '지도로'; $('next').onclick = () => { speechSynthesis && speechSynthesis.cancel(); ++ti < talk.length ? line(p) : after(); }; $('again').onclick = () => speak(en); speak(en); }
+function finish(){ leg = 0; $('scene').hidden = false; talk = [['달튼', "Let's take Poppy to her mom.", '포피를 엄마에게 데려가자.']]; ti = 0; after = () => { $('scene').hidden = true; begin(); }; line({ who:A + 'dalton.webp' }); $('next').textContent = '처음부터'; }
+function begin(){ const w = WALK[leg]; at = w.at; dir = w.dir; pos = { x:SPOTS[at].x, y:SPOTS[at].y }; busy = false; $('say').hidden = true;
+  $('noteWho').textContent = w.line[0] + '의 길 안내'; $('noteText').textContent = w.line[1]; $('noteText').hidden = true; $('text').setAttribute('aria-expanded', 'false'); paint(); choices(); }
+$('hear').onclick = () => speak(WALK[leg].line[1]);
+$('text').onclick = () => { const h = $('noteText').hidden = !$('noteText').hidden; $('text').setAttribute('aria-expanded', String(!h)); };
+$('back').onclick = () => { if(!busy) begin(); };
+$('koBtn').onclick = () => $('ko').hidden = !$('ko').hidden;
+$('whole').onclick = () => { whole = !whole; $('whole').setAttribute('aria-pressed', whole); $('whole').textContent = whole ? '가까이' : '전체 지도'; paint(); };
+$('restart').onclick = () => { if(busy) return; leg = 0; open('BOOKS'); after = () => { $('scene').hidden = true; begin(); }; };
+const setMode = m => { art = m === 'art'; mode = art ? 'street' : m; document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === m)); $('phone').classList.toggle('street', mode === 'street'); $('phone').classList.remove('mapbig'); };
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if(busy) return; setMode(b.dataset.mode); paint(); choices(); });
+map.addEventListener('click', () => { if(mode === 'street') { $('phone').classList.toggle('mapbig'); if(!busy) paint(); } });
+addEventListener('resize', () => paint());
+let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEEP)); } catch {}
+if(kept && WALK[kept.leg] && SPOTS[kept.at]){ leg = kept.leg; setMode(kept.mode); begin(); at = kept.at; dir = kept.dir; pos = { x:SPOTS[at].x, y:SPOTS[at].y }; paint(); choices(); }
+else { setMode('art'); begin(); $('restart').click(); }
+</script>
+</body>
+</html>

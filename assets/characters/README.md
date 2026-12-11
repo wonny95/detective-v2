@@ -203,5 +203,7 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
   - `poppy-sheet-v3-gemini-original.jpg`: 딸 포피(엄마와 같은 무늬, 분홍 모자, 줄무늬 목도리), 분홍이 빠지지 않게 초록 바탕. v1·v2(점박이, 안 씀) `poppy-sheet-gemini-original.jpg`·`poppy-sheet-v2-gemini-original.jpg`.
   - `gray-sheet-gemini-original.jpg`: 카페 주인 코끼리 그레이 아주머니(크림 머릿수건, 줄 달린 안경, 겨자 카디건, 갈색 앞치마; 평소 자세는 핫초코 따르기), 마젠타 바탕(귀 안쪽이 분홍빛이라 자를 때 확인).
   - `flora-sheet-gemini-original.jpg`: 꽃집 주인 플라밍고 플로라(살구색 깃털, 머리에 흰 꽃, 크림 터틀넥, 데님 앞치마; 평소 자세는 꽃다발 다듬기, 잎은 은회색), 초록 바탕.
-  - 아직 자르지 않음(누끼·입 패치는 다음 작업).
+  - 자르기: `scripts/cut-lostchild.py`(`<id>-higgsfield.webp` 정면, `<id>-work.webp` 평소 자세, 포피는 `poppy-flower`·`poppy-hush`도), 말하는 입·얼굴 아이콘 `scripts/make-lostchild-mouths.py`.
 - `player/outfit/bag-satchel.webp`·`bag-satchel-vest.webp`·`bag-satchel-raincoat.webp`: 가죽 어깨 가방 누끼를 다시 자름(`scripts/cut-player-satchel.py`, 외곽선·광택까지 남기고 다람쥐 꼬리·발 제외). 교복 조끼·노란 우비에서는 끈 윗부분을 같은 무늬로 늘려 어깨선에서 끝나게 함(`scripts/fit-satchel-shoulders.py`).
+
+- `dalton-turnaround-gemini-original.jpg`: 달튼 앞·옆·뒷모습 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-turnaround-prompt.txt`). `scripts/cut-dalton-turnaround.py`로 `dalton-map-front|side|back.webp`를 만든다. 시내 지도에서 걷는 달튼용, 왼쪽은 옆모습을 뒤집어 쓴다.

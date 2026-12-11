@@ -2010,9 +2010,10 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 @media(prefers-reduced-motion:reduce){.hn-ic::before{transition:none}}
 .home-sec{margin:4px 0 0;font-family:var(--f-display);font-weight:400;font-size:16px}
 .home-sec small{font-size:13px;color:var(--ink-soft)}
-.home-empty{margin:20px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
+/* an empty 학습 page: its words stand in the middle of the room left under the title and tabs (user request 2026-12-11) */
+.home-empty{margin:auto 0;padding:20px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 /* an empty 학습 page says how it fills (user request 2026-11-30, UX check U8) */
-.home-empty small{display:block;margin-top:8px;font-size:13px;line-height:1.6}
+.home-empty small{display:block;word-break:keep-all;text-wrap:balance;margin-top:8px;font-size:13px;line-height:1.6}
 .home-empty .keep-ic{display:inline-block;width:12px;height:17px;vertical-align:-3px;margin:0 1px}
 .home-empty .keep-ic .keep-img{width:100%;height:100%}
 .wcard{display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:#FFFDF7;border:2px solid var(--ink);border-radius:12px 16px 14px 18px/16px 12px 18px 14px;padding:10px 12px}
@@ -2400,11 +2401,11 @@ html[lang="ja"] *{word-break:normal!important}
 
 /* The detective's office (the player character, user request): the first meeting and naming on the ID card, a new
    case's first line, renaming from 내 기록. Office picture behind, the detective on the rug, their line in a paper bubble. */
-.office{position:absolute;inset:0;z-index:45;overflow:hidden;background:#6B4A30 url(assets/places/detective-office-wide.jpg) center 62%/cover no-repeat}
+.office{position:absolute;inset:0;z-index:45;overflow:hidden;background:#6B4A30 url(assets/places/detective-office-center.webp) center 62%/cover no-repeat}
 .office[hidden]{display:none}
 .office::after{content:"";position:absolute;inset:0;background:rgba(40,26,16,.45);opacity:0;transition:opacity .3s;pointer-events:none}
 .office.naming::after{opacity:1}
-.office-det{position:absolute;left:50%;bottom:7%;height:42%;aspect-ratio:var(--ar,627/700);transform:translateX(calc(var(--ax,.5) * -100%));pointer-events:none;transition:opacity .3s}
+.office-det{position:absolute;left:50%;bottom:14%;height:42%;aspect-ratio:var(--ar,627/700);transform:translateX(calc(var(--ax,.5) * -100%));pointer-events:none;transition:opacity .3s}
 .office.naming .office-det{opacity:0}
 .office-say{position:absolute;left:50%;top:7%;z-index:2;box-sizing:border-box;width:min(88%,360px);transform:translateX(-50%);padding:20px 18px 14px;font-family:var(--f-hand);font-size:17px;line-height:1.42;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px);animation:bubble-pop .42s cubic-bezier(.3,1.45,.5,1) both}
 .office-say[hidden]{display:none}
@@ -2532,20 +2533,29 @@ html[lang="ja"] *{word-break:normal!important}
    direction), and the game moves it itself (homeSpot) */
 /* 2026-12-04 (user decision): the player's character and the wardrobe went to 마이; 홈 is Dalton alone talking to the
    player, one view centred on him (no panning; the right of the picture shows only on a wide screen) */
-.oh-pan{position:absolute;inset:0;overflow:hidden;scrollbar-width:none;-webkit-user-select:none;user-select:none}
+/* 2026-12-11 (user decision): one round room again, the rug in the middle (detective-office-center.webp, 2720×1530), the
+   wardrobe back beside the desk. Dalton and the player's character take turns on the rug, one at a time (homeWho,
+   .oh-stage.me = the character); a phone moves a little right on the character's turn so the wardrobe shows with them.
+   Where the picture is wider than the screen it pans sideways again (user request 2026-12-11), freely, without settling */
+.oh-pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-user-select:none;user-select:none}
 .oh-snap{position:absolute;top:0;width:1px;height:1px;pointer-events:none}
 .oh-pan img{-webkit-user-drag:none}
 .oh-pan::-webkit-scrollbar{display:none}
-.oh-stage{--oh-h:max(100cqh,calc(100cqw * 1536 / 2752));position:relative;top:calc((100cqh - var(--oh-h)) * .62);width:calc(var(--oh-h) * 2752 / 1536);height:var(--oh-h);background:url(assets/places/detective-office-home.webp) center/100% 100% no-repeat}
+.oh-stage{--oh-h:max(100cqh,calc(100cqw * 1530 / 2720));position:relative;top:calc((100cqh - var(--oh-h)) * .62);width:calc(var(--oh-h) * 2720 / 1530);height:var(--oh-h);background:url(assets/places/detective-office-center.webp) center/100% 100% no-repeat}
 .oh-spot{position:absolute;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
 .oh-spot:active{background:rgba(255,248,233,.18)}
 /* the box keeps the pose's own shape (--ar): a button sized only by its child's % height collapses and squeezes it */
-.oh-det{position:absolute;left:28%;bottom:25%;height:32%;aspect-ratio:var(--ar,627/700);padding:0;border:0;background:none;transform:translateX(calc(var(--ax,.5) * -100%));cursor:pointer}
+.oh-det{position:absolute;left:50%;bottom:16.5%;height:36%;aspect-ratio:var(--ar,627/700);padding:0;border:0;background:none;transform:translateX(calc(var(--ax,.5) * -100%));cursor:pointer}
+/* the character's canvas is taller than the body (ears, hats), so its box is higher than Dalton's for the same size */
+.oh-me{position:absolute;left:50%;bottom:16.5%;height:40%;aspect-ratio:760/1380;padding:0;border:0;background:none;transform:translateX(-50%);cursor:pointer}
+.oh-me .doll{height:100%}
+.oh-me .doll.hop{animation:det-hop .5s ease-out}
+.oh-me[hidden],.oh-det[hidden]{display:none}
 .oh-det:active{transform:translateX(calc(var(--ax,.5) * -100%)) translateY(1px)}
 /* name tags under Dalton and the player, the same as the people in a place (.scene-npc span; user request 2026-12-03; the tape paper comes with theirs below, user request 2026-12-04) */
 .oh-tag{position:absolute;left:71%;bottom:calc(25.5% - 18px);transform:translateX(-50%);padding:2px 8px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--f-hand);font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
 .oh-tag[hidden]{display:none}
-.oh-tag-det{left:28%;bottom:calc(25% - 18px)}
+.oh-tag-det{left:50%;bottom:calc(16.5% - 18px)}
 .oh-spot[hidden]{display:none}
 /* the stage's key expression in the detective's lines (keyHtml): bold with a honey highlighter under it */
 mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border-radius:8px}
@@ -2603,7 +2613,7 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 /* the bubble is centred over Dalton (not the wide picture, not the screen): an anchor centred on him, a screen wide or as
    wide as the picture leaves on his left, whichever is less (user request 2026-12-04: it sat in the middle of a wide
    screen, away from him) */
-.oh-say-at{position:absolute;top:0;bottom:0;left:calc(28% - min(28%, 50cqw));width:calc(min(28%, 50cqw) * 2);pointer-events:none}
+.oh-say-at{position:absolute;top:0;bottom:0;left:calc(50% - 50cqw);width:100cqw;pointer-events:none}
 .oh-say-at > .oh-say{pointer-events:auto}
 /* the line above the cork board (user request: raised off the board), its tail down toward the detective; when 해석
    opens it grows downward, its top staying put (user request: growing upward ran it under the name plate on a phone;
@@ -2612,6 +2622,8 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
    On a short screen it comes down below the name plate (--say-drop, homeSayClear; user request 2026-12-02: no bubble
    over the buttons, however short the screen) */
 .oh-say{position:absolute;left:0;right:0;margin-inline:auto;bottom:calc(72% - var(--ko-h, 0px) - var(--say-drop, 0px));z-index:2;box-sizing:border-box;width:fit-content;max-width:88cqw;padding:22px 24px 18px;font-family:var(--f-hand);font-size:16px;line-height:1.38;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px)}
+/* the character's turn on a phone: they stand left of the middle (homeSpot), so the bubble keeps to the room there */
+.oh-stage.me .oh-say{max-width:min(62cqw,560px)}
 .oh-say[hidden]{display:none}
 /* the bubble pops out like every speech bubble (see bubble-pop); .pop/.hop are put back on every time (popHomeSay) so
    a tap on the detective plays it again even while the bubble is open */
@@ -3082,10 +3094,12 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   <section class="cases" id="caseList" aria-label="홈">
     <div class="home-page" id="home-home">
       <div class="oh-pan" id="homePan"><div class="oh-stage">
-        <span class="oh-snap" id="snapDalton" style="left:28%"></span>
-        <button class="oh-spot" type="button" data-go="cases" style="left:25.5%;top:28%;width:12.5%;height:17%" aria-label="사건 게시판"></button>
-        <button class="oh-spot" type="button" data-go="study" style="left:38.5%;top:52%;width:11.5%;height:25%" aria-label="책장"></button>
+        <span class="oh-snap" id="snapDalton" style="left:50%"></span><span class="oh-snap" id="snapMe" style="left:55%"></span>
+        <button class="oh-spot" type="button" data-go="cases" style="left:41.5%;top:28.5%;width:17%;height:20.5%" aria-label="사건 게시판"></button>
+        <button class="oh-spot" type="button" data-go="study" style="left:15.5%;top:53%;width:15%;height:28%" aria-label="책장"></button>
+        <button class="oh-spot" type="button" data-ward style="left:62%;top:28%;width:13%;height:48%" aria-label="옷장"></button>
         <button class="oh-det det" type="button" id="officeDetective" aria-label="탐정"></button>
+        <button class="oh-me" type="button" id="homeMe" data-ward aria-label="꾸미기" hidden></button>
         <span class="oh-tag oh-tag-det" id="homeDetTag" aria-hidden="true">Detective Dalton</span>
         <div class="oh-say-at"><div class="oh-say" id="homeSay" hidden aria-live="polite">
           <button class="close-button oh-close" type="button" id="homeSayClose" aria-label="말풍선 닫기"></button>
@@ -15289,7 +15303,7 @@ $('#devOpenAll').onclick = () => {
 renderOpenAll();
 function openCaseList(tab = 'cases'){
   if(PACK){ saveGame(); saveOff = true; location.href = location.pathname + (tab === 'cases' ? '#cases' : ''); return; }
-  stopVoice(); hideBubble(); openSheet(null); homeTab = tab; renderHome(); $('#caseList').hidden = false;
+  stopVoice(); hideBubble(); openSheet(null); homeTab = tab; renderHome(); $('#caseList').hidden = false; homeSpot();
 }
 // Opening a case: the first time on this device the player meets and names the detective, then the tutorial comes
 // first; a new case starts with the detective's line in the office; a case in progress resumes where it was left.
@@ -15823,6 +15837,27 @@ function homeState(){
   if(again) return { key:'home-again', button:'복습하기', go:'again' };
   return { key:'home-quiet' };
 }
+/* who stands on the rug (user decision 2026-12-11): Dalton when the app opens, for a new moment and for a finished case;
+   after that he and the player's character take turns, changing each time 홈 is come back to (never while it is on
+   screen). The character has no voice: a short written line, the moment's button still under it; a tap on them or on
+   the wardrobe opens 꾸미기 */
+let homeWho = 'dalton';
+const MY_LINES = {
+  'home-going':{ en:"Let's finish our case.", ko:'우리 사건을 마무리하자.' },
+  'home-new':{ en:"I'm ready for a new case!", ko:'새 사건을 맡을 준비가 됐어!' },
+  'home-again':{ en:"Let's check our notes again.", ko:'우리 노트를 다시 확인하자.' },
+  'home-quiet':{ en:'What should I wear today?', ko:'오늘은 뭘 입을까?' }
+};
+function showHomeWho(who){
+  homeWho = who;
+  const me = who === 'me';
+  $('.oh-stage').classList.toggle('me', me);
+  $('#officeDetective').hidden = me; $('#homeMe').hidden = !me; $('#homeReplay').hidden = me;
+  if(me) $('#homeMe').innerHTML = playerDoll();
+  $('#homeDetTag').textContent = me ? detectiveName() : 'Detective Dalton';
+  homeSpot();
+}
+const hopMe = () => { const d = $('#homeMe .doll'); if(d) d.classList.add('hop'); };
 let homeSaid = null;   // the 홈 line already said on this visit: said again only when the moment changes (or on a tap)
 const CLEAR_LINE_KEY = 'detective.clearLine';   // the case whose clear line 홈 says next (sessionStorage)
 let homeShown = null;   // a clear line on show: kept over the moment's line until the moment changes
@@ -15839,16 +15874,23 @@ function renderHomeOffice(){
   if(!name || office){ $('#homeSay').hidden = true; return; }
   let clear = null;
   try { clear = sessionStorage.getItem(CLEAR_LINE_KEY); sessionStorage.removeItem(CLEAR_LINE_KEY); } catch {}
-  // back from a case: Dalton says its line, then the view slides to the player's corner and the character hops
-  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; homeSpot(); sayHome(homeShown); }
+  const entering = $('#caseList').hidden || $('#home-home').hidden;   // come back to 홈, not drawn again in place
+  // back from a case: Dalton says its line
+  if(clear && DETECTIVE[`clear-${clear}`]){ homeSaid = st.key; homeShown = `clear-${clear}`; showHomeWho('dalton'); sayHome(homeShown); }
   // a new moment (a new request, a case going on): Dalton's spot, where the thing to do is
-  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; homeSpot(); sayHome(st.key); }
-  else if(homeClosed) $('#homeSay').hidden = true;
-  else showHomeLine(homeShown || st.key);
+  else if(homeSaid !== st.key){ homeSaid = st.key; homeShown = null; showHomeWho('dalton'); sayHome(st.key); }
+  else if(entering && homeWho === 'dalton' && playerAnimal()){ showHomeWho('me'); $('#homeSay').hidden = true; showHomeLine(st.key); hopMe(); }
+  else if(homeWho === 'me' && !entering) showHomeWho('me');
+  else {
+    if(homeWho === 'me'){ showHomeWho('dalton'); $('#homeSay').hidden = true; }
+    if(homeClosed) $('#homeSay').hidden = true;
+    else showHomeLine(homeShown || st.key);
+  }
 }
 function showHomeLine(key){
-  $('#homeEn').textContent = DETECTIVE[key].en;
-  $('#homeKo').textContent = DETECTIVE[key].ko;
+  const line = homeWho === 'me' ? MY_LINES[key] : DETECTIVE[key];
+  $('#homeEn').textContent = line.en;
+  $('#homeKo').textContent = line.ko;
   if($('#homeSay').hidden || $('#homeSay').dataset.key !== key){ $('#homeKo').hidden = true; $('#homeKoBtn').setAttribute('aria-pressed', 'false'); homeKoShift(); }
   $('#homeSay').dataset.key = key;
   if($('#homeSay').classList.contains('closing')){ $('#homeSay').classList.remove('closing'); $('#homeSay').hidden = true; }
@@ -15872,11 +15914,29 @@ function popHomeSay(hop, bubble = true){
   if(bubble) say.classList.add('pop'); if(hop) det.classList.add('hop');
 }
 $('#officeDetective').addEventListener('animationend', e => e.target.closest('.oh-det').classList.remove('hop'));
-// the office stands centred on Dalton (as far as the picture goes), placed again when it shows or changes size
+// the office stands centred on Dalton, or a little right of the character (as far as the picture goes), placed again when it shows or changes size
 const homePan = $('#homePan');
-const homeSpot = () => { if(homePan.clientWidth) homePan.scrollLeft = Math.max(0, Math.min(homePan.scrollWidth - homePan.clientWidth, $('#snapDalton').offsetLeft - homePan.clientWidth / 2)); };
+const homeSpot = () => { if(homePan.clientWidth) homePan.scrollLeft = Math.max(0, Math.min(homePan.scrollWidth - homePan.clientWidth, $(homeWho === 'me' ? '#snapMe' : '#snapDalton').offsetLeft - homePan.clientWidth / 2)); };
 new ResizeObserver(homeSpot).observe(homePan);
-/* 옷장: opened from 마이's character card (moved from 홈, user decision 2026-12-04); a tab per part, a card per piece (the first is 없음 = the basic
+// the room pans sideways as a place does (artWrap): touch scrolls by itself, a mouse drags or wheels; a drag is no tap
+let homeDrag = null, homeDragged = false;
+homePan.addEventListener('pointerdown', e => {
+  homeDragged = false;
+  if(e.pointerType === 'mouse' && e.button === 0) homeDrag = { x:e.clientX, s:homePan.scrollLeft };
+});
+window.addEventListener('pointermove', e => {
+  if(!homeDrag) return;
+  const dx = e.clientX - homeDrag.x;
+  if(Math.abs(dx) > 5) homeDragged = true;
+  if(homeDragged) homePan.scrollLeft = homeDrag.s - dx;
+});
+['pointerup', 'pointercancel'].forEach(type => window.addEventListener(type, () => { homeDrag = null; setTimeout(() => { homeDragged = false; }, 0); }));
+homePan.addEventListener('click', e => { if(homeDragged){ homeDragged = false; e.stopPropagation(); e.preventDefault(); } }, { capture:true });
+homePan.addEventListener('wheel', e => {
+  if(homePan.scrollWidth <= homePan.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  homePan.scrollLeft += e.deltaY; e.preventDefault();
+}, { passive:false });
+/* 옷장: opened from 마이's character card and, on 홈, from the wardrobe or the character (user decision 2026-12-11); a tab per part, a card per piece (the first is 없음 = the basic
    outfit), each card showing the character's head wearing it. A tap puts it on and saves at once */
 // the tabs from head to feet (the drawing order is WARDROBE's)
 const WARD_TABS = [{ part:'card', ko:'배경' }, ...['hat', 'glasses', 'top', 'bottom', 'bag', 'shoes'].map(k => WARDROBE.find(p => p.part === k))];   // the first: the background in the card's photo
@@ -15969,6 +16029,7 @@ function renderWardrobe(hop = true){
 }
 function closeWardrobe(){
   $('#wardrobe').hidden = true;
+  if(!$('#home-home').hidden && homeWho === 'me'){ $('#homeMe').innerHTML = playerDoll(); hopMe(); }
   // 마이 shows the new outfit (its scroll kept), the character hopping in it
   const page = $('#home-me');
   if(!page.hidden){ const top = page.scrollTop; renderMe(); page.scrollTop = top; const d = page.querySelector('.me-id .doll'); d && d.classList.add('hop'); }
@@ -15985,7 +16046,7 @@ $('#wardrobe').addEventListener('click', e => {
   }
 });
 function sayHome(key, pop = true){ const was = !$('#homeSay').hidden; homeClosed = false; showHomeLine(key); popHomeSay(true, pop || !was); detectiveSay(`audio/detective-${key}.mp3`); }   // 홈's lines are the app's, not a case's: never from a case folder
-$('#homeSayClose').onclick = () => { stopVoice(); homeClosed = true; closeHomeSay(); };
+$('#homeSayClose').onclick = () => { stopVoice(); if(homeWho === 'dalton') homeClosed = true; closeHomeSay(); };   // the character's bubble: closed for this turn only
 // 학습: one page with 단어 / 문법 / 복습 at the top
 // each case's own pack, for the lines missed in a case other than the one this page plays
 const CASE_PACKS = { 'missing-kite':KITE_CASE, 'honey-robber':MONTAGE_CASE, 'picnic-bag':PICNIC_CASE, 'unclaimed-umbrella':UMBRELLA_CASE,
@@ -16598,6 +16659,7 @@ function renderHome(){
   document.querySelectorAll('.home-page').forEach(page => { page.hidden = page.id !== `home-${homeTab}`; });
   document.querySelectorAll('[data-home]').forEach(b => b.dataset.home === homeTab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $(`#home-${homeTab}`).scrollTop = 0;
+  if(homeTab === 'home') homeSpot();   // placed once the page shows: hidden, it has no width to centre in
 }
 $('#caseList').addEventListener('click', e => {
   const safe = e.target.closest('[data-safe]');
@@ -17069,7 +17131,7 @@ const JA = {
   '경찰에게 알리기':'警察に知らせる', '노트':'ノート', '노트 페이지':'ノートのページ', '증거 기록':'証拠の記録', '내 메모':'わたしのメモ',
   '‹ 증거 기록':'‹ 証拠の記録', '천천히':'ゆっくり', '기록 완료':'記録完了', '마을 지도':'村の地図', '아직 알게 된 장소가 없어요.':'まだ知っている場所がありません。',
   '지도 닫기':'地図を閉じる', '메뉴':'メニュー', '사건 지도 열기':'事件の地図を開く', '지도':'地図', '플레이 방법 닫기':'遊び方を閉じる',
-  '이전':'前へ', '다음':'次へ', '홈':'ホーム', '사건 게시판':'事件の掲示板', '책장':'本棚', '탐정':'探偵', '말풍선 닫기':'ふきだしを閉じる',
+  '이전':'前へ', '다음':'次へ', '홈':'ホーム', '사건 게시판':'事件の掲示板', '책장':'本棚', '옷장':'クローゼット', '탐정':'探偵', '말풍선 닫기':'ふきだしを閉じる',
   '탐정 사무소':'探偵事務所', '사건 목록':'事件リスト', '앱 메뉴':'アプリメニュー', '사건':'事件', '학습':'学習', '마이':'マイ',
   '사건 목록으로 나갈까요?':'事件リストにもどりますか？', '지금까지 조사한 내용은 저장돼요.':'ここまで調べたことは保存されます。',
   '나가기':'出る', '계속하기':'続ける', '남은 이야기를 들으려면 다시 말을 걸어야 해요.':'残りの話を聞くには、もう一度話しかける必要があります。',
@@ -17156,6 +17218,7 @@ const JA = {
   '바이올린을 함께 찾았어!':'いっしょにバイオリンを見つけたね！', '도서관 사건을 함께 해결했어!':'いっしょに図書館の事件を解決したね！',
   '금별을 함께 찾았어!':'いっしょに金の星を見つけたね！', '운전자를 함께 찾았어!':'いっしょに運転手を見つけたね！', '누가 꽃을 밟았는지 찾았어!':'だれが花をふんだのか見つけたね！',
   '잘 들어 봐. 모든 말이 단서야.':'よく聞いて。すべての言葉が手がかりだよ。', '내 수첩은 나의 가장 친한 친구야.':'ぼくの手帳は、いちばんの友だちさ。',
+  '우리 사건을 마무리하자.':'わたしたちの事件を仕上げよう。', '새 사건을 맡을 준비가 됐어!':'新しい事件の準備はできてるよ！', '우리 노트를 다시 확인하자.':'ノートをもう一度確かめよう。', '오늘은 뭘 입을까?':'今日は何を着ようかな？',
   '걱정 마. 우리 함께 풀 수 있어.':'心配しないで。いっしょなら解けるよ。', '작은 단서가 큰 사건을 풀 수 있어.':'小さな手がかりが大きな事件を解くこともあるんだ。',
   // 사건 목록 (제목·표지·듣기 유형·요약)
   '사라진 연':'なくなったたこ', '나무에 걸린 연들':'木にひっかかったたこ', '생김새 듣기':'見た目を聞きとる',
