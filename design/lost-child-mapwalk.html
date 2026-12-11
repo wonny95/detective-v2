@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포피 사건 지도 걷기 시안 (위에서 본 지도)</title>
+<style>
+:root{--paper:#FFF8E9;--ink:#4A2F24;--line:#C9A982;--honey:#F2C46B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#B5BFA8;color:var(--ink);font:500 15px/1.5 Pretendard,"Malgun Gothic",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;gap:8px}
+.bar button{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-weight:700}
+.phone{position:relative;width:min(400px,100%);flex:1 0 480px;max-height:780px;border-radius:22px;overflow:hidden;background:#F4F2EC}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.go{cursor:pointer}
+.go:hover .plate{filter:brightness(1.05)}
+.note{position:absolute;top:12px;left:12px;right:12px;z-index:3;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:8px 10px 8px 14px}
+.note .row{display:flex;align-items:center;gap:8px}
+.note b{flex:1;font-size:15px}
+.note p{margin:6px 0 2px;font-size:16px}
+.chip{background:#FFFDF6;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.play{width:34px;height:34px;border-radius:50%;padding:0;background:#FFFDF6;border:2px solid var(--line)}
+.dal{position:absolute;left:12px;right:12px;bottom:20px;z-index:4;display:flex;gap:10px;align-items:center;background:#FFF0BF;border:3px solid var(--line);border-radius:18px;padding:10px 14px;animation:pop .18s ease-out}
+.dal img{width:48px;height:48px;border-radius:50%;background:#FFE3A6;object-fit:cover;object-position:50% 15%}
+.dal small{display:block;font-size:12px;font-weight:800;color:#A0703A}
+.dal span{font-size:18px;font-weight:700}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.enter{position:absolute;z-index:3;white-space:nowrap;transform:translate(-50%,-50%);background:var(--honey);border:3px solid #B98A3A;border-radius:999px;padding:8px 26px;font-weight:800;font-size:17px;box-shadow:0 3px 0 #B98A3A}
+.whole{position:absolute;right:12px;bottom:20px;z-index:3}
+.dal:not([hidden]) ~ .whole{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="restart">처음부터</button><button type="button" id="leg2">2구간부터</button></div>
+<div class="phone" id="phone">
+  <svg id="map" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-label="마을 지도">
+    <image href="lost-child-walk/townmap-v7.webp" width="1600" height="1200"/>
+    <g id="gos"></g>
+    <image id="me" href="../assets/characters/dalton-map-back.webp" width="60" height="122"/>
+  </svg>
+  <button class="enter" id="enter" type="button" hidden>들어가기</button>
+  <div class="note"><div class="row"><b id="who"></b><button class="play" id="hear" type="button" aria-label="다시 듣기">▶</button><button class="chip" id="text" type="button" aria-pressed="false">글 보기</button></div><p id="line" hidden></p></div>
+  <div class="dal" id="dal" role="status" hidden><img src="../assets/ui/icons-v2/dalton.webp" alt=""><div><small>Detective Dalton</small><span id="dalSay"></span></div></div>
+  <button class="chip whole" id="whole" type="button" aria-pressed="false">전체 지도</button>
+</div>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+// 0 north, 1 east, 2 south, 3 west (the game's KITTEN_CASE.walk.spots)
+const V = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const SPOTS = {
+  start:{ x:130, y:866, go:[, 'sw'], door:{ 0:'BOOKS' } },
+  sw:{ x:555, y:866, go:['midW', 'se', 'southW', 'start'] },
+  midW:{ x:555, y:685, go:['nw', , 'sw'], door:{ 1:'CAFE', 3:'TOYS' } },
+  nw:{ x:555, y:376, go:['northW', 'north', 'midW', 'west'] },
+  north:{ x:840, y:376, go:[, 'ne', , 'nw'], door:{ 0:'FLOWERS', 2:'POST OFFICE' } },
+  ne:{ x:1105, y:376, go:['northE', 'east', 'midE', 'north'] },
+  midE:{ x:1105, y:685, go:['ne', , 'se'], door:{ 1:'BANK', 3:'house' } },
+  se:{ x:1105, y:866, go:['midE', 'eastS', 'southE', 'sw'] },
+  west:{ x:130, y:376, go:[, 'nw'], door:{ 0:'SCHOOL', 2:'house' } },
+  northW:{ x:555, y:256, go:[, , 'nw'], door:{ 1:'house', 3:'house' } },
+  northE:{ x:1105, y:256, go:[, , 'ne'], door:{ 1:'house', 3:'house' } },
+  east:{ x:1480, y:376, go:[, , , 'ne'], door:{ 0:'LIBRARY', 2:'house' } },
+  eastS:{ x:1480, y:866, go:[, , , 'se'], door:{ 0:'house' } },
+  southW:{ x:555, y:1060, go:['sw'], door:{ 1:'BAKERY', 3:'house' } },
+  southE:{ x:1105, y:1060, go:['se'], door:{ 1:'HOSPITAL', 3:'house' } }
+};
+const WALK = [
+  { at:'start', dir:1, who:'베티의 길 안내', en:'She went outside a minute ago. Go straight one block and turn left. She went into the shop on your right.', goal:'CAFE', shut:['FLOWERS', 'POST OFFICE', 'BOOKS'] },
+  { at:'midW', dir:3, who:'그레이 아주머니의 길 안내', en:"Turn right and go to the corner. Turn right again. She went into the shop on your left, across from the post office.", goal:'FLOWERS', shut:['CAFE'] }
+];
+const SAY = ['Go straight.', 'Turn right.', 'Go back.', 'Turn left.'];
+let leg = 0, at, dir, pos, busy = false, whole = false, sayT, view = null;
+
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for(const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
+function speak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u); }
+function say(t, stay){ clearTimeout(sayT); $('dalSay').textContent = t; $('dal').hidden = true; void $('dal').offsetWidth; $('dal').hidden = false; speak(t); if(!stay) sayT = setTimeout(() => $('dal').hidden = true, 3000); }
+
+// the camera follows Dalton, a little over one block across; 전체 지도 shows the whole town
+function camera(){ const r = $('map').getBoundingClientRect(), H = 680, W = H * r.width / r.height;
+  let x = pos.x - W / 2, y = pos.y - H * .55; x = Math.max(0, Math.min(1600 - W, x)); y = Math.max(0, Math.min(1200 - H, y));
+  const want = whole ? [0, 0, 1600, 1200] : [x, y, W, H];
+  view = view ? view.map((v, i) => v + (want[i] - v) * .2) : want;
+  $('map').setAttribute('preserveAspectRatio', whole ? 'xMidYMid meet' : 'xMidYMid slice');
+  $('map').setAttribute('viewBox', view.join(' ')); }
+function sprite(){ const me = $('me'), side = dir === 1 || dir === 3;
+  me.setAttribute('href', '../assets/characters/dalton-map-' + (dir === 0 ? 'back' : dir === 2 ? 'front' : 'side') + '.webp');
+  const w = side ? 46 : 60; me.setAttribute('width', w);
+  me.setAttribute('x', -w / 2); me.setAttribute('y', -112);
+  me.setAttribute('transform', `translate(${pos.x} ${pos.y - (pos.hop || 0)})${dir === 3 ? ' scale(-1 1)' : ''}`); }
+function frame(){ sprite(); camera(); placeEnter(); }
+(function loop(){ if(pos){ camera(); placeEnter(); } requestAnimationFrame(loop); })();
+
+// arrows: the hand-drawn plate and chevron from the street view, laid on the road beside him
+function arrows(){ const g = $('gos'); g.innerHTML = ''; $('enter').hidden = true; if(busy) return; const s = SPOTS[at];
+  [0, 1, 2, 3].forEach(d => { const door = (s.door || {})[d]; if(!s.go[d] && !door) return; if(door && d === dir) return;
+    const [vx, vy] = V[d], a = el('g', { class:'go', transform:`translate(${s.x + vx * 92} ${s.y - 50 + vy * 110})`, role:'button', 'aria-label':['위로', '오른쪽으로', '아래로', '왼쪽으로'][d] }, g);
+    el('image', { class:'plate', href:'../assets/places/lostchild/street/arrow-plate.webp', x:-40, y:-24, width:80, height:48, opacity:.95 }, a);
+    el('image', { href:'../assets/places/lostchild/street/arrow-chevron.webp', x:-20, y:-13, width:40, height:26, transform:`rotate(${d * 90})` }, a);
+    a.onclick = () => door ? face(d) : step(d); });
+  if((s.door || {})[dir]) $('enter').hidden = false; }
+function placeEnter(){ if($('enter').hidden || !view) return; const r = $('map').getBoundingClientRect(), s = SPOTS[at], [vx, vy] = V[dir];
+  const k = whole ? Math.min(r.width / 1600, r.height / 1200) : Math.max(r.width / view[2], r.height / view[3]), ox = (r.width - view[2] * k) / 2, oy = (r.height - view[3] * k) / 2;
+  $('enter').style.left = ox + (s.x + vx * 95 - view[0]) * k + 'px'; $('enter').style.top = oy + (s.y - 40 + vy * 95 - view[1]) * k + 'px'; }
+function face(d){ if(busy) return; dir = d; $('dal').hidden = true; frame(); arrows(); }
+function step(d){ if(busy) return; const rel = (d - dir + 4) % 4; dir = d; say(SAY[rel], true); busy = true; arrows();
+  const to = SPOTS[SPOTS[at].go[d]], from = { ...pos }, len = Math.hypot(to.x - from.x, to.y - from.y), ms = len * 3.2, t0 = performance.now();
+  (function f(now){ const t = Math.min(1, (now - t0) / ms); pos = { x:from.x + (to.x - from.x) * t, y:from.y + (to.y - from.y) * t, hop:Math.abs(Math.sin(t * len / 60 * Math.PI)) * 9 }; sprite();
+    if(t < 1) return requestAnimationFrame(f); at = SPOTS[at].go[d]; pos = { x:to.x, y:to.y }; busy = false; $('dal').hidden = true; frame(); arrows(); })(t0); }
+function enter(){ const id = SPOTS[at].door[dir], w = WALK[leg];
+  if(id === 'house') return say("This is someone's house. We can't go in.");
+  if(id === w.goal){ if(leg === 0){ say('(카페 안 대화 → 그레이 아주머니의 길 안내)'); setTimeout(() => begin(1), 2200); } else say('(꽃집에서 포피를 찾음 → 결말)', true); return; }
+  if(w.shut.includes(id) || ['SCHOOL', 'LIBRARY', 'BAKERY', 'HOSPITAL'].includes(id)) return say("We can't go in here now.");
+  say('(' + id + ' 안 대화: 못 봤다는 대답)'); }
+function begin(n){ leg = n; const w = WALK[n]; at = w.at; dir = w.dir; pos = { x:SPOTS[at].x, y:SPOTS[at].y }; busy = false;
+  $('who').textContent = w.who; $('line').textContent = w.en; $('dal').hidden = true; view = null; frame(); arrows(); speak(w.en); }
+
+$('enter').onclick = enter;
+$('hear').onclick = () => speak(WALK[leg].en);
+$('text').onclick = () => { const on = $('line').hidden; $('line').hidden = !on; $('text').setAttribute('aria-pressed', on); $('text').textContent = on ? '글 숨기기' : '글 보기'; };
+$('whole').onclick = () => { whole = !whole; $('whole').setAttribute('aria-pressed', whole); $('whole').textContent = whole ? '가까이 보기' : '전체 지도'; };
+$('restart').onclick = () => begin(0); $('leg2').onclick = () => begin(1);
+begin(0);
+</script>
+</body>
+</html>
