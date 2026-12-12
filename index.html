@@ -4069,6 +4069,7 @@ const KITTEN_CASE = {
       hello:[ { key:'hello', en:'Oh no! A little kitten is lost?', ko:'어머! 아기 고양이가 없어졌어?' } ],
       questions:[ { id:'b1', ...KIT_ASK } ],
       needs:{ b1:['!mtdone:pebble'] },   // with the poster to show
+      poses:{ b1:'poster' },   // she looks at the poster while she answers, then stands as before (user request 2026-12-12)
       // said to him as he comes out of her shop, his back to its door (user decision 2026-12-11: the walk starts there)
       answers:{ b1:'Yes! She went outside a minute ago. Turn left and go straight one block. Turn left again. She went into the shop on your right.' },
       notes:{ b1:['- She went outside a minute ago.', '- Turn left and {{f|go straight}} one {{g|block}}.', '- {{h|Turn left}} again.', '- She went into the shop on your {{i|right}}.'] },
@@ -4079,6 +4080,7 @@ const KITTEN_CASE = {
       hello:[ { key:'hello', en:'Welcome! Some hot chocolate?', ko:'어서 와요! 핫초코 한 잔?' } ],
       questions:[ { id:'d1', ...KIT_ASK } ],
       needs:{ d1:['!mtdone:pebble'] },
+      poses:{ d1:'poster' },
       answers:{ d1:'Yes! She was here a minute ago. Turn right and go to the corner. Turn right again. She went into the shop on your left, across from the post office.' },
       notes:{ d1:['- She was here a minute ago.', '- {{j|Turn right}} and go to the corner. Turn right again.', '- She went into the shop on your {{k|left}}, {{l|across from}} the post office.'] },
       bank:{ d1:['turn right', 'turn left', 'left', 'right', 'across from', 'next to'] },
@@ -4087,9 +4089,10 @@ const KITTEN_CASE = {
     flora: { id:'flora', name:'Flora', ko:'플라밍고 플로라', job:'꽃집 주인', place:'kflowers', witness:true, required:true, pitch:1.2, voice:3, bg:'#F6E4D6',
       hello:[ { key:'hello', en:'Hello! Look at all my winter flowers.', ko:'안녕! 내 겨울 꽃들 좀 봐.' } ],
       questions:[], notes:{}, bank:{}, answers:{},
+      poses:{ e1:'poster' },   // her line's pose (the line's mood), put back when he leaves her
       actions:[
         { id:'e1', ...KIT_ASK, when:['!mtdone:pebble'], flag:'poppy-found', unlocks:{ quiet:['poppy'] },   // she comes out from behind the flowers
-          lines:[ { key:'e1', en:"This little kitten? She's right here! She's picking some flowers.", ko:'이 아기 고양이? 바로 여기 있어! 꽃을 고르고 있어.' } ] }
+          lines:[ { key:'e1', mood:'poster', en:"This little kitten? She's right here! She's picking some flowers.", ko:'이 아기 고양이? 바로 여기 있어! 꽃을 고르고 있어.' } ] }
       ]
     },
     // Poppy comes out from behind the flowers once Flora has said she is there (the thought's quiet unlock)
@@ -4148,9 +4151,16 @@ const KITTEN_CASE = {
   ],
   needed:[],
   // the poster's own height is the adults' 50% (design 2절: Poppy the 58% of an adult)
-  positions:{ pebble:{ x:43, floor:97, height:31 }, betty:{ x:56, floor:97, height:31 }, gray:{ x:50, floor:97, height:32 },
-    flora:{ x:46, floor:97, height:34 }, poppy:{ x:55, floor:97, height:18 }, nora:{ x:50, floor:97, height:29 }, tess:{ x:50, floor:97, height:29 }, pip:{ x:50, floor:97, height:26 } },
-  sprites:{ 'poppy:hush':{ src:'assets/characters/poppy-hush.webp', w:352, h:700, face:'40 60 270 270', anchor:.5 },
+  // feet on each shop's floor, a little in front of its wall's foot (user report 2026-12-12: they floated over the wall):
+  // the wall meets the floor at about y 1216 (bookstore, cafe), 1272 (flowers), 1275 (toys), 1290 (post); the bank's
+  // drawn customers stand at about 1300
+  positions:{ pebble:{ x:43, floor:100, height:31 }, betty:{ x:56, floor:100, height:31 }, gray:{ x:50, floor:100, height:32 },
+    flora:{ x:46, floor:104, height:34 }, poppy:{ x:55, floor:105, height:18 }, nora:{ x:50, floor:103, height:29 }, tess:{ x:50, floor:104, height:29 }, pip:{ x:50, floor:105, height:26 } },
+  // holding the poster while they answer it (scripts/cut-poster-poses.py; people's poses, user request 2026-12-12)
+  sprites:{ 'betty:poster':{ src:'assets/characters/betty-poster.webp', w:402, h:680, face:'52 -5 300 300', anchor:.5 },
+    'gray:poster':{ src:'assets/characters/gray-poster.webp', w:443, h:700, face:'71 0 300 300', anchor:.5 },
+    'flora:poster':{ src:'assets/characters/flora-poster.webp', w:278, h:700, face:'0 0 278 278', anchor:.5 },
+    'poppy:hush':{ src:'assets/characters/poppy-hush.webp', w:352, h:700, face:'40 60 270 270', anchor:.5 },
     'poppy:flower':{ src:'assets/characters/poppy-flower.webp', w:385, h:700, face:'40 60 270 270', anchor:.5 } },
   // the poster made as Mrs. Pebble told it (montage): its picture drawn from Poppy's parts (posterSrc)
   items:{ poster:{ label:'Poster', en:'A poster of a little kitten.', ko:'아기 고양이 전단.', get img(){ return posterSrc(); }, w:200, h:320, crop:[-8, -6, 216, 332] } },
@@ -7543,7 +7553,7 @@ const spriteKey = id => S.mood[id] ? `${id}:${S.mood[id]}` : carries(id) ? `${id
 // closed or an open mouth on top (one generated sheet of mouths, mouths/sheet-original.png; the duck's beak is replaced
 // whole). Made by a script from the drawn mouth's place; see assets/characters/README.md.
 /* HEAD_AT from scripts/find-head-tops.py */
-const HEAD_AT = {"assets/characters/suzy-higgsfield.webp":[0.371,0.029],"assets/characters/penny-higgsfield.webp":[0.499,0.029],"assets/characters/iris-higgsfield.webp":[0.513,0.027],"assets/characters/victor-front.webp":[0.471,0.028],"assets/characters/victor-front-lying.webp":[0.476,0.04],"assets/characters/ada-talk-clock.webp":[0.395,0.029],"assets/characters/ada-clock.webp":[0.378,0.029],"assets/characters/tess-work.webp":[0.493,0.029],"assets/characters/terry.webp":[0.5,0.029],"assets/characters/mole-higgsfield.webp":[0.507,0.0],"assets/characters/fiona-higgsfield.webp":[0.415,0.023],"assets/characters/ray-higgsfield.webp":[0.381,0.022],"assets/characters/rosie-higgsfield.webp":[0.503,0.026],"assets/characters/duck-higgsfield.webp":[0.497,0.029],"assets/characters/betty-higgsfield.webp":[0.499,0.038],"assets/characters/bruno-higgsfield.webp":[0.5,0.04],"assets/characters/toby-higgsfield.webp":[0.499,0.029],"assets/characters/toby-sad.webp":[0.5,0.024],"assets/characters/toby-happy.webp":[0.493,0.024],"assets/characters/ollie-higgsfield.webp":[0.607,0.029],"assets/characters/gus-play.webp":[0.401,0.053],"assets/characters/pablo-play.webp":[0.303,0.05],"assets/characters/gus-sneeze.webp":[0.401,0.036],"assets/characters/gus-sorry.webp":[0.468,0.029],"assets/characters/pablo-higgsfield.webp":[0.515,0.029],"assets/characters/penny-work.webp":[0.582,0.029],"assets/characters/penny-worried.webp":[0.426,0.029],"assets/characters/suzy-work.webp":[0.658,0.03],"assets/characters/suzy-sorry.webp":[0.359,0.029],"assets/characters/gus-higgsfield.webp":[0.41,0.046],"assets/characters/max-higgsfield.webp":[0.5,0.043],"assets/characters/lulu-higgsfield.webp":[0.5,0.04],"assets/characters/lulu-work.webp":[0.669,0.059],"assets/characters/bo-higgsfield.webp":[0.503,0.029],"assets/characters/bo-work.webp":[0.507,0.074],"assets/characters/ben-higgsfield.webp":[0.57,0.029],"assets/characters/nora-higgsfield.webp":[0.5,0.029],"assets/characters/mia-higgsfield.webp":[0.7,0.167],"assets/characters/tess-higgsfield.webp":[0.54,0.029],"assets/characters/ruby-higgsfield.webp":[0.39,0.05],"assets/characters/ella-higgsfield.webp":[0.5,0.09],"assets/characters/finn-higgsfield.webp":[0.492,0.029],"assets/characters/tara-higgsfield.webp":[0.5,0.029],"assets/characters/owen-higgsfield.webp":[0.501,0.029],"assets/characters/ivo-higgsfield.webp":[0.499,0.036],"assets/characters/momo-higgsfield.webp":[0.5,0.029],"assets/characters/pip-higgsfield.webp":[0.5,0.027],"assets/characters/holly-talk.webp":[0.455,0.027],"assets/characters/mae-talk.webp":[0.501,0.046],"assets/characters/holly-higgsfield.webp":[0.513,0.023],"assets/characters/mae-higgsfield.webp":[0.455,0.066],"assets/characters/nico-higgsfield.webp":[0.501,0.007],"assets/characters/fiona-nervous.webp":[0.411,0.058],"assets/characters/fiona-sad.webp":[0.415,0.03],"assets/characters/owen-nervous-higgsfield.webp":[0.468,0.029],"assets/characters/owen-sad-higgsfield.webp":[0.467,0.029],"assets/characters/nico-nervous-higgsfield.webp":[0.505,0.0],"assets/characters/holly-back.webp":[0.48,0.029],"assets/characters/mae-back.webp":[0.501,0.089],"assets/characters/ella-back.webp":[0.499,0.096],"assets/characters/tess-back.webp":[0.489,0.027]};
+const HEAD_AT = {"assets/characters/suzy-higgsfield.webp":[0.371,0.029],"assets/characters/penny-higgsfield.webp":[0.499,0.029],"assets/characters/iris-higgsfield.webp":[0.513,0.027],"assets/characters/victor-front.webp":[0.471,0.028],"assets/characters/victor-front-lying.webp":[0.476,0.04],"assets/characters/ada-talk-clock.webp":[0.395,0.029],"assets/characters/ada-clock.webp":[0.378,0.029],"assets/characters/tess-work.webp":[0.493,0.029],"assets/characters/terry.webp":[0.5,0.029],"assets/characters/mole-higgsfield.webp":[0.507,0.0],"assets/characters/fiona-higgsfield.webp":[0.415,0.023],"assets/characters/ray-higgsfield.webp":[0.381,0.022],"assets/characters/rosie-higgsfield.webp":[0.503,0.026],"assets/characters/duck-higgsfield.webp":[0.497,0.029],"assets/characters/betty-higgsfield.webp":[0.499,0.038],"assets/characters/bruno-higgsfield.webp":[0.5,0.04],"assets/characters/toby-higgsfield.webp":[0.499,0.029],"assets/characters/toby-sad.webp":[0.5,0.024],"assets/characters/toby-happy.webp":[0.493,0.024],"assets/characters/ollie-higgsfield.webp":[0.607,0.029],"assets/characters/gus-play.webp":[0.401,0.053],"assets/characters/pablo-play.webp":[0.303,0.05],"assets/characters/gus-sneeze.webp":[0.401,0.036],"assets/characters/gus-sorry.webp":[0.468,0.029],"assets/characters/pablo-higgsfield.webp":[0.515,0.029],"assets/characters/penny-work.webp":[0.582,0.029],"assets/characters/penny-worried.webp":[0.426,0.029],"assets/characters/suzy-work.webp":[0.658,0.03],"assets/characters/suzy-sorry.webp":[0.359,0.029],"assets/characters/gus-higgsfield.webp":[0.41,0.046],"assets/characters/max-higgsfield.webp":[0.5,0.043],"assets/characters/lulu-higgsfield.webp":[0.5,0.04],"assets/characters/lulu-work.webp":[0.669,0.059],"assets/characters/bo-higgsfield.webp":[0.503,0.029],"assets/characters/pebble-higgsfield.webp":[0.5,0.029],"assets/characters/poppy-higgsfield.webp":[0.501,0.029],"assets/characters/gray-higgsfield.webp":[0.5,0.029],"assets/characters/flora-higgsfield.webp":[0.5,0.029],"assets/characters/bo-work.webp":[0.507,0.074],"assets/characters/ben-higgsfield.webp":[0.57,0.029],"assets/characters/nora-higgsfield.webp":[0.5,0.029],"assets/characters/mia-higgsfield.webp":[0.7,0.167],"assets/characters/tess-higgsfield.webp":[0.54,0.029],"assets/characters/ruby-higgsfield.webp":[0.39,0.05],"assets/characters/ella-higgsfield.webp":[0.5,0.09],"assets/characters/finn-higgsfield.webp":[0.492,0.029],"assets/characters/tara-higgsfield.webp":[0.5,0.029],"assets/characters/owen-higgsfield.webp":[0.501,0.029],"assets/characters/ivo-higgsfield.webp":[0.499,0.036],"assets/characters/momo-higgsfield.webp":[0.5,0.029],"assets/characters/pip-higgsfield.webp":[0.5,0.027],"assets/characters/holly-talk.webp":[0.455,0.027],"assets/characters/mae-talk.webp":[0.501,0.046],"assets/characters/holly-higgsfield.webp":[0.513,0.023],"assets/characters/mae-higgsfield.webp":[0.455,0.066],"assets/characters/nico-higgsfield.webp":[0.501,0.007],"assets/characters/fiona-nervous.webp":[0.411,0.058],"assets/characters/fiona-sad.webp":[0.415,0.03],"assets/characters/owen-nervous-higgsfield.webp":[0.468,0.029],"assets/characters/owen-sad-higgsfield.webp":[0.467,0.029],"assets/characters/nico-nervous-higgsfield.webp":[0.505,0.0],"assets/characters/holly-back.webp":[0.48,0.029],"assets/characters/mae-back.webp":[0.501,0.089],"assets/characters/ella-back.webp":[0.499,0.096],"assets/characters/tess-back.webp":[0.489,0.027]};
 /* /HEAD_AT */
 const MOUTHS = {
   // Terry and Dalton's poses: scripts/make-dalton-terry-mouths.py (one sheet, mouths/dalton-terry-sheet-higgsfield-original.png)
@@ -7751,7 +7761,23 @@ function placeTopNotes(){
     el.style.top = `${Math.round(r.bottom - host.getBoundingClientRect().top + 30)}px`;
   });
 }
+// how far down the person's speech bubble reaches (with its tail), in px from the top of the talk view: the camera keeps
+// the head under it (focusCamera). It only grows within one conversation, so the camera does not bob line by line.
+const bubbleRoom = { subject:null, px:0 };
+function fitBubbleRoom(){
+  const bubble = $('#sayBubble'), view = $('#talkCamera');
+  if(S.investigate || ending || bubble.hidden || bubble.classList.contains('det') || !view) return;
+  const r = bubble.getBoundingClientRect();
+  if(!r.height) return;
+  const px = Math.round(r.bottom - view.getBoundingClientRect().top + 18);
+  if(bubbleRoom.subject !== S.cur) Object.assign(bubbleRoom, { subject:S.cur, px:0 });
+  if(px <= bubbleRoom.px + 4) return;
+  bubbleRoom.px = px;
+  if(px > view.clientHeight * .31) focusCamera(null, true);
+}
 new MutationObserver(placeTopNotes).observe($('#sayBubble'), { attributes:true, childList:true, subtree:true, characterData:true });
+new MutationObserver(fitBubbleRoom).observe($('#sayBubble'), { attributes:true, attributeFilter:['hidden', 'class'], childList:true });
+if(window.ResizeObserver) new ResizeObserver(fitBubbleRoom).observe($('#sayBubble'));
 if(window.ResizeObserver) new ResizeObserver(placeTopNotes).observe($('#sayBubble'));
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.hidden = false; placeTopNotes();
@@ -7921,7 +7947,11 @@ function focusCamera(fromRect, glide = false, ms){
   // The interview room leaves more room above the speaker for dialogue, showing the face below the bubble.
   const interview = place.id === INTERVIEW_ROOM.id;
   // (user request: the person stands lower, under the top bubble their lines now come in)
-  const share = notes ? .46 : interview ? .52 : .55, headTop = notes ? .07 : interview ? .35 : .31;
+  let share = notes ? .46 : interview ? .52 : .55, headTop = notes ? .07 : interview ? .35 : .31;
+  // a long line on a short screen (360×640) reaches lower than headTop: the head goes down to just under the bubble's tail
+  // and the feet stay where they were, the person a little smaller (user report: Flora's head was all behind her line)
+  const room = !notes && bubbleRoom.subject === subject ? bubbleRoom.px / height : 0;
+  if(room > headTop){ share = Math.max(.3, headTop + share - room); headTop = room; }
   const fullHeight = worldHeight + (ART_FLOOR[place.id]?.h || 0);
   const minScale = Math.max(width / worldWidth, height / fullHeight);
   // a wide sprite (Mia and Ollie side by side) is never cut by the edges: the camera stays far enough to show all of it
@@ -8296,7 +8326,7 @@ function detectiveSay(key, onDone, onBlocked, text){
   stopVoice();
   const voice = $('#evidenceVoice'), done = () => { voice.onended = voice.onerror = null; onDone?.(); };
   voice.onended = voice.onerror = null;
-  if(text && !key){ readOut(text, onDone); return; }
+  if(text && !key){ readOut(text, onDone, 1, true); return; }
   // a key may be a whole path (askAudio); the picnic case's own lines are in audio/picnic/, the umbrella case's all in
   // audio/umbrella/, the violin case's in audio/violin/, the Christmas star's in audio/christmas/
   voice.src = key.includes('/') ? key : DETECTIVE_PICNIC.has(key) ? `audio/picnic/detective-${key}.mp3`
@@ -8305,7 +8335,7 @@ function detectiveSay(key, onDone, onBlocked, text){
   voice.preservesPitch = true; voice.playbackRate = S.slow ? .75 : 1;
   // a line not recorded yet (the time capsule case, recorded in parts: user request 2026-12-09): the browser's voice
   const turn = speechTurn;   // a late error after another line began must not cut that one
-  voice.onended = done; voice.onerror = text ? () => { voice.onended = voice.onerror = null; if(turn === speechTurn) readOut(text, onDone); } : done;
+  voice.onended = done; voice.onerror = text ? () => { voice.onended = voice.onerror = null; if(turn === speechTurn) readOut(text, onDone, 1, true); } : done;
   voice.play().catch(err => {
     if(err?.name === 'NotSupportedError' && text) return;   // no such file: onerror reads it out
     if(err?.name !== 'NotAllowedError' || !onBlocked) return done();
@@ -8322,8 +8352,10 @@ const DETECTIVE_PICNIC = new Set(PICNIC ? [
   ...(PICNIC_CASE.thoughts || []).map(t => ({ det:true, ...t.line }))
 ].filter(line => line.det).map(line => line.key) : []);
 // a line in the detective's voice with no recording: the browser's voice (the time it would take, without one)
-function readOut(text, onDone, pitch = 1){
-  stopVoice();
+// same: the browser's voice standing in for a line already started (detectiveSay with no recording), so it keeps that
+// line's turn and what waits for the line (the answer after a question) still follows it
+function readOut(text, onDone, pitch = 1, same = false){
+  if(same){ clearTimeout(talkT); if('speechSynthesis' in window) speechSynthesis.cancel(); } else stopVoice();
   const turn = speechTurn, done = () => { if(turn === speechTurn) onDone?.(); };
   const length = text.length * (S.slow ? 95 : 70) + 500;
   if(!('speechSynthesis' in window)){ talkT = setTimeout(done, length); return; }
@@ -8817,9 +8849,11 @@ function ask(qid){
   // abrupt). 다시 듣기 during the question goes straight to the answer; leaving the talk drops it.
   const who = S.cur;
   if(cur().moods) setMood(who, cur().moods[qid] || null);   // a face for an answer (Toby sad telling of his kite)
+  const pose = cur().poses?.[qid];   // a pose only while the answer is said (Betty holding the poster)
+  if(pose) setMood(who, pose);
   const turn = speechTurn + 1;   // detectiveSay starts a new turn; 다시 듣기 or leaving starts another
   detectiveSay(askAudio(who, qid), () => setTimeout(() => {
-    if(turn === speechTurn && S.cur === who && !S.investigate && per(who).recording === qid) speak(cur().answers[qid], qid, who);
+    if(turn === speechTurn && S.cur === who && !S.investigate && per(who).recording === qid) speak(cur().answers[qid], qid, who, pose ? () => setMood(who, null) : undefined);
   }, 300), null, qs(cur()).find(question => question.id === qid).en);
 }
 // an action is offered while its conditions hold (when) and until what it does is done (flag)
@@ -13578,6 +13612,7 @@ setInterval(function nudgeTick(){
 let sceneFocus = null;
 const sceneLeftFor = id => $('#art').offsetWidth * positionOf(id).x / 100 - artWrap.clientWidth / 2;
 function enterPlace(id, fromConversation = false){
+  for(const who in S.mood) if(Object.values(spk(who)?.poses || {}).includes(S.mood[who])) delete S.mood[who];   // an answer's pose cut short
   dropOffer(true);
   if(mt && !mt.view) closeMontage(false);   // the sketch goes with the conversation (matched parts kept)
   dropHold();
@@ -15657,6 +15692,7 @@ function startCase(keySeen = false, caseId = CASE_ID){
   if(caseStarted) return;
   caseStarted = true;
   // straight to the case's first person (or the tutorial first), no stop in the office (user request)
+  if(caseGuide.begin()) return talkTo(START);   // the first case teaches on its own screen
   tutSeen() ? talkTo(START) : openTutorial(true);
 }
 $('#caseCards').addEventListener('click', e => {
@@ -17225,7 +17261,7 @@ $('#devInterro').onclick = () => {
 
 // 튜토리얼 초기화: forget that the tutorial was seen and start over. The detective's name stays: once named, only 리셋
 // asks for it again (user request).
-$('#devTut').onclick = () => { try { localStorage.removeItem(TUT_KEY); localStorage.removeItem(WALK_GUIDE_KEY); } catch(e){} location.reload(); };
+$('#devTut').onclick = () => { try { localStorage.removeItem(TUT_KEY); localStorage.removeItem(WALK_GUIDE_KEY); localStorage.removeItem(CASE_GUIDE_KEY); } catch(e){} location.reload(); };
 
 // 리셋: everything this game keeps on the device (case in progress, solved cases, records, study days, tutorial) is
 // forgotten and the app starts over. In a 미리보기 it is the device's records too (not the preview's copy in memory),
@@ -17553,7 +17589,8 @@ STREETS.forEach(S => [-1, 1].forEach(side => { const kerb = side < 0 ? S.at : S.
     const kind = ['tree', 'heap3', 'lamp', 'bush', 'heap2', 'tree', 'hedge', 'heap1'][g++ % 8]; if(kind === 'lamp') m[d] = kerbOf(m[d], a.n[d], d ? ROADY : ROADX) - a.n[d] * 9; else m[d] += a.n[d] * 2; stand(kind, ...m, a.n, kind === 'lamp' ? 0 : 1); })); }
 
 const TEX = {}; let glReady = false, prog, U, groundVAO, flatVAO, buildVAO, signVAO, signBuf;
-if(gl){
+// the street view is off (TOP): its pictures were taken away (user OK 2026-12-12), so none of it is set up or loaded
+if(gl && !TOP){
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if(!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
@@ -17766,6 +17803,87 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
   })();
   return { open, close, hint, going, walking:() => shown && leg >= 0, heard:() => [LEGS[leg].who, LEGS[leg].q], read:() => shown && guide.read() };
 })();
+
+/* ---------- 첫 사건 화면 위 가이드 (caseGuide) ----------
+   The first case (the kite) teaches how to play on its own screen, as the street walk does (user request 2026-12-12:
+   the walk guide's look, .walk-guide): dark, one thing lit, the paw at it, one line. Pressing what is lit is the real
+   thing; a line with ▼ goes on at any tap. It never lights an answer (a word card, Toby's kite). It takes the place
+   of the popup tutorial: a player who has seen either does not get the other (user: 같은 튜토리얼은 중복으로 나올
+   필요가 없음). detective.caseGuide holds the steps done; it exists only once the guide was started here. */
+const CASE_GUIDE_KEY = 'detective.caseGuide';
+const caseGuide = (() => {
+  // when: the moment to show it (checked a few times a second); at: what is lit; tap: any tap goes on
+  const STEPS = [
+    { id:'ask', text:'질문을 누르면 대답을 들을 수 있어요.', at:() => $('#askPanel [data-q]'),
+      when:() => !S.investigate && st().phase === 'choose' && !document.getElementById('app').classList.contains('notes-open') },
+    { id:'replay', text:'잘 못 들었으면 다시 들어요.', tap:true, at:() => $('#replay'), when:() => recording() },
+    { id:'bank', text:'들은 단어를 눌러 빈칸을 채워요.', at:() => $('#bank'), press:'.word', when:() => recording() && nowBlanks().some(b => !b.value.trim()) },
+    { id:'finish', text:'다 채웠으면 기록 완료를 눌러요.', at:() => $('#finish'),
+      when:() => recording() && nowBlanks().length > 0 && nowBlanks().every(b => b.value.trim()) },
+    { id:'look', text:'반짝이는 곳을 눌러 살펴봐요.', tap:true, at:() => $('#artWrap'), when:() => S.investigate && S.place === 'park' },
+    { id:'hint', text:'막히면 돋보기를 눌러요.', tap:true, at:() => $('#acornHint'), when:() => S.investigate && S.place === 'park' },
+    { id:'give', text:'찾은 연을 토비에게 건네요.', at:() => $('#askPanel [data-act="give"]'), when:() => !S.investigate }
+  ];
+  const recording = () => !S.investigate && st().phase === 'record' && document.getElementById('app').classList.contains('notes-open');
+  const done = () => { try { return JSON.parse(localStorage.getItem(CASE_GUIDE_KEY)); } catch(e){ return null; } };
+  const save = list => { try { localStorage.setItem(CASE_GUIDE_KEY, JSON.stringify(list)); } catch(e){} };
+  const busy = () => !clip.paused || !$('#evidenceVoice').paused || window.speechSynthesis?.speaking || !!document.querySelector('.talking')
+    || [...document.querySelectorAll('.modal, #discovery, .stage-card, .sheet')].some(seen);
+  // on the screen: not hidden, laid out, not made invisible (a closed sheet waits below the screen, visibility hidden)
+  const seen = el => { if(!el || el.hidden || el.offsetParent === null || getComputedStyle(el).visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; };
+  let box, step = null, since = 0, tick = 0;
+  function make(){
+    document.getElementById('app').insertAdjacentHTML('beforeend', `<div class="walk-guide" id="caseGuide" role="dialog" aria-label="플레이 방법 안내" hidden><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><div class="wk-note" role="status"></div></div>`);
+    box = document.getElementById('caseGuide');
+    box.addEventListener('click', e => {
+      if(!step) return;
+      if(step.tap) return finish();
+      const b = box.querySelector('.hole').getBoundingClientRect(), inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+      box.hidden = true; const under = inside && document.elementFromPoint(e.clientX, e.clientY); box.hidden = false;
+      const hit = under && (step.press ? under.closest(step.press) : under.closest('button'));
+      const target = step.at();
+      if(hit && target && (target === hit || target.contains(hit))){ finish(); hit.click(); }
+      else box.querySelector('.hole i').animate([{ transform:'scale(1)' }, { transform:'scale(1.2)' }, { transform:'scale(1)' }], 300);
+    });
+    document.addEventListener('keydown', e => { if(!step) return;
+      if(e.key === 'Escape'){ const all = STEPS.map(x => x.id); save(all); hide(); }
+      else if(e.key === 'Enter' || e.key === ' '){ if(step.tap) finish(); } else if(e.key !== 'Tab') return;
+      e.preventDefault(); e.stopPropagation(); }, true);
+  }
+  // a thing's box in the app's own pixels (the app may be zoomed to fit the window)
+  function place(){
+    const el = step.at(); if(!seen(el)) return hide();
+    const p = box.getBoundingClientRect(), k = p.width / box.offsetWidth || 1, r = el.getBoundingClientRect();
+    const W = box.offsetWidth, H = box.offsetHeight, x = (r.left - p.left) / k, y = (r.top - p.top) / k, w = r.width / k, h = r.height / k;
+    const hole = box.querySelector('.hole'), paw = box.querySelector('.paw'), tip = box.querySelector('.wk-note'), m = 6, big = h > H * .4;
+    Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:big ? '18px' : h > 60 ? '22px' : '40px' });
+    tip.textContent = step.text; paw.hidden = big;
+    // the paw under it pointing up; over it, pointing down, when it is low on the screen
+    const low = y + h / 2 > H * .55; paw.style.rotate = low ? '180deg' : '';
+    paw.style.left = x + w / 2 - (low ? 33 : 11) + 'px'; paw.style.top = (low ? y - paw.offsetHeight + 4 : y + h - 4) + 'px';
+    const tw = tip.offsetWidth / 2 + 14; tip.style.left = Math.max(tw, Math.min(W - tw, x + w / 2)) + 'px';
+    tip.style.top = (big ? y + h / 2 - tip.offsetHeight / 2 : low ? y - tip.offsetHeight - (paw.hidden ? 22 : 80) : y + h + (paw.hidden ? 22 : 80)) + 'px';
+  }
+  function show(s){ if(!box) make(); step = s; box.hidden = false; box.classList.toggle('tap', !!s.tap); place(); }
+  function hide(){ step = null; if(box) box.hidden = true; }
+  function finish(){ const list = done() || []; if(step && !list.includes(step.id)) list.push(step.id); save(list); hide(); since = 0; }
+  function check(){
+    const list = done();
+    if(!list || list.length >= STEPS.length || !KITE){ hide(); clearInterval(tick); tick = 0; return; }
+    const next = STEPS.find(x => !list.includes(x.id)), ready = !ending && next.when() && seen(next.at()) && !busy();
+    if(step){ if(step !== next || !ready) hide(); else place(); return; }
+    if(!ready){ since = 0; return; }
+    if(!since){ since = Date.now(); return; }
+    if(Date.now() - since > 600) show(next);   // still so for a moment: not in the gap between a question and its answer
+  }
+  return {
+    // the first case's start: the guide instead of the popup tutorial, once
+    begin(){ if(!KITE || tutSeen()) return false; save([]); markTutSeen(); this.run(); return true; },
+    run(){ if(!tick && done()) tick = setInterval(check, 250); }
+  };
+})();
+caseGuide.run();   // on again after a reload in the middle of it
 
 // [id, label] of each case's parts; a part of another case opens that case's page
 const PREVIEW_OF = {
