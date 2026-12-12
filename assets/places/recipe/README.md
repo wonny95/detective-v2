@@ -15,3 +15,5 @@
 | `kitchen-wide-api-original.jpg` | Claude 제작, 제미나이 API(`scripts/gemini-image.js`, Nano Banana 3, 3:2 2K, 2496×1664), 약 ₩90, 2026-12-10, 사용자 OK | 넓은 주방(장소 배경 한 장 규칙). 참조: 세로 원본 `kitchen-higgsfield-original.png`. 왼쪽부터 주걱·밀대 고리, 레인지와 구리 냄비, 벽 선반(요리책 다섯 권 + 책 두 권 빈자리 + 허브 화분), 가운데 앞치마, 작업대(왼쪽 절반 비움, 오른쪽에 밀가루 병·거품기, 아래 그릇 둘), 오른쪽 창(눈 덮인 나무). 벽 아래 끝이 높이의 약 72%로 규칙(55–60%)보다 낮음 |
 | `kitchen-wide.webp`(2752×1288)·`kitchen-wide-floor.jpg`(2752×547) | 위 원본을 `scripts/cut-recipe-wide.py`로 자름(0크레딧) | 2752 폭으로 키워 위 1288줄이 띠, 나머지가 그대로 바닥(뒤집거나 잇지 않음) |
 | `scene-box-wide.webp`(239×203, 띠의 1720,812)·`scene-book-wide.webp`(166×296, 945,226) | `scene-box`·`scene-book`을 1.2배로 키우고 `scripts/cut-recipe-wide.py`가 조각 둘레의 예전 벽·탁자 색을 지움(가장자리에서 비슷한 색을 채워 지우기), 책은 옆 흰 책 끝과 예전 선반 줄도 잘라 냄 | 넓은 주방의 작업대 왼쪽·선반 빈자리에 코드로 얹음 |
+
+2026-12-12: `scene-box`·`scene-box-wide`의 아래가 흐리던 것(쪽지 자리를 빼며 깎이고 가장자리를 4px 흐림)을 고침. `scripts/cut-recipe-places.py`가 소품 그림 원본에서 상자의 잉크 테두리 안쪽만 남기고(바깥을 채워 지움, 붙은 벽·탁자 선은 떼어 냄) 0.6px만 흐림. 표지 `cover.webp`는 상자 쪽으로 확대(`scripts/make-recipe-cover.py`, 사용자 요청). 해결 뒤 그림 원본 `lemon-cake-gemini-original.jpg`(제미나이 3:2 2K, 약 ₩90, `design/recipe-lemon-cake-prompt.txt`).

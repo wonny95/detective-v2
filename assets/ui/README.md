@@ -229,3 +229,7 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 - `pick-elements-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API 2K. 흰 바탕 수채 요소 시트(발자국·별·반짝이·치즈·도토리 등). → `pick-pattern.webp`(캐릭터 고르기 화면 흐르는 타일, 수채 종이 + 발자국 2·도토리 2·별 3·치즈, `scripts/make-pick-pattern.py`).
 - `assets/poster/poster-parts-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 2K 3:2, 약 ₩90, 프롬프트 `design/lost-child-poster-prompt.txt`. 포피 사건 전단 조각(같은 자세의 고양이 털 4, 모자 4, 목도리 4)을 파란 바탕에서 잘라 `assets/poster/fur-0..3`·`hat-0..3`·`scarf-0..3.webp`(0이 포피의 것). 게임이 `case-page-paper.webp` 종이 위에 겹쳐 그린다(`POSTER_KIT`·`POSTER_HAT`·`POSTER_SCARF`).
 - `assets/poster/poster-furs-v2-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 3:2 2K, 약 ₩90, 프롬프트 `design/lost-child-poster-furs-prompt.txt`, 참조 `fur-0.webp`(자세)·`poppy-higgsfield.webp`(옷). 포피처럼 크림색 스웨터 원피스·갈색 부츠를 입고 꼬리를 내린 고양이 넷(털 무늬는 전과 같음). `scripts/cut-poster-furs.py`가 귀 폭·머리 위를 예전 고양이에 맞춰 `fur-0..3.webp`(467×865)로 자름(`--preview PATH`는 모자·목도리를 씌운 미리보기). 모자·목도리는 첫 시트 그대로.
+
+## 훈련 칸 그림 (2026-12-13)
+
+- `game-match-gemini-original.jpg`·`game-spell-gemini-original.jpg`: Claude 제작, 제미나이 API Nano Banana 3 3:2 2K(각 약 ₩90). 사건 목록의 예전 코드 그림(코르크판에 카드 6장·빨간 실 X / a·b·c 글자 타일)을 화면 캡처로 참조하고 레몬 케이크 그림을 그림체 참조로 넣어, 같은 구성 그대로 색연필 느낌으로 다시 그림. 프롬프트 `design/game-match-thumb-prompt.txt`·`game-spell-thumb-prompt.txt`. 가운데를 1.42로 잘라 `game-match.webp`·`game-spell.webp`(800×563, `scripts/make-game-thumbs.py`).

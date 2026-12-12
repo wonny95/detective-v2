@@ -208,3 +208,7 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 
 - `dalton-turnaround-gemini-original.jpg`: 달튼 앞·옆·뒷모습 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-turnaround-prompt.txt`). `scripts/cut-dalton-turnaround.py`로 `dalton-map-front|side|back.webp`를 만든다. 시내 지도에서 걷는 달튼용, 왼쪽은 옆모습을 뒤집어 쓴다.
 - `dalton-walk-gemini-original.jpg`: 달튼 걷는 자세 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-walk-prompt.txt`). `scripts/cut-dalton-walk.py`로 `dalton-map-side-walk1|side-walk2|front-walk|back-walk.webp`(400×520)를 자른다. 앞·뒷모습은 서 있는 그림의 머리를 얹는다.
+
+## 아기 고양이 사건: 전단을 들여다보는 자세 (2026-12-12)
+
+- `<id>-poster-gemini-original.jpg`(betty·gray·flora·nora·tess·pip): Claude 제작, 제미나이 API Nano Banana 3 2:3 2K(장당 약 ₩90). 참조는 지금 서 있는 그림을 흰 바탕에 얹은 것, 종이 뒷면만 보이게 전단을 들고 들여다보는 자세. 프롬프트 `design/<id>-poster-prompt.txt`(베티·그레이·플로라는 그 전 작업). 오리기 `scripts/cut-poster-poses.py [betty gray flora nora tess pip]` → `<id>-poster.png`·`.webp`(서 있는 그림과 같은 700 높이·여백). 말하는 입 없음.

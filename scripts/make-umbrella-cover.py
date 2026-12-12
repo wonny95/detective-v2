@@ -14,3 +14,12 @@ W, Ht = 800, round(800 / 1.42)
 x0, y0 = cx - W // 2, ey + 6
 H.crop((x0, y0, x0 + W, y0 + Ht)).convert('RGB').save('assets/places/umbrella/ella-cover.webp', quality=88, method=6)
 print(W, Ht)
+
+# After the case is solved (user request 2026-12-12): Ruby opening her star umbrella outside the hall in the rain
+# (Gemini, ruby-umbrella-gemini-original), the list photo (cut to 1.42 around her and the umbrella) and the review's
+# first photo, as the kite case's flying Toby.
+F = Image.open('assets/places/umbrella/ruby-umbrella-gemini-original.jpg').convert('RGB')
+fw = round(F.height * 1.42); fx = (F.width - fw) // 2
+F.crop((fx, 0, fx + fw, F.height)).resize((800, round(800 / 1.42)), Image.LANCZOS).save('assets/places/umbrella/ruby-umbrella-cover.webp', quality=88, method=6)
+F.resize((1200, 800), Image.LANCZOS).save('assets/places/umbrella/ruby-umbrella.webp', quality=86, method=6)
+print('ruby-umbrella-cover.webp, ruby-umbrella.webp')

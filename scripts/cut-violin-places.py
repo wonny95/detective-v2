@@ -87,7 +87,10 @@ for id, x, y in [('sleeves-owen', 100, 90), ('sleeves-ivo', 1446, 90), ('sleeves
     t = trim(big(clear(sheet.crop((x, y, x + 1208, y + 626)), edges, 400))); w = round(t.width * 300 / t.height)
     t.resize((w, 300), Image.LANCZOS).save(D + f'{id}.png', optimize=True); print(id, (w, 300))
 
-Image.open(D + 'tara-photo-higgsfield-original.jpg').convert('RGB').resize((1024, 765), Image.LANCZOS).save(D + 'tara-photo.jpg', quality=88)
+# Tara's photo of her case: redrawn in the game's style (user request 2026-12-13, Gemini; was tara-photo-higgsfield-original.jpg),
+# cut a few rows to 1024x765
+_p = Image.open(D + 'tara-photo-v3-gemini-original.jpg').convert('RGB'); _h = round(_p.width * 765 / 1024); _y = (_p.height - _h) // 2
+_p.crop((0, _y, _p.width, _y + _h)).resize((1024, 765), Image.LANCZOS).save(D + 'tara-photo.jpg', quality=88)
 
 # the map: where the edit differs from the day map (the music hall and its path), with a blended edge
 day = Image.open('assets/places/village-map-day-higgsfield.webp').convert('RGB')

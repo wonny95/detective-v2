@@ -231,3 +231,24 @@ Use case: illustration-story. Create ONE empty background illustration for the w
 - `lostchild/townmap-v3`…`v6-gemini-original.jpg`: Claude 제작(2026-12-11), 제미나이 API Nano Banana 3 4:3 2K(2336×1752), 각 약 ₩90. 위에서 본 손그림 마을 지도 시도(v3 앞면이 모두 아래, v4 눈 덮인 흙길, v5 바퀴 자국 없앰, v6 우체국 시계를 탑 지붕·빨간 우체통으로). 쓰지 않음.
 - `lostchild/townmap-v7-gemini-original.jpg`: Claude 제작(2026-12-11), v6를 참조로 고침(프롬프트 `design/lost-child-townmap-fix-signs-prompt.txt`, 약 ₩90): 간판 열 개를 길에서 각 건물 지붕 위로. 1600×1200으로 줄여 `lostchild/townmap.webp`(게임의 지도 걷기, 사용자 승인).
 - `lostchild/street/arrow-plate.webp`·`arrow-chevron.webp`: 손그림 길 화살표(판·꺾쇠, 프롬프트 `design/lost-child-arrows-prompt.txt`). 지도에서는 판을 동그랗게 늘려 씀. `street/front-*.webp`는 꺼진 거리뷰용.
+
+## 사건 목록 사진 — 해결 뒤 그림 (2026-12-12–13)
+
+모두 Claude 제작, 제미나이 API Nano Banana 3 3:2 2K(장당 약 ₩90), 사용자 확인 뒤 넣음. 참조는 그 사건의 인물 서 있는 그림(흰 바탕)과 장소 그림. 카드(800×563, 1.42)와 복습 사진(1200×800)은 사건마다 `scripts/make-<사건>-cover(s).py`가 원본에서 자름.
+
+| 원본 | 장면 | 프롬프트 | 카드 · 복습 |
+|---|---|---|---|
+| `umbrella/ruby-umbrella-gemini-original.jpg` | 비 오는 날 우산을 펴며 기뻐하는 루비 | `design/ruby-umbrella-prompt.txt` | `ruby-umbrella-cover.webp` · `ruby-umbrella.webp` |
+| `flowerbed/replant-gemini-original.jpg` | 올리와 거스가 화단 파인 자리에 튤립 모종을 심음 | `design/flowerbed-replant-prompt.txt` | `replant-cover.webp` · `replant.webp` |
+| `valentine/handout-gemini-original.jpg` | 페니 선생님이 선물 상자를 건네고 아이들은 손만 | `design/valentine-handout-prompt.txt` | `handout-cover.webp` · `handout.webp` |
+| `recipe/lemon-cake-gemini-original.jpg` | 수지가 레몬 케이크를 들고 웃음 | `design/recipe-lemon-cake-prompt.txt` | `lemon-cake-cover.webp` · `lemon-cake.webp` |
+| `lostchild/worried-gemini-original.jpg` | 서점 문 앞에서 우는 페블 아주머니(해결 전 카드, 얼굴 쪽으로 자름) | `design/lostchild-worried-prompt.txt` | `worried-cover.webp` |
+| `lostchild/homeward-gemini-original.jpg` | 엄마와 포피가 손잡고 집으로 | `design/lostchild-homeward-prompt.txt` | `homeward-cover.webp` · `homeward.webp` |
+| `picnic-storyboard/rosie-lunch-gemini-original.jpg` | 돌아온 가방으로 점심을 먹는 로지 | `design/picnic-rosie-lunch-prompt.txt` | `rosie-lunch-cover.webp` · `rosie-lunch.webp` |
+| `twins/evan-jail-gemini-original.jpg` | 철창 안의 에반 | `design/twins-evan-jail-prompt.txt` | `evan-jail-cover.webp` · `evan-jail.webp` |
+| `violin/tara-stage-gemini-original.jpg` | 무대에서 바이올린을 켜는 타라 | `design/violin-tara-stage-prompt.txt` | `tara-stage-cover.webp` · `tara-stage.webp` |
+| `violin/tara-photo-v3-gemini-original.jpg` | 타라가 보여 주는 의자 위 바이올린 케이스 사진을 앱 그림체로 다시 그림(게임 안 사진도 이것) | `design/violin-tara-photo-prompt.txt` | `tara-photo.jpg`(`scripts/cut-violin-places.py`), 해결 전 카드 `cover-photo.webp` |
+| `fiona-jail-gemini-original.jpg` | 철창 안에서 고개 숙인 피오나 | `design/library-fiona-jail-prompt.txt` | `fiona-jail-cover.webp`(복습은 피오나 인물 사진 그대로) |
+| `capsule/reunion-gemini-original.jpg` | 페니 선생님·맥스·룰루·보가 밑동 위 열린 타임캡슐과 옛 반 사진을 보며 웃음 | `design/capsule-reunion-prompt.txt` | `reunion-cover.webp`(복습은 `review-photo.webp` 그대로) |
+
+새로 그리지 않고 잘라 쓴 카드: `flowerbed/garden-cover.webp`, `valentine/cover.webp`, `recipe/cover.webp`, `picnic-storyboard/picnic-cover.webp`(소풍 서류 장면), `twins/cover-van.webp`(찌그러진 밴), `library-cover-clock.webp`(괘종시계 쪽), `christmas/tree-lit-cover.webp`·`tree-lit-photo.webp`(밤 광장 `tree-lit-wide-api-original.jpg`).

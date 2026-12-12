@@ -3,7 +3,7 @@ plain cream background) -> assets/characters/<id>-poster.webp, the same height a
 (<id>-higgsfield.webp), so the pose swaps in place. The cream background is taken away from the edges inwards (the
 paper is almost the same cream, but their outline closes it off); a faint smudge on the ground under the feet is left
 out (only the biggest piece is kept); then defringe-cutout.py cleans the rim.
-Run from the project folder: python scripts/cut-poster-poses.py [betty gray flora]   (Pillow, numpy)"""
+Run from the project folder: python scripts/cut-poster-poses.py [betty gray flora nora tess pip]   (Pillow, numpy)"""
 from PIL import Image, ImageFilter
 import numpy as np, subprocess, sys
 from collections import deque
@@ -45,4 +45,4 @@ def cut(who):
     f = Image.new('RGBA', (fig.width + 2 * top, H)); f.paste(fig, (top, top)); tmp = f'{C}{who}-poster.png'; f.save(tmp)
     subprocess.run([sys.executable, 'scripts/defringe-cutout.py', tmp], check=True)
     Image.open(tmp).save(f'{C}{who}-poster.webp', quality=92); print(who, f.size)
-for who in sys.argv[1:] or ['betty', 'gray', 'flora']: cut(who)
+for who in sys.argv[1:] or ['betty', 'gray', 'flora', 'nora', 'tess', 'pip']: cut(who)
