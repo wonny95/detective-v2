@@ -1147,6 +1147,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .spot-glint{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(255,214,102,.95)) drop-shadow(0 1px 1px rgba(74,54,40,.45));animation:spot-glint 4.8s infinite ease-in-out}
 .spot-glint path{fill:#FFF9DC;stroke:#E5B04A;stroke-width:.8}
 .spot:is(.looked,.found) .spot-glint:not(.keep){display:none}
+.spot.guide-lit .spot-glint{animation:none;opacity:1;scale:1.1}   /* lit by the first case's guide */
 @keyframes spot-glint{0%,58%,100%{opacity:0;scale:.3;rotate:-20deg}72%{opacity:1;scale:1.1;rotate:0deg}80%{opacity:.9;scale:.9}92%{opacity:0;scale:.4;rotate:20deg}}
 @media(prefers-reduced-motion:reduce){.spot-glint{animation:none;opacity:.8}}
 /* someone drawn into the picture (a clue with name), named as the people standing in a place are */
@@ -1193,7 +1194,6 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .room-arrow.right{right:10px}
 .room-arrow:active{scale:.94}
 .room-arrow.hinted{animation:find-edge .6s ease-in-out 3;box-shadow:0 0 14px 4px rgba(255,204,84,.8);--dx:5px}
-.swipe-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(74,54,40,.8);color:var(--paper);padding:6px 12px;border-radius:14px;font-size:12px;pointer-events:none;white-space:nowrap}
 .people-here{display:flex;flex-direction:column;gap:6px}
 .people-here .lbl{font-family:var(--f-display);font-size:12px;color:var(--ink-soft)}
 .people-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -1480,7 +1480,6 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .accuse-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;padding:0 16px 14px;pointer-events:none}
 .accuse-foot > *{pointer-events:auto}
 .map-foot .pill.big,.accuse-foot .pill.big{}
-.art-stage:has(.accuse-foot:not([hidden])) .swipe-hint{bottom:78px}
 .pin{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--paper);border-radius:var(--r-wobble);padding:4px 10px;font-family:var(--f-display);font-size:13px;white-space:nowrap;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:3px}
 .pin.crime{background:var(--berry);color:#FFFDF7}
 /* a place that has just become known: the pin pops out, then a honey ring pulses around it */
@@ -2793,6 +2792,8 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 @keyframes guideRing{50%{transform:scale(1.06);opacity:.6}}
 .walk-guide .paw{position:absolute;width:44px;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(50,30,16,.45));animation:guidePaw 1.1s ease-in-out infinite}
 @keyframes guidePaw{50%{transform:translateY(10px)}}
+.walk-guide.swipe .paw{animation:none}   /* 옆으로 밀기: moved by script with the scene under it (caseGuide) */
+.walk-guide.swipe .hole i{display:none}   /* the whole scene is lit: no ring round it */
 .walk-guide .wk-note{position:absolute;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(300px,calc(100% - 32px));padding:13px 18px;pointer-events:none;font-family:var(--f-display);font-size:17px;line-height:1.45;color:#4A2F24;text-align:center;word-break:keep-all;text-wrap:balance}
 /* his left and right: any tap goes on, so the game's own ▼ stands at the words' corner */
 .walk-guide.tap .wk-note{padding-right:38px}
@@ -2971,7 +2972,6 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <div class="accuse-foot" id="foldFoot" hidden><button class="pill big" type="button" id="foldBtn">펼치기</button></div>
         <button class="room-arrow left" type="button" data-room="-1" aria-label="왼쪽 방" hidden><i>›</i></button>
         <button class="room-arrow right" type="button" data-room="1" aria-label="오른쪽 방" hidden><i>›</i></button>
-        <div class="swipe-hint" id="swipeHint" hidden>← 옆으로 밀어서 둘러보기 →</div>
       </div>
     </section>
 
@@ -13405,7 +13405,6 @@ new ResizeObserver(() => {
 }).observe(artWrap);
 let pan = null, panMoved = false;
 artWrap.addEventListener('pointerdown', e => {
-  $('#swipeHint').hidden = true;
   const fixed = artWrap.classList.contains('fixed');
   // A fixed close look tracks a swipe only to stop its release being treated as a tap (which would close it).
   if(e.pointerType === 'mouse' || fixed) pan = { x:e.clientX, s:artWrap.scrollLeft, moved:false, fixed };
@@ -13420,7 +13419,6 @@ window.addEventListener('pointermove', e => {
 artWrap.addEventListener('wheel', e => {
   if(artWrap.classList.contains('fixed')) return;
   if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ artWrap.scrollLeft += e.deltaY; e.preventDefault(); }
-  $('#swipeHint').hidden = true;
 }, { passive:false });
 
 $('#art').addEventListener('click', e => {
@@ -13563,7 +13561,6 @@ function enterPlace(id, fromConversation = false){
         if(r.right > view.right && r.left < view.right - 8){ artWrap.scrollLeft += r.right - view.right + 8; break; }
       }
     }
-    $('#swipeHint').hidden = !!placeOf(id).fixed || (!!placeOf(id).inspect && !placeOf(id).search) || artWrap.scrollWidth <= artWrap.clientWidth + 4;
     if(fromRect?.width){
       const bounds = art.getBoundingClientRect();
       animateCamera(art, `translate(${fromRect.left - bounds.left}px, ${fromRect.top - bounds.top}px) scale(${fromRect.width / bounds.width})`, 'none');
@@ -17349,10 +17346,24 @@ const caseGuide = (() => {
     { id:'bank', text:'들은 단어를 눌러 빈칸을 채워요.', at:() => $('#bank'), press:'.word', when:() => recording() && nowBlanks().some(b => !b.value.trim()) },
     { id:'finish', text:'다 채웠으면 기록 완료를 눌러요.', at:() => $('#finish'),
       when:() => recording() && nowBlanks().length > 0 && nowBlanks().every(b => b.value.trim()) },
-    { id:'look', text:'반짝이는 곳을 눌러 살펴봐요.', tap:true, at:() => $('#artWrap'), when:() => S.investigate && S.place === 'park' },
+    // the park is lit and the guide lets touches through; the paw drags it to and fro and the park slides with it. It
+    // goes once the player slides or taps the park (the line that used to sit on every wide place, ← 옆으로 밀어서
+    // 둘러보기 →, is taught here once instead, user 2026-12-13). Then one sparkle in view is lit (user: 반짝이에 포커스).
+    { id:'swipe', text:'옆으로 밀어 둘러봐요.', swipe:true, at:() => $('#artWrap'), when:() => S.investigate && S.place === 'park' },
+    { id:'look', text:'반짝이는 곳을 눌러 살펴봐요.', at:() => glintInView(), when:() => S.investigate && S.place === 'park' && !!glintInView() },
     { id:'hint', text:'막히면 돋보기를 눌러요.', tap:true, at:() => $('#acornHint'), when:() => S.investigate && S.place === 'park' },
     { id:'give', text:'찾은 연을 토비에게 건네요.', at:() => $('#askPanel [data-act="give"]'), when:() => !S.investigate }
   ];
+  // the sparkle (an unlooked spot) nearest the middle of what the park shows now; the guide keeps lighting the same one
+  let litSpot = null;
+  function glintInView(){
+    const v = artWrap.getBoundingClientRect(), mid = v.left + v.width / 2;
+    const inView = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.left >= v.left + 4 && r.right <= v.right - 4 && r.top >= v.top && r.bottom <= v.bottom; };
+    if(litSpot && litSpot.isConnected && inView(litSpot) && !litSpot.matches('.looked,.found')) return litSpot;
+    const all = [...document.querySelectorAll('#artWrap .spot:not(.looked):not(.found)')].filter(el => el.querySelector('.spot-glint') && inView(el));
+    all.sort((a, b) => { const c = el => { const r = el.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid); }; return c(a) - c(b); });
+    return litSpot = all[0] || null;
+  }
   const recording = () => !S.investigate && st().phase === 'record' && document.getElementById('app').classList.contains('notes-open');
   const done = () => { try { return JSON.parse(localStorage.getItem(CASE_GUIDE_KEY)); } catch(e){ return null; } };
   const save = list => { try { localStorage.setItem(CASE_GUIDE_KEY, JSON.stringify(list)); } catch(e){} };
@@ -17365,6 +17376,9 @@ const caseGuide = (() => {
   function make(){
     document.getElementById('app').insertAdjacentHTML('beforeend', `<div class="walk-guide" id="caseGuide" role="dialog" aria-label="플레이 방법 안내" hidden><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><div class="wk-note" role="status"></div></div>`);
     box = document.getElementById('caseGuide');
+    // the swipe step: touches go through to the park; sliding it or tapping in it is the step done
+    // (the demo moves the scene itself, so it is the player's own touch, wheel or tap that ends it)
+    ['pointerdown', 'wheel', 'click'].forEach(type => artWrap.addEventListener(type, () => { if(step?.swipe) finish(); }, { capture:true, passive:true }));
     box.addEventListener('click', e => {
       if(!step) return;
       if(step.tap) return finish();
@@ -17383,19 +17397,40 @@ const caseGuide = (() => {
   // a thing's box in the app's own pixels (the app may be zoomed to fit the window)
   function place(){
     const el = step.at(); if(!seen(el)) return hide();
+    document.querySelectorAll('.spot.guide-lit').forEach(x => x !== el && x.classList.remove('guide-lit'));
+    if(el.classList.contains('spot')) el.classList.add('guide-lit');   // its sparkle stays on while lit
     const p = box.getBoundingClientRect(), k = p.width / box.offsetWidth || 1, r = el.getBoundingClientRect();
     const W = box.offsetWidth, H = box.offsetHeight, x = (r.left - p.left) / k, y = (r.top - p.top) / k, w = r.width / k, h = r.height / k;
     const hole = box.querySelector('.hole'), paw = box.querySelector('.paw'), tip = box.querySelector('.wk-note'), m = 6, big = h > H * .4;
     Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:big ? '18px' : h > 60 ? '22px' : '40px' });
-    tip.textContent = step.text; paw.hidden = big;
+    tip.textContent = step.text; paw.hidden = big && !step.swipe;
+    if(step.swipe){
+      // high on the scene, over the trees: the people stand lower down
+      const top = y + h * .16; paw.style.rotate = '';
+      tip.style.left = W / 2 + 'px'; tip.style.top = top + 'px';
+      paw.style.left = x + w / 2 - 11 + 'px'; paw.style.top = top + tip.offsetHeight + 14 + 'px'; return;
+    }
     // the paw under it pointing up; over it, pointing down, when it is low on the screen
     const low = y + h / 2 > H * .55; paw.style.rotate = low ? '180deg' : '';
     paw.style.left = x + w / 2 - (low ? 33 : 11) + 'px'; paw.style.top = (low ? y - paw.offsetHeight + 4 : y + h - 4) + 'px';
     const tw = tip.offsetWidth / 2 + 14; tip.style.left = Math.max(tw, Math.min(W - tw, x + w / 2)) + 'px';
     tip.style.top = (big ? y + h / 2 - tip.offsetHeight / 2 : low ? y - tip.offsetHeight - (paw.hidden ? 22 : 80) : y + h + (paw.hidden ? 22 : 80)) + 'px';
   }
-  function show(s){ if(!box) make(); step = s; box.hidden = false; box.classList.toggle('tap', !!s.tap); place(); }
-  function hide(){ step = null; if(box) box.hidden = true; }
+  function show(s){ if(!box) make(); step = s; box.hidden = false; box.classList.toggle('tap', !!s.tap);
+    box.classList.toggle('swipe', !!s.swipe); box.classList.toggle('through', !!s.swipe); place(); if(s.swipe) dragDemo(s); }
+  // the swipe step shows a drag: the paw slides left and right and the park slides with it, as under a finger
+  function dragDemo(s){
+    const paw = box.querySelector('.paw'), room = artWrap.scrollWidth - artWrap.clientWidth, A = Math.min(70, room / 2);
+    if(A < 10 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const base = Math.min(Math.max(artWrap.scrollLeft, A), room - A), t0 = performance.now();
+    (function frame(now){
+      if(step !== s){ paw.style.transform = ''; return; }
+      const d = A * Math.sin((now - t0) / 2200 * 2 * Math.PI);   // one there-and-back each 2.2 s
+      paw.style.transform = `translateX(${-d}px)`; artWrap.scrollLeft = base + d;   // finger left, the park goes left with it
+      requestAnimationFrame(frame);
+    })(t0);
+  }
+  function hide(){ step = null; if(box) box.hidden = true; document.querySelectorAll('.spot.guide-lit').forEach(x => x.classList.remove('guide-lit')); }
   function finish(){ const list = done() || []; if(step && !list.includes(step.id)) list.push(step.id); save(list); hide(); since = 0; }
   function check(){
     const list = done();
@@ -17654,7 +17689,7 @@ const JA = {
   '돋보기 힌트':'虫めがねヒント', '뒤로':'もどる', '대화 장면':'会話の場面', '몽타주 닫기':'似顔絵を閉じる', '몽타주':'似顔絵',
   '이전 모습':'前の姿', '다음 모습':'次の姿', '이 모습이에요':'この姿です', '쪽지 닫기':'メモを閉じる', '확인':'確認',
   '용의자 심문에 필요한 증거를 모두 찾았어요!':'容疑者の尋問に必要な証拠を全部見つけました！', '심문 진행':'尋問を進める', '현장 조사':'現場調査', '추리하기':'推理する', '펼치기':'ひらく', '왼쪽 방':'左の部屋', '오른쪽 방':'右の部屋',
-  '← 옆으로 밀어서 둘러보기 →':'← 横にスライドして見回す →', '증거 서랍':'証拠の引き出し', '증거 서랍 닫기':'証拠の引き出しを閉じる',
+  '증거 서랍':'証拠の引き出し', '증거 서랍 닫기':'証拠の引き出しを閉じる',
   '증거':'証拠', '사진':'写真', '진술':'証言', '소지품':'持ち物', '추리':'推理', '다시 듣기':'もう一度聞く', '해석':'和訳', '가':'あ',
   '경찰에게 알리기':'警察に知らせる', '노트':'ノート', '노트 페이지':'ノートのページ', '증거 기록':'証拠の記録', '내 메모':'わたしのメモ',
   '‹ 증거 기록':'‹ 証拠の記録', '천천히':'ゆっくり', '기록 완료':'記録完了', '마을 지도':'村の地図', '아직 알게 된 장소가 없어요.':'まだ知っている場所がありません。',
