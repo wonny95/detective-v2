@@ -2195,6 +2195,17 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 #home-me{background:#F3E7CF;gap:0}
 #home-me .cases-head{margin-bottom:10px}
 .id-card.me-id{margin:2px auto 22px;animation:none;transform:none;width:min(100%,460px)}
+/* 마이's character, big and unframed (user choice 2026-12-14): the chosen ID background shows round it, fading out */
+#home-me{position:relative;z-index:0}
+.me-hero{margin:0 0 22px}
+.me-hero-bg{position:absolute;left:0;right:0;top:0;height:600px;z-index:-1;background-size:cover;background-position:center top;pointer-events:none;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.me-stage{position:relative;height:362px;display:flex;justify-content:center;align-items:flex-end;transform-origin:50% 100%}
+.me-stage .doll{height:310px;margin-bottom:44px}
+.me-stage .doll.hop{animation:det-hop .5s ease-out}
+.me-ntag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;max-width:100%}
+.me-ntag .oh-tag{position:static;transform:none;display:block;overflow:hidden;text-overflow:ellipsis;font-size:22px;padding:6px 22px}
+.me-btns{position:relative;display:flex;justify-content:center;gap:8px;margin-top:12px}
+.me-btns .pill{margin:0;width:auto;padding:8px 18px;font-size:15px}
 /* 꾸미기 on the card itself, under the two lines and left of the stamp (user request 2026-12-04; was a row under the
    card), small and honey like the pencil so the card still reads as a card; 마이's card only */
 .me-dress{position:absolute;left:var(--tx);top:68%;padding:calc(.9 * var(--u)) calc(3.6 * var(--u));border:0;border-radius:999px;background:rgba(242,207,115,.55);font-family:var(--f-hand);font-weight:700;font-size:14px;line-height:1.2;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -4025,15 +4036,15 @@ const KITTEN_CASE = {
     nora: { id:'nora', name:'Nora', ko:'고슴도치 노라', job:'은행원', place:'kbank', witness:true, pitch:1.1, voice:2, bg:'#E6E0D6',
       audio:{ ask:'audio/kitten/nora-ask.mp3' },   // Quinn (user pick 2026-12-14)
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
-      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"Sorry, I didn't see her. It's very busy today.", ko:'미안해요, 못 봤어요. 오늘은 정말 바쁘거든요.' } ] } ] },
+      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], flag:'asked:nora', lines:[ { key:'ask', mood:'poster', en:"Sorry, I didn't see her. It's very busy today.", ko:'미안해요, 못 봤어요. 오늘은 정말 바쁘거든요.' } ] } ] },
     tess: { id:'tess', name:'Tess Turtle', ko:'거북 테스', job:'장난감 가게 주인', place:'ktoys', witness:true, pitch:.9, voice:1, bg:'#DDE8D8',
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
       audio:{ ask:'audio/kitten/tess-ask.mp3' },   // Callan, as in the umbrella case (2026-12-14)
-      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"No, I didn't see her. Many kids came today, but no kittens.", ko:'아니, 못 봤어. 오늘 아이들이 많이 왔지만 아기 고양이는 없었어.' } ] } ] },
+      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], flag:'asked:tess', lines:[ { key:'ask', mood:'poster', en:"No, I didn't see her. Many kids came today, but no kittens.", ko:'아니, 못 봤어. 오늘 아이들이 많이 왔지만 아기 고양이는 없었어.' } ] } ] },
     pip: { id:'pip', name:'Pip Sparrow', ko:'참새 핍', job:'우체국 직원', place:'kpost', witness:true, pitch:1.5, voice:2, bg:'#DCEBF3',
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
       audio:{ ask:'audio/kitten/pip-ask.mp3' },   // Pixie, as in the violin case (2026-12-14)
-      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"No, I didn't see a kitten. I only see letters here!", ko:'아니, 아기 고양이는 못 봤어. 여긴 편지뿐이야!' } ] } ] }
+      actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], flag:'asked:pip', lines:[ { key:'ask', mood:'poster', en:"No, I didn't see a kitten. I only see letters here!", ko:'아니, 아기 고양이는 못 봤어. 여긴 편지뿐이야!' } ] } ] }
   },
   // the poster's lines (design 5절 p1): shown as they are said, as the robbery case's (user decision 2026-12-11; was heard only)
   montage:{ ...POSTER_ART, solid:true, close:'전단 닫기',
@@ -4044,7 +4055,7 @@ const KITTEN_CASE = {
     yes:{ pebble:{ key:'yes', en:"Yes! That's right.", ko:'네! 맞아요.' } }, no:{ pebble:'아니요.' },
     end:{ pebble:{ key:'end', en:"That's my Poppy!", ko:'우리 포피예요!' } } },
   phrases:[ ['go straight', 'betty:b1', 'go straight'], ['turn left', 'betty:b1', 'Turn left'],
-    ['on your right', 'betty:b1', 'on your right'], ['turn right', 'gray:d1', 'Turn right'], ['across from', 'gray:d1', 'across from'] ],
+    ['on your right', 'betty:b1', 'on your right'], ['turn right', 'gray:d1', 'Turn right'], ['on your left', 'gray:d1', 'on your left'], ['across from', 'gray:d1', 'across from'] ],
   grammarLines:{
     'betty:b1':[['directions', 'Turn left'], ['directions', 'go straight one block'], ['directions', 'on your right']],
     'gray:d1':[['directions', 'Turn right'], ['directions', 'on your left'], ['directions', 'across from']]
@@ -4088,7 +4099,7 @@ const KITTEN_CASE = {
     'poppy:hush':{ src:'assets/characters/poppy-hush.webp', w:352, h:700, face:'40 60 270 270', anchor:.5 },
     'poppy:flower':{ src:'assets/characters/poppy-flower.webp', w:385, h:700, face:'40 60 270 270', anchor:.5 } },
   // the poster made as Mrs. Pebble told it (montage): its picture drawn from Poppy's parts (posterSrc)
-  items:{ poster:{ label:'Poster', en:'A poster of a little kitten.', ko:'아기 고양이 전단.', get img(){ return posterSrc(); }, w:200, h:320, crop:[-8, -6, 216, 332] } },
+  items:{ poster:{ label:'Poster', koName:'전단', en:'A poster of a little kitten.', ko:'아기 고양이 전단.', get img(){ return posterSrc(); }, w:200, h:320, crop:[-8, -6, 216, 332] } },
   // left here is the way (WORDS has it as leave's past, the other cases' meaning)
   words:{ 'left':['w','왼쪽'] },
   previewHandback:[],
@@ -6685,7 +6696,7 @@ const WORDS = {
   'daughter':['w','딸'], 'son':['w','아들'], 'sister':['w','언니, 누나, 여동생'], 'white':['w','하얀색'], 'gray':['w','회색'], 'black':['w','검은색'], 'orange':['w','주황색'],
   'striped':['w','줄무늬의'], 'dotted':['w','물방울무늬의'], 'block':['w','블록, 구역'], 'right':['w','오른쪽'], 'bank':['w','은행'], 'kitten':['w','아기 고양이'], 'corner':['w','모퉁이'],
   'go straight':['x','직진하다, 곧장 가다',null,'Go straight'], 'turn left':['x','왼쪽으로 돌다',null,'Turn left'], 'turn right':['x','오른쪽으로 돌다',null,'Turn right'],
-  'across from':['x','~ 맞은편에, 건너편에'], 'on your right':['x','(가는 사람의) 오른쪽에'],
+  'across from':['x','~ 맞은편에, 건너편에'], 'on your right':['x','(가는 사람의) 오른쪽에'], 'on your left':['x','(가는 사람의) 왼쪽에'],
 };
 // a case's own meaning of a word the other cases use otherwise (PACK.words: the lost kitten case's left is 왼쪽, not leave's past)
 if(PACK?.words) Object.assign(WORDS, PACK.words);
@@ -8156,8 +8167,10 @@ function blockHTML(sIdx, qid, now){
     // the note's own words (not the blanks) carry the key marks too: the flowerbed's "- No, I didn't."
     line.replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, id, ans, idx) => {
       html += keyHtml(line.slice(last, idx), true);
-      const v = p.notes[id] || '', mk = p.marks[id] || '';
-      const blank = `<input class="blank ${mk}" style="--i:${n++}" id="n-${s.id}-${id}" data-s="${sIdx}" data-id="${id}" data-ans="${esc(ans)}" value="${esc(v)}" size="${Math.max(5, v.length+1)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="빈칸"${p.questionChecks[qid] === 'ok' ? ' readonly' : ''}>`;
+      // a blank that starts a sentence ("- {{h|Turn left}} again.") shows its word with a capital, as written (playtest 2026-12-14)
+      const cap = /^(-\s*)?$|[.!?]["”’]?\s+$/.test(line.slice(0, idx)) ? ' data-cap="1"' : '';
+      const v = capWord(p.notes[id] || '', cap), mk = p.marks[id] || '';
+      const blank = `<input class="blank ${mk}" style="--i:${n++}" id="n-${s.id}-${id}" data-s="${sIdx}" data-id="${id}" data-ans="${esc(ans)}"${cap} value="${esc(v)}" size="${Math.max(5, v.length+1)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="빈칸"${p.questionChecks[qid] === 'ok' ? ' readonly' : ''}>`;
       // the marks right after a blank stay on its line (a quote's ?” fell to a line of its own)
       const tail = line.slice(idx + m.length).match(/^[^\s{]+/)?.[0] || '';
       html += tail ? `<span class="blank-tail">${blank}${esc(tail)}</span>` : blank;
@@ -8419,9 +8432,17 @@ function renderDock(){
   const now = body.querySelector('.nblock.now');
   if(now){
     const r = now.getBoundingClientRect(), b = body.getBoundingClientRect(), foot = b.bottom - (bank ? bank.offsetHeight : 0);
-    if(r.bottom > foot) body.scrollTop += r.bottom - foot + 8;
+    // never past its top: the question line stays in sight over the lines (playtest 2026-12-14: half under 다시 듣기)
+    if(r.bottom > foot) body.scrollTop += Math.max(0, Math.min(r.bottom - foot + 8, r.top - b.top - 4));
     if(r.top < b.top) body.scrollTop -= b.top - r.top + 8;
   }
+}
+// a word put in: the next empty blank comes into sight above the word cards (the last line was cut by them)
+function showNextBlank(){
+  const body = $('#dockBody'), next = body.querySelector('.nblock.now .blank.next');
+  if(!next) return;
+  const bank = body.querySelector('#bank'), r = next.getBoundingClientRect(), foot = body.getBoundingClientRect().bottom - (bank ? bank.offsetHeight : 0);
+  if(r.bottom > foot - 6) body.scrollTop += r.bottom - foot + 14;
 }
 
 function bindDock(){
@@ -8985,6 +9006,8 @@ function renderMontage(){
   $('#mtArt').setAttribute('viewBox', MT.view);
   $('#mtArt').innerHTML = montageSVG(f?.part);
   $('#mtOk').disabled = !f || mtDone(f.part);
+  // nothing left to match (the sketch done): no ◀ ▶ that change nothing (playtest 2026-12-14)
+  box.querySelectorAll('.mt-arrow').forEach(b => { b.hidden = !f || mtDone(f.part); });
   fitMontage();
 }
 // under the bubble (its height changes with the line), down to the bottom of the screen
@@ -9522,11 +9545,13 @@ function clearBlank(input){
   if(input.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     input.animate([{transform:'scale(.92)',backgroundColor:'rgba(242,207,115,.45)'},{transform:'scale(1)',backgroundColor:'transparent'}],{duration:220,easing:'ease-out'});
 }
+const capWord = (w, cap) => cap && w ? w[0].toUpperCase() + w.slice(1) : w;
 function fillBlank(input, word){
   if(input.readOnly) return;
+  word = capWord(word, input.dataset.cap);
   input.value = word; input.size = Math.max(5, word.length+1); input.classList.remove('ok','no','review');
   const p = per(input.dataset.s); p.notes[input.dataset.id] = word; delete p.marks[input.dataset.id];
-  writeState();
+  writeState(); showNextBlank();
 }
 // the blanks of the question being written down (none on any other page)
 const nowBlanks = () => [...document.querySelectorAll('#dockBody .nblock.now .blank')].filter(input => !input.readOnly);
@@ -10088,7 +10113,7 @@ function photoNotice(photo, name){
 // picture in the round and "…을/를 소지품에 넣었어요"; in the notices' turn (after a photo's), the satchel bouncing
 function itemNotice(item, bumpBag){
   noticeChain = noticeChain.then(() => new Promise(done => {
-    const name = item.label || '';
+    const name = (LANG !== 'ja' && item.koName) || item.label || '';   // koName: the Korean name, so the line is not half English
     popDiscovery($('#discovery'), [{ img:item.bag || item.img, name, rest:`${objectJosa(name)} 소지품에 넣었어요`, item:true }]);
     const tab = $('#itemsTab'), icon = tab?.querySelector('.hn-ic') || tab;
     if(bumpBag && icon) setTimeout(() => { icon.classList.remove('bag-bump'); void icon.offsetWidth; icon.classList.add('bag-bump'); }, 700);
@@ -10284,7 +10309,8 @@ function revealDiscoveries(){
 // 을/를 after an English name, by how its last word sounds in Korean: Duck(덕)·Rabbit(래빗)·Mole(몰) take 을,
 // Beaver(비버)·Fox(폭스)·Ollie(올리)·Hedgehog(헤지호그) take 를
 function objectJosa(name){
-  const last = name.trim().split(/\s+/).pop().toLowerCase();
+  const last = name.trim().split(/\s+/).pop().toLowerCase(), ko = last.charCodeAt(last.length - 1) - 0xAC00;
+  if(ko >= 0 && ko < 11172) return ko % 28 ? '을' : '를';   // a Korean name (전단): its last syllable's 받침
   if(/[ou]g$/.test(last)) return '를';   // -og, -ug end in 그 (Hedgehog, Dog, Bug)
   return /le$/.test(last) || /[bcdfghjklmnpqtvwz]$/.test(last) ? '을' : '를';
 }
@@ -13062,7 +13088,7 @@ function renderScene(placeId = S.place){
       style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%" aria-label="${esc(pl.clues[s.clue].label)} ${s.door ? '열기' : '살펴보기'}">${s.door ? `<span class="spot-door"><i${s.arrow ? ` class="to-${s.arrow}"` : ''}>›</i></span>` : ''}${glint(pl, s)}${pl.clues[s.clue].name ? `<span class="spot-name">${esc(pl.clues[s.clue].name)}</span>` : ''}</button>`).join('') +
     people.map(id => {
       const position = positionOf(id), sprite = SPRITES[spriteKey(id)], { width, height } = npcBox(id, pl);
-      return `<button class="scene-npc${position.grounded ? ' grounded' : ''}" type="button" data-talk="${id}" style="left:${position.x}%;bottom:${100 - position.floor}%;height:${height}%;width:${width}%;transform:translateX(-${(sprite?.anchor ?? .5) * 100}%)" aria-label="${esc(spk(id).name)}와 대화">${fullSVG(id)}<span>${esc(spk(id).name)}</span></button>`;
+      return `<button class="scene-npc${position.grounded ? ' grounded' : ''}" type="button" data-talk="${id}" style="left:${position.x}%;bottom:${100 - position.floor}%;height:${height}%;width:${width}%;transform:translateX(-${(sprite?.anchor ?? .5) * 100}%)" aria-label="${esc(withJosa(spk(id).name))} 대화">${fullSVG(id)}<span>${esc(spk(id).name)}</span></button>`;
     }).join('');
   fitArtSpan(art, pl);
   markEdgeCut();
@@ -13941,7 +13967,8 @@ const playerSrc = id => `assets/characters/player/player-${id}.webp`;
 const OUTFIT_KEY = 'detective.playerOutfit';
 // the ID card's background, picked in the wardrobe's 신분증 tab (user request 2026-12-04; all open for now)
 const ID_BG_KEY = 'detective.idBg';
-const ID_BGS = [{ id:'paper', ko:'종이' }, { id:'honey', ko:'꿀 줄무늬' }, { id:'leaves', ko:'나뭇잎' }, { id:'stars', ko:'별밤' }, { id:'park', ko:'공원' }, { id:'wood', ko:'나무결' }];
+// 나뭇잎 taken out (user request 2026-12-14: it looked cheap); one chosen before falls back to 종이
+const ID_BGS = [{ id:'paper', ko:'종이' }, { id:'honey', ko:'꿀 줄무늬' }, { id:'stars', ko:'별밤' }, { id:'park', ko:'공원' }, { id:'wood', ko:'나무결' }, { id:'sunset', ko:'노을' }];   // 노을: Higgsfield job 98a424dd, user request 2026-12-14
 const idBg = () => { let id = null; try { id = localStorage.getItem(ID_BG_KEY); } catch(e){} return ID_BGS.find(b => b.id === id) || ID_BGS[0]; };
 const idBgStyle = (b = idBg()) => `--id-bg:url(assets/ui/idcard/bg-${b.id}.webp)`;
 // put the picked background on a card element
@@ -14636,7 +14663,7 @@ async function openFolder(card){
     const ko = e.target.closest('[data-ck-ko]');
     if(ko){ ko.setAttribute('aria-pressed', ko.closest('li').classList.toggle('ko-on')); return; }
     if(e.target.closest('[data-cf-start]')){
-      busy = true; stopVoice(); startCase(true, c.id);   // its key is on this page: no key page before the case
+      busy = true; stopVoice(); if(done) replayCase(c.id); else startCase(true, c.id);   // its key is on this page: no key page before the case
       // another case's page takes over by itself; else (its key over the list, the case, the first meeting) the paper goes
       if(c.id === CASE_ID || !detectiveName()) setTimeout(close, 500);
     } else if(e.target.closest('[data-cf-back]')){
@@ -15281,8 +15308,16 @@ function pickCase(card){
   // a case in progress goes straight back where it was, no key page (user decision 2026-12-07: the key is for the
   // start; a new start and 다시 수사하기 still show it)
   if(!card.classList.contains('solved') && caseGoing(c.id)){ stopVoice(); return startCase(true, c.id); }
-  const label = card.classList.contains('solved') ? '다시 수사하기' : '수사 시작';
-  openCaseKey(c.keys, () => { stopVoice(); startCase(true, c.id); }, { label });
+  const solved = card.classList.contains('solved'), label = solved ? '다시 수사하기' : '수사 시작';
+  openCaseKey(c.keys, () => { stopVoice(); if(solved) replayCase(c.id); else startCase(true, c.id); }, { label });
+}
+// 다시 수사하기 on a solved case: the case starts over from its first person. The save of the run that solved it (and
+// where he stood on the street) is forgotten, else it opened as it ended, with nothing left to press (playtest
+// 2026-12-14). The solved mark, its stars and its review stay.
+function replayCase(id){
+  try { localStorage.removeItem(caseSaveKey(id)); localStorage.removeItem('detective.walk.' + (CASE_PARAMS[id] || id)); } catch(e){}
+  if(id === CASE_ID && caseStarted){ saveOff = true; location.href = caseHref(id) + (CASE_PARAMS[id] ? '&key=seen' : ''); return; }
+  startCase(true, id);
 }
 
 /* ---------- save ----------
@@ -15465,6 +15500,9 @@ function resumeCase(){
   renderPlaces();
   if(S.investigate && S.known.has(S.place)){ S.investigate = false; enterPlace(S.place); }
   else { S.investigate = false; talkTo(S.cur); }
+  // a way heard and not walked yet (the lost kitten): 지도 wiggles, as it does when a place is new, so the walk is found
+  // again after a reload (playtest 2026-12-14: he stood in the shop with no cue)
+  if(walkView?.going()) [1200, 3200].forEach(t => setTimeout(() => { if(!walkView.walking()) wiggle($('#mapTab')); }, t));
 }
 document.addEventListener('visibilitychange', () => { if(document.hidden) saveGame(); });
 addEventListener('pagehide', saveGame);
@@ -15742,6 +15780,17 @@ function learnedWords(){
   // the robbery case: the witnesses' sketch lines (mt: ▶ plays that witness's recording), once that witness has spoken
   // (the time capsule case: the classmates' answers, once their map is closed, heard:<id>)
   (PACK?.reviewWords || []).forEach(([key, id, lineKey]) => {
+    // a question's word (the lost kitten's kitten, corner): in its answer or the detective's question, once it is written
+    // down (playtest 2026-12-14: they waited for a sketch flag the question never sets)
+    const q = qs(spk(id)).find(x => x.id === lineKey), has = text => new RegExp(`\\b${key}\\b`, 'i').test(text || '');
+    if(q && !S.flags.has(`heard:${id}`)){   // heard: the time capsule's map answers, as below
+      if(seen.has(key) || !WORDS[key] || !knownQuestion(id, lineKey)) return;
+      const inAnswer = has(spk(id).answers[lineKey]), text = inAnswer ? spk(id).answers[lineKey] : q.en;
+      const idx = Math.max(0, sentencesOf(text).findIndex(has)), sentence = sentencesOf(text)[idx];
+      if(!has(sentence)) return;
+      seen.set(key, { word:WORDS[key][3] || key, key, line:sentence.replace(new RegExp(`\\b${key}\\b`, 'i'), m => `{{p|${m}}}`), bid:'p', ref:`${id}:${lineKey}`, sent:idx, question:!inAnswer });
+      return;
+    }
     const said = reviewSaid(id, lineKey);
     if(seen.has(key) || !WORDS[key] || !said || !(S.flags.has(`mtdone:${id}`) || S.flags.has(`heard:${id}`))) return;
     seen.set(key, { word:WORDS[key][3] || key, key, line:said.en.replace(new RegExp(`\\b${key}\\b`, 'i'), m => `{{p|${m}}}`), bid:'p', ref:`${id}:${lineKey}`, mt:true });
@@ -15879,7 +15928,7 @@ function openWardrobe(){
    whatever is worn already (and the card background picked) counts as owned */
 const OWNED_KEY = 'detective.owned';
 const FREE_WEAR = ['card:paper', 'top:trench', 'shoes:brown', 'hat:deerstalker'];
-const WEAR_PRICE = { card:3, glasses:4, shoes:4, bottom:5, top:6, bag:6, hat:8, 'card:park':5, 'card:stars':5 };
+const WEAR_PRICE = { card:3, glasses:4, shoes:4, bottom:5, top:6, bag:6, hat:8, 'card:park':5, 'card:stars':5, 'card:sunset':5 };
 const wearPrice = (part, id) => WEAR_PRICE[`${part}:${id}`] ?? WEAR_PRICE[part];
 function ownedWear(){
   let list = readJSON(OWNED_KEY, null);
@@ -15958,7 +16007,7 @@ function closeWardrobe(){
   $('#wardrobe').hidden = true;
   // 마이 shows the new outfit (its scroll kept), the character hopping in it
   const page = $('#home-me');
-  if(!page.hidden){ const top = page.scrollTop; renderMe(); page.scrollTop = top; const d = page.querySelector('.me-id .doll'); d && d.classList.add('hop'); }
+  if(!page.hidden){ const top = page.scrollTop; renderMe(); page.scrollTop = top; const d = page.querySelector('.me-hero .doll'); d && d.classList.add('hop'); }
 }
 $('#wardClose').onclick = closeWardrobe;
 $('#wardrobe').addEventListener('click', e => {
@@ -16555,15 +16604,15 @@ function renderMe(){
   const weekMin = week.reduce((n, d) => n + d.min, 0), top = Math.max(10, ...week.map(d => d.min)) * 1.3;   // headroom for the label over the tallest bar
   const solved = solvedCases().length, r = RANKS.filter(([n]) => solved >= n).pop(), next = RANKS.find(([n]) => n > solved), rank = RANKS.indexOf(r);
   const name = esc(detectiveName() || 'Assistant');
-  // the card made when the detective was named, stamped as it was then, lying straight (user request 2026-11-30); the
-  // pencil after the name renames
+  // the character big on the page with no card or frame, the ID background faded round it, the game's tape name tag at
+  // its feet, and 이름 바꾸기·꾸미기 as two honey buttons side by side (user choice 2026-12-14, mockup L; was the ID card; no shadow under the feet,
+  // user request the same day)
   const bg = idBg();
-  const card = `<div class="id-card me-id" style="${idBgStyle(bg)}" aria-label="견습 탐정증: ${name}, ${r[1]}">
-      <span class="id-photo" aria-hidden="true">${idPic(playerAnimal() ? playerDoll() : '')}</span>
-      <span class="me-name"><span>${name}</span><button class="me-edit" type="button" data-rename aria-label="이름 바꾸기"><img src="assets/ui/me/pencil.webp" alt=""></button></span>
-      <span class="id-line id-title">${r[2]}</span><span class="id-line id-town">DALTON'S OFFICE</span>
-      <button class="me-dress" type="button" data-ward>꾸미기</button>
-      <span class="id-stamp" aria-hidden="true" style="animation:none"><img src="assets/ui/idcard/stamp-paw.webp" alt=""></span></div>`;
+  // the background from the very top, the whole width, behind the ranks card too, fading out under it (user choice
+  // 2026-12-14, mockup R; the 마이 title taken away)
+  const card = `<span class="me-hero-bg" aria-hidden="true" style="background-image:url(assets/ui/idcard/bg-${bg.id}.webp)"></span><div class="me-hero" aria-label="${name}">
+      <div class="me-stage" aria-hidden="true">${playerAnimal() ? playerDoll() : ''}<span class="me-ntag"><span class="oh-tag">${name}</span></span></div>
+      <div class="me-btns"><button class="pill big" type="button" data-rename>이름 바꾸기</button><button class="pill big" type="button" data-ward>꾸미기</button></div></div>`;
   // the four ranks as badges (the one now bigger, the ones ahead faint); a tap tells how far it is in a popup (user
   // request 2026-12-12: the line under the badges taken away)
   const ranks = `<div class="me-card r"><div class="me-ranks">${['견습', '탐정', '베테랑', '수석'].map((label, i) =>
@@ -16574,7 +16623,7 @@ function renderMe(){
   const pct = total ? Math.round(ok / total * 100) : 0;
   // sound settings (and the speed new cases start at): two equal halves each
   const sw = (key, on, a = '켜기', b = '끄기') => `<div class="me-sw"><button type="button" data-set="${key}" data-val="1" aria-pressed="${on}">${a}</button><button type="button" data-set="${key}" data-val="0" aria-pressed="${!on}">${b}</button></div>`;
-  $('#home-me').innerHTML = `<header class="cases-head"><h1>마이</h1></header>${card}${ranks}
+  $('#home-me').innerHTML = `${card}${ranks}
     <div class="me-card"><h2>이번 주</h2>
       <div class="me-streak"><b>${studyStreak()}</b><span>일 연속</span><small>최장 ${longestStreak()}일 · 이번 주 ${weekMin}분</small></div>${chart}</div>
     <div class="me-card r"><h2>내 기록</h2>
@@ -16591,6 +16640,7 @@ function renderMe(){
 function renderHome(){
   stopVoice();
   ({ home:renderHomeOffice, cases:renderCaseList, study:renderStudy, me:renderMe })[homeTab]();
+  if(homeTab === 'me') meCountUp();
   document.querySelectorAll('.home-page').forEach(page => { page.hidden = page.id !== `home-${homeTab}`; });
   document.querySelectorAll('[data-home]').forEach(b => b.dataset.home === homeTab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $(`#home-${homeTab}`).scrollTop = 0;
@@ -16663,6 +16713,70 @@ $('#caseList').addEventListener('click', e => {
   }
 });
 applySfx();
+/* 마이's scroll (user choice 2026-12-14, mockup B+D+H): scrolling down, the big character shrinks and fades toward its
+   feet (B); pulled down at the very top, the page follows the finger, the background grows, and on letting go it
+   springs back with a hop (D); 내 기록's numbers count up from 0 and the accuracy bar fills the first time they show
+   after 마이 opens (H). None of it with calm motion. */
+$('#home-me').addEventListener('scroll', e => {
+  const page = e.currentTarget, stage = page.querySelector('.me-stage');
+  if(!stage || calmMotion()) return;
+  const t = Math.min(1, Math.max(0, page.scrollTop) / 260);
+  stage.style.transform = t ? `scale(${1 - t * .35})` : '';
+  stage.style.opacity = t ? 1 - t * .8 : '';
+}, { passive:true });
+(() => {
+  const page = $('#home-me');
+  let pull = 0, startY = null, tm = 0;
+  const parts = () => [...page.children].filter(el => !el.matches('.me-hero-bg'));
+  const move = y => {
+    const bg = page.querySelector('.me-hero-bg');
+    parts().forEach(el => { el.style.transition = 'none'; el.style.translate = y ? `0 ${y}px` : ''; });
+    if(bg){ bg.style.transition = 'none'; bg.style.transform = y ? `scale(${1 + y / 300})` : ''; }
+  };
+  const release = () => {
+    const bg = page.querySelector('.me-hero-bg'), doll = page.querySelector('.me-hero .doll');
+    parts().forEach(el => { el.style.transition = 'translate .35s ease'; el.style.translate = ''; });
+    if(bg){ bg.style.transition = 'transform .35s ease'; bg.style.transform = ''; }
+    if(pull > 35 && doll){ doll.classList.remove('hop'); void doll.offsetWidth; doll.classList.add('hop'); }
+    pull = 0; startY = null;
+  };
+  page.addEventListener('touchstart', e => { startY = page.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive:true });
+  page.addEventListener('touchmove', e => {
+    if(startY === null || calmMotion()) return;
+    const dy = e.touches[0].clientY - startY;
+    if(dy <= 0 || page.scrollTop > 0){ if(pull) move(pull = 0); return; }
+    e.preventDefault(); pull = Math.min(90, dy * .45); move(pull);
+  }, { passive:false });
+  page.addEventListener('touchend', () => { if(pull) release(); else startY = null; });
+  page.addEventListener('touchcancel', () => { if(pull) release(); else startY = null; });
+  page.addEventListener('wheel', e => {
+    if(page.scrollTop > 0 || e.deltaY >= 0 || calmMotion()) return;
+    e.preventDefault(); pull = Math.min(90, pull - e.deltaY * .3); move(pull);
+    clearTimeout(tm); tm = setTimeout(release, 160);
+  }, { passive:false });
+})();
+function meCountUp(){
+  const page = $('#home-me'), box = page.querySelector('.me-nums');
+  if(!box || calmMotion()) return;
+  const nums = [...box.querySelectorAll('b')], acc = page.querySelector('.me-acc .top b'), bar = page.querySelector('.me-acc .me-track i');
+  const goal = nums.map(b => +b.textContent || 0), pct = parseInt(acc?.textContent) || 0, width = bar?.style.width;
+  nums.forEach(b => { b.textContent = '0'; });
+  if(pct) acc.textContent = '0%';
+  if(bar){ bar.style.transition = 'none'; bar.style.width = '12px'; }
+  const io = new IntersectionObserver(es => {
+    if(!es[0].isIntersecting) return;
+    io.disconnect();
+    if(bar){ void bar.offsetWidth; bar.style.transition = 'width .9s ease'; bar.style.width = width; }
+    const t0 = performance.now();
+    (function step(t){
+      const f = Math.min(1, (t - t0) / 900), e = 1 - (1 - f) ** 3;
+      nums.forEach((b, i) => { b.textContent = Math.round(goal[i] * e); });
+      if(pct) acc.textContent = Math.round(pct * e) + '%';
+      if(f < 1) requestAnimationFrame(step);
+    })(t0);
+  }, { root:page, threshold:.5 });
+  io.observe(box);
+}
 
 /* ---------- test tools ---------- */
 // Write the correct answer into every blank of the given questions; returns how many blanks were filled.
@@ -17377,7 +17491,9 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
       // the paw under it, the words under the paw; over it where there is no room below
       const low = step === 'note'; paw.style.rotate = low ? '180deg' : '';   // a tab at the foot of the screen: the paw over it, pointing down
       paw.style.left = x + w / 2 - (low ? 33 : 11) + 'px'; paw.style.top = (low ? y - paw.offsetHeight + 4 : y + h - 4) + 'px';
-      const below = y + h + (him || many ? 22 : 80), tw = tip.offsetWidth / 2 + 14; tip.style.left = Math.max(tw, Math.min(W - tw, x + w / 2)) + 'px'; tip.style.top = (below + tip.offsetHeight > HH - 10 ? y - tip.offsetHeight - (low ? 80 : 22) : below) + 'px';
+      const below = y + h + (him || many ? 22 : 80), tw = tip.offsetWidth / 2 + 14; tip.style.left = Math.max(tw, Math.min(W - tw, x + w / 2)) + 'px'; // 들어가기: over the door, not under it where he stands (playtest 2026-12-14: it covered Dalton)
+      const over = step === 'enter' && y - tip.offsetHeight - 22 > 10;
+      tip.style.top = (over || below + tip.offsetHeight > HH - 10 ? y - tip.offsetHeight - (low ? 80 : 22) : below) + 'px';
     }
     function show(s){ if(!box) make(); step = s; box.hidden = false; box.classList.toggle('through', s === 'enter'); box.classList.toggle('tap', s === 'side'); arrowsG.style.visibility = s === 'side' ? 'hidden' : ''; place(); }
     function hide(){ step = null; arrowsG.style.visibility = ''; if(box) box.hidden = true; }
@@ -17911,7 +18027,7 @@ const JA_RULES = [
   [/^다른 문법 (\d+)개 보기$/, (n) => `ほかの文法を${n}つ見る`],
   [/^복습 (\d+) \/ (\d+)$/, (a, b) => `復習 ${a} / ${b}`],
   [/^(.+)로 가기$/, (where) => `${jaOne(where)}へ行く`],
-  [/^(.+)와 대화$/, (who) => `${jaOne(who)}と話す`],
+  [/^(.+)[와과] 대화$/, (who) => `${jaOne(who)}と話す`],
   [/^(.+)에게 물어보기$/, (who) => `${jaOne(who)}に聞いてみる`],
   [/^심문 증거 (\d+)개 중 (\d+)개$/, (a, b) => `尋問の証拠 ${a}個中${b}個`],
   [/^용의자 심문에 필요한 증거를 (\d+)개 찾았어요\. \((\d+)\/(\d+)\)$/, (n, a, b) => `容疑者の尋問に必要な証拠を${n}個見つけました。(${a}/${b})`],
