@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>단어 카드: 사전식 여러 뜻 시안</title>
+<style>
+  :root{--ink:#4A3628;--ink-soft:#7D6A58;--honey:#F7D98A;--f-display:"Paperlogy Display","Paperlogy",system-ui,sans-serif;--f-hand:"Paperlogy",system-ui,sans-serif}
+  body{margin:0;padding:24px;background:#B9C2A8;font-family:var(--f-hand);color:var(--ink)}
+  h1{margin:0 0 4px;font-family:var(--f-display);font-size:22px}
+  .lead{margin:0 0 18px;font-size:14px}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .opt{width:340px}
+  .opt h2{margin:0 0 4px;font-size:17px;font-family:var(--f-display)}
+  .opt p.d{margin:0 0 10px;font-size:13px;min-height:54px}
+  .phone{height:640px;overflow:auto;background:#F3E7CF;border-radius:22px;padding:14px 14px 20px;box-sizing:border-box}
+  .top{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-family:var(--f-display);font-size:18px}
+  .top .nav{margin-left:auto;display:flex;gap:6px}
+  .top .nav button{width:30px;height:30px;border-radius:50%;border:2px solid #B89466;background:#FFF6E3;font-size:16px;cursor:pointer;color:var(--ink)}
+  .card{background:#FFFBF1;border:2px solid #D9C39C;border-radius:16px;padding:18px 16px 14px;box-shadow:0 2px 0 #E2CFA9}
+  .play{width:40px;height:40px;border-radius:50%;background:#F2C14E;border:2px solid #A0703A;display:block;margin:0 auto;position:relative}
+  .play::after{content:"";position:absolute;left:15px;top:11px;border:9px solid transparent;border-left:13px solid #5A3B22;border-right:0}
+  .w{margin:8px 0 0;text-align:center;font-family:var(--f-display);font-size:32px}
+  .forms{margin:2px 0 0;text-align:center;font-size:13.5px;color:var(--ink-soft)}
+  .pos{display:inline-block;margin:14px 0 4px;padding:1px 9px;border-radius:9px;background:#EFE2C6;font-size:12.5px;color:#6B4A35}
+  ol{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.55}
+  li.here{background:var(--honey);border-radius:6px;padding:0 4px;margin-left:-4px}
+  .tag{font-size:11px;margin-left:4px;padding:0 6px;border-radius:7px;background:#A0703A;color:#FFF6E3;vertical-align:2px}
+  .sec{margin:16px 2px 8px;font-family:var(--f-display);font-size:15px}
+  .use{background:#FFFBF1;border:2px solid #E2D2B0;border-radius:12px;padding:9px 11px;font-size:15px;margin-bottom:8px}
+  .use small{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px}
+  mark{background:var(--honey);border-radius:4px;padding:0 3px;color:inherit}
+  .big{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF1C9;text-align:center}
+  .big small{display:block;font-size:12px;color:var(--ink-soft)}
+  .big b{font-size:20px;font-family:var(--f-display);font-weight:400}
+  details{margin-top:12px;border-top:1.5px dashed #DCC9A6;padding-top:8px}
+  summary{cursor:pointer;font-size:14px;color:#6B4A35;list-style:none}
+  summary::before{content:"▸ "}details[open] summary::before{content:"▾ "}
+  .ex{display:block;font-size:13px;color:var(--ink-soft);line-height:1.4;margin:1px 0 4px}
+  .ex i{font-style:normal;color:var(--ink)}
+  .src{margin:10px 0 0;font-size:11px;color:var(--ink-soft);text-align:right}
+</style>
+</head>
+<body>
+<h1>단어 카드: 사전처럼 여러 뜻 보여 주기</h1>
+<p class="lead">학습 → 단어장에서 단어를 눌렀을 때 나오는 카드예요. 오른쪽 위 ‹ ›로 예시 단어 세 개(light · left · miss)를 넘겨 볼 수 있어요. 뜻은 영한사전 기준이고, 실제로 넣을 때는 단어마다 인터넷 사전을 찾아 확인해요.</p>
+<div class="row">
+  <section class="opt"><h2>A · 품사별 모든 뜻, 사건 뜻에 표시</h2><p class="d">사전처럼 품사마다 번호를 붙여 전부 보여 주고, 사건에서 쓰인 뜻에 꿀색 줄과 "사건" 표시.</p><div class="phone" data-o="A"></div></section>
+  <section class="opt"><h2>B · 사건 뜻 크게, 다른 뜻은 펼치기</h2><p class="d">사건에서 쓰인 뜻 하나를 크게 보여 주고, 나머지 뜻은 "다른 뜻 보기"를 눌러야 나와요.</p><div class="phone" data-o="B"></div></section>
+  <section class="opt"><h2>C · 뜻마다 짧은 예문</h2><p class="d">A처럼 모든 뜻을 보여 주되, 뜻마다 아주 짧은 예문을 붙여 뜻이 어떻게 다른지 보이게.</p><div class="phone" data-o="C"></div></section>
+</div>
+<script>
+const WORDS = [
+  { w:'light', forms:'', pos:[
+      ['명사', [['빛', 'the light of the sun', '햇빛'], ['(전깃)불, 조명', 'Turn on the light.', '불을 켜.', true], ['신호등', 'Stop at the red light.', '빨간불에서 멈춰.']]],
+      ['동사', [['불을 붙이다', 'light a candle', '촛불을 켜다'], ['밝게 하다, 비추다', 'The moon lit the road.', '달이 길을 비췄다.']]],
+      ['형용사', [['밝은', 'a light room', '밝은 방'], ['가벼운', 'a light bag', '가벼운 가방'], ['(색이) 연한', 'light blue', '연한 파란색']]]],
+    use:['The <mark>light</mark> went out.', '사라진 음악 대회 바이올린'] },
+  { w:'left', forms:'leave의 과거 · 과거분사', pos:[
+      ['동사 (leave의 과거)', [['떠났다', 'She left at six.', '그녀는 6시에 떠났다.'], ['두고 왔다, 놓아두었다', 'I left my bag at school.', '학교에 가방을 두고 왔다.', true], ['남겼다', 'He left a note.', '그는 쪽지를 남겼다.']]],
+      ['형용사', [['왼쪽의', 'my left hand', '내 왼손']]],
+      ['부사', [['왼쪽으로', 'Turn left.', '왼쪽으로 돌아.']]],
+      ['명사', [['왼쪽', 'on the left', '왼쪽에']]]],
+    use:['I <mark>left</mark> it on the bench.', '바뀐 소풍 가방'] },
+  { w:'miss', forms:'missed · missing', pos:[
+      ['동사', [['놓치다', 'I missed the bus.', '버스를 놓쳤다.'], ['그리워하다, 보고 싶어 하다', 'I miss you.', '네가 보고 싶어.', true], ['(목표를) 빗맞히다', 'He missed the ball.', '그는 공을 못 맞혔다.'], ['빠지다, 결석하다', 'She missed school.', '그녀는 학교를 빠졌다.']]],
+      ['명사', [['~양 (결혼 안 한 여자 이름 앞)', 'Miss Kim', '김 양']]]],
+    use:['I <mark>miss</mark> my old house.', '10년 전의 약속'] }
+];
+const here = m => m[3];
+function card(o, d){
+  const nav = `<div class="top">단어 카드<span class="nav"><button data-p>‹</button><button data-n>›</button></span></div>`;
+  const head = `<span class="play"></span><h3 class="w">${d.w}</h3>${d.forms ? `<p class="forms">${d.forms}</p>` : ''}`;
+  const uses = `<h4 class="sec">사건에서 들은 문장</h4><div class="use">${d.use[0]}<small>${d.use[1]}</small></div>`;
+  const src = '<p class="src">뜻: 영한사전 참고</p>';
+  if(o === 'B'){
+    let usedPos = '', usedMean = '';
+    d.pos.forEach(([p, ms]) => ms.forEach(m => { if(here(m)){ usedPos = p; usedMean = m[0]; } }));
+    const rest = d.pos.map(([p, ms]) => { const left = ms.filter(m => !here(m)); return left.length ? `<span class="pos">${p}</span><ol>${left.map(m => `<li>${m[0]}</li>`).join('')}</ol>` : ''; }).join('');
+    return nav + `<div class="card">${head}<div class="big"><small>사건에서 쓰인 뜻 · ${usedPos}</small><b>${usedMean}</b></div><details><summary>다른 뜻 보기</summary>${rest}</details>${src}</div>` + uses;
+  }
+  const body = d.pos.map(([p, ms]) => `<span class="pos">${p}</span><ol>${ms.map(m => `<li class="${here(m) ? 'here' : ''}">${m[0]}${here(m) ? '<span class="tag">사건</span>' : ''}${o === 'C' ? `<span class="ex"><i>${m[1]}</i> · ${m[2]}</span>` : ''}</li>`).join('')}</ol>`).join('');
+  return nav + `<div class="card">${head}${body}${src}</div>` + uses;
+}
+document.querySelectorAll('.phone').forEach(ph => {
+  let i = 0;
+  const draw = () => { ph.innerHTML = card(ph.dataset.o, WORDS[i]); };
+  ph.addEventListener('click', e => {
+    if(e.target.closest('[data-p]')){ i = (i + WORDS.length - 1) % WORDS.length; draw(); }
+    if(e.target.closest('[data-n]')){ i = (i + 1) % WORDS.length; draw(); }
+  });
+  draw();
+});
+</script>
+</body>
+</html>

@@ -17,3 +17,4 @@
 - [Gemini API credits](gemini-api-credits.md) — Gemini API only for pictures the user asked for (ask before any other use); report estimated credits left after each
 - [Guide on screen](guide-on-screen.md) — teach controls on the real screen (dark, one thing lit, paw), not popup tutorial pages
 - [예습 page rules](preview-page-rules.md) — 3 examples a page, real dictionary meaning, one expression a page
+- [App release plan](app-release-plan.md) — the game becomes an app: bundle all audio, check licences for commercial app use, mind size
