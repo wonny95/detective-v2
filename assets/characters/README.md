@@ -204,6 +204,7 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
   - `gray-sheet-gemini-original.jpg`: 카페 주인 코끼리 그레이 아주머니(크림 머릿수건, 줄 달린 안경, 겨자 카디건, 갈색 앞치마; 평소 자세는 핫초코 따르기), 마젠타 바탕(귀 안쪽이 분홍빛이라 자를 때 확인).
   - `flora-sheet-gemini-original.jpg`: 꽃집 주인 플라밍고 플로라(살구색 깃털, 머리에 흰 꽃, 크림 터틀넥, 데님 앞치마; 평소 자세는 꽃다발 다듬기, 잎은 은회색), 초록 바탕.
   - 자르기: `scripts/cut-lostchild.py`(`<id>-higgsfield.webp` 정면, `<id>-work.webp` 평소 자세, 포피는 `poppy-flower`·`poppy-hush`도), 말하는 입·얼굴 아이콘 `scripts/make-lostchild-mouths.py`.
+- `player/outfit/coat-trench-flat.webp`: 트렌치코트(사용자 누끼판). 깃 안쪽(옷깃 사이 빗금 친 삼각형, 뒷깃 안쪽)을 투명하게 해 목이 보이게 함(사용자 지적 2026-12-14). 깃의 갈색 테두리는 남김.
 - `player/outfit/bag-satchel.webp`·`bag-satchel-vest.webp`·`bag-satchel-raincoat.webp`: 가죽 어깨 가방 누끼를 다시 자름(`scripts/cut-player-satchel.py`, 외곽선·광택까지 남기고 다람쥐 꼬리·발 제외). 교복 조끼·노란 우비에서는 끈 윗부분을 같은 무늬로 늘려 어깨선에서 끝나게 함(`scripts/fit-satchel-shoulders.py`).
 
 - `dalton-turnaround-gemini-original.jpg`: 달튼 앞·옆·뒷모습 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-turnaround-prompt.txt`). `scripts/cut-dalton-turnaround.py`로 `dalton-map-front|side|back.webp`를 만든다. 시내 지도에서 걷는 달튼용, 왼쪽은 옆모습을 뒤집어 쓴다.
@@ -212,6 +213,8 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 ## 아기 고양이 사건: 전단을 들여다보는 자세 (2026-12-12)
 
 - `<id>-poster-gemini-original.jpg`(betty·gray·flora·nora·tess·pip): Claude 제작, 제미나이 API Nano Banana 3 2:3 2K(장당 약 ₩90). 참조는 지금 서 있는 그림을 흰 바탕에 얹은 것, 종이 뒷면만 보이게 전단을 들고 들여다보는 자세. 프롬프트 `design/<id>-poster-prompt.txt`(베티·그레이·플로라는 그 전 작업). 오리기 `scripts/cut-poster-poses.py [betty gray flora nora tess pip]` → `<id>-poster.png`·`.webp`(서 있는 그림과 같은 700 높이·여백). 말하는 입 없음.
+
+- `pebble-relief-gemini-original.jpg`: 딸을 찾고 안심한 페블(Claude 제작 2026-12-14, 제미나이 API Nano Banana 3 2:3 2K, 프롬프트 `design/pebble-relief-prompt.txt`, 참조 `design/pebble-relief-reference.png`). `scripts/cut-poster-poses.py pebble:relief`로 `pebble-relief.webp`(중간 파일 `pebble-relief.png`) → 결말 장면의 `pebble:relief`. 입 벌린 판 `mouths/pebble-relief-mouth-gemini-original.jpg`에서 `scripts/make-pose-mouth.py`로 `mouths/pebble-relief-closed|open.webp`.
 
 ## 포피 사건 전단지 자세의 입 (2026-12-14)
 

@@ -117,3 +117,41 @@ Grady(`e2a2d2e6-9ed2-59cd-82af-feaa27f8a678`), MCP, 감정 없음. 걸을 때 �
 | `detective-walk-house.mp3` | This is someone's house. We can't go in. | `3abca96b-dfa4-44e2-a27c-17c2743491f5` |
 | `detective-walk-shut.mp3` | We can't go in here now. | `6a4fa643-2d4b-42ab-860d-1097188e83a1` |
 | `detective-walk-far.mp3` | It's too far. Let's walk there first. | `19e61154-8428-4a6e-a43a-5bc1d68395fe` |
+
+## 가게 살펴보기 탐정 대사 (2026-12-14, 사용자 요청 "전체 31줄")
+
+Grady(`e2a2d2e6-9ed2-59cd-82af-feaa27f8a678`), MCP, 감정 없음, 한 줄 0.15크레딧(모두 약 4.65). 가게 여섯 곳의 물건을 누르면 탐정이 한 줄 말한다(`KITTEN_CASE.places`의 `prop` 단서). 파일 이름은 `detective-look-<가게>-<물건>.mp3`.
+
+| 파일 | 대사 | job |
+|---|---|---|
+| `detective-look-books-books.mp3` | So many books! | `96997ab7-fcf4-4b0a-986a-86e38d985e54` |
+| `detective-look-books-picbooks.mp3` | These are picture books for kids. | `a1caf2b4-e4fc-4a8d-b9f4-41f212c6a4f6` |
+| `detective-look-books-window.mp3` | It's snowing outside. | `2840a378-9ad5-4800-a7cf-79836490fd10` |
+| `detective-look-books-bell.mp3` | A little bell. It rings when the door opens. | `d599be6d-4ca0-4fa1-9c4d-56d57c14d73c` |
+| `detective-look-books-register.mp3` | An old cash register. | `3b3f173f-028b-4ab8-a232-657e9f27ba75` |
+| `detective-look-cafe-muffins.mp3` | Mmm, chocolate muffins! | `1162db0b-7597-46b0-b66c-ed00715efe2a` |
+| `detective-look-cafe-pot.mp3` | A coffee pot and white cups. | `bc57c773-9365-4813-9bf2-32e115c604d4` |
+| `detective-look-cafe-jars.mp3` | Jars of cookies and sugar. | `161be0ea-efbd-4505-a554-862c6eba96eb` |
+| `detective-look-cafe-plant.mp3` | A small green plant. | `5f620e30-fa5b-4929-8f3f-686a91408ec1` |
+| `detective-look-cafe-cup.mp3` | Someone left a hot drink here. | `6adb3e84-58ce-4825-aef3-803a065e0d89` |
+| `detective-look-cafe-window.mp3` | I can see the shops across the street. | `464d8c42-28df-4626-bd5b-78ac55ea722b` |
+| `detective-look-flowers-basket.mp3` | What a big basket of roses! | `922f9852-1b55-4eb0-b5a7-58824beaeadb` |
+| `detective-look-flowers-dried.mp3` | Dried flowers are hanging on a string. | `9f6c7675-c38d-483c-862a-95a77b7337c7` |
+| `detective-look-flowers-tulips.mp3` | Red tulips and blue flowers. | `524af3cf-82c3-4c1e-a15a-117fa281c75d` |
+| `detective-look-flowers-tools.mp3` | Scissors and string for making bouquets. | `1c34a6c5-4467-44cb-ad8a-11f8a0c2bcd2` |
+| `detective-look-bank-line.mp3` | Nobody is waiting in line. | `046bca55-2649-4cc0-8f80-8658388acf72` |
+| `detective-look-bank-safe.mp3` | That's a big, heavy safe! | `894d42a6-3dda-41a4-bf1e-851c16360bea` |
+| `detective-look-bank-bars.mp3` | The windows have gold bars. | `1f2213bb-c8a5-4399-82e5-c723d74d0bbb` |
+| `detective-look-bank-coin.mp3` | A sign with a gold coin. | `243a31db-4a4f-4ee1-b689-e2d62769e571` |
+| `detective-look-bank-door.mp3` | It's still snowing outside. | `03eaab3d-7e6b-4aa2-9d7a-f7f1f8f23ea6` |
+| `detective-look-toys-train.mp3` | A toy train! It's red and green. | `d62b311e-4916-4b44-ad08-cc25e6d8ccb3` |
+| `detective-look-toys-blocks.mp3` | Colorful blocks on the shelf. | `190bb199-9afc-43d4-8729-5d99a19b73c1` |
+| `detective-look-toys-dolls.mp3` | Two dolls are sitting together. | `a5e045ea-27f9-4867-a320-2965e2ba5725` |
+| `detective-look-toys-teddy.mp3` | A cute teddy bear. | `ead353fe-514e-439b-a827-3d04709138e1` |
+| `detective-look-toys-window.mp3` | A round window. I can see a tree. | `2626552f-f824-493f-9b8f-33332e7fb766` |
+| `detective-look-post-letters.mp3` | Letters and cards in little boxes. | `b35fbf6f-1797-4e98-86f1-edc881d354a6` |
+| `detective-look-post-scale.mp3` | A scale for weighing letters. | `a77e74a5-2004-4c92-bc80-05a8ba52c66e` |
+| `detective-look-post-mailbox.mp3` | A blue mailbox. | `ba774d39-aa80-4fd4-90a2-086319f37f6c` |
+| `detective-look-post-boxes.mp3` | Lots of boxes to send. | `575268fe-db68-41ab-a2e4-10f8ee77e45c` |
+| `detective-look-post-bag.mp3` | A mail bag full of letters. | `f2c2320f-4272-4839-9013-0d235d5fa1e8` |
+| `detective-look-post-stamp.mp3` | A stamp for the letters. | `8f5090dc-8e3c-403f-868a-9bc8bbb9b949` |

@@ -5,7 +5,7 @@ Each figure is found in that picture by matching the sprite's face (scale and pl
 most, and only that area is laid over the sprite. Writes mouths/<id>-poster-closed|open.webp and prints the MOUTHS lines.
 Run from the project folder: python -I scripts/make-poster-mouths.py   (Pillow, numpy)"""
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
-import numpy as np
+import numpy as np, sys
 C = 'assets/characters/'; M = C + 'mouths/'
 SRC = Image.open(M + 'poster-mouths-gemini-original.jpg').convert('RGB')
 # id: the cell of the 3x2 grid it stands in, and the face area matched (eyes, nose; parts of the sprite)
@@ -18,6 +18,7 @@ def gray(im, bg=(255, 255, 255)):
     f = Image.new('RGB', im.size, bg); f.paste(im, (0, 0), im if im.mode == 'RGBA' else None); return f.convert('L')
 W, H = SRC.size; cw, ch = W / 3, H / 2
 for who, (cell, fb) in P.items():
+    if sys.argv[1:] and who not in sys.argv[1:]: continue   # only the ones named (python -I scripts/make-poster-mouths.py flora)
     sp = Image.open(f'{C}{who}-poster.webp').convert('RGBA'); sw, sh = sp.size
     cx, cy = (cell % 3) * cw, (cell // 3) * ch
     area = np.array(gray(SRC.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))))).astype(float)
@@ -50,10 +51,16 @@ for who, (cell, fb) in P.items():
         box = list(bx)
     box = [max(0, box[0]), max(0, box[1]), min(sw, box[2]), min(sh, box[3])]
     mask = Image.new('L', sp.size); ImageDraw.Draw(mask).rounded_rectangle((box[0] + 4, box[1] + 4, box[2] - 4, box[3] - 4), 12, fill=255)
+    if who == 'flora': ImageDraw.Draw(mask).rectangle((0, 0, sw, box[1] + 6), fill=0)   # nothing from above the beak (the eye)
     mask = ImageChops.multiply(mask.filter(ImageFilter.GaussianBlur(3)), sp.getchannel('A'))
-    if who == 'flora':   # the parted beak shows the picture's white background: the inside of the beak instead
-        a = np.array(new); wht = (a[..., :3].min(axis=2) > 232)
-        a[wht, :3] = (150, 82, 78); new = Image.fromarray(a)
+    if who == 'flora':
+        # the parted beak shows the picture's white background: the inside of the beak there, but only between the two
+        # halves (right of the neck); white elsewhere is the sprite's own (it had turned the sweater red), and the eye
+        # above the beak is left as drawn (user report 2026-12-14 "플로라 ... 어색함": the eye changed and red by the neck)
+        a = np.array(new); spa = np.array(sp); wht = a[..., :3].min(axis=2) > 232
+        yy, xx = np.mgrid[0:sh, 0:sw]; inside = wht & (xx > 158) & (yy > 140) & (spa[..., 3] > 40)
+        a[inside, :3] = (150, 82, 78); a[wht & ~inside] = spa[wht & ~inside]; new = Image.fromarray(a)
+        box[1] = max(box[1], 138)
     out = sp.copy(); out.paste(new, (0, 0), mask); out.putalpha(sp.getchannel('A'))
     for st, im in (('closed', sp), ('open', out)): im.crop(box).save(f'{M}{who}-poster-{st}.webp', quality=92)
     out.save(f'C:/Users/Clius/AppData/Local/Temp/claude/s/326744831098/scratchpad/{who}-poster-open-full.png')

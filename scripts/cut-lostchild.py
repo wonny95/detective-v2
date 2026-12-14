@@ -8,7 +8,8 @@ from PIL import Image, ImageFilter
 import numpy as np
 D, C = 'assets/places/lostchild/', 'assets/characters/'
 for n in ('bookstore', 'cafe', 'flowershop', 'toyshop', 'bank', 'postoffice'):
-    im = Image.open(f'{D}{n}-gemini-original.jpg').convert('RGB'); im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
+    # the bank without the queue of customers (user request 2026-12-14: 줄서 있는 손님들 없게)
+    im = Image.open(f'{D}{n}-empty-gemini-original.jpg' if n == 'bank' else f'{D}{n}-gemini-original.jpg').convert('RGB'); im = im.resize((2752, round(im.height * 2752 / im.width)), Image.LANCZOS)
     im.crop((0, 0, 2752, 1288)).save(f'{D}{n}.webp', quality=88); im.crop((0, 1288, 2752, im.height)).save(f'{D}{n}-floor.jpg', quality=85); print(n, im.size)
 # sheet, background, the poses left to right (None: not used)
 SHEETS = {'pebble': ('pebble-sheet-v3', 'm', ['pebble-work', 'pebble-higgsfield']), 'poppy': ('poppy-sheet-v3', 'g', ['poppy-flower', 'poppy-hush', 'poppy-higgsfield']),

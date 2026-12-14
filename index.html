@@ -529,7 +529,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .bubble::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--bubble-paper,#FFF8E9);border:20px solid transparent;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
 /* Keep the tail asset's transparent safety margin and aspect ratio, including the complete pencil-drawn V tip. Its open
    top (3.6px down in the 48×30 box) lays its paper over the bubble's bottom outline (the last ~5px), so the two join. */
-.bubble::after{content:"";position:absolute;left:50%;bottom:-21px;width:48px;height:30px;transform:translateX(-50%);background:var(--bubble-tail) center/contain no-repeat;pointer-events:none}
+.bubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-21px;width:48px;height:30px;transform:translateX(-50%);background:var(--bubble-tail) center/contain no-repeat;pointer-events:none}
 .bubble-copy{min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
 .bubble .tag{display:block;font-family:var(--f-display);font-size:11px;line-height:1.4;color:var(--berry);margin-bottom:6px;letter-spacing:.02em}
 .bubble .say-en{display:block}
@@ -775,6 +775,18 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* a memo line: the note's "-" in front, the words wrapping under the words (not under the "-") */
 .rv-quiz .nline.dash{display:grid;grid-template-columns:14px 1fr}
 .rv-quiz .nline.dash::before{content:"-";color:var(--ink-soft)}
+/* 다시 들을 문장 as the notebook (user pick B): the note's head, Q question, ruled hand-written lines and blanks */
+.rv-listen{display:flex;align-items:center;gap:8px}
+.rv-listen .pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rv-qblock{margin:0}
+.rv-lines .nline.dash{display:grid;grid-template-columns:14px 1fr}
+.rv-lines .nline.dash::before{content:"-";color:var(--ink-soft)}
+.rv-lines .got{font-weight:700;color:var(--ok)}
+.rv-lines .rv-slot{min-width:3.5em;height:38px;margin:0 2px;padding:0 6px;vertical-align:bottom;border-block:5px solid transparent;background-clip:padding-box;border-radius:14px;
+  background-color:rgba(125,106,88,.15);font-family:"Paperlogy Blank",var(--f-hand);line-height:28px;box-shadow:none;transition:background-color .2s}
+.rv-lines .rv-slot.next{background:rgba(242,207,115,.5) padding-box;box-shadow:none}
+.rv-lines .rv-slot.hit{background:rgba(94,138,99,.15) padding-box}
+.rv-lines .rv-slot.hot{background:rgba(141,180,142,.4) padding-box}
 /* the slot the next word goes in */
 .rv-slot.next{background:rgba(242,207,115,.55);box-shadow:inset 0 0 0 1.5px #E0A526}
 .rv-slot{display:inline-block;box-sizing:border-box;min-width:4.5em;height:28px;margin:0 2px;padding:0 8px;vertical-align:middle;border:0;border-radius:8px;background:rgba(125,106,88,.17);font:inherit;font-weight:700;line-height:28px;color:#34506E;text-align:center}
@@ -1109,12 +1121,13 @@ button.chip:disabled{cursor:default;box-shadow:none}
    notebook (user decision 2026-11-23, was its own magnifier with 3 per case). It makes one thing still needed here
    sparkle for a moment (.hinted), never says what it is; the camera stays, an arrow at the edge (.find-edge) when that
    thing is off the screen; nothing left here, no acorn spent: the map (or 〈) wiggles */
-#art .hinted{animation:find-glow 1.8s ease-out}
-@keyframes find-glow{0%{box-shadow:0 0 0 0 rgba(255,226,140,0)}15%,55%{box-shadow:0 0 0 4px rgba(255,244,200,.95),0 0 26px 12px rgba(255,204,84,.8);background:rgba(255,240,190,.25)}100%{box-shadow:0 0 0 0 rgba(255,226,140,0)}}
+/* the thing found is lit like the tutorial's flashlight (hintLight: the screen dims, a soft-edged light on it), not a
+   ring box around it (user request 2026-12-14: 돋보기 힌트도 튜토리얼처럼) */
+.hint-light{position:absolute;inset:0;z-index:37;pointer-events:none;opacity:0;animation:hintLight 1.8s ease-in-out forwards}
+.hint-light svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes hintLight{15%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hint-light{animation-duration:1.8s;animation-timing-function:steps(1,end)}}
 #art .scene-npc.hinted{animation:none}
-#art .scene-npc.hinted svg{animation:find-glow-npc 1.8s ease-out}
-#art g.hinted,#art image.hinted{animation:find-glow-npc 1.8s ease-out}   /* the recipe book's tab, arrow, letter or memo slot; a chocolate and its gift box (SVG: no box-shadow) */
-@keyframes find-glow-npc{15%,55%{filter:drop-shadow(0 0 6px #FFE89A) drop-shadow(0 0 14px rgba(255,200,80,.9))}}
 #foldBtn.hinted,.wiggle{animation:find-wiggle .6s ease-in-out}
 @keyframes find-wiggle{20%{transform:rotate(-8deg) scale(1.08)}45%{transform:rotate(7deg) scale(1.08)}70%{transform:rotate(-4deg)}}
 .find-edge{position:absolute;z-index:5;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,247,230,.95);border:2px solid var(--ink);
@@ -1124,7 +1137,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .find-edge.left i{transform:scaleX(-1)}
 .find-edge.right{right:8px;--dx:5px}
 @keyframes find-edge{50%{translate:var(--dx) 0}}
-@media(prefers-reduced-motion:reduce){#art .hinted,#art .scene-npc.hinted svg,#foldBtn.hinted,.wiggle,.find-edge{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){#foldBtn.hinted,.wiggle,.find-edge{animation-duration:.01s}}
 .deduce-head h2{--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);--bw:15px;display:inline-flex;align-items:center;box-sizing:border-box;min-height:36px;margin:0;padding:0 14px;border:2px solid transparent;
   --b9h:var(--bw);--b9w:calc(var(--bw) * 1.03);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);white-space:nowrap;}
 
@@ -2637,6 +2650,11 @@ html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%)
 @keyframes arrow-nudge{50%{translate:var(--nx) 0}}
 .room-arrow.hinted{box-shadow:none}
 .room-arrow.hinted i{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 8px rgba(255,204,84,.95))}
+/* the hint's edge arrow (the thing found is off the screen): the same tailed arrow as the room arrows, not a disc with ›
+   (user request 2026-12-14: 다른데 쓰인걸로) */
+.find-edge{width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;animation:find-edge .6s ease-in-out 3}
+.find-edge i{display:block;width:100%;height:24px;font-size:0;background:url(assets/ui/arrows/arrow-tail.webp) center/contain no-repeat;
+  filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 8px rgba(255,204,84,.95))}
 /* the notebook's questions (user pick C5, design/note-question-c-options.html; C1's cream strip looked awkward round an
    underlined key phrase): a hand-drawn disc with Q, then the question in bold, 34px between one question and the next;
    an open passage on a softly tinted patch instead of a dashed frame */
@@ -2810,21 +2828,24 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 .walk-guide{position:absolute;inset:0;z-index:38;overflow:hidden;cursor:pointer}
 .walk-guide.through{pointer-events:none}   /* 들어가기: told, not forced (it may be the wrong shop) */
 .walk-guide[hidden],.walk-guide [hidden]{display:none!important}
-.walk-guide .hole{position:absolute;border-radius:40px;pointer-events:none;box-shadow:0 0 0 300vmax rgba(44,27,16,.62)}
-.walk-guide .hole i{position:absolute;inset:-3px;border-radius:inherit;border:4px solid #F0A02C;box-shadow:0 0 0 2px #FFF8EA,0 0 14px 3px #FFC95Caa;animation:guideRing 1.1s ease-in-out infinite}
-@keyframes guideRing{50%{transform:scale(1.06);opacity:.6}}
+/* a flashlight, no ring (user pick C 2026-12-14, design/tutorial-highlight-options.html; the yellow ring was 별로): the
+   dark is an SVG over the screen with the lit place cut out of its mask by a real gaussian blur (guideDim), so its edge
+   fades softly on round and long things alike (user report 2026-12-14: shadow tricks left a hard rim, 칼로 자른 듯);
+   .hole only marks the lit place (where a press counts) */
+.walk-guide .hole{position:absolute;border-radius:40px;pointer-events:none}
+.walk-guide .hole i{display:none}
+.walk-guide .dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:guideTorch 2.2s ease-in-out infinite}
+@keyframes guideTorch{50%{opacity:.85}}
 .walk-guide .paw{position:absolute;width:44px;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(50,30,16,.45));animation:guidePaw 1.1s ease-in-out infinite}
 @keyframes guidePaw{50%{transform:translateY(10px)}}
 .walk-guide.swipe .paw{animation:none}   /* 옆으로 밀기: moved by script with the scene under it (caseGuide) */
-.walk-guide.swipe .hole i{display:none}   /* the whole scene is lit: no ring round it */
 .walk-guide .wk-note{position:absolute;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(300px,calc(100% - 32px));padding:13px 18px;pointer-events:none;font-family:var(--f-display);font-size:17px;line-height:1.45;color:#4A2F24;text-align:center;word-break:keep-all;text-wrap:balance}
 /* his left and right: any tap goes on, so the game's own ▼ stands at the words' corner */
 .walk-guide.tap .wk-note{padding-right:38px}
-.walk-guide.tap .hole i{animation:none}
 .walk-guide.tap .wk-note::after{content:'';position:absolute;right:17px;bottom:17px;border:7px solid transparent;border-bottom:0;border-top:9px solid #A0703A;animation:tap-cue 1s ease-in-out infinite}
 .walk-guide .side{position:absolute;transform:translate(-50%,-50%);padding:6px 13px;border-radius:14px;background:#FFF0BF;border:2px solid #6B4A35;font-family:var(--f-display);font-size:16px;line-height:1.3;color:#4A2F24;white-space:nowrap;pointer-events:none}
 .walk-guide .side b{display:block;font-family:var(--f-hand);font-size:18px;text-align:center}
-@media(prefers-reduced-motion:reduce){.walk-guide .hole i,.walk-guide .paw,.walk-guide.tap .wk-note::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.walk-guide .dim,.walk-guide .paw,.walk-guide.tap .wk-note::after{animation:none}}
 </style>
 </head>
 <body>
@@ -3608,7 +3629,7 @@ const PICNIC_CASE = {
         { clue:1, x:69.5, y:73, w:8, h:32 },
         { clue:2, x:2, y:23, w:26, h:62 }
       ]},
-    { id:'benhome', x:24, y:27, mapArt:{ src:'assets/places/world/map-benhome.webp', w:34 }, label:"Ben's House", artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-benhome-wide.py)
+    { id:'benhome', x:24, y:31, mapArt:{ src:'assets/places/world/map-benhome.webp', w:34 }, label:"Ben's House", artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-benhome-wide.py)
       clues:[
         { label:'Shelf', prop:true, en:'Books, plates, and cups are on his shelf.', ko:'그의 선반 위에 책, 접시, 컵이 있다.', audio:'audio/picnic/detective-benhome-shelf.mp3' },
         { label:'Logs', prop:true, en:'A pile of logs. A little wooden horse sits on top.', ko:'통나무 더미. 위에 작은 나무 말이 앉아 있다.', audio:'audio/picnic/detective-benhome-logs.mp3' },
@@ -3619,7 +3640,8 @@ const PICNIC_CASE = {
         { clue:1, x:34.5, y:75, w:12.5, h:20 },
         { clue:2, x:39, y:94.5, w:22, h:13.5 }
       ]},
-    { id:'garden', x:84, y:17, mapArt:{ badge:'assets/places/picnic-storyboard/garden-wide.webp', w:22 }, label:'Garden', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-garden-wide.py)
+    // y 17 → 25: at the board's top edge its ! and round picture were cut off (user report 2026-12-14 "위에가 다 잘려서")
+    { id:'garden', x:84, y:25, mapArt:{ badge:'assets/places/picnic-storyboard/garden-wide.webp', w:22 }, label:'Garden', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-garden-wide.py)
       clues:[
         { label:'Flowers', prop:true, en:'Red, yellow, and blue flowers grow everywhere.', ko:'빨간 꽃, 노란 꽃, 파란 꽃이 여기저기 피어 있다.', audio:'audio/picnic/detective-garden-flowers.mp3' },
         { label:'Stone path', prop:true, en:'A stone path goes to the gate.', ko:'돌길이 대문까지 이어진다.', audio:'audio/picnic/detective-garden-path.mp3' },
@@ -3969,7 +3991,8 @@ const POSTER_ART = (() => {
   const order = () => { const o = [1, 2, 3]; for(let i = 2; i; i--){ const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } o.splice(1 + Math.floor(Math.random() * 3), 0, 0); return o; };
   const P = part => { const [x, y, w, h] = boxes[part]; return { answer:0, opts:order().map(k => { const src = `assets/poster/${part}-${k}.webp`;
     return { id:k, src, svg:`<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}"/>` }; }) }; };
-  return { view:'-50 -90 567 960', base:{}, layers:['fur', 'scarf', 'hat'], parts:{ fur:P('fur'), hat:P('hat'), scarf:P('scarf') } };
+  // the view is centred on the body (x 205 in the kitten's pixels), not on the picture with the tail (user request 2026-12-14)
+  return { view:'-78.5 -90 567 960', base:{}, layers:['fur', 'scarf', 'hat'], parts:{ fur:P('fur'), hat:P('hat'), scarf:P('scarf') } };
 })();
 const KIT_ASK = { en:'Did you see this little kitten?', ko:'이 아기 고양이 봤어?' };
 const KITTEN_CASE = {
@@ -4067,13 +4090,101 @@ const KITTEN_CASE = {
     gray:{ d1:'응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 거기서 또 오른쪽으로 돌아. 왼쪽 가게로 들어갔어, 우체국 건너편이야.' }
   },
   // every place opens only through its door in the street view (doorOnly: never on a board map)
+  // things in each shop the detective looks at (prop: his one line, no photo; user request 2026-12-14, 31 lines in
+  // Grady's voice, audio/kitten/README.md); the spots keep clear of whoever stands in the middle
   places:[
-    { id:'kbooks', doorOnly:true, label:'Bookstore', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
-    { id:'kcafe', doorOnly:true, label:'Cafe', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
-    { id:'kflowers', doorOnly:true, label:'Flower Shop', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
-    { id:'kbank', doorOnly:true, label:'Bank', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
-    { id:'ktoys', doorOnly:true, label:'Toy Shop', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] },
-    { id:'kpost', doorOnly:true, label:'Post Office', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, clues:[], spots:[] }
+    { id:'kbooks', doorOnly:true, label:'Bookstore', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Bookshelf", prop:true, en:"So many books!", ko:"책이 정말 많다!", audio:'audio/kitten/detective-look-books-books.mp3' },
+        { label:"Picture books", prop:true, en:"These are picture books for kids.", ko:"아이들을 위한 그림책이네.", audio:'audio/kitten/detective-look-books-picbooks.mp3' },
+        { label:"Window", prop:true, en:"It's snowing outside.", ko:"밖에 눈이 오네.", audio:'audio/kitten/detective-look-books-window.mp3' },
+        { label:"Bell", prop:true, en:"A little bell. It rings when the door opens.", ko:"작은 종이네. 문이 열리면 울려.", audio:'audio/kitten/detective-look-books-bell.mp3' },
+        { label:"Cash register", prop:true, en:"An old cash register.", ko:"오래된 금전등록기다.", audio:'audio/kitten/detective-look-books-register.mp3' }
+      ],
+      spots:[
+        { clue:0, x:0, y:18, w:16, h:78 },
+        { clue:1, x:18.6, y:61, w:12, h:18 },
+        { clue:2, x:49, y:21, w:17, h:45 },
+        { clue:3, x:73, y:29, w:6, h:9 },
+        { clue:4, x:85, y:59, w:9, h:16 }
+      ]},
+    { id:'kcafe', doorOnly:true, label:'Cafe', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Muffins", prop:true, en:"Mmm, chocolate muffins!", ko:"음, 초콜릿 머핀이다!", audio:'audio/kitten/detective-look-cafe-muffins.mp3' },
+        { label:"Coffee pot", prop:true, en:"A coffee pot and white cups.", ko:"커피 주전자랑 하얀 컵들이네.", audio:'audio/kitten/detective-look-cafe-pot.mp3' },
+        { label:"Jars", prop:true, en:"Jars of cookies and sugar.", ko:"쿠키랑 설탕 병이네.", audio:'audio/kitten/detective-look-cafe-jars.mp3' },
+        { label:"Plant", prop:true, en:"A small green plant.", ko:"작은 초록 화분이다.", audio:'audio/kitten/detective-look-cafe-plant.mp3' },
+        { label:"Hot drink", prop:true, en:"Someone left a hot drink here.", ko:"누가 뜨거운 음료를 두고 갔네.", audio:'audio/kitten/detective-look-cafe-cup.mp3' },
+        { label:"Window", prop:true, en:"I can see the shops across the street.", ko:"길 건너 가게들이 보여.", audio:'audio/kitten/detective-look-cafe-window.mp3' }
+      ],
+      spots:[
+        { clue:0, x:24, y:59, w:8, h:16 },
+        { clue:1, x:7, y:57, w:11, h:18 },
+        { clue:2, x:2, y:34, w:13, h:13 },
+        { clue:3, x:41, y:65, w:5, h:13 },
+        { clue:4, x:88, y:73, w:6, h:9 },
+        { clue:5, x:39.5, y:24, w:26, h:40 }
+      ]},
+    { id:'kflowers', doorOnly:true, label:'Flower Shop', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Flower basket", prop:true, en:"What a big basket of roses!", ko:"장미 바구니가 정말 크다!", audio:'audio/kitten/detective-look-flowers-basket.mp3' },
+        { label:"Dried flowers", prop:true, en:"Dried flowers are hanging on a string.", ko:"말린 꽃이 줄에 매달려 있네.", audio:'audio/kitten/detective-look-flowers-dried.mp3' },
+        { label:"Tulips", prop:true, en:"Red tulips and blue flowers.", ko:"빨간 튤립이랑 파란 꽃이다.", audio:'audio/kitten/detective-look-flowers-tulips.mp3' },
+        { label:"Scissors", prop:true, en:"Scissors and string for making bouquets.", ko:"꽃다발 만드는 가위랑 끈이네.", audio:'audio/kitten/detective-look-flowers-tools.mp3' }
+      ],
+      spots:[
+        { clue:0, x:57, y:56, w:18, h:44 },
+        { clue:1, x:59.5, y:12, w:26, h:24 },
+        { clue:2, x:84, y:52, w:16, h:20 },
+        { clue:3, x:77, y:75, w:11, h:11 }
+      ]},
+    { id:'kbank', doorOnly:true, label:'Bank', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Rope line", prop:true, en:"Nobody is waiting in line.", ko:"줄 서 있는 사람이 아무도 없네.", audio:'audio/kitten/detective-look-bank-line.mp3' },
+        { label:"Safe", prop:true, en:"That's a big, heavy safe!", ko:"크고 무거운 금고다!", audio:'audio/kitten/detective-look-bank-safe.mp3' },
+        { label:"Teller windows", prop:true, en:"The windows have gold bars.", ko:"창구에 금색 창살이 있어.", audio:'audio/kitten/detective-look-bank-bars.mp3' },
+        { label:"Coin sign", prop:true, en:"A sign with a gold coin.", ko:"금화가 그려진 간판이다.", audio:'audio/kitten/detective-look-bank-coin.mp3' },
+        { label:"Glass door", prop:true, en:"It's still snowing outside.", ko:"밖에 아직 눈이 오네.", audio:'audio/kitten/detective-look-bank-door.mp3' }
+      ],
+      spots:[
+        { clue:0, x:62, y:80, w:18, h:20 },
+        { clue:1, x:54.6, y:42, w:17.5, h:30 },
+        { clue:2, x:5, y:43, w:34, h:30 },
+        { clue:3, x:43, y:34, w:9.5, h:12.5 },
+        { clue:4, x:82.5, y:18, w:12.5, h:60 }
+      ]},
+    { id:'ktoys', doorOnly:true, label:'Toy Shop', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Toy train", prop:true, en:"A toy train! It's red and green.", ko:"장난감 기차다! 빨강이랑 초록이네.", audio:'audio/kitten/detective-look-toys-train.mp3' },
+        { label:"Blocks", prop:true, en:"Colorful blocks on the shelf.", ko:"선반에 알록달록한 블록이 있어.", audio:'audio/kitten/detective-look-toys-blocks.mp3' },
+        { label:"Dolls", prop:true, en:"Two dolls are sitting together.", ko:"인형 두 개가 같이 앉아 있네.", audio:'audio/kitten/detective-look-toys-dolls.mp3' },
+        { label:"Teddy bear", prop:true, en:"A cute teddy bear.", ko:"귀여운 곰 인형이다.", audio:'audio/kitten/detective-look-toys-teddy.mp3' },
+        { label:"Round window", prop:true, en:"A round window. I can see a tree.", ko:"둥근 창이다. 나무가 보여.", audio:'audio/kitten/detective-look-toys-window.mp3' }
+      ],
+      spots:[
+        { clue:0, x:7.7, y:55, w:10.5, h:12 },
+        { clue:1, x:20.5, y:39, w:17, h:17 },
+        { clue:2, x:7.3, y:71, w:11, h:15 },
+        { clue:3, x:76, y:66, w:5.5, h:15 },
+        { clue:4, x:43, y:45.6, w:12.5, h:24 }
+      ]},
+    { id:'kpost', doorOnly:true, label:'Post Office', artWidth:LC_W, artHeight:LC_H, sizeRef:768, floorShow:.08, 
+      clues:[
+        { label:"Letter shelf", prop:true, en:"Letters and cards in little boxes.", ko:"작은 칸마다 편지랑 카드가 있네.", audio:'audio/kitten/detective-look-post-letters.mp3' },
+        { label:"Scale", prop:true, en:"A scale for weighing letters.", ko:"편지 무게를 다는 저울이다.", audio:'audio/kitten/detective-look-post-scale.mp3' },
+        { label:"Mailbox", prop:true, en:"A blue mailbox.", ko:"파란 우체통이다.", audio:'audio/kitten/detective-look-post-mailbox.mp3' },
+        { label:"Parcels", prop:true, en:"Lots of boxes to send.", ko:"보낼 상자가 많네.", audio:'audio/kitten/detective-look-post-boxes.mp3' },
+        { label:"Mail bag", prop:true, en:"A mail bag full of letters.", ko:"편지가 가득한 우편 가방이다.", audio:'audio/kitten/detective-look-post-bag.mp3' },
+        { label:"Stamp", prop:true, en:"A stamp for the letters.", ko:"편지에 찍는 도장이네.", audio:'audio/kitten/detective-look-post-stamp.mp3' }
+      ],
+      spots:[
+        { clue:0, x:22, y:40, w:22, h:40 },
+        { clue:1, x:57.5, y:61, w:10.5, h:19 },
+        { clue:2, x:89.5, y:72, w:9, h:28 },
+        { clue:3, x:81, y:31, w:13, h:40 },
+        { clue:4, x:16.4, y:47, w:5, h:36 },
+        { clue:5, x:74.5, y:71, w:5, h:9 }
+      ]}
   ],
   thoughts:[
     // design 9절: Poppy is lost, so a poster (kept first: S.thought numbers); then what she looks like is asked
@@ -4097,7 +4208,10 @@ const KITTEN_CASE = {
     'tess:poster':{ src:'assets/characters/tess-poster.webp', w:470, h:700, face:'84 0 350 350', anchor:.54 },
     'pip:poster':{ src:'assets/characters/pip-poster.webp', w:442, h:700, face:'4 0 434 434', anchor:.5 },
     'poppy:hush':{ src:'assets/characters/poppy-hush.webp', w:352, h:700, face:'40 60 270 270', anchor:.5 },
-    'poppy:flower':{ src:'assets/characters/poppy-flower.webp', w:385, h:700, face:'40 60 270 270', anchor:.5 } },
+    // flip: in the ending she turns to her mother on her left (user request 2026-12-14 "파피 방향도 왼쪽으로")
+    'poppy:flower':{ src:'assets/characters/poppy-flower.webp', w:385, h:700, face:'40 60 270 270', anchor:.5, flip:true },
+    // relieved, her daughter found (Gemini, scripts/cut-poster-poses.py pebble:relief; user request 2026-12-14)
+    'pebble:relief':{ src:'assets/characters/pebble-relief.webp', w:446, h:700, face:'73 10 300 300', anchor:.5 } },
   // the poster made as Mrs. Pebble told it (montage): its picture drawn from Poppy's parts (posterSrc)
   items:{ poster:{ label:'Poster', koName:'전단', en:'A poster of a little kitten.', ko:'아기 고양이 전단.', get img(){ return posterSrc(); }, w:200, h:320, crop:[-8, -6, 216, 332] } },
   // left here is the way (WORDS has it as leave's past, the other cases' meaning)
@@ -4106,10 +4220,11 @@ const KITTEN_CASE = {
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   // design 7절: back to the bookstore with Poppy (not walked), the flowers for her mother
   ending:{ handoff:[
-    { to:'pebble', visit:{ pebble:{ place:'kbooks', x:43, floor:97, height:31 }, poppy:{ place:'kbooks', x:55, floor:97, height:18, mood:'flower' }, betty:{ place:'kbooks', away:true } },
-      open:{ who:'pebble', key:'end1', en:'Poppy! There you are!', ko:'포피! 여기 있었구나!' },
+    // wide: mother and daughter in one shot the whole time, talking to each other (user request 2026-12-14)
+    { to:'pebble', wide:{ x:50, w:22 }, visit:{ pebble:{ place:'kbooks', x:45.5, floor:97, height:31, mood:'relief' }, poppy:{ place:'kbooks', x:54.5, floor:97, height:21, mood:'flower' }, betty:{ place:'kbooks', away:true } },
+      open:{ who:'pebble', key:'end1', mood:'relief', en:'Poppy! There you are!', ko:'포피! 여기 있었구나!' },
       lines:[ { who:'poppy', key:'end2', mood:'flower', en:'Happy birthday, Mommy! These are for you.', ko:'엄마, 생일 축하해! 이거 엄마 거야.' },
-        { who:'pebble', key:'end3', en:'Oh, Poppy… Thank you. And thank you so much, Detective!', ko:'어머, 포피… 고마워. 탐정도 정말 고마워요!' } ] }
+        { who:'pebble', key:'end3', mood:'relief', en:'Oh, Poppy… Thank you. And thank you so much, Detective!', ko:'어머, 포피… 고마워. 탐정도 정말 고마워요!' } ] }
   ] },
   // the street view (design 4절, from design/lost-child-walk.html E): the town's spots and blocks, the two walks, and
   // which place each shop's door opens; the closed buildings and the houses only say why not
@@ -5653,7 +5768,7 @@ const VIOLIN_CASE = {
         // no spot for the cutters (clue 3) any more: the strings are out of the story (user decision 2026-12-01); the clue
         // stays so the others keep their numbers (their recordings are by number)
         { clue:4, x:36, y:35, w:12, h:30 }, { clue:5, x:55.5, y:62, w:10, h:40 }, { clue:6, x:81, y:48, w:8.3, h:55 } ] },
-    { id:'stage', x:66, y:20, mapArt:{ badge:'assets/places/violin/stage-wide.webp', w:24 }, label:'Stage', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-stage-wide.py)
+    { id:'stage', x:66, y:24, mapArt:{ badge:'assets/places/violin/stage-wide.webp', w:24 }, label:'Stage', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-stage-wide.py)
       clues:[
         { label:'Sheet music', prop:true, en:'There is sheet music on the stand.', ko:'악보대에 악보가 있어.' },
         { label:'Stool', prop:true, en:'There is a stool next to the music stand.', ko:'악보대 옆에 작은 의자가 있어.' },
@@ -5665,7 +5780,7 @@ const VIOLIN_CASE = {
       spots:[ { clue:0, x:75.5, y:48, w:12, h:18 }, { clue:1, x:81.5, y:88, w:10, h:29 }, { clue:2, x:0, y:5, w:18.5, h:90 },   // side curtain: stops before the piano bench
         { clue:3, x:21, y:32, w:30, h:76 }, { clue:4, x:43, y:0, w:43.5, h:14 } ] },
     // the curtain opens once Pip has told what he saw (design 6절); the case and the button lie in front of it until taken
-    { id:'backstage', x:29, y:22, mapArt:{ badge:'assets/places/violin/backstage-wide.webp', w:24 }, label:'Backstage', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true,   // wide (2026-12-10, scripts/cut-backstage-wide.py); the case and the button lie on the floor in front of the shelf
+    { id:'backstage', x:29, y:24, mapArt:{ badge:'assets/places/violin/backstage-wide.webp', w:24 }, label:'Backstage', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true,   // wide (2026-12-10, scripts/cut-backstage-wide.py); the case and the button lie on the floor in front of the shelf
       clues:[
         { label:'Ladder', prop:true, en:'The ladder is next to the light.', ko:'사다리가 조명 옆에 있어.' },
         { label:'Curtain', prop:true, en:'There is a long curtain here. I should ask more first.', ko:'긴 커튼이 있네. 먼저 더 물어봐야겠어.' },
@@ -6075,7 +6190,7 @@ const CHRISTMAS_CASE = {
       spots:[ { clue:0, x:42, y:9, w:16, h:28 }, { clue:1, x:46.8, y:84.5, w:3, h:8 }, { clue:2, x:51, y:38, w:3.5, h:9 },
         { clue:3, x:51.5, y:58, w:5, h:8 }, { clue:4, x:39.5, y:75, w:3.5, h:7 }, { clue:5, x:6.5, y:79, w:5.5, h:23 },
         { clue:6, x:82.5, y:88, w:5, h:10 }, { clue:7, x:22, y:75, w:12, h:20 } ] },
-    { id:'storeroom', x:24, y:24, mapArt:{ src:'assets/places/world/map-storeroom.webp', w:31 }, label:'Storeroom', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-storeroom-wide.py: with and without the scale)
+    { id:'storeroom', x:24, y:29, mapArt:{ src:'assets/places/world/map-storeroom.webp', w:31 }, label:'Storeroom', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-storeroom-wide.py: with and without the scale)
       clues:[
         // looked at, no photo (seen, user decision: photos are the questioning's evidence only)
         { label:'Empty case', prop:true, seen:true, en:'The case is empty.', ko:'보관함이 비어 있어.' },
@@ -6109,7 +6224,7 @@ const CHRISTMAS_CASE = {
         { clue:9, x:55, y:72, w:8.5, h:22 },
         { clue:10, x:8.5, y:86, w:11, h:14 }
       ] },
-    { id:'tent', x:84, y:20, mapArt:{ src:'assets/places/world/map-tent.webp', w:28 }, label:'Gift Tent', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true,   // wide (2026-12-10, scripts/cut-tent-wide.py); the ribbon lies on the floor
+    { id:'tent', x:84, y:28, mapArt:{ src:'assets/places/world/map-tent.webp', w:28 }, label:'Gift Tent', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true,   // wide (2026-12-10, scripts/cut-tent-wide.py); the ribbon lies on the floor
       clues:[
         { label:'Long ribbon', prop:true, en:'What a long ribbon!', ko:'리본이 정말 기네!' },
         { label:'Snowflakes', prop:true, en:'So many snowflakes!', ko:'눈송이가 정말 많네!' },
@@ -7572,6 +7687,8 @@ const MOUTHS = {
   // the lost kitten case's poster poses (scripts/make-poster-mouths.py: one Gemini picture of all six talking)
   'betty:poster':{closed:[110,229,180,99], open:[110,229,180,99]},
   'gray:poster':{closed:[122,191,158,49], open:[122,191,158,49]},
+  // relieved Mrs. Pebble in the ending (scripts/make-pose-mouth.py, user request 2026-12-14)
+  'pebble:relief':{closed:[146,175,136,65], open:[146,175,136,65]},
   'flora:poster':{closed:[115,107,107,112], open:[115,107,107,112]},
   'nora:poster':{closed:[134,281,202,92], open:[134,281,202,92]},
   'tess:poster':{closed:[237,242,88,53], open:[237,242,88,53]},
@@ -7712,7 +7829,12 @@ function fitBubbleRoom(){
   if(S.investigate || ending || bubble.hidden || bubble.classList.contains('det') || !view) return;
   const r = bubble.getBoundingClientRect();
   if(!r.height) return;
-  const px = Math.round(r.bottom - view.getBoundingClientRect().top + 18);
+  // room for the Korean line too, while it is still hidden: opening 해석 then grows the bubble into room already kept, and
+  // the camera does not move (user report 2026-12-14: the view shifted a little on pressing 해석)
+  const ko = bubble.querySelector('.say-ko');
+  let koH = 0;
+  if(ko?.hidden){ ko.hidden = false; koH = ko.offsetHeight + 6; ko.hidden = true; }
+  const px = Math.round(r.bottom - view.getBoundingClientRect().top + 18 + koH);
   if(bubbleRoom.subject !== S.cur) Object.assign(bubbleRoom, { subject:S.cur, px:0 });
   if(px <= bubbleRoom.px + 4) return;
   bubbleRoom.px = px;
@@ -11030,7 +11152,9 @@ function pickEvidence(ref){
 }
 function showItemBig(id, drawerHeight){
   const show = $('#itemShow');
-  show.style.bottom = `${drawerHeight}px`;
+  // the dark reaches the bottom, behind the drawer (z 5 under its 6), so no light gap shows between the waves of its
+  // painted top edge (user report 2026-12-14); the picture keeps to the part above the drawer
+  show.style.bottom = '0'; show.style.paddingBottom = `${drawerHeight + 16}px`;
   show.innerHTML = itemPhoto(id);
   show.setAttribute('aria-label', `${itemNow(id).label} 크게 보기`);
   show.hidden = false;
@@ -11177,6 +11301,16 @@ function endingFocus(who){
   return true;
 }
 // show someone (camera on them at their place) and play the line
+// a wide shot holds two people talking (kitten ending): the bubble's tail points at whoever says the line, not at the
+// middle between them (user request 2026-12-14 "서로 대화하고 있는 느낌")
+function aimTail(){
+  const b = $('.bubble.say:not(.det)'), who = ending?.line?.who;
+  if(!b) return;
+  const p = ending?.wide && who && document.querySelector(`.scene-npc[data-talk="${who}"]`);
+  if(!p){ b.style.removeProperty('--tail'); return; }
+  const r = p.getBoundingClientRect(), br = b.getBoundingClientRect();
+  b.style.setProperty('--tail', Math.max(40, Math.min(br.width - 40, r.left + r.width / 2 - br.left)) + 'px');
+}
 function endingSay(line, mood, onDone){
   clearTimeout(endTimer);
   ending.line = line;
@@ -11185,6 +11319,7 @@ function endingSay(line, mood, onDone){
   if(mood !== undefined){ if(mood) S.mood[line.who] = mood; else delete S.mood[line.who]; }
   if(!endingFocus(line.who) && mood !== undefined) renderScene(placeIdOf(S.cur));
   renderDock();
+  if(ending?.wide){ aimTail(); setTimeout(aimTail, 450); }
   endTimer = setTimeout(() => { if(ending?.line === line) speak(line.en, line.key, line.who, ending.lineDone); }, 500);
 }
 // The same room, arrival and light for every suspect. Positions stay fixed while the camera follows the speaker.
@@ -11531,6 +11666,8 @@ function handoffOpen(again){
   // the tree from behind from the start, user: no stool outdoors)
   if(round.visit) Object.entries(round.visit).forEach(([id, v]) => { S.visit[id] = v; if(v.mood) S.mood[id] = v.mood; if(!S.met.includes(id)) S.met.push(id); });
   if(round.flag) S.flags.add(round.flag);
+  // a round's wide: the camera takes in everyone standing there from its first line (kitten ending: Pebble and Poppy)
+  if(round.wide && ending.wide === undefined) ending.wide = round.wide;
   if(round.visit || round.flag){ ending.shown = null; renderScene(placeIdOf(round.open.who || round.to)); }
   endingFocus(round.open.who || round.to);
   sayHandoff(round.open);
@@ -11736,9 +11873,12 @@ function renderReview(dir){
       return `<div class="nline${memoLine(raw) ? ' dash' : ''}"><span>${html}${esc(line.slice(last))}</span></div>`;
     }).join('');
     // the detective's question on its own over the note, the play buttons at the note's top left (user request)
+    // laid out as the case's own notebook while writing down (user pick B 2026-12-14, design/review-missed-redesign-options.html):
+    // ▶ 다시 듣기 and the 1× chip on top, the question with Q, the ruled lines with the note's blanks, no box
     body = `<h2 class="rv-title">다시 들을 문장 <small>${rv.card + 1} / ${rv.missed.length}</small></h2>
-      <p class="rv-q">${esc(qs(s).find(q => q.id === qid).en)}</p>
-      <div class="rv-quiz"><div class="rv-play"><button class="play-btn" type="button" data-rv-play aria-label="대답 듣기"></button><button class="pill sm" type="button" data-rv-slow>천천히</button></div>${lines}</div>
+      <div class="rv-listen"><button class="pill" type="button" data-rv-play aria-label="대답 듣기">${playIco}다시 듣기</button><button class="spd" type="button" data-rv-slow aria-pressed="${!!S.slow}" aria-label="천천히">${S.slow ? '0.7×' : '1×'}</button></div>
+      <div class="nblock rv-qblock"><span class="qtext">${esc(qs(s).find(q => q.id === qid).en)}</span></div>
+      <div class="rv-lines">${lines}</div>
       ${rv.solved ? '' : `<div class="bank">${(s.bank?.[qid] || []).map(w => `<button class="word" type="button" data-rv-word="${esc(w)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}`;
     // right: the blanks turn green and the player goes on (user decision: no automatic turn)
     foot = rv.solved ? `<button class="pill big" type="button" data-rv-card>다음</button>` : `<button class="pill big" type="button" data-rv-check>확인</button>`;
@@ -11975,7 +12115,7 @@ $('#review').addEventListener('click', e => {
   if(e.target.closest('[data-rv-close], [data-rv-done]')) return closeReview();
   const ref = rv.steps[rv.step] === 'missed' ? rv.missed[rv.card] : null;
   if(e.target.closest('[data-rv-play]')) return replayLine(ref);
-  if(e.target.closest('[data-rv-slow]')){ const was = S.slow; S.slow = true; replayLine(ref); S.slow = was; return; }
+  if(e.target.closest('[data-rv-slow]')){ S.slow = !S.slow; renderSlow(); return; }   // the note's 1× / 0.7× chip, the same setting
   const word = e.target.closest('[data-rv-word]');
   if(word){
     // a card just dragged onto a slot is not also put in the next one
@@ -13834,6 +13974,31 @@ function hintToast(el){
   const label = (el?.getAttribute('aria-label') || el?.textContent || '').replace(/\s+/g, ' ').trim();
   toast(label && label.length <= 30 ? `돋보기 힌트: ${label}` : '돋보기 힌트: 반짝이는 곳을 살펴보세요.');
 }
+// a hint's light: the screen dims for a moment with a blurred cut-out over the thing (the same light as the guides,
+// guideDim); in the app's own pixels (the app may be zoomed to fit the window); the part off the stage is not lit
+let hintLightN = 0;
+function hintLight(el){
+  const app = document.getElementById('app'); if(!el || !app) return;
+  const id = 'hintLight' + (++hintLightN), g = 18;
+  const box = document.createElement('div'); box.className = 'hint-light'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = `<svg><defs><filter id="${id}B" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>`
+    + `<mask id="${id}M"><rect width="100%" height="100%" fill="#fff"/><rect class="cut" fill="#000" filter="url(#${id}B)"/></mask></defs>`
+    + `<rect width="100%" height="100%" fill="rgba(44,27,16,.55)" mask="url(#${id}M)"/></svg>`;
+  const cut = box.querySelector('.cut');
+  // placed again every frame: the camera may still be settling (a talk just ended) when the hint is pressed
+  const place = () => {
+    const a = app.getBoundingClientRect(), k = a.width / app.offsetWidth || 1, r = el.getBoundingClientRect(), st = el.closest('.art-stage')?.getBoundingClientRect();
+    const L = Math.max(r.left, st ? st.left : -1e9), R = Math.min(r.right, st ? st.right : 1e9);
+    if(R <= L || !r.height){ cut.setAttribute('width', 0); return; }   // off the screen: the edge arrow shows the way
+    const w = (R - L) / k + 2 * g, h = r.height / k + 2 * g;
+    [['x', (L - a.left) / k - g], ['y', (r.top - a.top) / k - g], ['width', w], ['height', h], ['rx', Math.min(w, h) / 2 > 60 ? 40 : Math.min(w, h) / 2]].forEach(([n, v]) => cut.setAttribute(n, v));
+  };
+  place(); if(+cut.getAttribute('width') <= 0) return;   // off the screen at the start: no dark at all, only the edge arrow
+  app.appendChild(box);
+  const end = performance.now() + 1850;
+  const tick = t => { if(t > end || !box.isConnected) return box.remove(); place(); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
 function useFindHint(){
   const pl = placeObj();
   if(!S.investigate || !pl || ending || $('#art .hinted, #foldBtn.hinted, .find-edge, .art-stage .think-place')) return;
@@ -13845,7 +14010,7 @@ function useFindHint(){
   if(first){
     payHint(key); saveGame(); renderSceneHead(); closePropSay(); cancelCapture();
     placeLines([{ key:`hint-${first.key}`, en:first.en, ko:first.ko }]);
-    const el = $(first.el); if(el){ el.classList.add('hinted'); wiggle(el); setTimeout(() => el.classList.remove('hinted'), 1800); }
+    const el = $(first.el); if(el){ el.classList.add('hinted'); wiggle(el); hintLight(el); setTimeout(() => el.classList.remove('hinted'), 1800); }
     hintToast(el);
     // glow: what sparkles with it (the sleigh's boxes, a tap on one opens the weighing too, user request 2026-12-07)
     if(first.glow) document.querySelectorAll(first.glow).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
@@ -13869,6 +14034,7 @@ function useFindHint(){
   hintToast(el);
   // (the side arrow already glowing while its place is new keeps its glow)
   [el, ...also].filter(e => e && !e.classList.contains('hinted')).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
+  hintLight(el);
   if(!el.closest('#art')) return;
   // off the screen: an arrow at that edge (the camera does not move)
   const stage = $('.art-stage'), box = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), cx = r.left + r.width / 2;
@@ -13880,6 +14046,14 @@ function useFindHint(){
   stage.appendChild(arrow); setTimeout(() => arrow.remove(), 1800);
 }
 
+// a guide's dark: the cut-out in its SVG mask follows the lit place (.hole), 18px bigger all round so the blur fades
+// mostly outside the thing lit; its corners the hole's own plus that (a round one stays round)
+function guideDim(box){
+  const h = box.querySelector('.hole'), c = box.querySelector('.dim .cut'); if(!h || !c) return;
+  const g = 18, x = parseFloat(h.style.left), y = parseFloat(h.style.top), w = parseFloat(h.style.width), hh = parseFloat(h.style.height);
+  const r = h.style.borderRadius, rx = r.endsWith('%') ? Math.min(w, hh) / 2 : parseFloat(r) || 0;
+  [['x', x - g], ['y', y - g], ['width', w + 2 * g], ['height', hh + 2 * g], ['rx', rx + g]].forEach(([k, v]) => c.setAttribute(k, v));
+}
 /* ---------- how to play ----------
    Taught on the game's own screens, not in popup pages (user decision 2026-12-13: the popup tutorial is no longer used):
    the first case's guide (caseGuide, dimmed screen, one thing lit, the paw) and the street's guide (walkView).
@@ -16932,7 +17106,9 @@ $('#devInterro').onclick = () => {
 
 // 튜토리얼 초기화: forget that the tutorial was seen and start over. The detective's name stays: once named, only 리셋
 // asks for it again (user request).
-$('#devTut').onclick = () => { try { localStorage.removeItem(TUT_KEY); localStorage.removeItem(WALK_GUIDE_KEY); localStorage.removeItem(CASE_GUIDE_KEY); } catch(e){} location.reload(); };
+// the first case's guide from an empty list (not removed): so it also comes back in a case already begun, which resumes
+// instead of starting (user report 2026-12-14: 튜토리얼이 안 나옴)
+$('#devTut').onclick = () => { try { localStorage.removeItem(TUT_KEY); localStorage.removeItem(WALK_GUIDE_KEY); localStorage.setItem(CASE_GUIDE_KEY, '[]'); } catch(e){} location.reload(); };
 
 // 리셋: everything this game keeps on the device (case in progress, solved cases, records, study days, tutorial) is
 // forgotten and the app starts over. In a 미리보기 it is the device's records too (not the preview's copy in memory),
@@ -17461,11 +17637,11 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
     const boxOf = (...els) => { const b = els.map(e => e.getBoundingClientRect()), p = box.getBoundingClientRect(), k = p.width / box.offsetWidth || 1, x = Math.min(...b.map(q => q.left)), y = Math.min(...b.map(q => q.top));
       return [(x - p.left) / k, (y - p.top) / k, (Math.max(...b.map(q => q.right)) - x) / k, (Math.max(...b.map(q => q.bottom)) - y) / k]; };
     function make(){
-      app().insertAdjacentHTML('beforeend', `<div class="walk-guide" id="walkGuide" role="dialog" aria-label="길 걷기 안내" hidden><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><span class="side" hidden>왼쪽<b>left</b></span><span class="side" hidden>오른쪽<b>right</b></span><div class="wk-note" role="status"></div></div>`);
+      app().insertAdjacentHTML('beforeend', `<div class="walk-guide" id="walkGuide" role="dialog" aria-label="길 걷기 안내" hidden><svg class="dim" aria-hidden="true"><defs><filter id="walkGuideBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter><mask id="walkGuideMask"><rect width="100%" height="100%" fill="#fff"/><rect class="cut" fill="#000" filter="url(#walkGuideBlur)"/></mask></defs><rect width="100%" height="100%" fill="rgba(44,27,16,.62)" mask="url(#walkGuideMask)"/></svg><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><span class="side" hidden>왼쪽<b>left</b></span><span class="side" hidden>오른쪽<b>right</b></span><div class="wk-note" role="status"></div></div>`);
       box = document.getElementById('walkGuide');
       box.addEventListener('click', e => { if(step === 'side') return done();
         const on = document.elementsFromPoint(e.clientX, e.clientY), b = box.querySelector('.hole').getBoundingClientRect(), inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
-        if(!inside || !press(on.find(x => x.closest?.('.wk-arrow'))?.closest('.wk-arrow'))) box.querySelector('.hole i').animate([{ transform:'scale(1)' }, { transform:'scale(1.2)' }, { transform:'scale(1)' }], 300); });
+        if(!inside || !press(on.find(x => x.closest?.('.wk-arrow'))?.closest('.wk-arrow'))) box.querySelector('.paw').animate([{ translate:'0 0' }, { translate:'-5px 0' }, { translate:'5px 0' }, { translate:'0 0' }], 280); });
       // a new window size: again once the map under it has been drawn at that size
       new ResizeObserver(() => [60, 400].forEach(ms => setTimeout(() => { if(step) place(); }, ms))).observe(box);
     }
@@ -17487,7 +17663,7 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
         const L = Math.min(x, ...at4.map(q => q[0] - q[2])), T = Math.min(y, ...at4.map(q => q[1] - q[3])), R = Math.max(x + w, ...at4.map(q => q[0] + q[2])), B = Math.max(y + h, ...at4.map(q => q[1] + q[3]));
         [x, y, w, h] = [Math.max(12, L), T, Math.min(W - 12, R) - Math.max(12, L), B - T]; }
       const m = him ? 4 : 6;
-      Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:him ? '30px' : step === 'enter' ? '50%' : '40px' });
+      Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:him ? '30px' : step === 'enter' ? '50%' : '40px' }); guideDim(box);
       // the paw under it, the words under the paw; over it where there is no room below
       const low = step === 'note'; paw.style.rotate = low ? '180deg' : '';   // a tab at the foot of the screen: the paw over it, pointing down
       paw.style.left = x + w / 2 - (low ? 33 : 11) + 'px'; paw.style.top = (low ? y - paw.offsetHeight + 4 : y + h - 4) + 'px';
@@ -17528,9 +17704,15 @@ const CASE_GUIDE_KEY = 'detective.caseGuide';
 const caseGuide = (() => {
   // when: the moment to show it (checked a few times a second); at: what is lit; tap: any tap goes on
   const STEPS = [
+    // the two buttons under every line (user request 2026-12-14: 이거에 대한 설명도), on Toby's first line, one at a time;
+    // pressing them is the real thing (the line again, its Korean)
+    { id:'again', text:'재생 버튼을 누르면 다시 들을 수 있어요.', at:() => $('#sayBubble [data-say-again]'), when:() => !S.investigate },
+    { id:'ko', text:'가 버튼을 누르면 우리말 해석을 볼 수 있어요.', at:() => $('#sayBubble [data-say-ko]'), when:() => !S.investigate },
     { id:'ask', text:'질문을 누르면 대답을 들을 수 있어요.', at:() => $('#askPanel [data-q]'),
       when:() => !S.investigate && st().phase === 'choose' && !document.getElementById('app').classList.contains('notes-open') },
     { id:'replay', text:'잘 못 들었으면 다시 들어요.', tap:true, at:() => $('#replay'), when:() => recording() },
+    // the speed chip beside it (user request 2026-12-14: 다시듣기 설명 이후 이 버튼도); any tap goes on, so the speed stays as it was
+    { id:'slow', text:'1× 버튼을 누르면 더 천천히 들을 수 있어요.', tap:true, at:() => $('#slow'), when:() => recording() },
     { id:'bank', text:'들은 단어를 눌러 빈칸을 채워요.', at:() => $('#bank'), press:'.word', when:() => recording() && nowBlanks().some(b => !b.value.trim()) },
     { id:'finish', text:'다 채웠으면 기록 완료를 눌러요.', at:() => $('#finish'),
       when:() => recording() && nowBlanks().length > 0 && nowBlanks().every(b => b.value.trim()) },
@@ -17562,7 +17744,7 @@ const caseGuide = (() => {
     const r = el.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; };
   let box, step = null, since = 0, tick = 0;
   function make(){
-    document.getElementById('app').insertAdjacentHTML('beforeend', `<div class="walk-guide" id="caseGuide" role="dialog" aria-label="플레이 방법 안내" hidden><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><div class="wk-note" role="status"></div></div>`);
+    document.getElementById('app').insertAdjacentHTML('beforeend', `<div class="walk-guide" id="caseGuide" role="dialog" aria-label="플레이 방법 안내" hidden><svg class="dim" aria-hidden="true"><defs><filter id="caseGuideBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter><mask id="caseGuideMask"><rect width="100%" height="100%" fill="#fff"/><rect class="cut" fill="#000" filter="url(#caseGuideBlur)"/></mask></defs><rect width="100%" height="100%" fill="rgba(44,27,16,.62)" mask="url(#caseGuideMask)"/></svg><div class="hole"><i></i></div><img class="paw" src="assets/ui/tutorial-paw.webp" alt=""><div class="wk-note" role="status"></div></div>`);
     box = document.getElementById('caseGuide');
     // the swipe step: touches go through to the park; sliding it or tapping in it is the step done
     // (the demo moves the scene itself, so it is the player's own touch, wheel or tap that ends it)
@@ -17575,7 +17757,7 @@ const caseGuide = (() => {
       const hit = under && (step.press ? under.closest(step.press) : under.closest('button'));
       const target = step.at();
       if(hit && target && (target === hit || target.contains(hit))){ finish(); hit.click(); }
-      else box.querySelector('.hole i').animate([{ transform:'scale(1)' }, { transform:'scale(1.2)' }, { transform:'scale(1)' }], 300);
+      else box.querySelector('.paw').animate([{ translate:'0 0' }, { translate:'-5px 0' }, { translate:'5px 0' }, { translate:'0 0' }], 280);
     });
     document.addEventListener('keydown', e => { if(!step) return;
       if(e.key === 'Escape'){ const all = STEPS.map(x => x.id); save(all); hide(); }
@@ -17590,7 +17772,7 @@ const caseGuide = (() => {
     const p = box.getBoundingClientRect(), k = p.width / box.offsetWidth || 1, r = el.getBoundingClientRect();
     const W = box.offsetWidth, H = box.offsetHeight, x = (r.left - p.left) / k, y = (r.top - p.top) / k, w = r.width / k, h = r.height / k;
     const hole = box.querySelector('.hole'), paw = box.querySelector('.paw'), tip = box.querySelector('.wk-note'), m = 6, big = h > H * .4;
-    Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:big ? '18px' : h > 60 ? '22px' : '40px' });
+    Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:big ? '18px' : h > 60 ? '22px' : '40px' }); guideDim(box);
     tip.textContent = step.text; paw.hidden = big && !step.swipe;
     if(step.swipe){
       // high on the scene, over the trees: the people stand lower down
@@ -17623,9 +17805,11 @@ const caseGuide = (() => {
   function check(){
     const list = done();
     if(!list || list.length >= STEPS.length || !KITE){ hide(); clearInterval(tick); tick = 0; return; }
-    const next = STEPS.find(x => !list.includes(x.id)), ready = !ending && next.when() && seen(next.at()) && !busy();
-    if(step){ if(step !== next || !ready) hide(); else place(); return; }
-    if(!ready){ since = 0; return; }
+    // the first step not yet done that fits the screen now, not only the next in order: a case already further on (a
+    // guide started again, 튜토리얼 초기화 or 플레이 방법 다시 보기) waited for ever on 질문을 누르면 (user report 2026-12-14)
+    const next = !ending && !busy() ? STEPS.find(x => !list.includes(x.id) && x.when() && seen(x.at())) : null;
+    if(step){ if(step !== next) hide(); else place(); return; }
+    if(!next){ since = 0; return; }
     if(!since){ since = Date.now(); return; }
     if(Date.now() - since > 600) show(next);   // still so for a moment: not in the gap between a question and its answer
   }
@@ -17635,7 +17819,10 @@ const caseGuide = (() => {
     run(){ if(!tick && done()) tick = setInterval(check, 250); }
   };
 })();
-caseGuide.run();   // on again after a reload in the middle of it
+// on again after a reload in the middle of it; and begun in the first case when it was never seen, a resumed case too:
+// after 리셋 the case could come back as one in progress (another open tab saving it again) and started no guide
+// (user report 2026-12-14: 리셋을 눌렀는데도 튜토리얼이 안 뜸)
+if(!caseGuide.begin()) caseGuide.run();
 
 // [id, label] of each case's parts; a part of another case opens that case's page
 const PREVIEW_OF = {
