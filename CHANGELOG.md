@@ -11,13 +11,17 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-14 · Claude · (이 커밋) — Kokoro 녹음 도구를 오래 둘 곳으로
+## 2026-12-14 · Claude · (이 커밋) — 다 쓴 단어 시안 지움
+- 사용자 승인("네, 지워줘"): 게임에 들어간 비교 시안 `design/word-voice-kokoro.html`·`design/word-voice-kokoro/`(소리 80개)·`design/word-card-dict-options.html`을 휴지통으로. `me-scroll-options.html`·`despina-model-compare.*`는 이미 앞 커밋에서 지워져 있었음. HANDOFF 10절의 "지울 시안" 항목 뺌.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-14 · Claude · bfe1676 — Kokoro 녹음 도구를 오래 둘 곳으로
 - 사용자 요청("그럼 옮겨줘"): 임시 폴더(scratchpad)에 있던 Kokoro 모델·목소리·Python 환경·`readings.json`을 저장소 밖 `E:\GPT\Detective-v2\tools\kokoro`(개발 폴더 옆, git에 안 올라감)로 복사. 새 자리에서 umbrella·pattern을 다시 만들어 게임 파일과 바이트까지 같음을 확인.
 - `scripts/kokoro-word-audio.py`: 기본 도구 폴더를 `../../tools/kokoro`로, 머리 설명을 새 위치·새 컴퓨터 설치법으로 고침.
 - 임시 폴더의 원래 사본은 그대로 둠(임시 폴더라 언젠가 저절로 지워짐).
 - **다음**: 사용자 지시 대기.
 
-## 2026-12-14 · Claude · (이 커밋) — 남은 윈도우 음성 단어 65개도 Kokoro A 목소리로 (단어 소리 전부 교체)
+## 2026-12-14 · Claude · bfe1676 — 남은 윈도우 음성 단어 65개도 Kokoro A 목소리로 (단어 소리 전부 교체)
 - 사용자 요청("네, 67개 진행"): 스테이지별 목록(노트 빈칸·표현·복습 단어)에 없어 남았던 윈도우 음성 단어를 모두 Kokoro로 바꿈. 앞서 67개라 했지만 실제 단어는 65개(after that, all evening, all morning, all night, back, black toolbox, book, brought, bulbs, busy, clock, come back, come back for, dog, door, find out, folder, for a week, fox, get tired, give ~ back, goat, green, here, hers, house, I can't remember, I don't know., I'm not sure where, know, ladder, last month, last part, lend, lent, Let me look., look around, look for, Meeting, miss, mole, Office, one, open, opened, owner, pen, picnic, plain, practice, rehearsal, side curtain, stop at, talk to, tell, That's strange., there are, there is, turn, umbrella, week, where, Who else?, Windmill Hill, yellow moon). 모두 녹음이 있던 단어라 `WORD_RECORDED`는 그대로, 주석만 "Every clip is Kokoro"로.
 - umbrella는 사용자가 고른 5번 발음(엄브렐라, `ʌmbɹˈɛlɑ.`)이 들어감.
 - 스크립트 고침: 사전이 there are·there is를 강세 없이(문장 속 약한 발음) 줘서 `OVERRIDE`에 강세를 넣은 발음을 더함(`ðˈɛɹ ˈɑɹ`, `ðˈɛɹ ˈɪz`).
@@ -25,82 +29,82 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 확인(5177 학습 단어 카드): 65개 모두 새 파일 재생. 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 사용자 지시 대기. 정리할 것: Kokoro 폴더가 임시 폴더(scratchpad)에 있어 지워질 수 있음 → 오래 둘 곳으로 옮길지, 비교용 시안 `design/word-voice-kokoro.html`·폴더 지울지.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 13 단어 발음도 Kokoro A 목소리로 (13개 스테이지 끝)
+## 2026-12-14 · Claude · bfe1676 — 스테이지 13 단어 발음도 Kokoro A 목소리로 (13개 스테이지 끝)
 - 사용자 요청("네, 13스테이지 진행"): Case 13 10년 전의 약속의 단어 12개 중 11개를 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 2개(remember, under), 새로 9개(time capsule, buried, years, big tree, side, Gym, Soccer Field, Front Wall, after school → `WORD_RECORDED`). corner는 이미 새 소리. `WORD_RECORDED` 주석을 "All 13 stages are Kokoro"로.
 - 발음 기호 모두 사전과 같음.
 - 확인(5177 학습 단어 카드): 11개 모두 새 파일 재생(0.70–1.05초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - 남은 것: `audio/words` 275개 중 67개는 아직 윈도우 음성(어느 사건의 노트 빈칸·표현·복습 단어에도 없는 단어, 예: umbrella, i-don-t-know, picnic, black-toolbox). 5스테이지에서 고친 스크립트(강세)는 그 뒤 스테이지에만 적용, 앞 스테이지 단어는 모두 강세가 있어 영향 없음.
 - **다음**: 사용자가 원하면 남은 67개도 같은 방식으로(umbrella는 정한 5번 발음).
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 12 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 12 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 12스테이지 진행"): Case 12 사라진 크리스마스트리의 별의 단어 36개 중 31개를 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 2개(together, not), 새로 29개(Information Desk, star, heavy, leaf, case, Storeroom, sorting, decorations, came, supplies, working, Gift Tent, wrapping paper, gifts, making, snowflakes, four, volunteer, taking, sleigh, needed, empty, boxes, wrapping, toys, still, getting ready, delivering, wrapped → `WORD_RECORDED`). missing·gold·shelf·left·sure는 이미 새 소리.
 - 발음 기호 모두 사전과 같음. sorting·getting ready는 결정대로 ② 미국식.
 - 확인(5177 학습 단어 카드): 31개 모두 새 파일 재생. 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 13스테이지(10년 전의 약속)부터 같은 방식으로. 마지막 스테이지.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 11 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 11 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 11스테이지 진행"): Case 11 도서관 살인사건의 단어 39개 중 33개를 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 32개(library, librarian, music, newspaper, sweet, angry, Bakery, blueberry pies, alone, evening, regular customer, bread, guitar, Cafe, lantern, owl, Moon Hill, telescope, shooting star, Star Club, never, counter, twelve, loaf, waited, 시각 7 pm·8 pm·9 pm·10 pm·9:30 pm·8:30·8:45), 새로 1개(floor → `WORD_RECORDED`). stars·morning·Lake Cafe·stage·nobody·home은 앞 스테이지에서 이미 새 소리.
 - 시각은 `readings.json`대로 풀어 읽음(9:30 pm → nine thirty p.m.). 발음 기호 모두 사전과 같음. thirty·forty·shooting·waited는 결정대로 ② 미국식.
 - 확인(5177 학습 단어 카드): 33개 모두 새 파일 재생. 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 12스테이지(사라진 크리스마스트리의 별)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 10 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 10 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 10스테이지 진행"): Case 10 사라진 음악 대회 바이올린의 단어 16개 중 14개(missing, in, next to, waiting room, whole time, music stand, on, stage, light, black case, behind, the whole time, go out, come back on)의 윈도우 음성을 Kokoro로 바꿈. 모두 녹음이 있던 단어라 `WORD_RECORDED`는 그대로. find·fixed는 앞 스테이지에서 이미 새 소리.
 - 발음 기호 모두 사전과 같음. waiting room은 결정대로 ② 미국식(웨이링).
 - 확인(5177 학습 단어 카드): 14개 모두 새 파일 재생(0.66–1.07초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 11스테이지(도서관 살인사건)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 9 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 9 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 9스테이지 진행"): Case 09 같은 얼굴의 운전자의 단어 25개 중 24개를 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 3개(took, sure, fixed), 새로 21개(van, hit, twins, road, hospital, repair shop, went out, got out, drove, meerkat, held, head, man, shirt, worked, new, same, finger, stayed, police, far away → `WORD_RECORDED`). blue는 이미 새 소리.
 - 발음 기호 모두 사전과 같음. hospital은 결정대로 ② 미국식(하스피럴).
 - 확인(5177 학습 단어 카드): 24개 모두 새 파일 재생(0.62–0.98초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 10스테이지(사라진 음악 대회 바이올린)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 8 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 8 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 8스테이지 진행"): Case 08 바뀐 소풍 가방의 단어 23개 중 19개를 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 12개(find, lunch box, bottle, Lake Cafe, mixed up, nobody, home, garden, morning, I'm not sure., just like, go home), 새로 7개(isn't, stopped, carpenter, work, every day, gloves, seeds → `WORD_RECORDED`). blue·red·yellow·left는 앞 스테이지에서 이미 새 소리.
 - 발음 기호 모두 사전과 같음. Lake Cafe는 시험 때 문제였던 강세가 뒤로(캐페이). bottle은 결정대로 ② 미국식.
 - 확인(5177 학습 단어 카드): 19개 모두 새 파일 재생(0.75–1.05초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 9스테이지(같은 얼굴의 운전자)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 7 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 7 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 7스테이지 진행"): Case 07 아기 고양이 포피를 찾아라의 단어 16개 중 13개(Go straight, block, Turn left, right, Turn right, across from, on your right, on your left, white, orange, striped, kitten, corner)를 만들어 `audio/words`에 넣고 `WORD_RECORDED`에 더함. 모두 녹음이 없던 단어. left·pink·look like는 앞 스테이지에서 이미 새 소리.
 - 발음 기호 모두 사전과 같음.
 - 확인(5177 학습 단어 카드): 13개 모두 새 파일 재생(0.68–0.98초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 8스테이지(바뀐 소풍 가방)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 6 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 6 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 6스테이지 진행"): Case 06 시크릿 레시피의 단어 6개(recipe, locked, word, five, note, shelf)를 만들어 `audio/words`에 넣고 `WORD_RECORDED`에 더함. 모두 녹음이 없던 단어. 숫자 듣기 퀴즈의 숫자 소리는 따로 있어 그대로.
 - 발음 기호 모두 사전과 같음(recipe 레서피).
 - 확인(5177 학습 단어 카드): 6개 모두 새 파일 재생(0.68–0.96초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 7스테이지(아기 고양이 포피를 찾아라)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 5 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 5 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 5스테이지 진행"): Case 05 달콤한 실수의 단어 13개(chocolates, students, wrong, eight, each, pink, brown, some, squares, others, Suzy's, thirty-two, a lot of)를 만들어 `audio/words`에 넣고 `WORD_RECORDED`에 더함. 모두 녹음이 없던 단어. (이 사건은 `PACK_WORDS`에 없어 노트 빈칸·표현·복습 단어에서 직접 모음.)
 - 스크립트 고침: 사전이 some을 문장 속 약한 발음(강세 없음)으로 줘서, 한 단어만 읽을 때는 강세를 주게 함(`sˌʌm` → `sˈʌm`). 1–4스테이지 단어는 모두 강세가 있어 영향 없음.
 - 발음 기호 모두 사전과 같음. thirty-two는 결정대로 ② 미국식(써리투).
 - 확인(5177 학습 단어 카드): 13개 모두 새 파일 재생(0.68–1.00초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 6스테이지(시크릿 레시피)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 4 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 4 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 4스테이지 진행"): Case 04 누가 화단을 망쳤을까?의 단어 10개(ruined, flowerbed, flowers, heard, sneeze, played, didn't, puppy, tennis, saw)를 `scripts/kokoro-word-audio.py`로 만들어 `audio/words`에 넣고 `WORD_RECORDED`에 더함. 모두 녹음이 없던 단어.
 - 발음 기호 모두 사전과 같음. t 굴리는 단어 없음.
 - 확인(5177 학습 단어 카드): 10개 모두 새 파일 재생(0.58–0.96초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 5스테이지(달콤한 실수)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 3 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 3 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 3스테이지 진행"): Case 03 꿀 가게 강도의 단어 13개 중 녹음이 없던 12개(eyebrows, thick, scar, tooth, cap, bandage, ear, navy, vest, pockets, scarf, dots)를 `scripts/kokoro-word-audio.py`로 만들어 `audio/words`에 넣고 `WORD_RECORDED`에 더함. gold는 2스테이지에서 이미 새 소리.
 - 발음 기호 모두 사전과 같음(eyebrows 아이브라우즈, pockets 파킷츠 — 복수형이라 사전 표제어에는 없어 규칙으로 만들었지만 맞음). t 굴리는 단어 없음.
 - 확인(5177 학습 단어 카드): 13개 모두 새 파일 재생(0.64–1.00초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 4스테이지(누가 화단을 망쳤을까?)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 2 단어 발음도 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 2 단어 발음도 Kokoro A 목소리로
 - 사용자 요청("네, 2스테이지 진행"): Case 02 주인 없는 우산의 단어 12개를 `scripts/kokoro-word-audio.py`로 만들어 `audio/words`에 넣음. 윈도우 음성을 바꾼 것 10개(left, dark blue, blue, handle, gold, stars, inside, no, pattern, What is it like?), 새로 2개(lost, folding → `WORD_RECORDED`). 다른 사건에도 나오는 단어(left, gold, stars 등)는 그 사건에서도 새 소리.
 - 발음 기호 모두 사전과 같음. pattern만 t가 ㄹ처럼 굴러가는 단어라 ② 사전 발음(패러언)으로 넣고, ③ 또박또박(패턴)은 시안 페이지 `design/word-voice-kokoro.html` 맨 위에서 비교할 수 있게 둠.
 - 확인(5177 학습 단어 카드): 12개 모두 새 파일 재생(0.60–1.02초). 인라인 스크립트 검사 ok 2. 5176 반영.
 - 사용자 결정("② 패러언"): t를 굴리는 단어는 ② 사전 발음 그대로(미국식). 게임에 넣은 pattern 그대로, 스크립트 머리에 적음.
 - **다음**: 3스테이지(꿀 가게 강도)부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 스테이지 1 단어 발음을 Kokoro A 목소리로
+## 2026-12-14 · Claude · bfe1676 — 스테이지 1 단어 발음을 Kokoro A 목소리로
 - 사용자 결정: 목소리 A(af_heart), 발음은 영어 발음 사전(misaki), umbrella는 "엄브렐라"(끝을 '아'로, 5번) — 사전 발음은 "엄베렐리"처럼 들렸음. 307개에서 약한 '어'로 끝나는 단어는 umbrella 하나뿐. 사용자 요청("우선 스테이지 1부터")으로 전체 녹음은 멈추고 1스테이지(사라진 연)만 진행.
 - 1스테이지 단어 12개를 만들어 `audio/words`에 넣음: wind, park, bird, red, yellow, two, long, what's wrong?, fall, look like, what color, tail (red·yellow는 윈도우 음성을 바꿈, 나머지 10개는 새로 → `WORD_RECORDED`에 더함, 이제 미니게임에도 나올 수 있음). 발음 기호 모두 사전과 같음(wind는 명사 '윈드'). 0.62–0.92초.
 - 스크립트 `scripts/kokoro-word-audio.py`(목소리·속도·umbrella 발음 고정, 단어마다 발음 기호·사전에 없는 말 목록을 `list.json`으로). Kokoro 설치는 아직 임시 폴더(scratchpad `kokoro/`)라 지워지면 다시 받아야 함(무료).
@@ -109,14 +113,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 정리할 것: 멈춘 전체 녹음이 남긴 `design/word-voice-kokoro/all/` 19개 파일, 시험 페이지 `design/word-voice-kokoro.html`과 폴더 — 지울지 물을 것.
 - **다음**: 사용자가 1스테이지 소리를 듣고 괜찮으면 2스테이지부터 같은 방식으로.
 
-## 2026-12-14 · Claude · (이 커밋) — 단어 발음: 무료 Kokoro 시험 녹음
+## 2026-12-14 · Claude · bfe1676 — 단어 발음: 무료 Kokoro 시험 녹음
 - 사용자 질문: 단어장 단어 녹음을 어떻게 할지. 확인한 것: `WORDS` 307개 중 `audio/words` 녹음 142개(윈도우 기본 음성, `scripts/generate-word-audio.ps1`), 없는 것 165개(단어 128·표현 16·장소 15·숫자 6, 브라우저 음성으로 대신). 문법 예문 124개는 모두 있음(Despina).
 - 비교한 방법: Gemini 3.8 Despina(하루 100번 제한 → 307개면 3–4일), Gemini 2.5(따로 한도, 사용자가 전에 3.8을 고름), Higgsfield MiniMax(단어당 0.15크레딧, 307개 약 46크레딧, 남은 578.85), 인터넷 사전 발음(저작권 문제, 위키 녹음은 목소리 제각각·표현 없음), 이 컴퓨터에서 돌리는 무료 모델 Kokoro(Apache 2.0).
 - 사용자 승인("네, 시험해 봐")으로 Kokoro(`kokoro-onnx`, 모델 약 325MB + 목소리 28MB)를 임시 폴더(scratchpad의 `kokoro/`, 저장소 밖)에 받아 단어 10개 × 목소리 4개(af_heart·af_bella·af_nicole·am_michael) 40개를 만듦(약 1초/개, 무료). 비교 페이지 `design/word-voice-kokoro.html`(+ `design/word-voice-kokoro/`), 5179 새 탭에 띄움. Despina 예문과 지금 윈도우 단어 소리도 같은 줄에서 들어 볼 수 있음.
 - 사용자가 A(af_heart)를 고름. 발음 정확도 문제(규칙으로 짐작하는 espeak: Cafe 강세 앞, kitten t 끊김, t가 ㄹ처럼)로 사용자 승인("네, 시험해 봐") 받아 Kokoro 공식 발음 사전 도구 `misaki[en]`(+ spaCy 작은 영어 모델)을 설치. PyTorch는 필요 없었음(사전 도구가 만든 발음 기호를 `kokoro-onnx`에 바로 넣음, `is_phonemes=True`). 단어 14개를 ② 사전 발음, ③ 사전 + t 또박또박(misaki의 `T`→`t`)으로 만들어 같은 페이지 위쪽 "2차" 표에 추가. Cafe 강세 뒤로, kitten t 살아남.
 - **다음**: 사용자가 ②/③ 중 고르면(또는 Kokoro를 안 쓰기로 하면) 단어 307개 전부 그 목소리로 만들어 `audio/words`에 넣고, `WORD_RECORDED`를 파일로 자동 만들게 바꿀지 정하기. 쓰기로 하면 Kokoro 폴더를 저장소 밖 오래 둘 곳으로 옮김(임시 폴더는 지워질 수 있음). 시안 파일은 정한 뒤 지울지 묻기.
 
-## 2026-12-14 · Claude · (이 커밋) — 노트 단어 뜻 빠진 것 채움 + 사건별 복습 점검
+## 2026-12-14 · Claude · bfe1676 — 노트 단어 뜻 빠진 것 채움 + 사건별 복습 점검
 
 - 사용자 요청: 듣기 문제를 풀고 노트의 단어를 눌렀을 때 뜻이 안 나오는 것을 찾아 넣기, 각 스테이지 복습 페이지의 단어·표현·문법 점검.
 - 찾는 법: 5177 페이지 안에서 12개 사건(+도서관)의 질문·노트 줄·대답 문단·증거 문장·소지품 문장을 모두 모아, 게임과 같은 방식(2–4단어 표현 먼저)으로 뜻이 없는 단어를 셈. 처음 49개.
@@ -131,12 +135,12 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 사용자 지시 대기.
 
-## 2026-12-14 · Claude · (이 커밋) — 첫 사건: 안내 먼저, 그다음 토비의 첫 말
+## 2026-12-14 · Claude · bfe1676 — 첫 사건: 안내 먼저, 그다음 토비의 첫 말
 - 사용자 지적("튜토리얼이 나오고 토비의 멘트가 나와야하지 않을까?"): 토비의 첫 말이 먼저 들리고 끝난 뒤 재생·가 안내가 떴다. 이제 첫 말풍선은 글만 먼저 나오고 목소리는 기다린다(`playLines` → `caseGuide.holdIntro`). 재생 → 가 안내를 넘기면 0.35초 뒤 목소리가 나온다. 안내가 끝나 있거나(다시 들어옴, Esc, 이미 본 단계) 첫 사건이 아니면 예전처럼 바로 말한다.
 - 확인(5177, 리셋 + 튜토리얼 초기화): 사건 시작 → 말풍선이 뜨고 목소리 없이 `재생` 안내 → 탭 → `가` 안내(아직 조용) → 탭 → 안내가 닫히고 토비 목소리 시작. 인라인 스크립트 검사 ok 2. 5176 반영.
 - **다음**: 단어 카드 시안(A·B·C) 선택 대기.
 
-## 2026-12-14 · Claude · (이 커밋) — 단어 카드 사전식 여러 뜻 시안
+## 2026-12-14 · Claude · bfe1676 — 단어 카드 사전식 여러 뜻 시안
 - 사용자 요청("학습페이지 단어표현 상세하게 분석해서… 인터넷 단어사전 참고해서… 한 단어도 여러뜻이 있을 수 있으니까"): 지금 `WORDS`는 단어마다 사건에서 쓰인 한국어 뜻 하나뿐이고, 단어 카드(`studyCard`)의 품사는 그 뜻의 끝말로 짐작(`wordPos`). 218개(단어 149·표현 42·장소 14·숫자·시간 13).
 - 시안 `design/word-card-dict-options.html`(5179): A 품사별 모든 뜻 + 사건 뜻 표시, B 사건 뜻 크게 + 다른 뜻 펼치기, C 뜻마다 짧은 예문. 예시 단어 light·left·miss(‹ ›로 넘김).
 - 사용자 선택: A("A로 적용해줘"). 단어 카드(`studyCard`)에 `DICT`(단어별 `품사:뜻;뜻* / 품사:뜻`, `*`는 사건에서 쓰인 뜻)·`wordDict()`를 더하고, 있으면 품사별 번호 목록 + 사건 뜻 꿀색·"사건" 표시, 없으면 예전처럼 한 뜻. 인라인 스크립트 검사 ok 2. 아직 `DICT`는 비어 있음.
@@ -146,7 +150,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 못 한 것: 163개 뜻을 하나하나 사람 눈으로 다시 보지는 않음(사전 결과에서 골라 적음).
 - **다음**: 시안 파일 `design/word-card-dict-options.html` 삭제 승인 받기.
 
-## 2026-12-14 · Claude · (이 커밋) — 첫 사건 안내: 같은 화면은 이어서, 말풍선 버튼은 누르지 않아도 됨
+## 2026-12-14 · Claude · bfe1676 — 첫 사건 안내: 같은 화면은 이어서, 말풍선 버튼은 누르지 않아도 됨
 - 사용자 요청("같은 화면에 나오는 튜토리얼은 한번에 쭉… 말풍선의 다시듣기버튼과 번역버튼도 강제로 누르게 하지말고 그냥 가이드만… 차례대로 같이 천천히, 따로따로 나오지말고"):
   - `again`(재생)·`ko`(가)는 탭 단계: 아무 데나 누르면 넘어가고 버튼은 눌리지 않는다.
   - 한 단계를 마쳤을 때 다음 단계가 지금 화면에 있으면(`finish` → `glide`) 어둠을 걷지 않고 밝은 곳·발·글 상자가 0.7초 동안 천천히 옮겨 간다(글은 서서히 나타남, 밝은 구멍은 SVG 값을 보간). 다음 단계가 아직 없으면(질문 버튼이 나오기 전, 노트가 열리기 전) 예전처럼 닫혔다가 그때 나온다. 밀기 단계는 그대로.
@@ -154,13 +158,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 못 한 것: 옮겨 가는 움직임 자체는 눈으로 못 봄(뒤 탭이라 프레임이 멈춤; 프레임이 멈춰도 시간이 지나면 끝나게 함).
 - **다음**: 사용자 지시 대기.
 
-## 2026-12-14 · Claude · (이 커밋) — 토스트는 위에: 아래에 뜬 말풍선을 따라 내려가지 않음
+## 2026-12-14 · Claude · bfe1676 — 토스트는 위에: 아래에 뜬 말풍선을 따라 내려가지 않음
 - 사용자 요청("상단에 떠야하는 토스트 알럿창이 탐정 말풍선이 아래 뜨면 같이 아래로 가는 현상"): `placeTopNotes()`가 말풍선이 있으면 늘 그 아래로 토스트·발견 알림을 내리던 것을, 말풍선이 토스트 자리(위쪽)와 겹칠 때만 내리게. 화면 아래쪽에 뜬 말풍선(탐정 머리 위 등)이면 위(58px) 그대로. 앱이 확대(zoom)돼 있어도 위치가 맞게 앱 픽셀로 나눔.
 - 확인(5177): 토비 말풍선(위 58–229) → 토스트 259px(그 아래). 말풍선을 아래(478–649)로 옮기면 토스트 58px(위). 되돌리면 다시 259px. 인라인 스크립트 검사 ok 2. 5176 반영.
 - 못 한 것: 실제로 탐정 말풍선이 아래에 뜨는 장면(포피 거리 등)에서 토스트가 뜨는 순간은 직접 보지 않음(말풍선 위치를 옮겨서 확인).
 - **다음**: 사용자 지시 대기.
 
-## 2026-12-14 · Claude · (이 커밋) — 첫 사건 안내는 한 번만, 밀기 안내는 손가락만 움직임
+## 2026-12-14 · Claude · bfe1676 — 첫 사건 안내는 한 번만, 밀기 안내는 손가락만 움직임
 - 사용자 요청("스테이지 풀던거 다시 진입했는데 튜토리얼이 또 뜨는 문제 해결. 처음 한번만"): 첫 사건 안내(`caseGuide`)가 한 줄이라도 나오면 `detective.caseGuideOn`을 남긴다. 사건을 나갔다가(또는 새로고침해) 다시 들어오면 남은 단계를 모두 끝난 것으로 저장하고 더 띄우지 않는다. 사건 목록이 보이면 그때도 끝낸다. 예전 저장(단계 목록이 비어 있지 않음)도 이미 본 것으로 친다. `플레이 방법 다시 보기`·`튜토리얼 초기화`·미리보기 `튜토리얼`은 표시를 지워 처음부터 다시 나온다.
 - 사용자 요청("옆으로 밀어보는 튜토리얼은 화면이 움직일게 아니라 손가락이 움직이게"): `dragDemo`가 공원 그림을 밀지 않고 발(손가락)만 좌우 70px 오간다.
 - 사용자 요청("노트에 있는 모든 튜토리얼 가이드는 연속으로 나오게, 정답맞추는 버튼까지 나오고 플레이어가 문제를 풀게끔"): 노트 안내 `다시 듣기 → 1× → 단어 은행 → 기록 완료`가 아무 데나 누르면 넘어가며 이어서 나온다. 단어를 직접 눌러야 넘어가던 `bank`와 빈칸을 다 채워야 나오던 `finish`도 탭으로 넘어가고, 그 뒤 플레이어가 혼자 채운다.
