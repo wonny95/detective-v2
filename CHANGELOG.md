@@ -11,6 +11,12 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-14 · Claude · (이 커밋) — 안 쓰는 시안·그림 정리
+
+- 사용자 승인("응, 모두 지워")으로 휴지통에 보냄: 시안 `design/tutorial-highlight-options.html`·`tutorial-highlight-options/`·`me-scroll-options.html`·`despina-model-compare.html`·`despina-model-compare/`, 옛 은행 원본 `assets/places/lostchild/bank-gemini-original.jpg`, 옛 다람쥐 앞발 시트 `assets/ui/pointer-paws-back-higgsfield-original.png`, 마이에서 빠진 잎 배경 `assets/ui/idcard/bg-leaves.webp`. 게임·스크립트에서 쓰는 곳 없음을 확인. 그림 README·HANDOFF를 맞춤.
+- 남은 것: 옛 다람쥐 앞발 `assets/ui/tutorial-paw.png`과 `scripts/cut-tutorial-paw.py`(이제 원본 시트가 없어 돌지 않음)는 이번 목록에 없어 그대로 둠.
+- **다음**: 사용자 지시 대기.
+
 ## 2026-12-14 · Claude · (이 커밋) — 복습 '다시 들을 문장'을 사건 노트 모양으로
 
 - 사용자 요청("이 화면 ui디자인 개선 필요", 시안 `design/review-missed-redesign-options.html` 중 **B · 사건 노트 그대로** 선택).

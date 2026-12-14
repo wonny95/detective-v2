@@ -74,7 +74,7 @@ Warm dark brown outer band, golden ochre inner band, both strong opaque textured
 - `tutorial-paw.webp`(지금 쓰는 손): 달튼(생쥐 탐정)의 오른손 뒷모습, 주황 털·파란 재킷과 크림 셔츠 소매(사용자 요청 2026-12-14: 다람쥐 손 대신 생쥐 손). 원본 `tutorial-paw-mouse-gemini-original.jpg`(Gemini, 프롬프트 `design/tutorial-paw-mouse-prompt.txt`, 포즈 참조 `design/tutorial-paw-pose-reference.png` + `assets/characters/dalton-point.webp`)를 `scripts/cut-tutorial-paw-mouse.py`로 잘라 긴 변 200px, 손끝이 폭의 25%(안내 화면들이 이 위치로 맞춤).
 - 아래 두 줄은 예전 다람쥐 손(더 이상 쓰지 않음).
 
-- `pointer-paws-back-higgsfield-original.png`: 탐정 앞발 뒷모습 6개를 그린 Higgsfield 시트(마젠타 배경, 왼발). job 번호는 적어 두지 않았다.
+- 옛 다람쥐 앞발 시트 `pointer-paws-back-higgsfield-original.png`는 달튼 손(`tutorial-paw-mouse-gemini-original.jpg`)으로 바꾼 뒤 휴지통으로 보냄(사용자 승인 2026-12-14).
 - `tutorial-paw.png`: 위 시트의 위쪽 가운데 발을 `scripts/cut-tutorial-paw.py`로 자르고 좌우 반전한 오른발(긴 변 200px, 사용자 결정: 오른손 2). 튜토리얼 시연(`TUT_DEMO`)에서 버튼을 누르는 손가락. 손끝은 그림 폭의 25.8%(`PAW_TIP`).
 
 ## 제작
