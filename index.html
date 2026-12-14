@@ -2761,7 +2761,19 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 /* the detective's words in the street (the way he turns, a shut door): the game's own detective bubble, in its own place
    just above the bottom tabs (user request 2026-12-11) */
 .walk .bubble.wk-dal{z-index:6}
+.walk.top .bubble.say.det.wk-dal{top:var(--py, 40%);bottom:auto;left:var(--px, 50%);right:auto;width:max-content;max-width:min(300px,calc(100% - 20px));max-height:none;padding:16px 18px 12px 64px;font-size:15px;line-height:1.35;transform:translate(-50%,-100%);transform-origin:50% 100%;animation-name:wk-say-pop}
+@keyframes wk-say-pop{from{opacity:0;transform:translate(-50%,-100%) scale(.3)}40%{opacity:1}}
+.walk.top .bubble.say.det.wk-dal .say-face{left:14px;top:14px;width:40px;height:40px}
+/* a low bubble squeezed the 608-row side pieces some 23 times, the pencil edge went pale and broke from the corners
+   (user report 2026-12-14): short sides (150 rows, as the corners) here. Its tail points down at his head (--tx) */
+.walk.top .bubble.wk-dal::before{--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp)}
+.walk.top .bubble.say.det.wk-dal::after{display:block;left:var(--tx, 50%);bottom:-21px;transform:translateX(-50%)}
 .walk .wk-enter{position:absolute;left:50%;top:52%;z-index:3;transform:translate(-50%,-50%);width:auto;min-width:150px;padding-inline:28px;justify-content:center}
+/* on the map: a round button like the arrows, the plate of the arrows with the hand-drawn "in" icon (user pick 2026-12-14,
+   enter-icon-gemini-original.jpg) */
+.walk .wk-enter.round{width:72px;height:72px;min-width:0;padding:0;border:0;border-radius:50%;background:url(assets/places/lostchild/street/arrow-plate.webp) center/100% 100% no-repeat;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 2px rgba(60,35,20,.25))}
+.walk .wk-enter.round img{width:32px;height:37px;display:block;pointer-events:none}
+.walk .wk-enter.round:hover{filter:drop-shadow(0 2px 2px rgba(60,35,20,.25)) brightness(1.05)}
 .walk .wk-back{position:absolute;right:12px;bottom:14px;z-index:3}
 .walk [hidden]{display:none!important}
 /* the walk on the town map seen from above (user decision 2026-12-11, design/lost-child-mapwalk.html): the map fills the
@@ -3952,9 +3964,10 @@ const KIT_ASK = { en:'Did you see this little kitten?', ko:'이 아기 고양이
 const KITTEN_CASE = {
   start:'pebble',
   noBoard:true,   // no deduction board: walking the way and finding her is the solving
-  silent:true,    // no recordings yet: the browser's voice
+  silent:true,    // a line without a file is read out by the browser's voice (every line is recorded now, 2026-12-14; audio/kitten/)
   people:{
     pebble: { id:'pebble', name:'Mrs. Pebble', ko:'고양이 페블 아주머니', job:'의뢰인', place:'kbooks', witness:true, required:true, pitch:1.1, voice:2, bg:'#F4E3D3',
+      audio:Object.fromEntries(['hello', 'p0', 'fur', 'hat', 'scarf', 'yes', 'no-fur', 'no-hat', 'no-scarf', 'end', 'end1', 'end3'].map(key => [key, `audio/kitten/pebble-${key}.mp3`])),   // Sloane (user pick 2026-12-14, in place of Naomi), plain voice
       hello:[ { key:'hello', en:'Detective! Please help me!', ko:'탐정! 제발 도와줘요!' } ],
       questions:[], notes:{}, bank:{}, answers:{},
       actions:[
@@ -3967,6 +3980,7 @@ const KITTEN_CASE = {
     },
     // the bookstore's owner (the robbery case's Betty, her picture; no recordings of these lines yet)
     betty: { id:'betty', name:'Betty Bear', ko:'곰 베티', job:'서점 주인', place:'kbooks', witness:true, required:true, pitch:1.1, voice:2, bg:'#E9DCC8',
+      audio:{ hello:'audio/kitten/betty-hello.mp3', b1:'audio/kitten/betty-b1.mp3' },   // Vera, as in the robbery case (2026-12-14)
       hello:[ { key:'hello', en:'Oh no! A little kitten is lost?', ko:'어머! 아기 고양이가 없어졌어?' } ],
       questions:[ { id:'b1', ...KIT_ASK } ],
       needs:{ b1:['!mtdone:pebble'] },   // with the poster to show
@@ -3978,6 +3992,7 @@ const KITTEN_CASE = {
       actions:[]
     },
     gray: { id:'gray', name:'Mrs. Gray', ko:'코끼리 그레이 아주머니', job:'카페 주인', place:'kcafe', witness:true, required:true, pitch:.95, voice:2, bg:'#E3E1DC',
+      audio:{ hello:'audio/kitten/gray-hello.mp3', d1:'audio/kitten/gray-d1.mp3' },   // Opal (user pick 2026-12-14)
       hello:[ { key:'hello', en:'Welcome! Some hot chocolate?', ko:'어서 와요! 핫초코 한 잔?' } ],
       questions:[ { id:'d1', ...KIT_ASK } ],
       needs:{ d1:['!mtdone:pebble'] },
@@ -3988,6 +4003,7 @@ const KITTEN_CASE = {
       actions:[]
     },
     flora: { id:'flora', name:'Flora', ko:'플라밍고 플로라', job:'꽃집 주인', place:'kflowers', witness:true, required:true, pitch:1.2, voice:3, bg:'#F6E4D6',
+      audio:{ hello:'audio/kitten/flora-hello.mp3', e1:'audio/kitten/flora-e1.mp3' },   // Romy (user pick 2026-12-14)
       hello:[ { key:'hello', en:'Hello! Look at all my winter flowers.', ko:'안녕! 내 겨울 꽃들 좀 봐.' } ],
       questions:[], notes:{}, bank:{}, answers:{},
       poses:{ e1:'poster' },   // her line's pose (the line's mood), put back when he leaves her
@@ -3998,6 +4014,7 @@ const KITTEN_CASE = {
     },
     // Poppy comes out from behind the flowers once Flora has said she is there (the thought's quiet unlock)
     poppy: { id:'poppy', name:'Poppy', ko:'아기 고양이 포피', job:'아이', place:'kflowers', witness:true, bang:true, pitch:1.45, voice:4, bg:'#F7E6DA',
+      audio:{ hello:'audio/kitten/poppy-hello.mp3', end2:'audio/kitten/poppy-end2.mp3' },   // Luna (user pick 2026-12-14)
       hello:[ { key:'hello', mood:'hush', en:"Shh! It's a surprise. It's Mommy's birthday today!", ko:'쉿! 깜짝 선물이야. 오늘 엄마 생일이거든!' } ],
       questions:[], notes:{}, bank:{}, answers:{},
       // design 9절 8: the detective's "Let's take Poppy to her mom." and back to the bookstore (the ending)
@@ -4006,13 +4023,16 @@ const KITTEN_CASE = {
     // the wrong shops (design 4절): someone there who did not see her; no blanks, no way shown
     // they look at the poster while they say it, as Flora (user request 2026-12-12)
     nora: { id:'nora', name:'Nora', ko:'고슴도치 노라', job:'은행원', place:'kbank', witness:true, pitch:1.1, voice:2, bg:'#E6E0D6',
+      audio:{ ask:'audio/kitten/nora-ask.mp3' },   // Quinn (user pick 2026-12-14)
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
       actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"Sorry, I didn't see her. It's very busy today.", ko:'미안해요, 못 봤어요. 오늘은 정말 바쁘거든요.' } ] } ] },
     tess: { id:'tess', name:'Tess Turtle', ko:'거북 테스', job:'장난감 가게 주인', place:'ktoys', witness:true, pitch:.9, voice:1, bg:'#DDE8D8',
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
+      audio:{ ask:'audio/kitten/tess-ask.mp3' },   // Callan, as in the umbrella case (2026-12-14)
       actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"No, I didn't see her. Many kids came today, but no kittens.", ko:'아니, 못 봤어. 오늘 아이들이 많이 왔지만 아기 고양이는 없었어.' } ] } ] },
     pip: { id:'pip', name:'Pip Sparrow', ko:'참새 핍', job:'우체국 직원', place:'kpost', witness:true, pitch:1.5, voice:2, bg:'#DCEBF3',
       hello:[], questions:[], notes:{}, bank:{}, answers:{}, poses:{ ask:'poster' },
+      audio:{ ask:'audio/kitten/pip-ask.mp3' },   // Pixie, as in the violin case (2026-12-14)
       actions:[ { id:'ask', ...KIT_ASK, when:['!mtdone:pebble'], lines:[ { key:'ask', mood:'poster', en:"No, I didn't see a kitten. I only see letters here!", ko:'아니, 아기 고양이는 못 봤어. 여긴 편지뿐이야!' } ] } ] }
   },
   // the poster's lines (design 5절 p1): shown as they are said, as the robbery case's (user decision 2026-12-11; was heard only)
@@ -4075,7 +4095,7 @@ const KITTEN_CASE = {
   deduce:{ people:[], places:[], things:[], colors:[], times:[], suspects:[], qs:[], miss:{ en:"Hmm… that doesn't fit.", ko:'음… 그건 맞지 않아.' } },
   // design 7절: back to the bookstore with Poppy (not walked), the flowers for her mother
   ending:{ handoff:[
-    { to:'pebble', visit:{ pebble:{ place:'kbooks', x:43, floor:97, height:31 }, poppy:{ place:'kbooks', x:55, floor:97, height:18, mood:'flower' } },
+    { to:'pebble', visit:{ pebble:{ place:'kbooks', x:43, floor:97, height:31 }, poppy:{ place:'kbooks', x:55, floor:97, height:18, mood:'flower' }, betty:{ place:'kbooks', away:true } },
       open:{ who:'pebble', key:'end1', en:'Poppy! There you are!', ko:'포피! 여기 있었구나!' },
       lines:[ { who:'poppy', key:'end2', mood:'flower', en:'Happy birthday, Mommy! These are for you.', ko:'엄마, 생일 축하해! 이거 엄마 거야.' },
         { who:'pebble', key:'end3', en:'Oh, Poppy… Thank you. And thank you so much, Detective!', ko:'어머, 포피… 고마워. 탐정도 정말 고마워요!' } ] }
@@ -4083,26 +4103,26 @@ const KITTEN_CASE = {
   // the street view (design 4절, from design/lost-child-walk.html E): the town's spots and blocks, the two walks, and
   // which place each shop's door opens; the closed buildings and the houses only say why not
   walk:{
-    // where he can stand; door: only where the town picture (townmap.webp) has that building's door on that side
-    spots:{
-      start:{ x:130, y:866, go:[, 'sw'], door:{ 0:'BOOKS' } },
-      sw:{ x:555, y:866, go:['midW', 'bakery', 'southW', 'start'] },
-      midW:{ x:555, y:685, go:['nw', , 'sw'], door:{ 1:'CAFE', 3:'TOYS' } },
-      nw:{ x:555, y:376, go:['northW', 'north', 'midW', 'west'] },
-      north:{ x:840, y:376, go:[, 'ne', , 'nw'], door:{ 0:'FLOWERS', 2:'POST OFFICE' } },
-      ne:{ x:1105, y:376, go:['northE', 'east', 'midE', 'north'] },
-      midE:{ x:1105, y:685, go:['ne', , 'se'], door:{ 1:'BANK' } },
-      se:{ x:1105, y:866, go:['midE', 'hospital', 'southE', 'bakery'] },
+    // where he can stand; door: only where the town picture (townmap-top.webp) has that building's door on that side
+    spots:{   // each in the middle of the painted road (measured on townmap-top.webp, user request 2026-12-14 "길 중앙정렬")
+      start:{ x:130, y:854, go:[, 'sw'], door:{ 0:'BOOKS' } },
+      sw:{ x:556, y:852, go:['midW', 'bakery', 'southW', 'start'] },
+      midW:{ x:553, y:685, go:['nw', , 'sw'], door:{ 1:'CAFE', 3:'TOYS' } },
+      nw:{ x:555, y:361, go:['northW', 'north', 'midW', 'west'] },
+      north:{ x:840, y:358, go:[, 'ne', , 'nw'], door:{ 0:'FLOWERS', 2:'POST OFFICE' } },
+      ne:{ x:1106, y:361, go:['northE', 'east', 'midE', 'north'] },
+      midE:{ x:1108, y:685, go:['ne', , 'se'], door:{ 1:'BANK' } },
+      se:{ x:1108, y:850, go:['midE', 'hospital', 'southE', 'bakery'] },
       // in front of the two doors drawn on Main Street (user report 2026-12-11: he walked past them)
-      bakery:{ x:740, y:866, go:[, 'se', , 'sw'], door:{ 2:'BAKERY' } },
-      hospital:{ x:1280, y:866, go:[, 'eastS', , 'se'], door:{ 2:'HOSPITAL' } },
-      west:{ x:130, y:376, go:[, 'nw'], door:{ 0:'SCHOOL' } },
-      northW:{ x:555, y:256, go:[, , 'nw'] },
-      northE:{ x:1105, y:256, go:[, , 'ne'] },
-      east:{ x:1480, y:376, go:[, , , 'ne'], door:{ 0:'LIBRARY', 2:'house' } },
-      eastS:{ x:1480, y:866, go:[, , , 'hospital'], door:{ 0:'house' } },
-      southW:{ x:555, y:1060, go:['sw'] },
-      southE:{ x:1105, y:1060, go:['se'] }
+      bakery:{ x:740, y:850, go:[, 'se', , 'sw'], door:{ 2:'BAKERY' } },
+      hospital:{ x:1280, y:846, go:[, 'eastS', , 'se'], door:{ 2:'HOSPITAL' } },
+      west:{ x:130, y:347, go:[, 'nw'], door:{ 0:'SCHOOL' } },
+      northW:{ x:556, y:256, go:[, , 'nw'] },
+      northE:{ x:1108, y:256, go:[, , 'ne'] },
+      east:{ x:1480, y:355, go:[, , , 'ne'], door:{ 0:'LIBRARY', 2:'house' } },
+      eastS:{ x:1480, y:847, go:[, , , 'hospital'], door:{ 0:'house' } },
+      southW:{ x:556, y:1060, go:['sw'] },
+      southE:{ x:1108, y:1060, go:['se'] }
     },
     shops:{ BOOKS:[30,620,200,145], TOYS:[300,600,170,165], CAFE:[640,600,170,165], FLOWERS:[740,120,200,150], 'POST OFFICE':[740,440,200,140], BANK:[1190,600,180,165] },
     closed:{ SCHOOL:[30,90,210,180], LIBRARY:[1390,110,180,160], BAKERY:[640,930,200,150], HOSPITAL:[1190,930,180,160] },
@@ -7537,7 +7557,14 @@ const MOUTHS = {
   gray:{closed:[168,182,111,51], open:[168,182,111,51]},
   flora:{closed:[85,91,74,84], open:[85,91,74,84]},
   lulu:{closed:[135,177,116,70], open:[135,177,116,70]},
-  bo:{closed:[158,213,61,32], open:[158,213,61,32]}
+  bo:{closed:[158,213,61,32], open:[158,213,61,32]},
+  // the lost kitten case's poster poses (scripts/make-poster-mouths.py: one Gemini picture of all six talking)
+  'betty:poster':{closed:[110,229,180,99], open:[110,229,180,99]},
+  'gray:poster':{closed:[122,191,158,49], open:[122,191,158,49]},
+  'flora:poster':{closed:[115,107,107,112], open:[115,107,107,112]},
+  'nora:poster':{closed:[134,281,202,92], open:[134,281,202,92]},
+  'tess:poster':{closed:[237,242,88,53], open:[237,242,88,53]},
+  'pip:poster':{closed:[149,211,147,92], open:[149,211,147,92]}
 };
 // part: whose mouth it is in a picture of two (data-part, 'main' for the picture's own person)
 function spriteMouth(id, part){
@@ -9965,6 +9992,9 @@ $('#evidenceBack').onclick = () => {
 const lockedTabLine = () => toast(recordLocked() ? '기록을 완료하면 열 수 있어요.' : '대화가 끝난 뒤에 열 수 있어요.');
 $('#mapTab').onclick = () => { if(talkLocked()) return lockedTabLine();
   if(walkView?.walking() && $('#app').classList.contains('notes-open')) return closeNotes();   // the notebook over the street: back to it
+  // on the street the 지도 tab stays (user request 2026-12-14): pressed again it no longer drops him back inside the shop
+  // behind; he leaves the street by a door, or by the back button
+  if(walkView?.walking() && $('#sheet-map').classList.contains('open')) return;
   openSheet($('#sheet-map').classList.contains('open') ? null : 'map'); };
 $('#acornHint').onclick = () => {
   if(walkView && $('#app').classList.contains('map-open')) return walkView.hint();
@@ -10198,7 +10228,8 @@ $('.map-stage').addEventListener('click', e => { if(mapDrag?.moved){ e.stopPropa
 const placeIdOf = id => S.visit[id]?.place || spk(id).place;
 const positionOf = id => S.visit[id] || NPC_POSITIONS[id];
 // a visit with from: not there until that flag is up (the lighting: the others come round Ella as the camera pulls back)
-const isAway = id => !!S.visit[id]?.from && !S.flags.has(S.visit[id].from) || ((S.visit[id] ? S.visit[id].gone : spk(id).gone) || []).some(cond);
+// visit.away: out of the scene for that ending round (kitten: Betty leaves the bookshop to mother and child, user request 2026-12-14)
+const isAway = id => !!S.visit[id]?.away || !!S.visit[id]?.from && !S.flags.has(S.visit[id].from) || ((S.visit[id] ? S.visit[id].gone : spk(id).gone) || []).some(cond);
 // one who only joins the ending (joins: Evan owning up, drawn into the interview room's picture) is not there before or
 // after it: else his empty sprite's name tag sat under the room's own name, in both rooms (user report 2026-11-30)
 const peopleAt = placeId => S.met.filter(id => placeIdOf(id) === placeId && !isAway(id) && (ending || !spk(id).joins));
@@ -16881,15 +16912,15 @@ var walkView = WALK && (() => {
   const KEEP = 'detective.walk.' + (CASE_PARAMS[CASE_ID] || CASE_ID);
   let leg = -1, at = LEGS[0].at, dir = LEGS[0].dir, busy = false, mode = 'street', whole = false, pos = { x:SPOTS[at].x, y:SPOTS[at].y }, sayT, shown = false;
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for(const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
-  const map = $('map');
-  el('rect', { x:-1600, y:-1200, width:4800, height:3600, fill:'#FAF8F3' }, map);
+  const map = $('map'), world = el('g', {}, map);   // world: the town, turned round him close up (B안); arrows and he over it, upright
+  el('rect', { x:-1600, y:-1200, width:4800, height:3600, fill:'#FAF8F3' }, world);
   const ROADS = [[0,790,1600,110],[0,300,1600,110],[500,0,110,1200],[1050,0,110,1200]];
-  ROADS.forEach(([x,y,w,h]) => el('rect', { x:x-16, y:y-16, width:w+32, height:h+32, fill:'#E2D4BC' }, map));
-  ROADS.forEach(([x,y,w,h]) => el('rect', { x, y, width:w, height:h, fill:'#858C95' }, map));
-  [555,1105].forEach(cx => [355,845].forEach(cy => { for(let k = 0; k < 5; k++){ const o = -46 + k*20; [-1,1].forEach(s => { el('rect', { x:cx+s*78-12, y:cy+o, width:24, height:11, fill:'#fff' }, map); el('rect', { x:cx+o, y:cy+s*78-12, width:11, height:24, fill:'#fff' }, map); }); } }));
+  ROADS.forEach(([x,y,w,h]) => el('rect', { x:x-16, y:y-16, width:w+32, height:h+32, fill:'#E2D4BC' }, world));
+  ROADS.forEach(([x,y,w,h]) => el('rect', { x, y, width:w, height:h, fill:'#858C95' }, world));
+  [555,1105].forEach(cx => [355,845].forEach(cy => { for(let k = 0; k < 5; k++){ const o = -46 + k*20; [-1,1].forEach(s => { el('rect', { x:cx+s*78-12, y:cy+o, width:24, height:11, fill:'#fff' }, world); el('rect', { x:cx+o, y:cy+s*78-12, width:11, height:24, fill:'#fff' }, world); }); } }));
   const ROOF = { BOOKS:'#B5563F', TOYS:'#4C86B8', CAFE:'#8C5A3A', FLOWERS:'#8FB59B', 'POST OFFICE':'#9C4A3C', BANK:'#9A9A96', SCHOOL:'#C08A4A', LIBRARY:'#6E7C93', BAKERY:'#C9975B', HOSPITAL:'#C5CDD2' };
   function build(id, [x,y,w,h], sign){
-    const g = el('g', {}, map), r = h * .5;
+    const g = el('g', {}, world), r = h * .5;
     el('rect', { x:x+6, y:y+r-4, width:w-12, height:h-r+4, fill:sign ? '#FBEFD6' : '#E9E6E0', stroke:'#6A4A3C', 'stroke-width':4 }, g);
     el('rect', { x, y, width:w, height:r, rx:6, fill:sign ? ROOF[id] : '#B9BEC3', stroke:'#6A4A3C', 'stroke-width':4 }, g);
     if(sign) id.split(' ').forEach((t, i, a) => el('text', { x:x+w/2, y:y+r+(h-r)/2+9+(i-(a.length-1)/2)*26 }, g).textContent = t);
@@ -16897,18 +16928,20 @@ var walkView = WALK && (() => {
   HOUSES.forEach(b => build('house', b));
   Object.entries(CLOSED).forEach(([k, b]) => build(k, b, true));
   Object.entries(SHOPS).forEach(([k, b]) => build(k, b, true));
-  // the hand-drawn town (townmap-v7-gemini-original.jpg, user OK 2026-12-11) over the old stand-in drawing; arrows on it
+  // the hand-drawn town over the old stand-in drawing: seen straight down, no letters, the outskirts all round so it can
+  // turn (townmap-top-gemini-original.jpg, user OK 2026-12-14; the town of townmap.webp at the same place, -700…2300 ×
+  // -600…1800). The names are laid over it, upright (namesG)
   const TOP = true;
-  el('image', { href:'assets/places/lostchild/townmap.webp', width:1600, height:1200 }, map);
+  el('image', { href:'assets/places/lostchild/townmap-top.webp', x:-700, y:-600, width:3000, height:2400 }, world);
   // the buildings of the picture can be tapped (design 4절: the detective's word on each, or he turns to its door)
   [...HOUSES.map(b => ['house', b]), ...Object.entries(CLOSED), ...Object.entries(SHOPS)].forEach(([id, [x, y, width, height]]) =>
-    el('rect', { class:'wk-building', 'data-id':id, x, y, width, height, fill:'transparent' }, map).addEventListener('click', () => tapBuilding(id)));
-  // the names, large, over the painted signs: shown on 전체 지도 only (namesG)
+    el('rect', { class:'wk-building', 'data-id':id, x, y, width, height, fill:'transparent' }, world).addEventListener('click', () => tapBuilding(id)));
+  // the names over the shops, always upright: the picture has none (NAMES: each label and where it stands)
   const SIGN_AT = { BOOKS:[131,718], TOYS:[385,684], CAFE:[725,739], FLOWERS:[840,229], 'POST OFFICE':[840,490], BANK:[1285,745], SCHOOL:[135,214], LIBRARY:[1452,216], BAKERY:[752,1040], HOSPITAL:[1290,1008] };
-  const namesG = el('g', { class:'wk-names', style:'pointer-events:none', display:'none' }, map);
-  Object.entries(SIGN_AT).forEach(([id, [x, y]]) => { const rows = id.split(' '), w = Math.max(...rows.map(t => t.length)) * 35 + 34, h = rows.length * 54 + 20;
-    el('rect', { x:x - w / 2, y:y - h / 2, width:w, height:h, rx:12, fill:'#FFF3DA', stroke:'#4A2F24', 'stroke-width':5 }, namesG);
-    rows.forEach((t, i) => el('text', { x, y:y + 18 + (i - (rows.length - 1) / 2) * 54 }, namesG).textContent = t); });
+  const namesG = el('g', { class:'wk-names', style:'pointer-events:none' }, world);
+  const NAMES = Object.entries(SIGN_AT).map(([id, [x, y]]) => { const g = el('g', {}, namesG), rows = id.split(' '), w = Math.max(...rows.map(t => t.length)) * 35 + 34, h = rows.length * 54 + 20;
+    el('rect', { x:x - w / 2, y:y - h / 2, width:w, height:h, rx:12, fill:'#FFF3DA', stroke:'#4A2F24', 'stroke-width':5 }, g);
+    rows.forEach((t, i) => el('text', { x, y:y + 18 + (i - (rows.length - 1) / 2) * 54 }, g).textContent = t); return [g, x, y]; });
   const arrowsG = el('g', {}, map);
   const team = el('g', { style:'pointer-events:none' }, map);
   // Dalton on the small map: turned the way he faces (the left side is the right one mirrored), walking
@@ -16925,34 +16958,65 @@ var walkView = WALK && (() => {
   // goes after a while, the way he turns when he gets there
   function say(en, stay){ const b = $('dal'); clearTimeout(sayT);
     b.innerHTML = `<img class="say-face" src="assets/ui/icons-v2/dalton.webp" alt=""><div class="bubble-copy"><span class="tag">Detective Dalton</span><span class="say-en">${esc(en)}</span></div>`;
-    b.hidden = true; void b.offsetWidth; b.hidden = false; tts(en); if(!stay) sayT = setTimeout(hush, 3200); }
+    b.hidden = true; void b.offsetWidth; b.hidden = false; placeSay(); tts(en); if(!stay) sayT = setTimeout(hush, 3200); }
   function hush(){ clearTimeout(sayT); $('dal').hidden = true; }
-  function tts(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u); }
+  // his lines recorded in the detective's voice (Grady, 2026-12-14, audio/kitten/README.md); the browser's voice only for
+  // a line without one. src set after new Audio(), as for every recording (the artifact build catches it)
+  const SAID = { 'Go straight.':'straight', 'Turn right.':'right', 'Go back.':'back', 'Turn left.':'left', "This is someone's house. We can't go in.":'house', "We can't go in here now.":'shut', "It's too far. Let's walk there first.":'far' };
+  const sayVoice = new Audio();
+  function tts(t){ sayVoice.pause(); if(window.speechSynthesis) speechSynthesis.cancel();
+    if(SAID[t]){ sayVoice.src = `audio/kitten/detective-walk-${SAID[t]}.mp3`; sayVoice.currentTime = 0; return sayVoice.play().catch(() => {}); }
+    if(!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u); }
   // the camera follows him, a little over a block across, wide enough for the signs on both sides of a street; 전체 지도
-  // shows the whole town. CLEAR: kept in sight above his feet (the next door's button); past the map's top edge then,
-  // more snow
-  const CLEAR = 250;
+  // shows the whole town. B안 (user pick 2026-12-14, "네비게이션처럼"): close up the town turns round him so the way he faces
+  // is always up and the arrows read as he hears them (left on the screen = Turn left); he stands low (LOW of the height
+  // down), seen from behind, the way ahead above him. 전체 지도 keeps north up. head: the way he faces in degrees while
+  // turnTo turns the town
+  const LOW = .7; let head = 0, turning = false;
+  const big = () => $('phone').classList.contains('mapbig');
+  const spin = () => big() ? 0 : -(turning ? head : dir * 90);
+  const facing = () => big() ? dir : 0;   // which picture of him, and which way is up on the screen
+  // a place on the town to where it is on the screen's own (unturned) map
+  // still: where the camera stays while he walks out of a door to it (comeOut); else it follows him
+  let still = null; const eyeAt = () => still || pos;
+  const toScr = ([x, y]) => { const a = spin() * Math.PI / 180, c = eyeAt(), dx = x - c.x, dy = y - c.y; return [c.x + dx * Math.cos(a) - dy * Math.sin(a), c.y + dx * Math.sin(a) + dy * Math.cos(a)]; };
   // the map's own size, not its box on the screen: the sheet opens scaled, and the first drawing is made while it does
   const sizeOf = () => ({ width:host.clientWidth || 400, height:host.clientHeight || 700 });
-  function view(){ if(!TOP || $('phone').classList.contains('mapbig')) return { x:0, y:0, w:1600, h:1200 };
+  function view(){ if(!TOP || big()) return { x:0, y:0, w:1600, h:1200 };
     const r = sizeOf(), ratio = r.width / r.height, h = Math.max(680, 440 / ratio), w = h * ratio;
-    return { x:Math.max(0, Math.min(1600 - w, pos.x - w / 2)), y:Math.min(Math.max(0, Math.min(1200 - h, pos.y - h * .55)), pos.y - CLEAR), w, h }; }
-  function paint(t = 0){ team.setAttribute('transform', `translate(${pos.x} ${pos.y})${TOP || $('phone').classList.contains('mapbig') ? '' : ' scale(2.6)'}`); if(!TOP) street(t); 
-    const beat = t ? Math.floor(t / STEP_PX) % 4 : 1, now = beat % 2 ? LOOK[dir] : STEPS[dir][beat / 2];   // t: how far he has walked
+    const c = eyeAt(); return { x:c.x - w / 2, y:c.y - h * LOW, w, h }; }
+  function paint(t = 0){ team.setAttribute('transform', `translate(${TOP ? toScr([pos.x, pos.y]).join(' ') : pos.x + ' ' + pos.y})${TOP || $('phone').classList.contains('mapbig') ? '' : ' scale(2.6)'}`); if(!TOP) street(t); 
+    const f = TOP ? facing() : dir, beat = t ? Math.floor(t / STEP_PX) % 4 : 1, now = beat % 2 ? LOOK[f] : STEPS[f][beat / 2];   // t: how far he has walked
     [...LOOK, ...STEPS.flat()].forEach(im => im.setAttribute('display', im === now ? 'inline' : 'none'));
     body.setAttribute('transform', `translate(0 ${t && beat % 2 ? -3 : 0})`);   // a little up as his feet pass each other
     const v = view(); map.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
-    if(TOP){ const big = $('phone').classList.contains('mapbig'); map.setAttribute('preserveAspectRatio', big ? 'xMidYMid meet' : 'xMidYMid slice'); placeEnter(v);
-      namesG.setAttribute('display', big ? 'inline' : 'none'); $('whole').setAttribute('aria-pressed', String(big)); $('whole').textContent = big ? '가까이 보기' : '전체 지도'; } }
+    if(TOP){ const big = $('phone').classList.contains('mapbig'), a = spin(); map.setAttribute('preserveAspectRatio', big ? 'xMidYMid meet' : 'xMidYMid slice');
+      world.setAttribute('transform', `rotate(${a} ${eyeAt().x} ${eyeAt().y})`);
+      NAMES.forEach(([g, x, y]) => g.setAttribute('transform', `rotate(${-a} ${x} ${y}) translate(${x} ${y}) scale(${big ? 1 : .46}) translate(${-x} ${-y})`)); placeEnter(v); placeSay(v);
+      $('whole').setAttribute('aria-pressed', String(big)); $('whole').textContent = big ? '가까이 보기' : '전체 지도'; } }
   // 들어가기 stands in front of the door he faces; where the shop's sign is there, on the roof past it (user request
   // 2026-12-11: the buttons hid the signs), its arrow too
   const OFF_SIGN = { BOOKS:[130,648], FLOWERS:[840,163], 'POST OFFICE':[840,408], SCHOOL:[135,150], LIBRARY:[1480,155], TOYS:[428,608] };
-  function placeEnter(v){ const b = $('gos').querySelector('.wk-enter'); if(!b) return; const r = sizeOf(), s = SPOTS[at], [vx, vy] = V[dir];
+  // a place on the screen's own map to pixels in the walk's box (the map drawn sliced close up, met on 전체 지도)
+  function pxOf(v, [x, y]){ const r = sizeOf(), big = $('phone').classList.contains('mapbig'), k = big ? Math.min(r.width / v.w, r.height / v.h) : Math.max(r.width / v.w, r.height / v.h);
+    return [(r.width - v.w * k) / 2 + (x - v.x) * k, (r.height - v.h * k) / 2 + (y - v.y) * k]; }
+  // his words over his head (user request 2026-12-14), kept inside the screen
+  function placeSay(v = view()){ const b = $('dal'); if(!TOP || b.hidden) return; const r = sizeOf(), [x, y] = toScr([pos.x, pos.y]), [px, py] = pxOf(v, [x, y - (big() ? 140 : 136)]), w = b.offsetWidth, half = w / 2 + 10;
+    const at = Math.max(half, Math.min(r.width - half, px)); b.style.setProperty('--px', at + 'px'); b.style.setProperty('--py', Math.max(b.offsetHeight + 8, py - 20) + 'px');
+    b.style.setProperty('--tx', Math.max(30, Math.min(w - 30, px - at + w / 2)) + 'px'); }   // the tail over his head, even when the bubble is kept in
+  function placeEnter(v){ const b = $('gos').querySelector('.wk-enter'); if(!b) return; const r = sizeOf(), s = SPOTS[at], [vx, vy] = V[facing()];
     b.style.visibility = $('phone').classList.contains('mapbig') ? 'hidden' : '';   // the whole town: too big a button there
     const big = $('phone').classList.contains('mapbig'), k = big ? Math.min(r.width / v.w, r.height / v.h) : Math.max(r.width / v.w, r.height / v.h), ox = (r.width - v.w * k) / 2, oy = (r.height - v.h * k) / 2;
-    const [ex, ey] = OFF_SIGN[s.door?.[dir]] || [s.x + vx * 130, s.y - 55 + vy * 100];
+    // close up (B안) straight ahead over his hat; on 전체 지도 (hidden there) the roof past the sign as before
+    const [ex, ey] = !big ? [s.x, s.y - 215] : OFF_SIGN[s.door?.[dir]] || [s.x + vx * 130, s.y - 55 + vy * 100];
     b.style.left = Math.max(84, Math.min(r.width - 84, ox + (ex - v.x) * k)) + 'px'; b.style.top = oy + (ey - v.y) * k + 'px'; }
-  function keep(d = dir){ try { localStorage.setItem(KEEP, JSON.stringify({ leg, at, dir:d })); } catch(e){} }
+  // out: he has gone in at the door behind him, so the map opens with him coming out of it
+  function keep(d = dir, out = false){ try { localStorage.setItem(KEEP, JSON.stringify({ leg, at, dir:d, out })); } catch(e){} }
+  // the map opened from a shop (user request 2026-12-14, "건물에서 나오는 모션"): he steps out of the door behind him to
+  // the road, the camera staying where he will stand
+  function comeOut(){ const s = SPOTS[at], back = (dir + 2) % 4, [vx, vy] = V[back]; if(!TOP || !(s.door || {})[back]) return;
+    still = { x:s.x, y:s.y }; pos = { x:s.x + vx * 88, y:s.y + vy * 88 }; busy = true; choices(); paint(); const me = opened;
+    setTimeout(() => { if(me !== opened){ still = null; pos = { x:s.x, y:s.y }; busy = false; return; } walk(s, () => { still = null; pos = { x:s.x, y:s.y }; busy = false; paint(); choices(); guide.begin(); }, 900); }, 350); }
   function choices(){
     $('gos').replaceChildren(); arrowsG.replaceChildren();
     if(!busy){ look = 0; backAt++; $('phone').classList.remove('looking'); yaw = dir * 90; gap = gapOf(dir); paint(); }
@@ -17187,7 +17251,9 @@ function lookBack(){ const a0 = look, t0 = performance.now(), ms = 220 + Math.ab
 $('phone').addEventListener('pointerdown', e => { if(mode !== 'street' || busy || held || e.button || !/^wk-street/.test(e.target.id)) return; backAt++; held = { id:e.pointerId, x:e.clientX, from:LOOK_MAX * Math.atanh(Math.max(-.98, Math.min(.98, look / LOOK_MAX))), el:e.target }; e.target.setPointerCapture(e.pointerId); });
 $('phone').addEventListener('pointermove', e => { if(!held || e.pointerId !== held.id) return; const dx = e.clientX - held.x; if(!held.on && Math.abs(dx) < 6) return; if(!held.on){ held.on = true; held.x += Math.sign(dx) * 6; $('phone').classList.add('looking'); hush(); } lookTo(LOOK_MAX * Math.tanh((held.from - (e.clientX - held.x) / held.el.clientWidth * 100) / LOOK_MAX)); });
 ['pointerup', 'pointercancel'].forEach(n => $('phone').addEventListener(n, e => { if(!held || e.pointerId !== held.id) return; held = null; if(look) lookBack(); else $('phone').classList.remove('looking'); }));
-function turnTo(d, done){ if(TOP){ busy = true; dir = d; paint(); return done(); } backAt++; look = 0; $('phone').classList.remove('looking'); busy = true; choices(); const y0 = yaw, g0 = gap, g1 = gapOf(d), dy = ((d * 90 - yaw) % 360 + 540) % 360 - 180, ms = Math.abs(dy) * 5.5, t0 = performance.now(); dir = d; if(!ms) return done();
+function turnTo(d, done){ if(TOP){ busy = true; choices(); const h0 = dir * 90, dy = ((d * 90 - h0) % 360 + 540) % 360 - 180, ms = big() ? 0 : Math.abs(dy) * 4, t0 = performance.now(); dir = d; if(!ms){ paint(); return done(); }
+    turning = true; head = h0;   // close up the town turns round him (B안)
+    return (function f(now){ const t = Math.min(1, (now - t0) / ms), e = t * t * (3 - 2 * t); head = h0 + dy * e; paint(); if(t < 1) requestAnimationFrame(f); else { turning = false; paint(); done(); } })(t0); } backAt++; look = 0; $('phone').classList.remove('looking'); busy = true; choices(); const y0 = yaw, g0 = gap, g1 = gapOf(d), dy = ((d * 90 - yaw) % 360 + 540) % 360 - 180, ms = Math.abs(dy) * 5.5, t0 = performance.now(); dir = d; if(!ms) return done();
   (function f(now){ const t = Math.min(1, (now - t0) / ms), e = t * t * (3 - 2 * t); yaw = y0 + dy * e; gap = g0 + (g1 - g0) * e; paint(); t < 1 ? requestAnimationFrame(f) : done(); })(t0); }
 function streetStep(d, to){ say(['Go straight.', 'Turn right.', 'Go back.', 'Turn left.'][(d - dir + 4) % 4], true); $('phone').classList.remove('mapbig');
   turnTo(d, () => walk(SPOTS[to], () => { at = to; busy = false; hush(); choices(); }, Math.max(950, 3.4 * Math.hypot(SPOTS[to].x - pos.x, SPOTS[to].y - pos.y)))); }
@@ -17204,11 +17270,13 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
   b.onclick = () => door ? face(d) : step(d); $('gos').append(b); }); }
   function topButtons(){ arrowsG.replaceChildren(); const s = SPOTS[at];
     [0, 1, 2, 3].forEach(d => { const door = (s.door || {})[d]; if(!linkOf(d) && !door) return;
-      if(d === dir && door){ const b = document.createElement('button'); b.type = 'button'; b.className = 'pill big wk-enter'; b.textContent = '들어가기'; b.onclick = () => enter(d, door); $('gos').append(b); return; }
-      const [vx, vy] = V[d], a = el('g', { class:'wk-arrow', 'data-d':d, transform:`translate(${(door && door !== 'TOYS' && OFF_SIGN[door] || [s.x + vx * 92, s.y - 55 + vy * 110]).join(' ')})`, role:'button', tabindex:0, 'aria-label':['위로', '오른쪽으로', '아래로', '왼쪽으로'][d] }, arrowsG);
+      if(d === dir && door){ const b = document.createElement('button'); b.type = 'button'; b.className = 'wk-enter round'; b.setAttribute('aria-label', '들어가기'); b.innerHTML = `<img src="${P}enter-icon-orange.webp" alt="">`; b.onclick = () => enter(d, door); $('gos').append(b); return; }
+      // close up every arrow stands round him, a door's too (user report 2026-12-14: one stood far off on the shop's roof)
+      // sd: the way it points on the screen (close up the way he faces is up, so it is the way he hears it)
+      const sd = big() ? d : (d - dir + 4) % 4, [vx, vy] = V[sd], a = el('g', { class:'wk-arrow', 'data-d':d, transform:`translate(${(big() && door && door !== 'TOYS' && OFF_SIGN[door] ? toScr(OFF_SIGN[door]) : [s.x + vx * 92, s.y - 55 + vy * 110]).join(' ')})`, role:'button', tabindex:0, 'aria-label':big() ? ['위로', '오른쪽으로', '아래로', '왼쪽으로'][d] : ['앞으로', '오른쪽으로', '뒤로', '왼쪽으로'][sd] }, arrowsG);
       // round on the map (the plate was drawn as an oval lying on the road, user: 찌그러짐): stretched to a circle
       el('image', { href:P + 'arrow-plate.webp', x:-33, y:-33, width:66, height:66, preserveAspectRatio:'none', opacity:.95 }, a);
-      el('image', { href:P + 'arrow-chevron.webp', x:-19, y:-12, width:38, height:24, transform:`rotate(${d * 90})` }, a);
+      el('image', { href:P + 'arrow-chevron.webp', x:-19, y:-12, width:38, height:24, transform:`rotate(${sd * 90})` }, a);
       const go = e => { e.stopPropagation(); door ? face(d) : step(d); }; a.addEventListener('click', go); a.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(e); } }); });
     paint(); }
   function step(d){ if(busy) return; hush(); const to = linkOf(d); if(!to) return; streetStep(d, to); }
@@ -17222,7 +17290,7 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
   // turn on the spot to face a door (or a shop tapped beside him): then 들어가기
   function face(d){ if(busy) return; hush(); turnTo(d, () => { busy = false; choices(); }); }
   function enter(d, id){ if(busy) return; if(shut(id)) return tapBuilding(id); hush();
-    turnTo(d, () => { busy = false; keep((d + 2) % 4); dir = (d + 2) % 4; walkGo(WALK.doors[id]); }); }
+    turnTo(d, () => { busy = false; keep((d + 2) % 4, true); dir = (d + 2) % 4; walkGo(WALK.doors[id]); }); }
   function tapBuilding(id){
     if(busy) return;
     if(id === 'house') return say("This is someone's house. We can't go in.");
@@ -17235,7 +17303,7 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
   $('back').onclick = () => { if(!busy) begin(); };
   map.addEventListener('click', () => { if(TOP) return; $('phone').classList.toggle('mapbig'); if(!busy) paint(); });
   $('whole').hidden = !TOP;
-  $('whole').onclick = () => { $('phone').classList.toggle('mapbig'); paint(); };
+  $('whole').onclick = () => { $('phone').classList.toggle('mapbig'); busy ? paint() : choices(); };   // the arrows again, the map's way or his
   new ResizeObserver(() => { if(shown) paint(); }).observe(host);   // after the app has fitted itself to a new size
   // the magnifier on the street: the directions once more, slowly (user request 2026-12-11: no hint while finding the way);
   // paid for once each way
@@ -17252,21 +17320,25 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
     shown = true; document.getElementById('app').classList.add('walking'); leg = LEGS.reduce((n, l, i) => cond(l.ok) ? i : n, -1);
     let k = null; try { k = JSON.parse(localStorage.getItem(KEEP)); } catch(e){}
     $('phone').classList.remove('mapbig', 'looking');
-    if(k && k.leg === leg && SPOTS[k.at]){ busy = false; at = k.at; dir = k.dir; pos = { x:SPOTS[at].x, y:SPOTS[at].y }; hush(); hush(); }
+    const same = k && k.leg === leg && SPOTS[k.at];
+    if(same){ busy = false; at = k.at; dir = k.dir; pos = { x:SPOTS[at].x, y:SPOTS[at].y }; hush(); hush(); }
     else begin();
-    requestAnimationFrame(() => { paint(); choices(); });
+    // the map opened from inside the shop at his back (the one gone into, the bookshop the case starts in, the shop a new
+    // walk is heard in): he comes out of its door (user report 2026-12-14: not from the bookshop)
+    const inside = () => WALK.doors[(SPOTS[at].door || {})[(dir + 2) % 4]] === S.place;
+    still = null; requestAnimationFrame(() => { paint(); choices(); if(leg >= 0 && inside()) comeOut(); });
     // the first time out on the street: the guide, once the sheet has stopped moving (it is placed over what stands there)
     clearTimeout(guideT); const me = ++opened;
     if(leg >= 0) guideT = setTimeout(() => Promise.allSettled(host.closest('.sheet').getAnimations().map(m => m.finished)).then(() => { if(me === opened) guideT = setTimeout(guide.begin, 250); }), 100);
   }
-  function close(){ shown = false; opened++; clearTimeout(guideT); guide.stop(); hush(); speechSynthesis?.cancel(); }
+  function close(){ shown = false; opened++; clearTimeout(guideT); guide.stop(); hush(); speechSynthesis?.cancel(); sayVoice.pause(); }
   /* The guide: the notebook (the directions are read and heard again there) → his left and right → an arrow; then, the first time he faces a shop, 들어가기. Only what is lit can be
      pressed, and pressing it is the real thing. It never shows which way to go: with more than one way on, all of them are
      lit and the paw points at none. Esc leaves it. */
   let guideT, opened = 0;
   const guide = (() => {
     let box, step = null, reading = false;   // reading: the notebook opened by the guide, which goes on once it is closed
-    const TEXT = { note:'길 안내는 노트에서 다시 들을 수 있어요.', side:'왼쪽·오른쪽은 달튼이 보는 쪽 기준이에요.', walk:'화살표를 누르면 걸어요.', enter:'가게 앞에서는 들어가기를 눌러요.' };
+    const TEXT = { note:'길 안내는 노트에서 다시 들을 수 있어요.', side:'왼쪽·오른쪽은 달튼이 보는 쪽 기준이에요.', walk:'화살표를 누르면 걸어요.', enter:'가게 앞에서는 문 버튼을 눌러 들어가요.' };
     const seen = () => { try { return +localStorage.getItem(WALK_GUIDE_KEY) || 0; } catch(e){ return 2; } };
     const mark = n => { try { localStorage.setItem(WALK_GUIDE_KEY, String(n)); } catch(e){} };
     const ways = () => [...arrowsG.children].filter(a => linkOf(+a.dataset.d));
@@ -17292,16 +17364,16 @@ function goButtons(){ if(TOP) return topButtons(); [[50, 53, 0, '앞으로'], [8
     }
     function place(){
       const W = box.offsetWidth, HH = box.offsetHeight, hole = box.querySelector('.hole'), paw = box.querySelector('.paw'), tip = box.querySelector('.wk-note'), sides = [...box.querySelectorAll('.side')], him = step === 'side';
-      let [x, y, w, h] = step === 'note' ? boxOf(document.getElementById('noteTab')) : step === 'walk' ? boxOf(...ways()) : step === 'enter' ? boxOf($('gos').querySelector('.wk-enter')) : boxOf(LOOK[dir]);
+      let [x, y, w, h] = step === 'note' ? boxOf(document.getElementById('noteTab')) : step === 'walk' ? boxOf(...ways()) : step === 'enter' ? boxOf($('gos').querySelector('.wk-enter')) : boxOf(LOOK[facing()]);
       tip.textContent = TEXT[step]; const many = step === 'walk' && ways().length > 1; paw.hidden = him || many; sides.forEach(t => t.hidden = !him);
-      if(him){ // his left and right stand on either side of him, the way he faces: facing down, his left is the screen's right
+      if(him){ // his left and right stand on either side of him, the way he faces (close up he faces up: the screen's own)
         const cx = x + w / 2, cy = y + h / 2;
-        const at4 = sides.map((t, i) => { const [vx, vy] = V[(dir + (i ? 1 : 3)) % 4], tw = t.offsetWidth / 2 + 8, th = t.offsetHeight / 2; return [Math.max(tw + 10, Math.min(W - tw - 10, cx + vx * (w / 2 + tw + 2))), cy + vy * (h / 2 + th + 6), tw, th]; });
+        const at4 = sides.map((t, i) => { const [vx, vy] = V[(facing() + (i ? 1 : 3)) % 4], tw = t.offsetWidth / 2 + 8, th = t.offsetHeight / 2; return [Math.max(tw + 10, Math.min(W - tw - 10, cx + vx * (w / 2 + tw + 2))), cy + vy * (h / 2 + th + 6), tw, th]; });
         at4.forEach(([a, b], i) => { sides[i].style.left = a + 'px'; sides[i].style.top = b + 'px'; });
         const L = Math.min(x, ...at4.map(q => q[0] - q[2])), T = Math.min(y, ...at4.map(q => q[1] - q[3])), R = Math.max(x + w, ...at4.map(q => q[0] + q[2])), B = Math.max(y + h, ...at4.map(q => q[1] + q[3]));
         [x, y, w, h] = [Math.max(12, L), T, Math.min(W - 12, R) - Math.max(12, L), B - T]; }
       const m = him ? 4 : 6;
-      Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:him ? '30px' : step === 'enter' ? '22px' : '40px' });
+      Object.assign(hole.style, { left:x - m + 'px', top:y - m + 'px', width:w + 2 * m + 'px', height:h + 2 * m + 'px', borderRadius:him ? '30px' : step === 'enter' ? '50%' : '40px' });
       // the paw under it, the words under the paw; over it where there is no room below
       const low = step === 'note'; paw.style.rotate = low ? '180deg' : '';   // a tab at the foot of the screen: the paw over it, pointing down
       paw.style.left = x + w / 2 - (low ? 33 : 11) + 'px'; paw.style.top = (low ? y - paw.offsetHeight + 4 : y + h - 4) + 'px';

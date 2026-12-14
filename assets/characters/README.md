@@ -212,3 +212,7 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 ## 아기 고양이 사건: 전단을 들여다보는 자세 (2026-12-12)
 
 - `<id>-poster-gemini-original.jpg`(betty·gray·flora·nora·tess·pip): Claude 제작, 제미나이 API Nano Banana 3 2:3 2K(장당 약 ₩90). 참조는 지금 서 있는 그림을 흰 바탕에 얹은 것, 종이 뒷면만 보이게 전단을 들고 들여다보는 자세. 프롬프트 `design/<id>-poster-prompt.txt`(베티·그레이·플로라는 그 전 작업). 오리기 `scripts/cut-poster-poses.py [betty gray flora nora tess pip]` → `<id>-poster.png`·`.webp`(서 있는 그림과 같은 700 높이·여백). 말하는 입 없음.
+
+## 포피 사건 전단지 자세의 입 (2026-12-14)
+
+전단지를 든 6명(betty·gray·flora·nora·tess·pip `-poster`)은 입이 움직이지 않았다(사용자 지적). Gemini 그림 한 장(`mouths/poster-mouths-gemini-original.jpg`, 참고 `design/poster-mouths-reference.png`, 프롬프트 `design/poster-mouths-prompt.txt`, 약 ₩90)에 6명을 입 벌린 채 다시 그리고, `scripts/make-poster-mouths.py`가 인물마다 얼굴을 맞춰 입 부분만 잘라 `mouths/<id>-poster-closed|open.webp`를 만든다. 플라밍고는 벌린 부리 사이의 흰 바탕을 부리 안쪽 색으로 칠한다.
