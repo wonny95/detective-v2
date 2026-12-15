@@ -9,13 +9,19 @@ C = 'assets/characters/'; M = C + 'mouths/'
 # who:pose -> the face area matched (eyes, nose) and the mouth's search area, as parts of the sprite
 P = {'pebble:relief': ((.2, .1, .8, .26), (.35, .2, .65, .33)),
      # Flora holding the poster (user report 2026-12-15: her talking beak from the six-in-one sheet never matched)
-     'flora:poster': ((.1, .05, .95, .2), (.35, .14, .95, .34))}
+     'flora:poster': ((.1, .05, .95, .2), (.35, .14, .95, .34)),
+     # her mother with Poppy's bouquet in the ending (user request 2026-12-15), the same pose as relief
+     'pebble:bouquet': ((.2, .1, .8, .26), (.35, .2, .65, .33))}
 HOLE = {'flora:poster'}   # pictures whose open mouth leaves a gap (see below)
 def gray(im, bg=(255, 255, 255)):
     f = Image.new('RGB', im.size, bg); f.paste(im, (0, 0), im if im.mode == 'RGBA' else None); return f.convert('L')
 for key in sys.argv[1:] or list(P):
     who, pose = key.split(':'); fb, mb = P[key]
-    SRC = Image.open(f'{M}{who}-{pose}-mouth-gemini-original.jpg').convert('RGB')
+    src = f'{M}{who}-{pose}-mouth-gemini-original'
+    SRC = Image.open(src + ('.png' if __import__('os').path.exists(src + '.png') else '.jpg')).convert('RGB')
+    # a picture drawn on magenta (cutout rule, 2026-12-15): its background turned white like the sprite's empty parts
+    a0 = np.array(SRC).astype(int); mag = (a0[..., 0] > 170) & (a0[..., 2] > 170) & (a0[..., 1] < 110)
+    if mag.mean() > .2: a0[mag] = 255; SRC = Image.fromarray(a0.astype(np.uint8))
     area = np.array(gray(SRC)).astype(float)
     sp = Image.open(f'{C}{who}-{pose}.webp').convert('RGBA'); sw, sh = sp.size
     t0 = gray(sp).crop((int(fb[0] * sw), int(fb[1] * sh), int(fb[2] * sw), int(fb[3] * sh)))

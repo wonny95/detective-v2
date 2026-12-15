@@ -58,13 +58,13 @@
 
 ### 로지 (소풍 탁자)
 
-| 키 | 질문 | 대답 | 노트 |
+| 키 | 질문 | 대답 | 노트 (들은 그대로, 사용자 결정 2026-12-15) |
 |---|---|---|---|
 | hello | — | Hi, I'm Rosie. Are you the detective? | — |
-| r0 | Yes. How can I help you? | This isn't my bag. Can you help me find mine? | - this bag [isn't] Rosie's / - asked me to [find] her bag |
-| r1 | Did your bag get mixed up with someone else's? | I'm not sure. My bag is blue, just like this one. | - Her bag is [blue]. |
-| r2 | What is in your bag? | My bag has a red lunch box and a yellow bottle. | - Her bag has a [red] [lunch box] and a [yellow] [bottle]. |
-| r4 | Where did you go today? | I went to the Lake Cafe before I came here. Maybe the bags got mixed up there. | - She went to the [Lake Cafe]. / - Maybe the bags got [mixed up] there. |
+| r0 | Yes. How can I help you? | This isn't my bag. Can you help me find mine? | - This [isn't] my bag. / - Can you help me [find] mine? |
+| r1 | Did your bag get mixed up with someone else's? | I'm not sure. My bag is blue, just like this one. | - I'm not sure. / - My bag is [blue], just like this one. |
+| r2 | What is in your bag? | My bag has a red lunch box and a yellow bottle. | - My bag has a [red] [lunch box] and a [yellow] [bottle]. |
+| r4 | Where did you go today? | I went to the Lake Cafe before I came here. Maybe the bags got mixed up there. | - I went to the [Lake Cafe] before I came here. / - Maybe the bags got [mixed up] there. |
 | give (대화 끝) | — | Please take this bag and find mine. → 탐정 I will. | — |
 
 ### 오리 아저씨 (호수 카페)
@@ -72,24 +72,24 @@
 | 키 | 질문 | 대답 | 노트 |
 |---|---|---|---|
 | hello | — | Hello! Welcome to the Lake Cafe. What would you like? → 탐정 Hello! I'm Detective ○○. I'm looking for a blue bag. → Oh! I see. How can I help? | — |
-| v2 | Did anyone leave a blue bag here? | No. Nobody left a bag here today. | - [Nobody] [left] a bag at the cafe. |
-| v1 | Who came to the cafe today? | Rosie, Ben, Mia, and Ollie came today. | - Rosie, [Ben], Mia, and Ollie came to the cafe. |
-| v3 | Where are they now? | They told me their plans. Ben went home. Mia and Ollie went to the garden. | - Ben went [home]. / - Mia and Ollie went to the [garden]. |
+| v2 | Did anyone leave a blue bag here? | No. Nobody left a bag here today. | - No. [Nobody] [left] a bag here today. |
+| v1 | Who came to the cafe today? | Rosie, Ben, Mia, and Ollie came today. | - Rosie, [Ben], Mia, and Ollie came today. |
+| v3 | Where are they now? | They told me their plans. Ben went home. Mia and Ollie went to the garden. | - They told me their plans. / - Ben went [home]. / - Mia and Ollie went to the [garden]. |
 
 ### 벤 (벤의 집)
 
 | 키 | 질문 | 대답 | 노트 |
 |---|---|---|---|
 | hello | — | Hi there! What can I do for you? → 탐정 Hi, I'm Detective ○○. Are you Ben? → Yes, that's me! | — |
-| b0 | You were at the Lake Cafe today, right? | Yes, I stopped there this morning. | - Ben [stopped] at the cafe this [morning]. |
-| b1 | Do you have a blue bag? | Yes, I do. I'm a carpenter. I take it to work every day. | - Ben is a [carpenter]. / - Ben takes his blue bag to [work] [every day]. |
+| b0 | You were at the Lake Cafe today, right? | Yes, I stopped there this morning. | - Yes, I [stopped] there this [morning]. |
+| b1 | Do you have a blue bag? | Yes, I do. I'm a carpenter. I take it to work every day. | - Yes, I do. / - I'm a [carpenter]. / - I take it to [work] [every day]. |
 
 ### 미아와 올리 (정원)
 
 | 키 | 질문 | 대답 | 노트 |
 |---|---|---|---|
 | hello | — | 올리 Oh, hi! I'm Ollie. Nice to meet you. → 미아 I'm Mia. Want to join our picnic? → 탐정 Nice to meet you, Ollie and Mia! I'm Detective ○○. → 올리 A detective? That's cool! → 탐정 You were at the Lake Cafe today, right? → 미아 Yes. We stopped there before coming here. | — |
-| g1 | Do either of you have a blue bag? | 올리 No. Mine is red. 미아 Mine is blue. I brought my gloves and seeds. We're planting flowers today. | - Ollie's bag is [red]. / - Mia's bag is [blue]. / - Mia brought her [gloves] and [seeds]. |
+| g1 | Do either of you have a blue bag? | 올리 No. Mine is red. 미아 Mine is blue. I brought my gloves and seeds. We're planting flowers today. | - Ollie: No. Mine is [red]. / - Mia: Mine is [blue]. / - I brought my [gloves] and [seeds]. / - We're planting flowers today. |
 
 ## 살펴보기 (확대 화면)
 

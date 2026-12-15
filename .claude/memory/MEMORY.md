@@ -22,3 +22,4 @@
 - [No push question](no-push-ask.md) — never ask/offer to push to GitHub; user asks at day's end
 - [Mark the recommended mockup](mockup-recommend.md) — every mockup set shows a plain 추천 label on one option, with why
 - [One voice take](voice-one-take.md) — remake a voice line once and put it in; no 3 takes to choose from
+- [Magenta for cutouts](magenta-bg-for-cutouts.md) — any picture to be cut out is generated on flat #FF00FF magenta; put it in every prompt
