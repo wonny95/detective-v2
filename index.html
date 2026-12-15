@@ -530,7 +530,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
    Keep corner pixels fixed as dialogue grows; long copy scrolls while the controls stay visible. */
 .bubble{--bubble-top:44px;--bubble-tail:url(assets/ui/speech-paper-tail-pencil.webp);position:absolute;left:50%;top:var(--bubble-top);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;box-sizing:border-box;width:min(88%,380px);max-width:calc(100% - 32px);max-height:calc(100% - var(--bubble-top) - 112px);padding:24px 20px;font-family:var(--f-hand);font-size:17px;line-height:1.42;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px);animation:bubble-pop .42s cubic-bezier(.3,1.45,.5,1) both}
 /* Opaque paper behind the translucent image slices prevents hairline seams inside the frame. */
-.bubble::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--bubble-paper,#FFF8E9);border:20px solid transparent;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
+/* every speech frame uses the short side pieces (150 rows, as the corners): the 608-row sides crushed into a low bubble
+   showed a broken band in the middle of each side (user report 2026-12-15, umbrella look line) */
+.bubble::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--bubble-paper,#FFF8E9);border:20px solid transparent;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
 /* Keep the tail asset's transparent safety margin and aspect ratio, including the complete pencil-drawn V tip. Its open
    top (3.6px down in the 48×30 box) lays its paper over the bubble's bottom outline (the last ~5px), so the two join. */
 .bubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-21px;width:48px;height:30px;transform:translateX(-50%);background:var(--bubble-tail) center/contain no-repeat;pointer-events:none}
@@ -637,7 +639,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .nface .mini{display:block;width:42px;height:42px}
 .nface .pic i{position:absolute;right:-6px;bottom:-3px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 3px;box-sizing:border-box;border-radius:10px;background:#FFFDF7;border:1.5px solid var(--ink);font-style:normal;font-size:9.5px;color:var(--ink)}
 .nface .pic i.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.nface[aria-pressed="true"]{--b9h:12px;--b9w:12.4px;--b9-tl:url(assets/ui/parts/b9/btn-honey-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-honey-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-honey-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-honey-l.webp);--b9-c:url(assets/ui/parts/b9/btn-honey-c.webp);--b9-r:url(assets/ui/parts/b9/btn-honey-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-honey-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-honey-b.webp);--b9-br:url(assets/ui/parts/b9/btn-honey-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;color:var(--ink);}
+.nface[aria-pressed="true"]{--b9h:12px;--b9w:12.4px;--b9-tl:url(assets/ui/parts/b9/btn-honey-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-honey-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-honey-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-honey-l.webp);--b9-c:url(assets/ui/parts/b9/btn-honey-c.webp);--b9-r:url(assets/ui/parts/b9/btn-honey-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-honey-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-honey-b.webp);--b9-br:url(assets/ui/parts/b9/btn-honey-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;color:var(--ink);border-radius:0}   /* no rounding: it clipped the drawn frame's corners (user report 2026-12-15) */
 /* 📌: a checked statement or a piece of evidence pinned to the memo */
 .nb-pin{position:relative;z-index:1;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:url(assets/ui/pin/disc-off.webp) center/100% no-repeat;vertical-align:middle;transition:transform .1s}
 /* the pin button in two hand-drawn layers (user 2026-12-04, scripts/cut-pin-parts.py): the disc (cream off, honey on) and
@@ -676,8 +678,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .dock-head .listen .pill{white-space:nowrap}
 /* its ▶: only the yellow triangle, no round frame (user request 2026-12-04) */
 .play-ico{flex:none;width:18px;height:20px;background:url(assets/ui/icons/play.webp) center/contain no-repeat}
-.spd{flex:none;height:32px;min-width:48px;padding:0 10px;border:1.5px solid #CDBFA4;border-radius:16px;background:none;font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
-.spd[aria-pressed="true"]{border-color:var(--ink);background:var(--honey);color:var(--ink)}
+/* the speed chip wears the drawn button frame like 다시 듣기 beside it (user request 2026-12-15): cream at 1×, honey at 0.7× */
+.spd{flex:none;justify-content:center;height:32px;min-width:48px;padding:0 10px;font-family:var(--f-display);font-size:13px;color:var(--ink)}
 .listen .hint{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none}
 .listen .hint img{width:26px;height:26px;display:block}
 .listen .hint .n{position:absolute;right:0;bottom:2px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--ink);color:#FFFDF7;font-family:var(--f-display);font-size:10px;line-height:16px;text-align:center}
@@ -779,7 +781,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @keyframes rv-star{from{opacity:0;transform:scale(2.2) rotate(-20deg)}to{opacity:1;transform:none}}
 /* 사건 요약 (user decision: A, a lined memo; the case is solved, so the review may tell it) */
 /* on the drawn paper panel, still ruled (user pick A 2026-12-04) */
-.rv-story{padding:16px 16px 12px;border:3px solid transparent;border-radius:0;font-size:14px;line-height:24px;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(34px - 1px) top 0,left calc(34px - 1px) bottom 0,left 0 top calc(34px - 1px),right 0 top calc(34px - 1px),left calc(34px - 1px) top calc(34px - 1px);background-size:34px 34px,34px 34px,34px 34px,34px 34px,calc(100% - 34px - 34px + 2px) 34px,calc(100% - 34px - 34px + 2px) 34px,34px calc(100% - 34px - 34px + 2px),34px calc(100% - 34px - 34px + 2px),calc(100% - 34px - 34px + 2px) calc(100% - 34px - 34px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+/* every paper panel uses short sides (panel-wide-l/r-short.webp, 80 rows like the corners: the top and bottom 46 rows
+   of the long side, blended): the 224-row sides squeezed into a low box broke the outline mid-side (user report 2026-12-15) */
+.rv-story{padding:16px 16px 12px;border:3px solid transparent;border-radius:0;font-size:14px;line-height:24px;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(34px - 1px) top 0,left calc(34px - 1px) bottom 0,left 0 top calc(34px - 1px),right 0 top calc(34px - 1px),left calc(34px - 1px) top calc(34px - 1px);background-size:34px 34px,34px 34px,34px 34px,34px 34px,calc(100% - 34px - 34px + 2px) 34px,calc(100% - 34px - 34px + 2px) 34px,34px calc(100% - 34px - 34px + 2px),34px calc(100% - 34px - 34px + 2px),calc(100% - 34px - 34px + 2px) calc(100% - 34px - 34px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .rv-story h3{margin:0 0 2px;font-family:var(--f-display);font-weight:400;font-size:14px;color:var(--berry)}
 .rv-story p{margin:0;background:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(125,106,88,.26) 23px 24px)}   /* the ruling on the text itself: the panel's fill covers the box's own background */
 .rv-story .rv-victim{float:right;width:74px;height:88px;margin:0 0 4px 10px;object-fit:cover;object-position:center top;background:#F7F0DD;border:4px solid #FFFDF7;box-shadow:0 1px 3px rgba(60,40,20,.25);border-radius:3px}
@@ -1049,6 +1053,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .blank.review{color:var(--no);background-color:rgba(194,91,91,.08);box-shadow:inset 0 0 0 1.5px var(--no)}
 /* ruled like a notebook: a line under every 38px text line, also where a sentence wraps (user request) */
 .nline.memo{padding-left:14px;text-indent:-14px}
+.nline .nquote{color:var(--ink-soft);font-weight:700}   /* the answer's quote marks (blockHTML) */
 .nline.memo::before{content:"•";display:inline-block;width:14px;text-indent:0;color:var(--ink-soft);font-weight:700}   /* text-indent is inherited: without 0 the dot sat 14px further left and was cut */
 .nline{font-family:var(--f-hand);font-size:17px;line-height:38px;min-height:38px;background:linear-gradient(to top,var(--line) 0 2px,transparent 2px) 0 0/100% 38px}   /* every answer on ruled lines, a one-line one too (user request 2026-12-15) */
 .empty-note{font-size:13px;color:var(--ink-soft);line-height:1.6;padding-block:8px}
@@ -1284,6 +1289,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .pill.green,.dock-foot .finish{--b9-tl:url(assets/ui/parts/b9/btn-green-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-green-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-green-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-green-l.webp);--b9-c:url(assets/ui/parts/b9/btn-green-c.webp);--b9-r:url(assets/ui/parts/b9/btn-green-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-green-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-green-b.webp);--b9-br:url(assets/ui/parts/b9/btn-green-br.webp)}
 .pill.hint,.tab[aria-expanded="true"]{--b9-tl:url(assets/ui/parts/b9/btn-honey-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-honey-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-honey-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-honey-l.webp);--b9-c:url(assets/ui/parts/b9/btn-honey-c.webp);--b9-r:url(assets/ui/parts/b9/btn-honey-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-honey-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-honey-b.webp);--b9-br:url(assets/ui/parts/b9/btn-honey-br.webp)}
 .pill[aria-pressed="true"],.pill.blue{--b9-tl:url(assets/ui/parts/b9/sky-flat-tl.webp);--b9-t:url(assets/ui/parts/b9/sky-flat-t.webp);--b9-tr:url(assets/ui/parts/b9/sky-flat-tr.webp);--b9-l:url(assets/ui/parts/b9/sky-flat-l.webp);--b9-c:url(assets/ui/parts/b9/sky-flat-c.webp);--b9-r:url(assets/ui/parts/b9/sky-flat-r.webp);--b9-bl:url(assets/ui/parts/b9/sky-flat-bl.webp);--b9-b:url(assets/ui/parts/b9/sky-flat-b.webp);--b9-br:url(assets/ui/parts/b9/sky-flat-br.webp)}
+.pill.spd[aria-pressed="true"]{--b9-tl:url(assets/ui/parts/b9/btn-honey-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-honey-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-honey-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-honey-l.webp);--b9-c:url(assets/ui/parts/b9/btn-honey-c.webp);--b9-r:url(assets/ui/parts/b9/btn-honey-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-honey-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-honey-b.webp);--b9-br:url(assets/ui/parts/b9/btn-honey-br.webp)}
 /* 모두 저장 / 모두 해제 is one button whose words change, not an on/off switch: it keeps the cream look both ways (user report 2026-12-04) */
 .rv-words-bar .pill[aria-pressed="true"]{--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);background:none}
 .pill:active,.tab:active{transform:translateY(1px);filter:brightness(.94)}
@@ -1352,7 +1358,7 @@ button.chip:active{transform:translateY(1px);filter:brightness(.94)}
 .app.deducing:not(.note-full) .top-back{z-index:12}
 .deduce-head{position:absolute;top:10px;left:66px;right:14px;z-index:2;display:flex;align-items:center;gap:8px}
 .deduce-q{position:relative;z-index:4;flex:none;display:flex;gap:10px;margin:0 12px;padding:8px 12px 6px;min-height:110px;border:20px solid transparent;
-  background-color:#FFF8E9;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;transition:background-color .3s}
+  background-color:#FFF8E9;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;transition:background-color .3s}
 .deduce-q.read{background-color:#FFF0BF}
 .deduce-q.wrong{background-color:#FBE6DF}
 .deduce-q > img{flex:none;width:44px;height:44px;border-radius:50%;background:#F3E6CC;box-shadow:0 0 0 2px #fff}
@@ -1495,7 +1501,7 @@ button.ded-slot[aria-expanded="true"]{animation:none;box-shadow:0 0 0 3px rgba(2
 .deduce-drop{position:absolute;z-index:6;min-width:160px;max-width:236px;filter:drop-shadow(2px 5px 3px rgba(0,0,0,.35));animation:deduce-drop .2s ease-out;transform-origin:var(--ox,0) 0;color:var(--ink)}
 .deduce-drop[hidden]{display:none}
 .deduce-drop.up{transform-origin:var(--ox,0) 100%}
-.deduce-drop::before{content:"";position:absolute;inset:0;z-index:-1;background-color:#FFF8E9;border:16px solid transparent;--b9h:26px;--b9w:33px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
+.deduce-drop::before{content:"";position:absolute;inset:0;z-index:-1;background-color:#FFF8E9;border:16px solid transparent;--b9h:26px;--b9w:33px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
 .deduce-drop::after{content:"";position:absolute;left:var(--ox,30px);top:-17px;width:36px;height:23px;transform:translateX(-50%) rotate(180deg);background:url(assets/ui/speech-paper-tail-pencil.webp) center/contain no-repeat;pointer-events:none}
 .deduce-drop.up::after{top:auto;bottom:-17px;transform:translateX(-50%)}
 @keyframes deduce-drop{from{opacity:0;transform:scale(.9)}}
@@ -1836,7 +1842,7 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .sw-hint.empty img{opacity:.45}
 .sw-back:active,.sw-hint:active{transform:translateY(1px)}
 .sw-main{flex:1;min-height:0;display:flex;flex-direction:column;padding:26px 16px 0;overflow:auto}
-.sw-page{border:3px solid transparent;padding:22px 14px 26px;margin-bottom:26px;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(46px - 1px) top 0,left calc(46px - 1px) bottom 0,left 0 top calc(46px - 1px),right 0 top calc(46px - 1px),left calc(46px - 1px) top calc(46px - 1px);background-size:46px 46px,46px 46px,46px 46px,46px 46px,calc(100% - 46px - 46px + 2px) 46px,calc(100% - 46px - 46px + 2px) 46px,46px calc(100% - 46px - 46px + 2px),46px calc(100% - 46px - 46px + 2px),calc(100% - 46px - 46px + 2px) calc(100% - 46px - 46px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sw-page{border:3px solid transparent;padding:22px 14px 26px;margin-bottom:26px;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(46px - 1px) top 0,left calc(46px - 1px) bottom 0,left 0 top calc(46px - 1px),right 0 top calc(46px - 1px),left calc(46px - 1px) top calc(46px - 1px);background-size:46px 46px,46px 46px,46px 46px,46px 46px,calc(100% - 46px - 46px + 2px) 46px,calc(100% - 46px - 46px + 2px) 46px,46px calc(100% - 46px - 46px + 2px),46px calc(100% - 46px - 46px + 2px),calc(100% - 46px - 46px + 2px) calc(100% - 46px - 46px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sw-say{display:flex;justify-content:center;margin-bottom:20px}
 .sw-meaning{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:48px;padding:6px 28px;border:2px solid transparent;
   font-family:var(--f-display);font-size:24px;line-height:1.25;text-align:center;--b9h:18px;--b9w:18.6px;--b9-tl:url(assets/ui/parts/b9/title-tl.webp);--b9-t:url(assets/ui/parts/b9/title-t.webp);--b9-tr:url(assets/ui/parts/b9/title-tr.webp);--b9-l:url(assets/ui/parts/b9/title-l.webp);--b9-c:url(assets/ui/parts/b9/title-c.webp);--b9-r:url(assets/ui/parts/b9/title-r.webp);--b9-bl:url(assets/ui/parts/b9/title-bl.webp);--b9-b:url(assets/ui/parts/b9/title-b.webp);--b9-br:url(assets/ui/parts/b9/title-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;}
@@ -1997,8 +2003,8 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .ab-got{display:flex;align-items:center;gap:8px;margin-top:30px;font-family:var(--f-display);font-size:34px;line-height:1.05;color:#8A5A2B}
 .ab-got img{width:44px;height:44px;object-fit:contain}
 /* a solved case's cheese, under its stars */
-.rv-cheese{display:flex;justify-content:center;min-height:40px;margin:-4px 0 6px}
-.rv-cheese .ab-got{margin-top:0;font-size:28px}
+.rv-cheese{display:flex;justify-content:center;min-height:55px;margin:-4px 0 6px}
+.rv-cheese .ab-got{margin-top:0;font-size:28px;padding:8px 22px 8px 16px;border:2px solid transparent;--b9h:15px;--b9w:15.5px;--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box}   /* in the home cheese chip's cream frame (user pick A 2026-12-15, design/case-cheese-frame-options.html) */
 .rv-cheese .ab-got img{width:36px;height:36px}
 /* a lock opened in a first round: an acorn pops out of it */
 .sg-lockart img.sg-acorn{position:absolute;z-index:3;left:50%;top:40%;width:34px;margin-left:-17px;pointer-events:none;animation:sg-acorn .9s ease-out forwards}
@@ -2124,7 +2130,7 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .qz-choice.wrong{text-decoration:line-through}
 /* 학습 탭 1단계 (design/study-plan.html): the game's paper parts only */
 .sx-fire{display:flex;align-items:center;gap:3px;font-family:var(--f-display);font-size:14px}.sx-fire svg{width:20px;height:20px}
-.sx-today{margin:0 0 16px;padding:16px 16px 12px;border:3px solid transparent;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sx-today{margin:0 0 16px;padding:16px 16px 12px;border:3px solid transparent;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-goalrow{display:flex;align-items:center;gap:14px}
 .sx-ring{flex:none;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:conic-gradient(#E0A526 calc(var(--p) * 360deg),#E5DAC4 0);display:grid;place-items:center;position:relative;cursor:pointer;font:inherit;color:var(--ink)}
 .sx-ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#FBF3DF}
@@ -2150,7 +2156,7 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-play{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:url(assets/ui/icons/play.webp) 58% 50%/46% auto no-repeat,url(assets/ui/buttons/round-cream.webp) center/100% no-repeat;cursor:pointer}
 .sx-play.big{width:76px;height:76px;background-size:42% auto,100%}
 .sx-play:active{transform:translateY(1px);filter:brightness(.94)}
-.sx-card{display:flex;flex-direction:column;align-items:center;padding:22px 16px 16px;border:3px solid transparent;text-align:center;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sx-card{display:flex;flex-direction:column;align-items:center;padding:22px 16px 16px;border:3px solid transparent;text-align:center;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-w{margin:10px 0 2px;font-family:var(--f-display);font-size:32px;line-height:1.15}
 .sx-ko{margin:4px 0 0;font-size:17px}
 .sx-ex{align-self:stretch;margin-top:16px;padding-top:12px;border-top:1.5px dashed rgba(125,106,88,.4);text-align:left;font-size:14.5px;line-height:1.5}
@@ -2162,9 +2168,11 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-foot.stack{flex-direction:column}
 .sx-q{display:flex;flex-direction:column;align-items:center;margin:6px 0 10px}
 .sx-ask,.sx-res{margin:10px 0 0;text-align:center;font-size:14px;color:var(--ink-soft)}
-.sx-res b{margin-right:6px;font-family:var(--f-display);font-size:17px;color:#3E7A2E}
+.sx-res b{display:block;font-family:var(--f-display);font-size:14px;color:#3E7A2E}
+/* the word and its meaning matter more than the praise (user request 2026-12-15) */
+.sx-told{display:block;margin-top:2px;font-family:var(--f-display);font-size:26px;line-height:1.25;color:var(--ink);word-break:keep-all}
 .sx-res.no b{color:#B4583A}
-.sx-mean{margin:10px 0 0;padding:18px 12px;text-align:center;font-family:var(--f-display);font-size:24px;border:3px solid transparent;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sx-mean{margin:10px 0 0;padding:18px 12px;text-align:center;font-family:var(--f-display);font-size:24px;border:3px solid transparent;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-mean + .sx-res,.sx-mean + .sx-ask{margin-bottom:12px}
 .sx-sent{margin:4px 4px 14px;text-align:center;font-size:17px;line-height:1.6}
 .sx-blank{display:inline-block;min-width:70px;border-bottom:2.5px solid var(--ink);margin:0 3px;vertical-align:-2px}
@@ -2175,10 +2183,13 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-opt.no{--b9-tl:url(assets/ui/parts/b9/btn-honey-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-honey-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-honey-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-honey-l.webp);--b9-c:url(assets/ui/parts/b9/btn-honey-c.webp);--b9-r:url(assets/ui/parts/b9/btn-honey-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-honey-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-honey-b.webp);--b9-br:url(assets/ui/parts/b9/btn-honey-br.webp);text-decoration:line-through;opacity:.75}
 .sx-opt.out{opacity:.4;text-decoration:line-through;animation:sg-shake .4s}
 .sx-brow{display:flex;align-items:center;gap:10px}.sx-brow .sx-opt{flex:1}.sx-brow .sx-play{width:44px;height:44px}
-.sx-result{padding:16px 18px 10px;border:3px solid transparent;text-align:center;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sx-result{padding:16px 18px 10px;border:3px solid transparent;text-align:center;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-result small{font-size:13px;color:var(--ink-soft)}
 .sx-big{font-family:var(--f-display);font-size:36px;line-height:1.2}
-.sx-gift{margin:2px 0 8px;font-family:var(--f-display);font-size:16px}
+.sx-gift{margin:2px 0 0;font-family:var(--f-display);font-size:16px}
+.sx-cheese{display:flex;justify-content:center;margin:2px 0 8px}
+.sx-cheese .ab-got{margin-top:0;font-size:24px}
+.sx-cheese .ab-got img{width:32px;height:32px}
 .sx-row{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1.5px solid rgba(125,106,88,.18);font-size:14px}.sx-row.last{border:0}
 .sx-seg{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;margin:0 0 8px;border:2px solid transparent;--b9h:15px;--b9w:15.5px;--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;}
 .sx-seg button{min-height:36px;padding:0;border:2px solid transparent;background:none;font:inherit;font-size:14px;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
@@ -2218,7 +2229,7 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-tiles{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 .sx-tile-l{width:44px;height:48px;padding:0;border:2px solid transparent;--b9h:15px;--b9w:15.5px;--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;font-family:var(--f-display);font-size:21px;color:var(--ink);cursor:pointer}
 .sx-tile-l:disabled{opacity:.3;cursor:default}
-.sx-fnote{margin:4px 0 14px;padding:12px 14px;border:3px solid transparent;font-size:15.5px;line-height:1.6;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
+.sx-fnote{margin:4px 0 14px;padding:12px 14px;border:3px solid transparent;font-size:15.5px;line-height:1.6;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-fnote p{margin:0 0 4px}.sx-fnote u{text-decoration:none;border-bottom:1.5px solid rgba(125,106,88,.5)}.sx-fnote small{color:var(--ink-soft);font-size:12px}
 /* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
 /* 틀린 문장 다시 듣기: the name, then ▶ 문장 해석 together on the right (as 다시 듣기 · 해석 in a bubble), the question under
@@ -2386,7 +2397,7 @@ html[lang="ja"] *{word-break:normal!important}
 .office.naming .office-det{opacity:0}
 .office-say{position:absolute;left:50%;top:7%;z-index:2;box-sizing:border-box;width:min(88%,360px);transform:translateX(-50%);padding:20px 18px 14px;font-family:var(--f-hand);font-size:17px;line-height:1.42;color:var(--ink);filter:drop-shadow(2px 4px 2px rgba(52,32,17,.2));transform-origin:50% calc(100% + 21px);animation:bubble-pop .42s cubic-bezier(.3,1.45,.5,1) both}
 .office-say[hidden]{display:none}
-.office-say::before,.oh-say::before{content:"";position:absolute;inset:0;z-index:-1;background-color:#FFF8E9;border:20px solid transparent;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
+.office-say::before,.oh-say::before{content:"";position:absolute;inset:0;z-index:-1;background-color:#FFF8E9;border:20px solid transparent;--b9h:33px;--b9w:42px;--b9-tl:url(assets/ui/parts/b9/speech-tl.webp);--b9-t:url(assets/ui/parts/b9/speech-t.webp);--b9-tr:url(assets/ui/parts/b9/speech-tr.webp);--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-c:url(assets/ui/parts/b9/speech-c.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp);--b9-bl:url(assets/ui/parts/b9/speech-bl.webp);--b9-b:url(assets/ui/parts/b9/speech-b.webp);--b9-br:url(assets/ui/parts/b9/speech-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,center top,center bottom,left center,right center,center;background-size:var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),var(--b9w) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),calc(100% - 2 * var(--b9w) + 2px) var(--b9h),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),var(--b9w) calc(100% - 2 * var(--b9h) + 2px),calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,padding-box;pointer-events:none}
 .office-say::after,.oh-say::after{content:"";position:absolute;left:50%;bottom:-21px;width:48px;height:30px;transform:translateX(-50%);background:url(assets/ui/speech-paper-tail-pencil.webp) center/contain no-repeat;pointer-events:none}
 .office.naming .office-say{top:auto;bottom:17%}
 .office.naming .office-say::after{display:none}
@@ -2426,6 +2437,27 @@ html[lang="ja"] *{word-break:normal!important}
 .pick-arrow.next:active{transform:scaleX(-1) translateY(2px)}
 .pick-stage + .pick-ok{margin-top:clamp(64px,11vh,104px)}   /* a clear gap under the animal (user request 2026-12-03) */
 .pick-ok{flex-shrink:0;min-width:210px;min-height:54px;padding:0 28px;font-size:19px;justify-content:center}   /* bigger (user request 2026-12-03) */
+/* the loading screen after the pick: the picked character walks along a drawn bar to the village, then the office
+   (user pick B 2026-12-15, design/walk-loading-options.html; side walk drawn per animal, scripts/cut-player-walk.py) */
+.walk-load{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:8%;box-sizing:border-box}
+.walk-load[hidden]{display:none}
+.walk-load::before{content:"";position:absolute;inset:0;z-index:-1;background:#F8ECC7 url("assets/ui/pick-pattern.webp") 0 0/480px 480px repeat;animation:pick-drift 60s linear infinite}
+.walk-load::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 44%,rgba(150,100,40,0) 55%,rgba(150,100,40,.16) 100%)}
+.wl-run{position:relative;width:min(76%,380px);padding-top:clamp(110px,20vh,170px)}
+.wl-me{position:absolute;left:0;bottom:22px;height:clamp(110px,20vh,170px);transform:translateX(-50%)}
+.wl-me img{display:block;height:100%;filter:drop-shadow(0 4px 4px rgba(30,20,10,.14))}
+.walk-load.bob .wl-me img{transform-origin:50% 100%;animation:wl-bob .3s ease-in-out infinite alternate}   /* an animal with no walk drawn yet */
+@keyframes wl-bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.wl-track{position:relative;display:block;height:22px;box-sizing:border-box;border-style:solid;border-width:0 9px;border-image:url(assets/ui/me/groove.webp) 0 40 fill / 0 9px stretch}
+.wl-track i{position:absolute;left:-5px;top:3px;bottom:3px;width:12px;box-sizing:border-box;border-style:solid;border-width:0 6px;border-image:url(assets/ui/me/fill.webp) 0 40 fill / 0 6px stretch}
+.walk-load.go .wl-me{animation:wl-walk var(--wl-t,3s) linear forwards}
+.walk-load.go .wl-track i{animation:wl-fill var(--wl-t,3s) linear forwards}
+@keyframes wl-walk{to{left:94%}}
+@keyframes wl-fill{to{width:calc(100% + 10px)}}
+.walk-load .wl-say{margin-top:22px;color:#3B2A1E;text-shadow:0 1px 0 rgba(255,255,255,.7)}   /* dark on the light pattern, as on the picker */
+.wl-say::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:wl-dots 1.2s steps(4) infinite}
+@keyframes wl-dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@media (prefers-reduced-motion:reduce){.walk-load::before,.wl-say::after{animation:none}}
 .id-wrap{position:absolute;left:0;right:0;top:max(14px,calc(16% - 46px));z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px}
 .id-wrap[hidden]{display:none}
 /* what to do, above the card (it keeps its room once stamped, so the card stays where it is) */
@@ -2671,7 +2703,7 @@ html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%)
 .acorn-hint{top:10px;right:14px;width:42px;height:42px;background:url(assets/ui/parts/disc.webp) center/100% no-repeat}
 .chip,.inv-head{top:13px}
 .inv-head h2,.deduce-head h2{--b9-tl:url(assets/ui/parts/b9/title-tl.webp);--b9-t:url(assets/ui/parts/b9/title-t.webp);--b9-tr:url(assets/ui/parts/b9/title-tr.webp);--b9-l:url(assets/ui/parts/b9/title-l.webp);--b9-c:url(assets/ui/parts/b9/title-c.webp);--b9-r:url(assets/ui/parts/b9/title-r.webp);--b9-bl:url(assets/ui/parts/b9/title-bl.webp);--b9-b:url(assets/ui/parts/b9/title-b.webp);--b9-br:url(assets/ui/parts/b9/title-br.webp)}
-.mcard{border:3px solid transparent;border-radius:0;padding:30px 20px 20px;box-shadow:none;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(60px - 1px) top 0,left calc(60px - 1px) bottom 0,left 0 top calc(60px - 1px),right 0 top calc(60px - 1px),left calc(60px - 1px) top calc(60px - 1px);background-size:60px 60px,60px 60px,60px 60px,60px 60px,calc(100% - 60px - 60px + 2px) 60px,calc(100% - 60px - 60px + 2px) 60px,60px calc(100% - 60px - 60px + 2px),60px calc(100% - 60px - 60px + 2px),calc(100% - 60px - 60px + 2px) calc(100% - 60px - 60px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-color:transparent}
+.mcard{border:3px solid transparent;border-radius:0;padding:30px 20px 20px;box-shadow:none;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(60px - 1px) top 0,left calc(60px - 1px) bottom 0,left 0 top calc(60px - 1px),right 0 top calc(60px - 1px),left calc(60px - 1px) top calc(60px - 1px);background-size:60px 60px,60px 60px,60px 60px,60px 60px,calc(100% - 60px - 60px + 2px) 60px,calc(100% - 60px - 60px + 2px) 60px,60px calc(100% - 60px - 60px + 2px),60px calc(100% - 60px - 60px + 2px),calc(100% - 60px - 60px + 2px) calc(100% - 60px - 60px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-color:transparent}
 /* the left/right arrows in a place: no disc (it looked like the round buttons at the top, user report 2026-12-03), a
    hand-drawn tailed arrow 24px tall with a thin white cut edge, nudging outward (user pick: 4 꼬리 화살표 of 8 in a mockup);
    the button itself stays 44px to tap */
@@ -2812,7 +2844,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 .walk .street-view[hidden]{display:none!important}
 .walk canvas.street-view{touch-action:pan-y;cursor:grab}
 .walk.looking canvas.street-view{cursor:grabbing}
-.walk #wk-map{position:absolute;inset:auto auto 12px 12px;width:124px;height:93px;z-index:4;box-sizing:border-box;padding:5px;border:0;background-color:#F2F5F6;cursor:pointer;display:block;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+.walk #wk-map{position:absolute;inset:auto auto 12px 12px;width:124px;height:93px;z-index:4;box-sizing:border-box;padding:5px;border:0;background-color:#F2F5F6;cursor:pointer;display:block;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
 .walk #wk-map *{pointer-events:none}
 .walk #wk-map text{font:800 25px var(--f-display, sans-serif);fill:var(--wk-ink);text-anchor:middle}
 .walk.mapbig #wk-map{width:calc(100% - 24px);height:auto;aspect-ratio:4/3;z-index:5}
@@ -2821,7 +2853,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 .walk.looking #wk-gos{opacity:0;pointer-events:none}
 .walk .wk-go{position:absolute;z-index:3;width:96px;height:58px;padding:0;transform:translate(-50%,-50%)}
 .walk .wk-go svg{display:block;width:100%;height:100%;overflow:visible}
-.walk-guide .wk-note{position:absolute;box-sizing:border-box;padding:12px 14px;border:3px solid transparent;z-index:3;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+.walk-guide .wk-note{position:absolute;box-sizing:border-box;padding:12px 14px;border:3px solid transparent;z-index:3;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
 /* the detective's words in the street (the way he turns, a shut door): the game's own detective bubble, in its own place
    just above the bottom tabs (user request 2026-12-11) */
 .walk .bubble.wk-dal{z-index:6}
@@ -2830,7 +2862,6 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
 .walk.top .bubble.say.det.wk-dal .say-face{left:14px;top:14px;width:40px;height:40px}
 /* a low bubble squeezed the 608-row side pieces some 23 times, the pencil edge went pale and broke from the corners
    (user report 2026-12-14): short sides (150 rows, as the corners) here. Its tail points down at his head (--tx) */
-.walk.top .bubble.wk-dal::before{--b9-l:url(assets/ui/parts/b9/speech-l-short.webp);--b9-r:url(assets/ui/parts/b9/speech-r-short.webp)}
 .walk.top .bubble.say.det.wk-dal::after{display:block;left:var(--tx, 50%);bottom:-21px;transform:translateX(-50%)}
 .walk .wk-enter{position:absolute;left:50%;top:52%;z-index:3;transform:translate(-50%,-50%);width:auto;min-width:150px;padding-inline:28px;justify-content:center}
 /* on the map: a round button like the arrows, the plate of the arrows with the hand-drawn "in" icon (user pick 2026-12-14,
@@ -3090,7 +3121,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <button class="ev-back" id="evidenceBack" type="button" hidden>‹ 증거 기록</button>
         <div class="listen" id="listen" hidden>
           <button class="pill" id="replay" type="button">다시 듣기</button>
-          <button class="spd" id="slow" type="button" aria-pressed="false" aria-label="천천히">1×</button>
+          <button class="pill spd" id="slow" type="button" aria-pressed="false" aria-label="천천히">1×</button>
         </div>
       </div>
       <div class="dock-body" id="dockBody"></div>
@@ -3295,6 +3326,10 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
         <button class="pick-arrow prev" type="button" data-pick="-1" aria-label="이전"></button>
         <button class="pick-arrow next" type="button" data-pick="1" aria-label="다음"></button></div>
       <button class="pill hint pick-ok" type="button" id="pickOk">이 친구로 할게요</button>
+    </div>
+    <div class="walk-load" id="walkLoad" hidden>
+      <div class="wl-run"><span class="wl-me"><img id="walkImg" alt=""></span><span class="wl-track"><i></i></span></div>
+      <p class="id-guide wl-say">숲속 마을로 가는 중</p>
     </div>
     <div class="office-say" id="officeSay" hidden aria-live="polite">
       <p id="officeEn"></p><p class="office-ko" id="officeKo" hidden></p>
@@ -4423,9 +4458,9 @@ const FLOWERBED_CASE = {
     { id:'yard', x:65, y:81, label:'Yard', artWidth:YARD_W, artHeight:YARD_H, sizeRef:768, side:{ to:'flowerbed', dir:-1 }, clues:[], spots:[] }
   ],
   thoughts:[
-    { when:['ollie:n0', 'ollie:n1'], line:{ key:'think-flowerbed', en:"Let's look at the flowerbed.", ko:'화단을 살펴보자.' } },
-    // Gus has sneezed: back to Ollie, whose ! is in the garden (loop check A3, 2026-11-30)
-    { when:['!gus-sneezed'], line:{ key:'think-ollie', en:"Let's go back to Ollie.", ko:'올리에게 돌아가자.' } }
+    { when:['ollie:n0', 'ollie:n1'], line:{ key:'think-flowerbed', en:"Let's look at the flowerbed.", ko:'화단을 살펴보자.' } }
+    // no "Let's go back to Ollie." once Gus has sneezed (user request 2026-12-15: right after the sneeze it gave the culprit
+    // away); Ollie's ! in the garden still shows where to go
   ],
   needed:[],
   // Ollie in the garden; Gus and Pablo in the yard, Pablo throwing to the puppy on the right
@@ -5553,10 +5588,11 @@ const UMBRELLA_CASE = {
     // all four in the hall (2026-11-18); Ruby (the owner) on the far left (user request), then Tess and Finn.
     // In the wide hall (2026-12-09) they stand in the middle, between the plant and the chair; sizes are the narrow
     // hall's x 768/1548 x 200/145 (the clock's width in both pictures), in % of the 1288 band (feet below it, on the floor)
-    ella:{x:72, floor:98.6, height:37.9},
-    ruby:{x:40, floor:98.6, height:37.9},
-    tess:{x:51, floor:98.6, height:35.3},
-    finn:{x:61, floor:98.6, height:30.4}
+    // spread wider (user request 2026-12-15 "너무 따닥따닥"): from just right of the plant (a clue spot) to the chair
+    ella:{x:80, floor:98.6, height:37.9},
+    ruby:{x:41, floor:98.6, height:37.9},
+    tess:{x:54, floor:98.6, height:35.3},
+    finn:{x:67, floor:98.6, height:30.4}
   },
   items:{
     // the title says who gave it, never whose it is (design)
@@ -7565,7 +7601,10 @@ const SPRITES = {
   'toby:sad':{src:'assets/characters/toby-sad.webp', w:340, h:700, anchor:.5},
   'toby:happy':{src:'assets/characters/toby-happy.webp', w:344, h:700, anchor:.49},
   // the flowerbed case (scripts/cut-flowerbed.py): Ollie alone (the picnic sheet has him with Mia), Gus with his soccer ball
-  ollie:{src:'assets/characters/ollie-higgsfield.webp', w:514, h:700, face:'151 14 322 322', anchor:.5},
+  // facing the player in his conversation (user request 2026-12-15, scripts/cut-ollie-front.py); looking aside at the
+  // garden (his first picture) everywhere else, as a :work pose
+  ollie:{src:'assets/characters/ollie-front.webp', w:496, h:700, face:'140 14 322 322', anchor:.5},
+  'ollie:work':{src:'assets/characters/ollie-higgsfield.webp', w:514, h:700, face:'151 14 322 322', anchor:.5},
   // Gus's faces (scripts/cut-gus-moods.py): sneezing with the flower, sorry when he owns up; `height` keeps the ball the base size
   // playing in the yard (scripts/cut-flowerbed-yard.py), shown until they are talked to
   'gus:work':{src:'assets/characters/gus-play.webp', w:681, h:700, anchor:.5},
@@ -7685,7 +7724,8 @@ const MOUTHS = {
   finn:{closed:[114,145,189,50], open:[114,145,189,80]},
   'fiona:nervous':{closed:[154,222,98,36], open:[154,222,98,36]},
   // the flowerbed case (scripts/make-flowerbed-mouths.py)
-  ollie:{closed:[284,217,80,46], open:[284,217,80,46]},
+  ollie:{file:'ollie-front', closed:[282,207,67,44], open:[282,207,67,44]},   // (scripts/make-flowerbed-mouths.py)
+  'ollie:work':{file:'ollie', closed:[284,217,80,46], open:[284,217,80,46]},
   gus:{closed:[173,250,85,47], open:[173,250,85,47]},
   'gus:sorry':{closed:[156,255,102,47], open:[156,255,102,47]},
   pablo:{closed:[150,210,99,56], open:[150,210,99,56]},
@@ -7887,7 +7927,11 @@ function fitBubbleRoom(){
   const ko = bubble.querySelector('.say-ko');
   let koH = 0;
   if(ko?.hidden){ ko.hidden = false; koH = ko.offsetHeight + 6; ko.hidden = true; }
-  const px = Math.round(r.bottom - view.getBoundingClientRect().top + 18 + koH);
+  // the view's top as laid out, not as drawn: while the camera is scaled (a flower held to the nose, offer-zoom, and its
+  // .7s way back) its drawn box reaches far above the screen, and the room came out hundreds of px too tall, pushing the
+  // person down to the bottom of the view (user report 2026-12-15, Gus's sneeze)
+  const top = view.offsetParent ? view.offsetParent.getBoundingClientRect().top + view.offsetTop : view.getBoundingClientRect().top;
+  const px = Math.round(r.bottom - top + 18 + koH);
   if(bubbleRoom.subject !== S.cur) Object.assign(bubbleRoom, { subject:S.cur, px:0 });
   if(px <= bubbleRoom.px + 4) return;
   bubbleRoom.px = px;
@@ -8181,12 +8225,17 @@ function renderHint(){
 // icons looked like the bottom menu's and busy)
 const NOTE_CATS = [['people', '인물', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5h8.4a3 3 0 0 1 3 3v4.8a3 3 0 0 1-3 3H8.8l-3.6 3v-3H5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3z"/><path fill="currentColor" opacity=".6" d="M17.6 8.6h1.6a2.8 2.8 0 0 1 2.8 2.8v3.6a2.8 2.8 0 0 1-2.8 2.8v2.6l-3-2.6h-2.4a2.8 2.8 0 0 1-2.4-1.4h2.6a4.5 4.5 0 0 0 3.6-4.4z"/></svg>'], ['evidence', '증거', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.5 7h3l1.6-2.5h5.8L16.5 7h3a2.5 2.5 0 0 1 2.5 2.5v8.3a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.8V9.5A2.5 2.5 0 0 1 4.5 7zM12 9.6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>'], ['memo', '메모', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a4.6 4.6 0 0 1 2.9 8.2l.4 1.5h1.6a1.8 1.8 0 0 1 0 3.6h-3.6v4.6a1.3 1.3 0 0 1-2.6 0v-4.6H7.1a1.8 1.8 0 0 1 0-3.6h1.6l.4-1.5A4.6 4.6 0 0 1 12 2.5z"/></svg>']];
 const noteCat = () => S.view === 'evidence' || S.view === 'memo' ? S.view : 'people';
+// a case with no photo to take has no 증거 tab (user request 2026-12-15): a photo is a clue that is not looked at (prop),
+// taken (take), opened close (inspect), a lock, a door (go) or weighed (balance); see examine()
+let casePhotos = null;
+const hasPhotos = () => casePhotos ??= PLACES.some(pl => !pl.balance && (pl.clues || []).some(c => !c.prop && !c.take && !c.inspect && !c.lock && !c.go));
+const shownCats = () => NOTE_CATS.filter(([k]) => k !== 'evidence' || hasPhotos() || S.evidence.length);
 let notePerson = null;
 // pins added since the memo was last open (the number on its tab): which ones, so taking a pin off again takes it off
 // the number too (user report 2026-12-02: pinning and unpinning one piece over and over kept adding to it)
 const memoNew = new Set();
 function renderWho(){
-  $('#noteCats').innerHTML = NOTE_CATS.map(([k, label, img]) => `<button class="ncat" type="button" data-cat="${k}" aria-pressed="${noteCat() === k}" aria-label="${label}"><span class="face"><span class="stamp">${img}</span></span>${k === 'memo' && memoNew.size ? `<span class="badge">${memoNew.size}</span>` : ''}</button>`).join('');
+  $('#noteCats').innerHTML = shownCats().map(([k, label, img]) => `<button class="ncat" type="button" data-cat="${k}" aria-pressed="${noteCat() === k}" aria-label="${label}"><span class="face"><span class="stamp">${img}</span></span>${k === 'memo' && memoNew.size ? `<span class="badge">${memoNew.size}</span>` : ''}</button>`).join('');
 }
 $('#noteCats').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if(!b || recordLocked()) return;
@@ -8327,7 +8376,7 @@ function capMemoHTML(id){
   const map = `<img class="cm-map" src="${PACK.map}" alt="">${marks}`;
   return heard.map(a => { const ref = `${id}:${a.id}`, ko = ANSWERS_KO[id]?.[a.id] || '';
     return `<div class="nblock cap-memo" data-q="${a.id}"><span class="qlabel"><span class="qtext">${keyHtml(a.en)}</span></span>` +
-      `<div class="nline">${keyHtml(s.answers[a.id])}</div>` +
+      `<div class="nline"><span class="nquote">“</span>${keyHtml(s.answers[a.id])}<span class="nquote">”</span></div>` +
       `<p class="cm-ko"${openPassageKo.has(ref) ? '' : ' hidden'}>${esc(ko)}</p>` +
       `<div class="np-actions"><button class="replay-q" type="button" data-replay="${ref}" aria-label="다시 듣기">${playIcon}</button>` +
       `<button class="pill sm ko-btn" type="button" data-cap-ko="${ref}" aria-pressed="${openPassageKo.has(ref)}" aria-label="해석">가</button></div>` +
@@ -8336,8 +8385,11 @@ function capMemoHTML(id){
 function blockHTML(sIdx, qid, now){
   const s = spk(sIdx), p = per(sIdx), q = qs(s).find(x => x.id === qid);
   let n = 0;   // blank order, for the one-by-one light-up of a fresh check
-  const lines = s.notes[qid].map(raw => {
-    let html = '', last = 0;
+  // the answer is what they said, written as heard ("I" is them): one pair of quote marks round it, “ before the first
+  // line's words and ” after the last line's (user pick A, design/note-quote-options.html, 2026-12-15)
+  const nLines = s.notes[qid].length;
+  const lines = s.notes[qid].map((raw, li) => {
+    let html = li === 0 ? '<span class="nquote">“</span>' : '', last = 0;
     const line = noteText(raw);
     // the note's own words (not the blanks) carry the key marks too: the flowerbed's "- No, I didn't."
     line.replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, id, ans, idx) => {
@@ -8351,7 +8403,7 @@ function blockHTML(sIdx, qid, now){
       html += tail ? `<span class="blank-tail">${blank}${esc(tail)}</span>` : blank;
       last = idx + m.length + tail.length; return m;
     });
-    return `<div class="nline${memoLine(raw) ? ' memo' : ''}">${html}${keyHtml(line.slice(last), true)}</div>`;
+    return `<div class="nline${memoLine(raw) ? ' memo' : ''}">${html}${keyHtml(line.slice(last), true)}${li === nLines - 1 ? '<span class="nquote">”</span>' : ''}</div>`;
   }).join('');
   const status = p.questionChecks[qid], ref = `${s.id}:${qid}`, items = GRAMMAR_LINES[ref];
   const label = `${status === 'ok' && !now ? pinBtn(`say:${ref}`) : ''}<span class="qtext">${status === 'ok' ? markGrammar(q.en, items) : keyHtml(q.en)}</span>`;   // Q on a disc (user pick C5, 2026-12-03)
@@ -11966,7 +12018,7 @@ function renderReview(dir){
     // laid out as the case's own notebook while writing down (user pick B 2026-12-14, design/review-missed-redesign-options.html):
     // ▶ 다시 듣기 and the 1× chip on top, the question with Q, the ruled lines with the note's blanks, no box
     body = `<h2 class="rv-title">다시 들을 문장 <small>${rv.card + 1} / ${rv.missed.length}</small></h2>
-      <div class="rv-listen"><button class="pill" type="button" data-rv-play aria-label="대답 듣기">${playIco}다시 듣기</button><button class="spd" type="button" data-rv-slow aria-pressed="${!!S.slow}" aria-label="천천히">${S.slow ? '0.7×' : '1×'}</button></div>
+      <div class="rv-listen"><button class="pill" type="button" data-rv-play aria-label="대답 듣기">${playIco}다시 듣기</button><button class="pill spd" type="button" data-rv-slow aria-pressed="${!!S.slow}" aria-label="천천히">${S.slow ? '0.7×' : '1×'}</button></div>
       <div class="nblock rv-qblock"><span class="qtext">${esc(qs(s).find(q => q.id === qid).en)}</span></div>
       <div class="rv-lines">${lines}</div>
       ${rv.solved ? '' : `<div class="bank">${(s.bank?.[qid] || []).map(w => `<button class="word" type="button" data-rv-word="${esc(w)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}`;
@@ -14406,8 +14458,22 @@ $('#pickOk').onclick = () => {
   try { localStorage.setItem(PLAYER_KEY, PLAYER_ANIMALS[pickAt].id); } catch(e){}
   $('#pickWrap').hidden = true;
   $('#office').classList.remove('picking');
-  officeNext();
+  walkToVillage(officeNext);
 };
+// the loading screen between the pick and Dalton's welcome: the picked animal walks along the bar (user pick B 2026-12-15)
+const WALK_DRAWN = new Set(['rabbit', 'fox', 'raccoon', 'squirrel']);   // animals whose side walk is drawn (assets/characters/player/turn/<id>-walk-1..4.webp)
+function walkToVillage(then){
+  const box = $('#walkLoad'), img = $('#walkImg'), id = playerAnimal(), calm = calmMotion();
+  const frames = WALK_DRAWN.has(id) ? [1, 2, 3, 4].map(n => `assets/characters/player/turn/${id}-walk-${n}.webp`) : [playerSrc(id)];
+  frames.forEach(src => { new Image().src = src; });
+  let f = 0; img.src = frames[0];
+  const ms = calm ? 1200 : 3000;
+  box.style.setProperty('--wl-t', ms + 'ms');
+  box.classList.toggle('bob', frames.length < 2 && !calm);
+  box.classList.remove('go'); box.hidden = false; void box.offsetWidth; box.classList.add('go');
+  const step = frames.length > 1 && !calm ? setInterval(() => { f = (f + 1) % frames.length; img.src = frames[f]; }, 160) : null;
+  setTimeout(() => { clearInterval(step); box.hidden = true; then(); }, ms + 250);
+}
 // the ID card: the first line is the name; 랜덤 이름 fills in ideas one by one, 확정하기 stamps it once there is a name
 function officeName(){
   const input = $('#idName');
@@ -14579,26 +14645,26 @@ const CASES = [
     coverSolved:{ src:'assets/places/kite/toby-fly-cover.webp', alt:'연을 날리며 기뻐하는 토비' }, playable:true,
     focus:'생김새 듣기', keys:['is-has'],
     photo:{ img:'assets/places/kite/toby-fly.webp', pos:'50% 40%' },   // Toby flying the kite (user request 2026-12-11, was the kite alone)
-    summary:'바람에 날아간 토비의 연이 공원 나무에 걸렸다. 공원에는 여러 모양의 연들이 나무와 화단에 가려져 있거나 길에 떨어져 있었다. 토비에게 연의 모양과 색, 꼬리를 듣고, 잎과 꽃을 치워 연들을 모은 뒤 긴 꼬리가 두 개 달린 빨간색과 노란색 새 연을 찾아 주었다.' },
+    summary:'바람에 날아간 토비의 연을 찾았다. 빨간색과 노란색 새 연, 긴 꼬리 두 개. 공원에 숨은 연들 중에서 골라 돌려줬다.' },
   { id:'unclaimed-umbrella', no:'Case 02', title:'주인 없는 우산', en:'Whose Umbrella?', art:'hall', cover:{ src:'assets/places/umbrella/ella-cover.webp', alt:'별무늬 우산을 건네는 엘라' },
     // solved (user request 2026-12-12): Ruby opening her umbrella in the rain, on the list and the review's first photo
     coverSolved:{ src:'assets/places/umbrella/ruby-umbrella-cover.webp', alt:'되찾은 별무늬 우산을 펴며 기뻐하는 루비' }, playable:true,
     focus:'누구의 것인지 듣기', keys:['mine'],
     photo:{ img:'assets/places/umbrella/ruby-umbrella.webp', pos:'50% 40%' },
-    summary:'마을회관에 남은 별무늬 우산의 주인을 찾았다. 우산을 잃어버린 핀, 테스, 루비에게 각자의 우산이 어떻게 생겼는지 듣고 비교했다. 핀의 우산은 무늬가 없었고, 테스와 루비의 우산은 겉모습이 같았지만 안쪽이 금빛인 우산은 루비의 것이었다.' },
+    summary:'마을회관에 남은 별무늬 우산의 주인을 찾았다. 핀의 우산은 무늬가 없었고, 테스와 루비 중 안쪽이 금빛인 우산의 주인은 루비였다.' },
   { id:'honey-robber', no:'Case 03', title:'꿀 가게 강도', en:'The Honey Shop Robber', art:'shop', cover:{ src:'assets/places/montage/cover.jpg', alt:'얼굴이 가려진 수배 전단', bg:'#B98A5E', fit:'contain' },
     // solved (user request 2026-12-12): the review's photo, the wanted poster's face
     coverSolved:{ src:'assets/places/montage/wanted.jpg', alt:'완성된 수배 전단의 곰 얼굴', pos:'50% 58%' }, playable:true,
     focus:'생김새·옷차림 듣기', keys:['has-wearing'],
     photo:{ img:'assets/places/montage/wanted.jpg', pos:'50% 58%' },
-    summary:'꿀 가게에서 돈통을 들고 달아난 곰의 몽타주를 만들었다. 가게 주인 브루노는 얼굴을, 토비는 뒷모습을, 베티는 도서관 창문에서 옷차림을 봤다. 세 목격자의 말을 하나씩 그림으로 맞춰 테리 경관에게 건넸다.' },
+    summary:'꿀 가게 돈통을 들고 달아난 곰의 몽타주를 만들었다. 브루노는 얼굴, 토비는 모자와 귀, 베티는 옷차림을 기억했다. 몽타주는 테리 경관에게 넘겼다.' },
   // the flowerbed (design/case-flowerbed-ball.md): Case 04, after the robbery (user decision 2026-11-23: as easy as 1-3)
   { id:'flowerbed', no:'Case 04', title:'누가 화단을 망쳤을까?', en:'Who Stepped on the Flowers?', art:'flowerbed', cover:{ src:'assets/places/flowerbed/garden-cover.webp', alt:'둥근 자국이 난 화단' },   // closer on the bed (user request 2026-12-12): scripts/make-flowerbed-cover.py
     // solved (user request 2026-12-12): Ollie and Gus planting new seedlings, on the list and the review's first photo
     coverSolved:{ src:'assets/places/flowerbed/replant-cover.webp', alt:'올리와 거스가 화단에 모종을 심는 모습' }, playable:true,
     focus:'과거 의문문·부정 듣기', keys:['did-q'],
     photo:{ img:'assets/places/flowerbed/replant.webp', pos:'50% 50%' },
-    summary:'올리의 화단 꽃이 밟혀 있었다. 화단 흙에는 크고 둥근 공 자국이 있었고, 올리는 꽃 옆에서 재채기 소리를 들었다. 파블로는 강아지와 작은 테니스공으로 놀았고, 거스는 큰 축구공을 들고 있었다. 잔디 위에서 주운 꽃을 코에 대자 파블로는 냄새만 맡았고 거스는 재채기를 했다. 거스는 공을 가지러 화단에 들어갔다가 꽃을 밟았다고 인정하고, 올리와 함께 새 꽃을 심기로 했다.' },
+    summary:'올리의 화단 꽃을 밟은 범인을 찾았다. 올리는 꽃 옆에서 재채기 소리를 들었다. 꽃을 내밀자 거스만 재채기를 했고, 공을 가지러 들어갔다가 꽃을 밟았다고 인정했다.' },
   // the Valentine chocolates (design/case-valentine-chocolate.md, planned in Claude Code 2026-11-26/27): Case 05, right
   // after the flowerbed (user decision), the cases after it one number on
   { id:'valentine-chocolate', no:'Case 05', title:'달콤한 실수', en:'A Sweet Mistake', art:'classroom', cover:{ src:'assets/places/valentine/cover.webp', alt:'교실 책상 위 초콜릿 상자와 선물 상자' },   // closer on the boxes (user request 2026-12-12): scripts/make-valentine-cover.py
@@ -14606,7 +14672,7 @@ const CASES = [
     coverSolved:{ src:'assets/places/valentine/handout-cover.webp', alt:'선물 상자를 나눠 주며 기뻐하는 페니 선생님' }, playable:true,
     focus:'수량 표현 듣기', keys:['quantity'],
     photo:{ img:'assets/places/valentine/handout.webp', pos:'50% 40%' },
-    summary:`페니 선생님이 학생 여덟 명에게 줄 초콜릿을 종류마다 여덟 개씩 주문했다. 선물 상자에 하나씩 포장해 보니 꽃이 빈 상자 ${VAL_N.ko} 개와 분홍 하트 ${VAL_N.ko} 개가 남았다. 수지는 주문은 맞았지만 그날 아침 분홍 하트 초콜릿을 많이 만들었다고 했다. 분홍 하트는 너무 많고 꽃은 모자랐다고 알리자 수지가 사과하고 꽃 초콜릿 ${VAL_N.ko} 개를 주었고, 남은 상자를 모두 채워 페니 선생님에게 건넸다.` },
+    summary:`선물 상자를 채우다 보니 꽃 초콜릿은 ${VAL_N.ko} 개 모자라고 분홍 하트는 ${VAL_N.ko} 개 남았다. 수지가 분홍 하트를 너무 많이 만든 실수였다. 꽃 초콜릿을 받아 상자를 모두 채웠다.` },
   // the recipe box (design/case-recipe-box.md, planned in Claude Code 2026-11-27): Case 06, right after the Valentine
   // case (user decision), the cases after it one number on
   { id:'recipe-box', no:'Case 06', title:'시크릿 레시피', en:'The Secret Recipe', art:'kitchen', cover:{ src:'assets/places/recipe/cover.webp', alt:'주방 조리대 위 잠긴 레시피 상자' },   // closer on the box (user request 2026-12-12): scripts/make-recipe-cover.py
@@ -14614,7 +14680,7 @@ const CASES = [
     coverSolved:{ src:'assets/places/recipe/lemon-cake-cover.webp', alt:'할머니의 레몬 케이크를 들고 기뻐하는 수지' }, playable:true,
     focus:'숫자 -teen / -ty', keys:['teen-ty'],
     photo:{ img:'assets/places/recipe/lemon-cake.webp', pos:'50% 45%' },
-    summary:'수지 할머니의 시크릿 레시피 상자가 다섯 글자 단어 자물쇠로 잠겨 있었다. 할머니는 레시피북에 쪽지를 끼워 두셨고, 쪽지에는 비밀번호 대신 레시피북의 쪽수 다섯 개가 적혀 있었다. 40쪽, 16쪽, 30쪽, 18쪽, 90쪽을 찾아 레시피마다 크게 꾸민 첫 글자를 모으니 L, E, M, O, N이었다. lemon으로 자물쇠를 열자 할머니가 수지에게 물려준 시크릿 레몬 케이크 레시피가 나왔다.' },
+    summary:'할머니 쪽지에 적힌 쪽수는 40·16·30·18·90. 각 쪽 레시피의 첫 글자 L·E·M·O·N으로 자물쇠를 열었다. 안에는 레몬 케이크 레시피가 있었다.' },
   // the lost kitten (design/case-lost-child.md, planned in Claude Code 2026-12-10): after the recipe box (user decision
   // 2026-12-11, first second: several ways of solving in one case, and its poster follows the robbery's sketch)
   { id:'lost-kitten', no:'Case 07', title:'아기 고양이 포피를 찾아라', en:'Where Is Poppy?', art:'kbooks', cover:{ src:'assets/places/lostchild/worried-cover.webp', alt:'서점 문 앞에서 우는 페블 아주머니' },   // Mrs. Pebble crying, the door open on the snow (user request 2026-12-13): scripts/make-lostchild-covers.py
@@ -14622,13 +14688,13 @@ const CASES = [
     coverSolved:{ src:'assets/places/lostchild/homeward-cover.webp', alt:'손잡고 집으로 가는 페블 아주머니와 포피' }, playable:true,
     focus:'길 안내 듣기', keys:['directions'],
     photo:{ img:'assets/places/lostchild/homeward.webp', pos:'50% 45%' },
-    summary:'눈 오는 날, 페블 아주머니가 서점에서 책을 고르는 사이 딸 포피가 사라졌다. 엄마에게 들은 대로 흰 털에 주황 얼룩, 분홍 모자, 줄무늬 목도리의 포피 전단을 만들었다. 서점 주인 베티와 카페 주인 그레이 아주머니에게 길 안내를 듣고 시내를 걸어 꽃집에서 포피를 찾았다. 포피는 엄마 생일 꽃을 몰래 사러 갔던 것이었다.' },
+    summary:'서점에서 사라진 포피를 찾았다. 흰색과 주황색 털, 분홍 모자, 줄무늬 목도리로 전단을 만들고, 길 안내를 따라가 꽃집에서 찾았다. 엄마 생일 꽃을 사러 간 것이었다.' },
   { id:'picnic-bag', no:'Case 08', title:'바뀐 소풍 가방', en:'Mixed-Up Bags', art:'picnic', cover:{ src:'assets/places/picnic-storyboard/picnic-cover.webp', alt:'호숫가 소풍 탁자 위의 바구니와 파란 가방' },   // the bag on the table (user request 2026-12-13): scripts/make-picnic-covers.py
     // solved (user request 2026-12-13): Rosie with her bag back, her lunch box open, on the list and the review's first photo
     coverSolved:{ src:'assets/places/picnic-storyboard/rosie-lunch-cover.webp', alt:'돌려받은 가방 옆에서 도시락을 먹으며 웃는 로지' },
     playable:true, focus:'소유 표현 듣기', keys:['ownership'],
     photo:{ img:'assets/places/picnic-storyboard/rosie-lunch.webp', pos:'50% 45%' },
-    summary:'소풍을 나온 로지의 파란 가방이 목수 벤의 파란 가방과 바뀌었다. 둘은 아침에 호수 카페에 들렀고, 나올 때 똑같이 생긴 가방을 서로 바꿔 들고 나왔다. 탐정은 로지가 들고 온 가방 속 망치·톱·못과 벤이 목수라는 말을 이어 주인을 찾았다. 벤에게 공구가 든 가방을, 로지에게 도시락과 물병이 든 가방을 돌려주었다.' },
+    summary:'로지의 파란 가방이 호수 카페에서 벤의 가방과 바뀌었다. 로지가 든 가방엔 망치·톱·못이 있었고, 벤은 목수였다. 두 가방을 주인에게 돌려줬다.' },
   // the twins (design/case-twins.md), between the picnic and the violin (user plan 2026-11-25)
   { id:'twins', no:'Case 09', title:'같은 얼굴의 운전자', en:'Which Twin Was Driving?', art:'outside', cover:{ src:'assets/places/twins/cover-van.webp', alt:'수리점 앞 노란 줄 뒤의 찌그러진 파란 밴' },   // closer on the van (user request 2026-12-13): scripts/make-twins-covers.py
     // solved (user request 2026-12-13: "범인이 감옥에 들어간 엔딩"): Evan in a police cell, on the list and the review's first photo
@@ -14636,7 +14702,7 @@ const CASES = [
     playable:true,
     focus:'한 일 듣기', keys:['what-did'],
     photo:{ img:'assets/places/twins/evan-jail.webp', pos:'50% 40%' },
-    summary:'파란 밴이 빅터를 치고 달아났다. 밴은 쌍둥이 에반과 마일로의 것이었고, 둘은 똑같이 자기는 에이다와 수리점에 있었다고 했다. 사고를 본 아이리스는 운전자가 머리를 감싸 쥐었다고 했고, 빅터는 운전자의 파란 셔츠를 떠올렸다. 에이다와 시계를 고친 형제는 손가락을 베여 붕대를 감았다. 운전자는 이마를 다친 에반이었다. 에반은 무서워서 달아났다고 인정하고 빅터에게 사과하고 싶다고 했다.' },
+    summary:'빅터를 치고 달아난 파란 밴의 운전자를 찾았다. 아이리스는 운전자가 머리를 감싸 쥐었다고 했다. 손가락을 다친 쪽이 아니라 머리를 다친 에반이었다.' },
   // the education plan's order (user decision 2026-11-04): the violin case (L1-02 B) Case 03, the library Case 04
   { id:'missing-violin', no:'Case 10', title:'사라진 음악 대회 바이올린', en:'Missing Violin', art:'stage', cover:{ src:'assets/places/violin/cover-photo.webp', alt:'의자 위에 놓인 노란 달 스티커의 바이올린 케이스 사진' },   // Tara's photo of her case (user request 2026-12-13): scripts/make-violin-covers.py
     // solved (user request 2026-12-13): Tara playing her violin on the contest stage, on the list and the review's first photo
@@ -14644,7 +14710,7 @@ const CASES = [
     playable:true,
     focus:'위치 표현 듣기', keys:['place-prep'],
     photo:{ img:'assets/places/violin/tara-stage.webp', pos:'50% 40%' },
-    summary:'음악 대회를 앞두고 타라의 바이올린 케이스가 사라졌다. 케이스는 무대 뒤 커튼 뒤에 숨겨져 있었다. 범인은 대회에서 이기고 싶었던 오웬. 커튼 아래 금색 단추와 오웬의 소매로 드러났다.' },
+    summary:'사라진 타라의 바이올린은 무대 뒤 커튼 뒤에 있었다. 커튼 아래 금색 단추는 오웬의 소매에서 떨어진 것이었다. 오웬은 대회에서 이기고 싶었다고 인정했다.' },
   { id:'case01', no:'Case 11', title:'도서관 살인사건', en:'Library Mystery', art:'library',
     cover:{ src:'assets/places/library-cover-clock.webp', alt:'깨진 시계 유리가 흩어진 도서관 괘종시계' },   // close on the clock (user request 2026-12-13): scripts/make-library-covers.py
     // solved (user request 2026-12-13): Fiona in the same cell as Evan; the review keeps her mugshot
@@ -14654,7 +14720,7 @@ const CASES = [
     photo:{ who:'fiona', img:'assets/characters/fiona-sad.webp', cx:41.7 },
     victimPhoto:'assets/characters/hoot-higgsfield.webp',
     // the review's 사건 요약 (user decision: the case is solved, so the review may tell it): who died, who did it, how
-    summary:'후트 교수가 도서관에서 쓰러진 채 발견됐다. 범인은 빵집 주인 피오나. 그날 신문에 실린 교수의 리뷰("파이가 너무 달다")를 보고 파이를 오븐에 둔 채 항의하러 갔다가 말다툼 끝에 교수가 미끄러져 큰 시계에 부딪혔다고 자백했다.' },
+    summary:'후트 교수가 도서관에서 쓰러진 채 발견됐다. 피오나는 신문 리뷰에 화가 나 교수를 찾아갔고, 말다툼 중 교수가 미끄러져 큰 시계에 부딪혔다. 피오나는 창문으로 달아났다.' },
   // the education plan's order (L1-05 B, handed over 2026-11-09): the Christmas star after the library; no pictures yet
   { id:'christmas-star', no:'Case 12', title:'사라진 크리스마스트리의 별', en:'Missing Christmas Star', art:'tree', cover:{ src:'assets/places/christmas/tree-cover.jpg', alt:'축제 광장의 크리스마스트리' },
     // solved (user request 2026-12-13): the square at night, the gold star lit on top, on the list and the review's first
@@ -14662,7 +14728,7 @@ const CASES = [
     coverSolved:{ src:'assets/places/christmas/tree-lit-cover.webp', alt:'꼭대기에 금별이 빛나는 밤의 크리스마스트리' }, playable:true,
     focus:'현재진행형 듣기', keys:['present-prog'],
     photo:{ img:'assets/places/christmas/tree-lit-photo.webp', pos:'50% 30%' },
-    summary:'크리스마스 축제 창고에서 마을의 금별이 사라졌다. 선물 운반만 맡은 니코가 열린 보관함의 별을 선물 상자에 숨겨 썰매에 실었다. 코코가 건넨 털장갑 상자는 넷인데 썰매의 상자는 다섯이었고, 탐정이 무거운 상자 속 별 뒷면의 잎사귀 무늬를 확인했다. 니코는 금별을 팔면 큰돈이 될 줄 알았다고 인정했다.' },
+    summary:'사라진 금별은 니코의 썰매 위 선물 상자에 있었다. 코코가 준 상자는 넷인데 썰매엔 다섯. 무게를 재서 찾은 별 뒷면에 잎사귀 무늬가 있었다.' },
   // the time capsule (design/case-time-capsule-promise.md, planned in Claude Code 2026-12-08): its place in the list not
   // decided yet (the design suggests near Case 06), so last for now; pictures drawn by code until the Higgsfield ones
   { id:'time-capsule', no:'Case 13', title:'10년 전의 약속', en:'The Ten-Year Promise', art:'gate', cover:{ src:'assets/places/capsule/cover.jpg', alt:'시계가 달린 학교 건물과 정문 앞마당' },
@@ -14670,7 +14736,7 @@ const CASES = [
     coverSolved:{ src:'assets/places/capsule/reunion-cover.webp', alt:'열린 타임캡슐과 옛 반 사진을 함께 보며 웃는 페니 선생님과 동창들' }, playable:true,
     focus:'예전에 있던 것의 위치 듣기', keys:['there-was'],
     photo:{ img:'assets/places/capsule/review-photo.webp', pos:'50% 50%' },   // the opened capsule and the class photo, cut from capsule-open-v2 (user request 2026-12-10)
-    summary:'동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 구석은 아니었다고 기억했다. 학교 지도의 후보 열네 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.' },
+    summary:'페니 선생님과 동창들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 찾았다. 체육관 쪽, 앞 담 옆, 구석은 아닌 곳. 정문 오른쪽 게양대 옆 덤불 밑에 나무 밑동이 있었다.' },
   { id:'case04', no:'Case 14' }
 ];
 // the case this page plays (CASE_ID)
@@ -16198,7 +16264,11 @@ function popHomeSay(hop, bubble = true){
   if(bubble) say.classList.remove('pop'); if(hop) det.classList.remove('hop');
   void say.offsetWidth;
   if(bubble) say.classList.add('pop'); if(hop) det.classList.add('hop');
+  // the pop and the words' and buttons' rise are over by .7s; take .pop off then, so nothing can stay stuck at its first
+  // (see-through) frame: the 가 button was sometimes left unseen under 사건 시작 (user report 2026-12-15)
+  if(bubble){ clearTimeout(homePopT); homePopT = setTimeout(() => say.classList.remove('pop'), 900); }
 }
+var homePopT;   // var: popHomeSay may run before this line in the boot
 $('#officeDetective').addEventListener('animationend', e => e.target.closest('.oh-det').classList.remove('hop'));
 // the office stands centred on Dalton (as far as the picture goes), placed again when it shows or changes size
 const homePan = $('#homePan');
@@ -16620,9 +16690,10 @@ function sxFinish(){
     t.learned += sx.keys.length; t.set = null;
     if(t.learned >= studyGoal() && !t.goalPaid){ t.goalPaid = true; sx.reward += 2; }
   } else if(!dueWords(studyPool(), srs).length && !t.reviewPaid){ t.reviewPaid = true; sx.reward += 1; }
-  if(sx.reward && !PREVIEW) setAcornBank(acornBank() + sx.reward);
   saveToday(t); markStudyDay();
   sx.phase = 'done'; renderStudy(); if(typeof doneChime === 'function') doneChime();
+  // the cheese icon and +n under the line, counting up as a solved case's does (user request 2026-12-15: an icon, not the word)
+  if(sx.reward){ const box = $('#home-study .sx-cheese'); if(box && !PREVIEW) giveAcorns(box, sx.reward, calmMotion() ? 0 : 500); sx.rewardShown = true; }
 }
 // ── screens ──
 const sxBars = lv => `<span class="sx-lvl" aria-label="${lv === undefined ? '아직 안 배움' : lv >= 5 ? '외움' : `레벨 ${lv}`}">${[1, 2, 3, 4, 5].map(n => `<i class="${lv >= 5 ? 'g' : lv >= n ? 'f' : ''}"></i>`).join('')}</span>`;
@@ -16689,7 +16760,7 @@ function studySession(){
     const q = sx.qs[sx.i], total = sx.qs.length, top = sxTop(Math.min(sx.i + (sx.state ? 1 : 0), total), total);
     const w = q.type === 'F' ? null : poolWord(pool, q.key);
     const told = q.type === 'F' ? esc(q.answer) : `${esc(w.word)} = ${esc(WORDS[w.key][1])}`;
-    const res = sx.state === 'ok' ? `<p class="sx-res"><b>${sx.tries ? '다시 들으니 맞았어요' : '맞았어요!'}</b>${told}</p>`
+    const res = sx.state === 'ok' ? `<p class="sx-res"><b>${sx.tries ? '다시 들으니 맞았어요' : '맞았어요!'}</b><span class="sx-told">${told}</span></p>`
       : `<p class="sx-ask">${sx.tries && q.type === 'E' ? '다시 들어 보고 써요' : ASK[q.type]}</p>`;
     const head = q.type === 'B'
       ? `<div class="sx-mean">${esc(WORDS[w.key][1])}</div>${res}`
@@ -16727,7 +16798,7 @@ function studySession(){
   const learn = sx.kind === 'learn', more = newWords(pool, srs).length;
   return `<div class="sx-result">
       ${learn ? `<small>오늘의 목표</small><div class="sx-big">${t.learned} / ${goal}</div>` : `<small>복습 끝</small><div class="sx-big">${sx.keys.length + (sx.sents || []).length}개</div>`}
-      ${sx.reward ? `<p class="sx-gift">${learn ? '목표 달성!' : '복습 다 했어요!'} 치즈 +${sx.reward}</p>` : ''}
+      ${sx.reward ? `<p class="sx-gift">${learn ? '목표 달성!' : '복습 다 했어요!'}</p><div class="sx-cheese">${cheeseGot(sx.reward, sx.rewardShown || PREVIEW ? sx.reward : 0)}</div>` : ''}
       <div class="sx-row"><span>한 번에 맞힌 문제</span><b>${sx.right} / ${sx.asked}</b></div>
       ${learn ? `<div class="sx-row"><span>새로 배운 단어</span><b>${sx.keys.length}</b></div>` : `<div class="sx-row"><span>레벨이 오른 단어</span><b>${sx.up}</b></div><div class="sx-row"><span>새로 외운 단어</span><b>${sx.mastered || 0}</b></div>${(sx.sents || []).length ? `<div class="sx-row"><span>익힌 틀린 문장</span><b>${sx.sentsDone || 0}</b></div>` : ''}`}
       <div class="sx-row last"><span>연속 학습</span><b>${studyStreak()}일째</b></div>
@@ -18453,7 +18524,7 @@ const JA = {
   '열기':'開ける', '자물쇠를 모두 열었어요!':'錠前を全部開けました！', '사건판으로':'事件ボードへ', '한 번 더':'もう一回',
   '단어 짝맞추기':'単語の組み合わせ', '단서를 모두 이었어요!':'手がかりを全部つなぎました！', '철자 쓰기':'スペルを書く',
   '철자를 모두 썼어요!':'スペルを全部書きました！', '자주 나와요':'よく出ます', '내 이름':'わたしの名前', '랜덤 이름':'ランダムな名前',
-  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '회원가입':'会員登録', '아이디·비밀번호 찾기':'ID・パスワードをさがす', '이미 계정이 있어요':'アカウントを持っています', '아이디':'ID', '비밀번호':'パスワード', '로그인':'ログイン', '또는':'または', 'Google로 계속하기':'Googleで続ける', 'Apple로 계속하기':'Appleで続ける', '아이디와 비밀번호를 넣어 주세요.':'IDとパスワードを入れてください。', '계정 기능은 아직 준비 중이에요.':'アカウント機能はまだ準備中です。', '불러오는 중…':'読み込み中…', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
+  '확정하기':'決定する', '당신의 탐정 캐릭터를 골라 주세요':'あなたの探偵キャラクターを選んでください', '이 친구로 할게요':'この子にする', '숲속 마을로 가는 중':'森の村へ向かうところ', '토끼':'ウサギ', '여우':'キツネ', '너구리':'アライグマ', '다람쥐':'リス', '회원가입':'会員登録', '아이디·비밀번호 찾기':'ID・パスワードをさがす', '이미 계정이 있어요':'アカウントを持っています', '아이디':'ID', '비밀번호':'パスワード', '로그인':'ログイン', '또는':'または', 'Google로 계속하기':'Googleで続ける', 'Apple로 계속하기':'Appleで続ける', '아이디와 비밀번호를 넣어 주세요.':'IDとパスワードを入れてください。', '계정 기능은 아직 준비 중이에요.':'アカウント機能はまだ準備中です。', '불러오는 중…':'読み込み中…', '시작하기':'始める', '이름 바꾸기 닫기':'名前の変更を閉じる', '조사실':'取調室',
   '음성을 재생하지 못했어요. 다시 듣기를 눌러 주세요.':'音声を再生できませんでした。「もう一度聞く」を押してください。',
   '인물':'人物', '메모':'メモ', '메모에 붙이기':'メモにはる', '떼기':'はがす', '내 생각':'わたしの考え', '빈칸':'空欄',
   '✓ 확인됨':'✓ 確認済み', '다시 확인':'もう一度確認', '계속':'続ける', '현장 사진':'現場の写真', '내밀기':'つきつける',
@@ -18534,36 +18605,36 @@ const JA = {
   '걱정 마. 우리 함께 풀 수 있어.':'心配しないで。いっしょなら解けるよ。', '작은 단서가 큰 사건을 풀 수 있어.':'小さな手がかりが大きな事件を解くこともあるんだ。',
   // 사건 목록 (제목·표지·듣기 유형·요약)
   '사라진 연':'なくなったたこ', '나무에 걸린 연들':'木にひっかかったたこ', '생김새 듣기':'見た目を聞きとる',
-  '바람에 날아간 토비의 연이 공원 나무에 걸렸다. 공원에는 여러 모양의 연들이 나무와 화단에 가려져 있거나 길에 떨어져 있었다. 토비에게 연의 모양과 색, 꼬리를 듣고, 잎과 꽃을 치워 연들을 모은 뒤 긴 꼬리가 두 개 달린 빨간색과 노란색 새 연을 찾아 주었다.':
-    '風で飛ばされたトビーのたこが、公園の木にひっかかった。公園にはいろいろな形のたこが、木や花だんにかくれていたり、道に落ちていたりした。トビーからたこの形と色、しっぽのことを聞き、葉っぱや花をどけてたこを集めたあと、長いしっぽが2本ついた赤と黄色の鳥のたこを見つけてあげた。',
+  '올리의 화단 꽃을 밟은 범인을 찾았다. 올리는 꽃 옆에서 재채기 소리를 들었다. 꽃을 내밀자 거스만 재채기를 했고, 공을 가지러 들어갔다가 꽃을 밟았다고 인정했다.':
+    'オリーの花だんの花をふんだ犯人を見つけた。オリーは花のそばでくしゃみの音を聞いた。花を近づけるとガスだけがくしゃみをし、ボールを取りに入って花をふんだとみとめた。',
   '주인 없는 우산':'持ち主のいないかさ', '별무늬 우산을 건네는 엘라':'星もようのかさを渡すエラ', '누구의 것인지 듣기':'だれのものか聞きとる',
-  '마을회관에 남은 별무늬 우산의 주인을 찾았다. 우산을 잃어버린 핀, 테스, 루비에게 각자의 우산이 어떻게 생겼는지 듣고 비교했다. 핀의 우산은 무늬가 없었고, 테스와 루비의 우산은 겉모습이 같았지만 안쪽이 금빛인 우산은 루비의 것이었다.':
-    '村の集会所に残された星もようのかさの持ち主を見つけた。かさをなくしたフィン、テス、ルビーに、それぞれのかさの見た目を聞いて比べた。フィンのかさは無地で、テスとルビーのかさは外側が同じだったが、内側が金色のかさはルビーのものだった。',
+  '마을회관에 남은 별무늬 우산의 주인을 찾았다. 핀의 우산은 무늬가 없었고, 테스와 루비 중 안쪽이 금빛인 우산의 주인은 루비였다.':
+    '村の集会所に残された星もようのかさの持ち主を見つけた。フィンのかさは無地で、テスとルビーのうち、内側が金色のかさの持ち主はルビーだった。',
   '꿀 가게 강도':'はちみつ屋の強盗', '얼굴이 가려진 수배 전단':'顔がかくれた手配書', '생김새·옷차림 듣기':'見た目・服装を聞きとる',
-  '꿀 가게에서 돈통을 들고 달아난 곰의 몽타주를 만들었다. 가게 주인 브루노는 얼굴을, 토비는 뒷모습을, 베티는 도서관 창문에서 옷차림을 봤다. 세 목격자의 말을 하나씩 그림으로 맞춰 테리 경관에게 건넸다.':
-    'はちみつ屋からお金の箱を持ってにげたクマの似顔絵を作った。店主のブルーノは顔を、トビーは後ろ姿を、ベティは図書館の窓から服装を見ていた。3人の目撃者の話を1つずつ絵に合わせて、テリー巡査に渡した。',
+  '꿀 가게 돈통을 들고 달아난 곰의 몽타주를 만들었다. 브루노는 얼굴, 토비는 모자와 귀, 베티는 옷차림을 기억했다. 몽타주는 테리 경관에게 넘겼다.':
+    'はちみつ屋のお金の箱を持ってにげたクマの似顔絵を作った。ブルーノは顔、トビーはぼうしと耳、ベティは服装をおぼえていた。似顔絵はテリー巡査に渡した。',
   '누가 화단을 망쳤을까?':'だれが花だんをあらしたの？', '둥근 자국이 난 화단':'丸いあとがついた花だん', '과거 의문문·부정 듣기':'過去の疑問文・否定を聞きとる',
-  '올리의 화단 꽃이 밟혀 있었다. 화단 흙에는 크고 둥근 공 자국이 있었고, 올리는 꽃 옆에서 재채기 소리를 들었다. 파블로는 강아지와 작은 테니스공으로 놀았고, 거스는 큰 축구공을 들고 있었다. 잔디 위에서 주운 꽃을 코에 대자 파블로는 냄새만 맡았고 거스는 재채기를 했다. 거스는 공을 가지러 화단에 들어갔다가 꽃을 밟았다고 인정하고, 올리와 함께 새 꽃을 심기로 했다.':
-    'オリーの花だんの花がふまれていた。花だんの土には大きくて丸いボールのあとがあり、オリーは花のそばでくしゃみの音を聞いた。パブロは子犬と小さなテニスボールで遊び、ガスは大きなサッカーボールを持っていた。しばふの上でひろった花を鼻に近づけると、パブロはにおいをかいだだけだったが、ガスはくしゃみをした。ガスはボールを取りに花だんに入って花をふんだとみとめ、オリーといっしょに新しい花を植えることにした。',
+  '바람에 날아간 토비의 연을 찾았다. 빨간색과 노란색 새 연, 긴 꼬리 두 개. 공원에 숨은 연들 중에서 골라 돌려줬다.':
+    '風で飛ばされたトビーのたこを見つけた。赤と黄色の鳥のたこで、長いしっぽが2本。公園にかくれたたこの中から選んで返した。',
   '달콤한 실수':'あまいまちがい', '교실 책상 위 초콜릿 상자와 선물 상자':'教室のつくえの上のチョコレートの箱とプレゼントの箱', '수량 표현 듣기':'数量の表現を聞きとる',
   '시크릿 레시피':'ひみつのレシピ', '주방 조리대 위 잠긴 레시피 상자':'台所の調理台の上の、かぎのかかったレシピ箱', '숫자 -teen / -ty':'数字 -teen / -ty',
-  '수지 할머니의 시크릿 레시피 상자가 다섯 글자 단어 자물쇠로 잠겨 있었다. 할머니는 레시피북에 쪽지를 끼워 두셨고, 쪽지에는 비밀번호 대신 레시피북의 쪽수 다섯 개가 적혀 있었다. 40쪽, 16쪽, 30쪽, 18쪽, 90쪽을 찾아 레시피마다 크게 꾸민 첫 글자를 모으니 L, E, M, O, N이었다. lemon으로 자물쇠를 열자 할머니가 수지에게 물려준 시크릿 레몬 케이크 레시피가 나왔다.':
-    'スージーのおばあちゃんのひみつのレシピ箱は、5文字の単語の錠前でかぎがかかっていた。おばあちゃんはレシピ本にメモをはさんでいて、メモにはパスワードのかわりにレシピ本のページ番号が5つ書いてあった。40ページ、16ページ、30ページ、18ページ、90ページを開き、レシピごとに大きくかざった最初の文字を集めると L, E, M, O, N だった。lemon で錠前を開けると、おばあちゃんがスージーにゆずった、ひみつのレモンケーキのレシピが出てきた。',
+  '할머니 쪽지에 적힌 쪽수는 40·16·30·18·90. 각 쪽 레시피의 첫 글자 L·E·M·O·N으로 자물쇠를 열었다. 안에는 레몬 케이크 레시피가 있었다.':
+    'おばあちゃんのメモに書かれたページは40・16・30・18・90。それぞれのページのレシピの最初の文字 L・E・M・O・N で錠前を開けた。中にはレモンケーキのレシピが入っていた。',
   '바뀐 소풍 가방':'入れかわったピクニックのかばん', '소풍 탁자':'ピクニックのテーブル', '소유 표현 듣기':'持ち主の表現を聞きとる',
-  '소풍을 나온 로지의 파란 가방이 목수 벤의 파란 가방과 바뀌었다. 둘은 아침에 호수 카페에 들렀고, 나올 때 똑같이 생긴 가방을 서로 바꿔 들고 나왔다. 탐정은 로지가 들고 온 가방 속 망치·톱·못과 벤이 목수라는 말을 이어 주인을 찾았다. 벤에게 공구가 든 가방을, 로지에게 도시락과 물병이 든 가방을 돌려주었다.':
-    'ピクニックに来たロージーの青いかばんが、大工のベンの青いかばんと入れかわった。2人は朝、湖のカフェに立ちより、出るときにそっくりなかばんをとりちがえて持って出た。探偵は、ロージーが持ってきたかばんの中のかなづち・のこぎり・くぎと、ベンが大工だという話をつなげて持ち主を見つけた。ベンには道具の入ったかばんを、ロージーにはお弁当と水とうの入ったかばんを返した。',
+  '로지의 파란 가방이 호수 카페에서 벤의 가방과 바뀌었다. 로지가 든 가방엔 망치·톱·못이 있었고, 벤은 목수였다. 두 가방을 주인에게 돌려줬다.':
+    'ロージーの青いかばんが、湖のカフェでベンのかばんと入れかわった。ロージーが持っていたかばんにはかなづち・のこぎり・くぎが入っていて、ベンは大工だった。2つのかばんを持ち主に返した。',
   '같은 얼굴의 운전자':'同じ顔の運転手', '수리점 앞의 파란 밴':'修理店の前の青いバン', '한 일 듣기':'したことを聞きとる',
-  '파란 밴이 빅터를 치고 달아났다. 밴은 쌍둥이 에반과 마일로의 것이었고, 둘은 똑같이 자기는 에이다와 수리점에 있었다고 했다. 사고를 본 아이리스는 운전자가 머리를 감싸 쥐었다고 했고, 빅터는 운전자의 파란 셔츠를 떠올렸다. 에이다와 시계를 고친 형제는 손가락을 베여 붕대를 감았다. 운전자는 이마를 다친 에반이었다. 에반은 무서워서 달아났다고 인정하고 빅터에게 사과하고 싶다고 했다.':
-    '青いバンがヴィクターをはねて走り去った。バンはふたごのエヴァンとマイロのもので、2人とも、自分はエイダと修理店にいたと言った。事故を見たアイリスは運転手が頭をかかえていたと言い、ヴィクターは運転手の青いシャツを思い出した。エイダと時計を直した兄弟は、指を切って包帯をまいていた。運転手はおでこをけがしたエヴァンだった。エヴァンはこわくなってにげたとみとめ、ヴィクターにあやまりたいと言った。',
+  '빅터를 치고 달아난 파란 밴의 운전자를 찾았다. 아이리스는 운전자가 머리를 감싸 쥐었다고 했다. 손가락을 다친 쪽이 아니라 머리를 다친 에반이었다.':
+    'ヴィクターをはねて走り去った青いバンの運転手を見つけた。アイリスは運転手が頭をかかえていたと言った。指をけがしたほうではなく、頭をけがしたエヴァンだった。',
   '사라진 음악 대회 바이올린':'消えた音楽コンクールのバイオリン', '노란 달 스티커가 붙은 바이올린 케이스':'黄色い月のシールがはられたバイオリンケース', '위치 표현 듣기':'位置の表現を聞きとる',
-  '음악 대회를 앞두고 타라의 바이올린 케이스가 사라졌다. 케이스는 무대 뒤 커튼 뒤에 숨겨져 있었다. 범인은 대회에서 이기고 싶었던 오웬. 커튼 아래 금색 단추와 오웬의 소매로 드러났다.':
-    '音楽コンクールの前に、タラのバイオリンケースが消えた。ケースはステージ裏のカーテンの後ろにかくされていた。犯人はコンクールで勝ちたかったオーウェン。カーテンの下の金色のボタンとオーウェンのそでで明らかになった。',
+  '사라진 타라의 바이올린은 무대 뒤 커튼 뒤에 있었다. 커튼 아래 금색 단추는 오웬의 소매에서 떨어진 것이었다. 오웬은 대회에서 이기고 싶었다고 인정했다.':
+    '消えたタラのバイオリンは、ステージ裏のカーテンの後ろにあった。カーテンの下の金色のボタンは、オーウェンのそでから取れたものだった。オーウェンはコンクールで勝ちたかったとみとめた。',
   '도서관 살인사건':'図書館殺人事件', '시간 표현 듣기':'時間の表現を聞きとる', '후트 교수':'フート教授',
-  '후트 교수가 도서관에서 쓰러진 채 발견됐다. 범인은 빵집 주인 피오나. 그날 신문에 실린 교수의 리뷰("파이가 너무 달다")를 보고 파이를 오븐에 둔 채 항의하러 갔다가 말다툼 끝에 교수가 미끄러져 큰 시계에 부딪혔다고 자백했다.':
-    'フート教授が図書館でたおれているのが見つかった。犯人はパン屋の店主フィオナ。その日の新聞にのった教授のレビュー（「パイがあますぎる」）を読み、パイをオーブンに入れたまま文句を言いに行き、言い争いのすえに教授がすべって大時計にぶつかったと自白した。',
+  '후트 교수가 도서관에서 쓰러진 채 발견됐다. 피오나는 신문 리뷰에 화가 나 교수를 찾아갔고, 말다툼 중 교수가 미끄러져 큰 시계에 부딪혔다. 피오나는 창문으로 달아났다.':
+    'フート教授が図書館でたおれているのが見つかった。フィオナは新聞のレビューにおこって教授に会いに行き、言い争ううちに教授がすべって大時計にぶつかった。フィオナは窓からにげた。',
   '사라진 크리스마스트리의 별':'消えたクリスマスツリーの星', '축제 광장의 크리스마스트리':'お祭り広場のクリスマスツリー', '현재진행형 듣기':'現在進行形を聞きとる',
-  '크리스마스 축제 창고에서 마을의 금별이 사라졌다. 선물 운반만 맡은 니코가 열린 보관함의 별을 선물 상자에 숨겨 썰매에 실었다. 코코가 건넨 털장갑 상자는 넷인데 썰매의 상자는 다섯이었고, 탐정이 무거운 상자 속 별 뒷면의 잎사귀 무늬를 확인했다. 니코는 금별을 팔면 큰돈이 될 줄 알았다고 인정했다.':
-    'クリスマスのお祭りの倉庫から、村の金の星が消えた。プレゼント運びだけを任されていたニコが、開いていた保管箱の星をプレゼントの箱にかくし、そりにのせた。ココが渡した手ぶくろの箱は4つなのに、そりの箱は5つで、探偵は重い箱の中の星の裏にある葉っぱのもようを確かめた。ニコは金の星を売れば大金になると思ったとみとめた。',
+  '사라진 금별은 니코의 썰매 위 선물 상자에 있었다. 코코가 준 상자는 넷인데 썰매엔 다섯. 무게를 재서 찾은 별 뒷면에 잎사귀 무늬가 있었다.':
+    '消えた金の星は、ニコのそりの上のプレゼントの箱に入っていた。ココが渡した箱は4つなのに、そりには5つ。重さをはかって見つけた星の裏に、葉っぱのもようがあった。',
   '크리스마스트리':'クリスマスツリー', '크리스마스':'クリスマス', '트리':'ツリー', '사라진 크리스마스':'消えたクリスマス', '트리의 별':'ツリーの星',
   '달튼 탐정사무소':'ダルトン探偵事務所',
   // grammar points cut before their English (grammarPoint) where the Japanese words end differently
@@ -18627,8 +18698,8 @@ const JA_RULES = [
   [/^증거 (\d+)개를 노트에 기록했어요\.$/, (n) => `証拠を${n}個ノートに記録しました。`],
   [/^소지품 (\d+)개를 넣었어요\.$/, (n) => `持ち物を${n}個入れました。`],
   // the valentine card's story: how many boxes, in Korean number words (VAL_N)
-  [/^페니 선생님이 학생 여덟 명에게 줄 초콜릿을 종류마다 여덟 개씩 주문했다\. 선물 상자에 하나씩 포장해 보니 꽃이 빈 상자 (\S+) 개와 분홍 하트 (\S+) 개가 남았다\. .*꽃 초콜릿 (\S+) 개를 주었고, 남은 상자를 모두 채워 페니 선생님에게 건넸다\.$/,
-    (a, b, c) => `ペニー先生は8人の生徒にあげるチョコレートを、種類ごとに8個ずつ注文した。プレゼントの箱に1つずつつめてみると、花の入っていない箱が${JA_KO_N[a] ?? a}つと、ピンクのハートが${JA_KO_N[b] ?? b}個残った。スージーは、注文は合っていたけれど、その朝ピンクのハートのチョコレートをたくさん作ったと言った。ピンクのハートが多すぎて花が足りなかったと伝えると、スージーはあやまって花のチョコレートを${JA_KO_N[c] ?? c}個くれた。残りの箱を全部うめて、ペニー先生に渡した。`]
+  [/^선물 상자를 채우다 보니 꽃 초콜릿은 (\S+) 개 모자라고 분홍 하트는 (\S+) 개 남았다\. 수지가 분홍 하트를 너무 많이 만든 실수였다\. 꽃 초콜릿을 받아 상자를 모두 채웠다\.$/,
+    (a, b) => `プレゼントの箱をつめてみると、花のチョコレートが${JA_KO_N[a] ?? a}個足りず、ピンクのハートが${JA_KO_N[b] ?? b}個余った。スージーがピンクのハートを作りすぎたまちがいだった。花のチョコレートをもらって、箱をぜんぶうめた。`]
 ];
 // ---- 사건 내용 (2단계): 만든 줄, 고칠 때는 이 안을 직접 고친다 ----
 Object.assign(JA, {
@@ -20971,7 +21042,8 @@ Object.assign(JA, {
   "타임캡슐을 함께 찾았어!":"いっしょにタイムカプセルを見つけたね！",
   "10년 전의 약속":"10年前の約束",
   "시계가 달린 학교 건물과 정문 앞마당":"時計のある校舎と正門の前庭",
-  "동창회 날, 페니 선생님과 반 친구들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 꺼내려 했지만 큰 나무는 베어지고 없었다. 맥스는 나무가 축구장 쪽이 아니라 체육관 쪽에 있었다고, 룰루는 앞 담 바로 옆이었다고, 보는 구석은 아니었다고 기억했다. 학교 지도의 후보 열네 곳에서 맞지 않는 자리를 지워 나가자 정문 오른쪽, 게양대 옆 담 밑의 덤불 하나가 남았고, 덤불을 걷어 내자 오래된 나무 밑동이 있었다. 모두 함께 파서 타임캡슐을 열었다.":"同窓会の日、ペニー先生とクラスメートたちは、10年前に大きな木の下に埋めたタイムカプセルを掘り出そうとしたが、大きな木は切られてなくなっていた。マックスは木がサッカー場のほうではなく体育館のほうにあったと、ルルは前のへいのすぐそばだったと、ボーはすみっこではなかったとおぼえていた。学校の地図の候補14か所から合わない場所を消していくと、正門の右、旗ざおの横のへいの下のしげみが1つ残り、しげみをどけると古い木の切り株があった。みんなでいっしょにほって、タイムカプセルを開けた。",
+  "페니 선생님과 동창들이 10년 전 큰 나무 밑에 묻은 타임캡슐을 찾았다. 체육관 쪽, 앞 담 옆, 구석은 아닌 곳. 정문 오른쪽 게양대 옆 덤불 밑에 나무 밑동이 있었다.":"ペニー先生と同級生たちが10年前に大きな木の下に埋めたタイムカプセルを見つけた。体育館のほう、前のへいのそば、すみっこではない場所。正門の右、旗ざおの横のしげみの下に木の切り株があった。",
+  "서점에서 사라진 포피를 찾았다. 흰색과 주황색 털, 분홍 모자, 줄무늬 목도리로 전단을 만들고, 길 안내를 따라가 꽃집에서 찾았다. 엄마 생일 꽃을 사러 간 것이었다.":"本屋からいなくなったポピーを見つけた。白とオレンジの毛、ピンクのぼうし、しまもようのマフラーでチラシを作り、道案内のとおりに歩いて花屋で見つけた。お母さんの誕生日の花を買いに行っていたのだった。",
   "타임캡슐":"タイムカプセル",
   "묻었다 (bury의 과거)":"埋めた（buryの過去）",
   "학교":"学校",

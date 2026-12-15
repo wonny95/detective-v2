@@ -15,3 +15,5 @@
 | `82e4a7bf` | The lamp is tall. It has a little glass top. | detective-prop-lamp.mp3 |
 | `8e6aef3f` | This plant has big green leaves. | detective-prop-plant.mp3 |
 | `7d838629` | The fence has pointy tops. | detective-prop-fence.mp3 |
+
+- `toby-no-bird.mp3` "No. My kite is a bird.": 2026-12-15 다시 만듦(a가 /eɪ/로 들림). Higgsfield 웹 MiniMax Speech 2.8 HD, Bram, 감정 happy, 영어 부스트, job `4806ae3d`(2.98초).

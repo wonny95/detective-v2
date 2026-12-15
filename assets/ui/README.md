@@ -236,3 +236,6 @@ Use case: illustration-story. Asset: ONE small magnifying-glass UI ICON on true 
 ## 훈련 칸 그림 (2026-12-13)
 
 - `game-match-gemini-original.jpg`·`game-spell-gemini-original.jpg`: Claude 제작, 제미나이 API Nano Banana 3 3:2 2K(각 약 ₩90). 사건 목록의 예전 코드 그림(코르크판에 카드 6장·빨간 실 X / a·b·c 글자 타일)을 화면 캡처로 참조하고 레몬 케이크 그림을 그림체 참조로 넣어, 같은 구성 그대로 색연필 느낌으로 다시 그림. 프롬프트 `design/game-match-thumb-prompt.txt`·`game-spell-thumb-prompt.txt`. 가운데를 1.42로 잘라 `game-match.webp`·`game-spell.webp`(800×563, `scripts/make-game-thumbs.py`).
+
+## 9조각 짧은 옆면 (Claude, 2026-12-15)
+- 낮은 칸에서 긴 옆면이 눌려 얇은 손그림 선이 끊겨 보여서, 모서리와 같은 길이의 옆면을 따로 둔다. 말풍선 `parts/b9/speech-l-short.webp`·`speech-r-short.webp`(모든 말풍선), 종이 패널 `parts/b9/panel-wide-l-short.webp`·`panel-wide-r-short.webp`(80×80, 긴 옆면의 위 46줄과 아래 46줄을 12줄 겹쳐 섞음, 스크립트 없이 한 번 만듦; 종이 패널 10곳). 긴 원본 옆면은 그대로 둠.

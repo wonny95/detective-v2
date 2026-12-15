@@ -19,3 +19,6 @@
 - [예습 page rules](preview-page-rules.md) — 3 examples a page, real dictionary meaning, one expression a page
 - [App release plan](app-release-plan.md) — the game becomes an app: bundle all audio, check licences for commercial app use, mind size
 - [Test tab in back](test-tab-background.md) — test in a background tab (tabs_create); never take the front of the pane from the user
+- [No push question](no-push-ask.md) — never ask/offer to push to GitHub; user asks at day's end
+- [Mark the recommended mockup](mockup-recommend.md) — every mockup set shows a plain 추천 label on one option, with why
+- [One voice take](voice-one-take.md) — remake a voice line once and put it in; no 3 takes to choose from

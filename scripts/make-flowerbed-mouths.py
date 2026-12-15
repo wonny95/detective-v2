@@ -39,7 +39,9 @@ def cover(sprite, box):
 P = {'ollie': ('ollie-higgsfield', 'otter', (288, 221, 360, 245), 324, 222, 58),
      'gus': ('gus-higgsfield', 'raccoon', (178, 254, 254, 286), 206, 256, 58),
      'gus-sorry': ('gus-sorry', 'otter', (160, 259, 254, 288), 206, 262, 56),
-     'pablo': ('pablo-higgsfield', 'panda', (154, 214, 245, 242), 200, 218, 66)}
+     'pablo': ('pablo-higgsfield', 'panda', (154, 214, 245, 242), 200, 218, 66),
+     # Ollie facing the player (scripts/cut-ollie-front.py, 2026-12-15): the drawn Y mouth under the nose, its stem kept
+     'ollie-front': ('ollie-front', 'otter', (286, 211, 345, 236), 315, 211, 56)}
 for name, (src, kind, cbox, cx, top, ow) in P.items():
     spr = Image.open(D + f'{src}.png').convert('RGBA')
     op = mouth_art(kind, 'open'); op = op.resize((ow, round(op.height * ow / op.width)), Image.LANCZOS)

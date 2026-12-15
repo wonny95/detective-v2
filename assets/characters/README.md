@@ -219,3 +219,12 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 ## 포피 사건 전단지 자세의 입 (2026-12-14)
 
 전단지를 든 6명(betty·gray·flora·nora·tess·pip `-poster`)은 입이 움직이지 않았다(사용자 지적). Gemini 그림 한 장(`mouths/poster-mouths-gemini-original.jpg`, 참고 `design/poster-mouths-reference.png`, 프롬프트 `design/poster-mouths-prompt.txt`, 약 ₩90)에 6명을 입 벌린 채 다시 그리고, `scripts/make-poster-mouths.py`가 인물마다 얼굴을 맞춰 입 부분만 잘라 `mouths/<id>-poster-closed|open.webp`를 만든다. 플라밍고는 벌린 부리 사이의 흰 바탕을 부리 안쪽 색으로 칠한다.
+
+## 앞을 보는 올리 (화단 사건, Claude, 2026-12-15)
+- 사용자 요청("올리가 플레이어랑 대화할 땐 앞을 보게"): Higgsfield nano_banana_3 3:4 2K(0.75크레딧), job `7cbf71f7`, 참조 `ollie-higgsfield.png`, 마젠타 바탕, 프롬프트 `design/ollie-front-prompt.txt` → `ollie-front-higgsfield-original.png`(1752×2336) → `scripts/cut-ollie-front.py` → `ollie-front.png/.webp`(496×700, face `140 14 322 322`). 게임의 `ollie`(대화), 옛 옆모습은 `ollie:work`.
+- 입: `scripts/make-flowerbed-mouths.py`의 `ollie-front`(덮는 상자 286,211–345,236, 벌린 입 가운데 x 315, 위 y 211, 폭 56; 코에서 내려오는 선은 남김) → `mouths/ollie-front-closed|open.webp`(상자 282,207,67,44).
+
+## 내 캐릭터 걷는 그림 (로딩 화면, Claude, 2026-12-15)
+- 사용자 요청(캐릭터를 고른 뒤 숲속 마을로 걸어가는 로딩 화면 B안): Higgsfield nano_banana_3 3:2 2K 동물마다 한 장(각 0.75크레딧). 토끼 job `31c7a7f5`(참조 토끼 옆모습), 여우 `75337850`·너구리 `97e28dcd`·다람쥐 `c8722fa0`(참조 = 각 앞모습 + 토끼 걷기). 원본 `player/player-<동물>-walk-higgsfield-original.png`, 프롬프트 `design/player-<동물>-walk-prompt.txt`(옆모습 오른쪽으로 걷는 네 동작).
+- `scripts/cut-player-walk.py <동물>` → `player/turn/<동물>-walk-1..4.webp`(코끝 x를 맞추고 원래 높낮이 그대로). `#walkLoad`에서 160ms마다 바꿈.
+- 토끼 회전 시트 `player/player-rabbit-turnaround-gemini-original.jpg`(Gemini 3:2 2K, 프롬프트 `design/player-rabbit-turnaround-prompt.txt`, `scripts/cut-player-turnaround.py`)는 원본만 보관: 잘라 둔 회전 그림은 쓰지 않아 지움.
