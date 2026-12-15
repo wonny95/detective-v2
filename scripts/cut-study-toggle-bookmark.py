@@ -46,7 +46,19 @@ def save(a, name):
     print(name, a.shape[1], 'x', a.shape[0])
 
 
-save(trim(keyed((48, 96, 368, 226))), 'toggle-off.webp')
+
+
+def narrower(a, x0, cut=70, blend=6):
+    """A shorter toggle (user request 2026-12-15: 가로로 너무 길어서 좀 줄이고싶어): `cut` columns of the straight track
+    from x0 on are taken out, as the bookmark's middle was, and the two sides meet over `blend` px."""
+    left, right = a[:, :x0 + blend].astype(float), a[:, x0 + cut:].astype(float)
+    w = np.linspace(0, 1, blend)[None, :, None]
+    seam = left[:, -blend:] * (1 - w) + right[:, :blend] * w
+    return np.concatenate([left[:, :-blend], seam, right[:, blend:]], axis=1).astype(np.uint8)
+
+
+# the straight track lies between the knob and the round end: x 130-240 when off (knob left), 60-180 when on
+save(narrower(trim(keyed((48, 96, 368, 226))), 150), 'toggle-off.webp')
 
 
 def no_dot(a, cx=158, cy=58, r=20, shift=40):
@@ -61,7 +73,7 @@ def no_dot(a, cx=158, cy=58, r=20, shift=40):
     return a
 
 
-save(no_dot(trim(keyed((48, 266, 368, 394)))), 'toggle-on.webp')
+save(narrower(no_dot(trim(keyed((48, 266, 368, 394)))), 80), 'toggle-on.webp')
 
 TARGET = 190   # px tall after shortening (was about 330)
 INK = np.array([74., 54., 40.])   # #4A3628

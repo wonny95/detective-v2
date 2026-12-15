@@ -18,3 +18,4 @@
 - [Guide on screen](guide-on-screen.md) — teach controls on the real screen (dark, one thing lit, paw), not popup tutorial pages
 - [예습 page rules](preview-page-rules.md) — 3 examples a page, real dictionary meaning, one expression a page
 - [App release plan](app-release-plan.md) — the game becomes an app: bundle all audio, check licences for commercial app use, mind size
+- [Test tab in back](test-tab-background.md) — test in a background tab (tabs_create); never take the front of the pane from the user
