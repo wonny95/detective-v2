@@ -11,7 +11,11 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-14 · Claude · (이 커밋) — 다 쓴 단어 시안 지움
+## 2026-12-15 · Claude · (이 커밋) — 인수인계 문서의 지난 할 일 고침
+- HANDOFF 10절 포피 사건 "남은 일"에 길 안내 예습 녹음 16개가 남아 있다고 적혀 있었지만, 파일은 2026-12-14에 모두 만들어져 있음(081b2e7·bfe1676). 문서만 고침.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-14 · Claude · 02fd791 — 다 쓴 단어 시안 지움
 - 사용자 승인("네, 지워줘"): 게임에 들어간 비교 시안 `design/word-voice-kokoro.html`·`design/word-voice-kokoro/`(소리 80개)·`design/word-card-dict-options.html`을 휴지통으로. `me-scroll-options.html`·`despina-model-compare.*`는 이미 앞 커밋에서 지워져 있었음. HANDOFF 10절의 "지울 시안" 항목 뺌.
 - **다음**: 사용자 지시 대기.
 
