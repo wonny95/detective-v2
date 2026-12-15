@@ -215,6 +215,7 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
 - `<id>-poster-gemini-original.jpg`(betty·gray·flora·nora·tess·pip): Claude 제작, 제미나이 API Nano Banana 3 2:3 2K(장당 약 ₩90). 참조는 지금 서 있는 그림을 흰 바탕에 얹은 것, 종이 뒷면만 보이게 전단을 들고 들여다보는 자세. 프롬프트 `design/<id>-poster-prompt.txt`(베티·그레이·플로라는 그 전 작업). 오리기 `scripts/cut-poster-poses.py [betty gray flora nora tess pip]` → `<id>-poster.png`·`.webp`(서 있는 그림과 같은 700 높이·여백). 말하는 입 없음.
 
 - `pebble-relief-gemini-original.jpg`: 딸을 찾고 안심한 페블(Claude 제작 2026-12-14, 제미나이 API Nano Banana 3 2:3 2K, 프롬프트 `design/pebble-relief-prompt.txt`, 참조 `design/pebble-relief-reference.png`). `scripts/cut-poster-poses.py pebble:relief`로 `pebble-relief.webp`(중간 파일 `pebble-relief.png`) → 결말 장면의 `pebble:relief`. 입 벌린 판 `mouths/pebble-relief-mouth-gemini-original.jpg`에서 `scripts/make-pose-mouth.py`로 `mouths/pebble-relief-closed|open.webp`.
+- `mouths/flora-poster-mouth-gemini-original.jpg`: Claude 제작(2026-12-15), Higgsfield Nano Banana 3 2K(1664×2496), 0.75크레딧, job `41b7dcd5-d1f8-413f-846d-a1d17f6147b4`. `flora-poster-gemini-original.jpg`를 참조로 부리만 살짝 벌림. `python -I scripts/make-pose-mouth.py flora:poster`가 `mouths/flora-poster-closed|open.webp`(134,110,119,137)를 만들고, 벌린 부리 밑 틈을 `flora-poster.webp`에서 비운다(평소엔 닫힌 조각이 덮음). 6명을 한 장에 그린 `poster-mouths-gemini-original.jpg`의 플로라는 더 쓰지 않음.
 
 ## 포피 사건 전단지 자세의 입 (2026-12-14)
 

@@ -232,3 +232,11 @@
 | 3 | 할머니 목소리 | **없음.** 음성 메시지 대신 할머니의 쪽지를 화면에 크게 띄운다(사용자 결정 2026-11-27, 소리는 플레이 뒤 정함). 만들어 둔 목소리 샘플은 지움 |
 | 4 | 쪽수 다섯과 다른 레시피 | **위 표대로** |
 | 5 | 메모 칸 | **넣음**(글자 모으기를 돕고, 자물쇠 화면에도 보임) |
+
+## 사건에 나온 단어 (사용자 요청 2026-12-15)
+
+복습 '사건에 나온 단어'와 학습 단어장에는 노트 빈칸 단어(recipe·locked·word·note·shelf·five)에 더해 아래 24개가 들어간다(사건 데이터 `caseWords`).
+- 주방 살펴보기: kitchen, snowing, warm, apron, stove, pot, minutes, wooden.
+- 할머니 쪽지: password, letters.
+- 레시피북 재료와 만드는 법: flour, sugar, eggs, milk, butter, honey, cups, mix, bake, pour, melt, boil.
+- 결말: lemon, cake.

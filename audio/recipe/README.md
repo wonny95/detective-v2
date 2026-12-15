@@ -21,7 +21,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `detective-memo-full.mp3` | L, E, M, O, N. Let's try the box! (메모가 다 찼을 때, 2026-11-30) | `330ea99d-1e80-411c-a414-54cc865bbb8e` |
 | `suzy-note.mp3` | Let me read it. Pages forty, sixteen, thirty, eighteen and ninety. (2026-11-30 정답 쪽을 -teen·-ty로 섞으며 다시; 그 전 nineteen… `22ad7724`) | `dbf6f47d-117d-464c-89f8-1d47fa39be25` |
 | `detective-box-first.mp3` | Let's find the password first. (메모가 차기 전 상자, 2026-11-30) | `5239c371-2c33-40ff-a052-65ce6deaedb6` |
-| `num-13·14·16·18·19·30·40·60·80·90.wav` | Page thirteen. … Page ninety. (복습 숫자 듣기, Windows Zira, 0크레딧, 2026-11-30) | — |
+| `num-13·14·16·18·19·30·40·60·80·90.wav` | Thirteen. … Ninety. (복습 숫자 듣기, 숫자만 — 사용자 요청 2026-12-15 "PAGE 붙이지마", Kokoro `af_heart` 0.95, `scripts/kokoro-recipe-numbers.py`, 0크레딧, 2026-12-15; 전에는 Windows Zira) | — |
 | `detective-think-note.mp3` | It's a note from Grandma! Let's read it. (레시피북 뒤 쪽지를 처음 열 때, 2026-11-30) | `3e642223-c867-4406-af09-e2cf3679142d` |
 | `detective-apron.mp3` | An old apron hangs on the wall. It was Grandma's. (주방 소품, 2026-11-27) | `484208d5-b796-42c9-8f97-695b842ce755` |
 | `detective-stove.mp3` | A little pot sits on the stove. It smells sweet. (끝의 작은 소리를 잘라 4.6초) | `4796a140-a95a-4adb-9119-3413e4fc8eaf` |

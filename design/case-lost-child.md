@@ -102,15 +102,15 @@
    학교   집 │  집  꽃집  집 │ 집  도서관
   ───────────nw─────north─────ne───────────  North St
    집  집  집 │  집 우체국 집 │ 집   집
-   서점 장난감◀midW▶ 카페  집 집◀midE▶은행 집
+   서점 장난감◀midW▶ 은행  집 집◀midE▶카페 집
   ──start────sw───────────────se───────────  Main St
    집   집    │  빵집   집    │ 병원  집
 ```
 
 **걷기 규칙** (플레이 시안 `design/lost-child-walk.html`)
-- 서는 곳은 서점 앞(start, 서점 문을 등지고 남쪽을 봄: 서점에서 막 나온 자리, 사용자 결정 2026-12-11), 사거리 넷(sw·se·nw·ne), 가게 사이 셋(midW: 왼쪽 장난감 가게·오른쪽 카페, midE: 오른쪽 은행, north: 북쪽 꽃집·남쪽 우체국), 큰길에서 빵집·병원 문 앞(사용자 지적 2026-12-11: 지도 그림의 문 앞에서 서지 않고 지나침). 문은 지도 그림에서 그쪽 길로 문이 그려진 건물에만 둔다.
-- 1구간(베티, "Turn left and go straight one block. Turn left again. She went into the shop on your right."): start에서 왼쪽(동쪽) → sw에서 또 왼쪽 → midW 오른쪽 카페. 한 블록 더 가서(se) 왼쪽으로 돌면 오른쪽이 은행이라 "one block"을 놓치면 틀린다.
-- 2구간(그레이 아주머니): 카페에서 나와 서쪽을 보고 선다 → 오른쪽 → nw에서 오른쪽 → north 왼쪽 꽃집(우체국 건너편).
+- 서는 곳은 서점 앞(start, 서점 문을 등지고 남쪽을 봄: 서점에서 막 나온 자리, 사용자 결정 2026-12-11), 사거리 넷(sw·se·nw·ne), 가게 사이 셋(midW: 왼쪽 장난감 가게·오른쪽 은행, midE: 오른쪽 카페, north: 북쪽 꽃집·남쪽 우체국), 큰길에서 빵집·병원 문 앞(사용자 지적 2026-12-11: 지도 그림의 문 앞에서 서지 않고 지나침). 문은 지도 그림에서 그쪽 길로 문이 그려진 건물에만 둔다.
+- 1구간(베티, "Turn left and go straight past the bakery. At the corner, turn left. She went into the shop on your right."): start에서 왼쪽(동쪽) → 첫 모퉁이 sw는 꺾지 않고 건넘(go straight) → 빵집 앞 → 다음 모퉁이 se에서 왼쪽 → midE 오른쪽 카페. 첫 모퉁이에서 왼쪽으로 돌면 오른쪽이 은행. (2026-12-15 사용자 결정: 길 안내는 모퉁이마다 한 마디로 듣는 것이라 go straight는 모퉁이를 건너는 뜻이어야 함. 지도 그림에서 카페와 은행 자리를 맞바꿈, `townmap-top-swap-gemini-original.jpg`)
+- 2구간(그레이 아주머니, "Turn right and go to the corner. Turn left. She went into the shop on your right, across from the post office."): 카페(midE)에서 나와 서쪽을 보고 선다(그쪽은 길이 없음) → 오른쪽(북쪽) → ne에서 왼쪽 → north 오른쪽 꽃집(우체국 건너편).
 - **길은 처음부터 모두 열려 있다**(사용자 결정 2026-12-11: 길을 막으면 남은 길이 답을 알려 준다). 길 끝까지도 걸어갈 수 있다. 막는 것은 **건물 앞에서만** 한다. 1구간에서 꽃집·우체국 문을 누르면 못 들어가는 다른 건물과 똑같이 "We can't go in here now."라고 해서 어느 쪽인지 드러나지 않는다. 2구간에는 둘 다 들어갈 수 있다.
 - 가게에서 나오면 **그 가게 앞**에 문을 등지고 선다(사용자 의견 2026-12-11: 처음 자리로 돌아가면 오류처럼 보임). 거기서 이어 걷는다. 서점도 언제든 다시 들어갈 수 있다(사용자 결정 2026-12-11). 지도에서 들어갈 수 있는 가게 가운데 처음부터 열린 곳은 서점뿐이다. 화면을 새로 열어도 걷던 자리에서 이어진다. 길 안내는 출발한 곳 기준이므로 `출발한 곳으로` 버튼으로 구간을 처음부터 다시 걸을 수 있다.
 - **화면은 위에서 본 손그림 마을 지도로 한다**(사용자 결정 2026-12-11, 거리뷰를 대신함: "3D 지도는 뭔가 안 이쁨", 시안 `design/lost-child-mapwalk.html`). 지도 그림 `assets/places/lostchild/townmap.webp`(원본 `townmap-v7-gemini-original.jpg`, 눈 덮인 흙길, 가게마다 문이 자기 길 쪽, 간판은 건물 지붕 위). 화면이 달튼을 따라가고 `전체 지도`로 마을 전체를 본다. 달튼 둘레 길 위에 손그림 화살표, 누르면 그쪽으로 걷고 달튼이 `Go straight.` 등(달튼이 보던 쪽 기준)을 말한다. 문 쪽 화살표는 그 문을 보게 돌기만 하고, 문을 마주 보면 문 앞 길에 `들어가기`. 거리뷰 코드는 엔진에 남아 있지만 쓰지 않는다. 아래는 예전 거리뷰 결정(참고):
@@ -135,7 +135,7 @@
 
 | 장소 | 그림 | 있는 사람 | 나타나는 때 |
 |---|---|---|---|
-| 서점 Bookstore | 새 그림 3:2 2K | 페블, 베티 | 처음부터 |
+| 서점 Bookstore | 새 그림 3:2 2K | 페블, 베티 | 처음부터(베티는 전단을 완성한 뒤 나타남, 사용자 요청 2026-12-15) |
 | 카페 Cafe | 새 그림 3:2 2K(호수 카페는 시내가 아니고 여름이라 새로) | 그레이 아주머니 | 1구간을 맞게 걸어 카페 문을 누르면 |
 | 꽃집 Flower Shop | 새 그림 3:2 2K | 플로라, 포피 | 2구간을 맞게 걸어 꽃집 문을 누르면 |
 | 은행 Bank (오답) | 새 그림 3:2 2K(줄 선 손님 여섯은 배경 그림) | 노라 | 걸어서 들어가면 |
@@ -177,11 +177,11 @@
 ### b1 (베티) — 서점에서 전단을 보여 주면
 전단이 생기면 베티에게 `전단 보여 주기`가 생긴다(기존 소지품 건네기와 같은 모양).
 
-베티 · Oh no! A little kitten is lost? / 어머! 아기 고양이가 없어졌어? (베티는 포피를 모른다, 사용자 결정 2026-12-11: 알면서 엄마 없이 나가는 아기 고양이를 말리지 않으면 이상함. 나가는 꼬마 고양이를 봤지만 누구네 아이인지 몰랐다)
+베티 · Hi, Detective! What's up? / 안녕, 탐정! 무슨 일이야? (사용자 요청 2026-12-15: 전단을 보여 주기 전이라 인사만. 베티는 포피를 모른다, 사용자 결정 2026-12-11: 알면서 엄마 없이 나가는 아기 고양이를 말리지 않으면 이상함. 나가는 꼬마 고양이를 봤지만 누구네 아이인지 몰랐다)
 
 - 달튼(전단을 보여 주며): Did you see this little kitten? / 이 아기 고양이 봤어?
-- 베티: Yes! She went outside a minute ago. Turn left and **go straight** one **block**. **Turn left** again. She went into the shop on your **right**. / 응! 조금 전에 밖으로 나갔어. 왼쪽으로 가서 한 블록 쭉 가. 또 왼쪽으로 돌아. 오른쪽 가게로 들어갔어. (서점에서 나와 문을 등진 달튼에게 하는 말, 사용자 결정 2026-12-11)
-- 보기: go straight · turn left · turn right · block · bank · right · left (빈칸 4)
+- 베티: Yes! She went outside a minute ago. **Turn left** and **go straight** **past** the bakery. At the corner, turn left. She went into the shop on your **right**. / 응! 조금 전에 밖으로 나갔어. 왼쪽으로 돌아서 빵집을 지나 쭉 가. 모퉁이에서 왼쪽으로 돌아. 오른쪽 가게로 들어갔어. (서점에서 나와 문을 등진 달튼에게 하는 말, 사용자 결정 2026-12-11)
+- 보기: go straight · turn left · turn right · past · next to · right · left (빈칸 4: Turn left · go straight · past · right)
 - 받아 적으면 탐정 생각 "Let's go!"(가 보자!) → 지도에서 1구간 걷기(4절)
 
 ### d1 (그레이 아주머니) — 카페에서 전단을 보여 주면
@@ -189,7 +189,7 @@
 그레이 아주머니 · Welcome! Some hot chocolate? / 어서 와요! 핫초코 한 잔?
 
 - 달튼(전단을 보여 주며): Did you see this little kitten? / 이 아기 고양이 봤어요?
-- 그레이 아주머니: Yes! She was here a minute ago. **Turn right** and go to the corner. Turn right again. She went into the shop on your **left**, **across from** the post office. / 응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 거기서 또 오른쪽으로 돌아. 왼쪽 가게로 들어갔어, 우체국 건너편이야.
+- 그레이 아주머니: Yes! She was here a minute ago. **Turn right** and go to the corner. Turn left. She went into the shop on your **right**, **across from** the post office. / 응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 왼쪽으로 돌아. 오른쪽 가게로 들어갔어, 우체국 건너편이야.
 - 보기: turn right · turn left · left · right · across from · next to (빈칸 3)
 - 받아 적으면 탐정 생각 "Let's go!" → 지도에서 2구간 걷기(4절)
 
@@ -240,7 +240,7 @@
 
 1. 사건 결과: 꽃다발을 받은 엄마와 포피.
 2. 다시 들을 문장: 받아쓰기에서 틀린 문장만.
-3. 열쇠 표현 길 안내: 사건 속 문장 Turn left and go straight one block · Turn left again · on your right · Turn right · on your left · across from the post office.
+3. 열쇠 표현 길 안내: 사건 속 문장 Turn left · At the corner, turn left again · Turn left again · on your right · Turn right · on your left · across from the post office.
 4. 단어: daughter, kitten, white, orange, pink, striped, hat, scarf, go straight, block, turn left, turn right, corner, on your left/right, across from, bookstore, cafe, flower shop, post office, bank, toy shop, birthday.
 
 ## 9 · 해금 순서

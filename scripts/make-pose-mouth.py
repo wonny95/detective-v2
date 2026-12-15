@@ -7,7 +7,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import numpy as np, sys
 C = 'assets/characters/'; M = C + 'mouths/'
 # who:pose -> the face area matched (eyes, nose) and the mouth's search area, as parts of the sprite
-P = {'pebble:relief': ((.2, .1, .8, .26), (.35, .2, .65, .33))}
+P = {'pebble:relief': ((.2, .1, .8, .26), (.35, .2, .65, .33)),
+     # Flora holding the poster (user report 2026-12-15: her talking beak from the six-in-one sheet never matched)
+     'flora:poster': ((.1, .05, .95, .2), (.35, .14, .95, .34))}
+HOLE = {'flora:poster'}   # pictures whose open mouth leaves a gap (see below)
 def gray(im, bg=(255, 255, 255)):
     f = Image.new('RGB', im.size, bg); f.paste(im, (0, 0), im if im.mode == 'RGBA' else None); return f.convert('L')
 for key in sys.argv[1:] or list(P):
@@ -42,7 +45,29 @@ for key in sys.argv[1:] or list(P):
     mask = Image.new('L', sp.size); ImageDraw.Draw(mask).rounded_rectangle((box[0] + 4, box[1] + 4, box[2] - 4, box[3] - 4), 12, fill=255)
     mask = ImageChops.multiply(mask.filter(ImageFilter.GaussianBlur(3)), sp.getchannel('A'))
     out = sp.copy(); out.paste(new, (0, 0), mask); out.putalpha(sp.getchannel('A'))
+    if key in HOLE:
+        # the open beak leaves a gap where the closed one was: there the redrawn picture shows its own background, which
+        # must be see-through. The gap's pixels are taken out of the sprite itself (the closed patch always covers them
+        # when not talking), so the scene behind shows through while she talks (user report 2026-12-15)
+        # her outline in the redrawn picture: its background is what can be reached from the picture's edge without
+        # crossing a line (the beak's light colours are close to the background, so colour alone is not enough)
+        bg = np.array(SRC.crop((20, 20, 200, 200))).reshape(-1, 3).mean(0)
+        nw = np.array(new.convert('RGB')).astype(float); near = np.abs(nw - bg).max(-1) < 22
+        reach = Image.fromarray((near * 255).astype(np.uint8))
+        for px in [(0, 0), (sw - 1, 0), (sw - 1, sh // 4), (0, sh // 4)]: ImageDraw.floodfill(reach, px, 128)
+        # a pocket of background shut in between the two beak tips: background now where the closed beak was dark
+        old_dark = np.array(gray(sp)) < 110; m0 = np.array(mask) > 250
+        for yy, xx in zip(*np.where(near & old_dark & m0)):
+            if reach.getpixel((int(xx), int(yy))) == 255: ImageDraw.floodfill(reach, (int(xx), int(yy)), 128)
+        outside = np.array(reach) == 128
+        outside = np.array(Image.fromarray((outside * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))) > 0   # keep the line's edge
+        m = np.array(mask).astype(float) / 255; inner = m > .99
+        o = np.array(out).astype(float); o[..., 3][inner & outside] = 0
+        out = Image.fromarray(o.astype(np.uint8))
+        gap = inner & outside & (np.array(sp.getchannel('A')) > 0)
+        gap = np.array(Image.fromarray((gap * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+        gap &= inner
+        s2 = np.array(sp); s2[..., 3][gap] = 0; Image.fromarray(s2).save(f'{C}{who}-{pose}.webp', quality=92, method=6)
     for st, im in (('closed', sp), ('open', out)): im.crop(box).save(f'{M}{who}-{pose}-{st}.webp', quality=92)
-    out.save(f'C:/Users/Clius/AppData/Local/Temp/claude/s/326744831098/scratchpad/{who}-{pose}-open-full.png')
     b = [int(box[0]), int(box[1]), int(box[2] - box[0]), int(box[3] - box[1])]
     print(f"  '{key}':{{closed:{b}, open:{b}}},   // scale {s:.2f}, match {v:.1f}, diff px {len(xs_)}".replace(' ', '').replace('//', '   // ').replace(',open', ', open'))

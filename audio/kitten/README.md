@@ -13,8 +13,8 @@ Claude 제작, 2026-12-14(사용자 요청 "목소리 있는 친구들부터 녹
 | `detective-think-poster.mp3` | Grady | Let's make a poster of Poppy. | `82d1c701-7f83-4f89-ae3e-c5c3dd0f2ddd` |
 | `detective-think-go1.mp3` | Grady | Let's go! (`detective-think-go2`는 복사) | `dc3fe125-bfef-402b-b6a0-061c8e7c7b64` |
 | `../detective-clear-lost-kitten.mp3` | Grady | We found Poppy together! (홈, 사건을 마친 뒤) | `40045379-8f51-4622-80dc-db869012dd6d` |
-| `betty-hello.mp3` | Vera | Oh no! A little kitten is lost? | `952fcfe6-1f5c-4061-a5a7-bb594fd7dd63` |
-| `betty-b1.mp3` | Vera | Yes! She went outside a minute ago. Turn left and go straight one block. Turn left again. She went into the shop on your right. | `2c5b11de-a358-4726-ab25-876a52b8d4de` |
+| `betty-hello.mp3` | Vera | Hi, Detective! What's up? (사용자 요청 2026-12-15: 전단을 보기 전이라 고양이 얘기 없이 인사만, 감정 없음, 0.15크레딧; 그 전 Oh no! A little kitten is lost? `952fcfe6`·감정판 `0a8527ff`) | `8c9b4567-48ea-4d02-a7fe-de307d7825f2` |
+| `betty-b1.mp3` | Vera | Yes! She went outside a minute ago. Turn left and go straight past the bakery. At the corner, turn left. She went into the shop on your right. (2026-12-15 카페·은행 자리를 바꿔 go straight가 모퉁이를 건너는 뜻으로 들어감. 0.45크레딧; 그 전 `7e1c9dce`·`2f792127`·`2c5b11de`) | `a56745eb-8db5-49e0-b99c-dc89babc5128` |
 | `tess-ask.mp3` | Callan | No, I didn't see her. Many kids came today, but no kittens. | `98c41a32-1edf-4bfe-b83f-f244d1e5ec28` |
 | `pip-ask.mp3` | Pixie | No, I didn't see a kitten. I only see letters here! | `5922701e-3159-4c17-a9a1-f2907ba609f7` |
 
@@ -27,7 +27,7 @@ Claude 제작, 2026-12-14(사용자 요청 "목소리 있는 친구들부터 녹
 | 파일 | 목소리 | 대사 | job |
 |---|---|---|---|
 | `gray-hello.mp3` | Opal | Welcome! Some hot chocolate? | `fbd939aa-7383-4e91-a1b5-e98349affce8` |
-| `gray-d1.mp3` | Opal | Yes! She was here a minute ago. Turn right and go to the corner. Turn right again. She went into the shop on your left, across from the post office. | `88f4d28f-0121-4db7-9ea8-794b613ccb99` |
+| `gray-d1.mp3` | Opal | Yes! She was here a minute ago. Turn right and go to the corner. Turn left. She went into the shop on your right, across from the post office. (2026-12-15 카페가 동쪽 길로 옮겨 새로. 0.45크레딧; 그 전 `88f4d28f`) | `35ee7472-0264-4ed2-85f5-42f089847620` |
 | `flora-hello.mp3` | Romy | Hello! Look at all my winter flowers. | `eb0bbdee-eba2-49b9-800e-de8cdd3c86b9` |
 | `flora-e1.mp3` | Romy | This little kitten? She's right here! She's picking some flowers. | `3c85da1a-5677-403c-9a8f-efa12d4aa02f` |
 | `poppy-hello.mp3` | Luna | Shh! It's a surprise. It's Mommy's birthday today! | `ee070207-3b38-45f2-ac17-fd3fb1f849ee` |
@@ -59,7 +59,7 @@ Claude 제작, 2026-12-14(사용자 요청 "목소리 있는 친구들부터 녹
 | `flora-hello.mp3` | Romy | happy | Hello! Look at all my winter flowers. | `af237c33-71df-41aa-ac48-97d3f8949518` |
 | `flora-e1.mp3` | Romy | happy | This little kitten? She's right here! She's picking some flowers. | `516c1397-7735-4d8e-b88d-0a1501260deb` |
 | `gray-hello.mp3` | Opal | happy | Welcome! Some hot chocolate? | `cbfa918d-9284-410e-8469-9df28376f334` |
-| `betty-hello.mp3` | Vera | surprised | Oh no! A little kitten is lost? | `0a8527ff-7611-4c5e-b0ee-4a16a32b2cec` |
+| ~~`betty-hello.mp3`~~ (2026-12-15 감정 없는 새 인사로 바뀜) | Vera | surprised | Oh no! A little kitten is lost? | `0a8527ff-7611-4c5e-b0ee-4a16a32b2cec` |
 | `pip-ask.mp3` | Pixie | happy | No, I didn't see a kitten. I only see letters here! | `c1a679dc-65e1-4684-94c0-2c94aad39847` |
 
 잘못 만든 것: `abe746c2-…`(Petra 목소리로 잘못 고른 betty-hello, 쓰지 않음).

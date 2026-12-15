@@ -11,6 +11,160 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-15 · Claude · (이 커밋) — 받아쓰기: 긴 문장이 선택지 칸 뒤로 비치지 않게
+- 사용자 요청: 받아 적을 문장이 길면 아래로 넘친 문장이 단어 선택지 칸과 겹쳐 보임. 원인은 `.dock-body > .bank` 바탕이 위 12px 동안 투명→종이색으로 번지는 그라데이션이라, 그 띠와 칸 윗부분으로 뒤 문장이 비쳤음.
+- 바탕을 처음부터 불투명한 종이색(#FCFAED)으로 바꿈. 칸 위의 옅은 그림자는 그대로 두어 경계는 남김.
+- 확인: 5177에서 노트를 연 채 긴 줄 여러 개와 선택지를 넣고 줄이 칸 바로 위에 걸리게 스크롤해 봄. 줄이 칸 위끝에서 잘리고 칸 안으로는 안 비침. 흐린(이미 쓴) 단어 뒤로도 안 비침. 문법 검사 ok 2. 실제 베티 받아쓰기 장면에서는 직접 안 봄. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 전단 든 플로라: 벌린 부리 사이 하얀 배경 지움
+- 사용자 요청: 부리를 벌렸을 때 위아래 부리 사이에 하얀 배경이 보임. 이 자리는 그림 가장자리와 이어지지 않은 닫힌 틈이라 앞서 make-pose-mouth.py의 가장자리 채우기로 안 지워졌음.
+- `mouths/flora-poster-open.webp`의 그 틈(밝은 픽셀 165개 + 가장자리 옅은 픽셀)을 투명하게 지움. 같은 자리를 `flora-poster.webp`에서도 지움(닫힌 입 그림이 그 자리를 덮어서 닫힌 입은 그대로). 손으로 한 한 번짜리 수정이라 스크립트는 안 고침. 원본은 scratchpad에 보관.
+- 확인: 5177에서 스프라이트 + 벌린 부리를 초록·흰 바탕에 얹어 봄. 틈으로 바탕이 보이고 하얀 자리 없음. 닫힌 입도 그대로. 꽃집 장면 안에서 직접은 안 봄. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 포피 전단: 골지 목도리를 무늬 없는 목도리로
+- 사용자 지적("She's wearing a striped scarf. 저 문장이면 이것도 정답이지 않아?"): 목도리 보기 `assets/poster/scarf-2.webp`(빨간 골지)의 세로 골지 결이 줄무늬처럼 보임. 정답(scarf-0, 빨강·크림 줄무늬)과 헷갈림.
+- 처음엔 그림을 만들지 말라고 해서 스크립트로 결을 펴고 파랗게 칠해 봤으나, 사용자가 "그냥 이미지 새로 만들어서 고쳐줘"로 바꿈. 보정본은 버리고 원래 파일로 되돌림(보정 스크립트도 저장소에서 뺌).
+- Higgsfield Nano Banana 3 2K 1:1 한 장(0.75크레딧, job `b97f9f28-ccce-47f3-81fc-ade33e832a71`): 원래 목도리를 참조로 같은 모양·테두리·술, 천만 무늬 없는 연파랑. 원본 `assets/poster/scarf-2-plain-gemini-original.png`. 흰 배경을 바깥에서부터 지우고 원래 목도리와 같은 자리·크기(329×304 안의 4,3–326,301)에 맞춰 `scarf-2.webp`로. 다른 보기(scarf-0·1·3)는 그대로.
+- 사용자 OK("네, 확정"). 확인: 네 보기를 나란히 봄. 5177 전단 화면에서 페블 대화로 전단을 열고 목도리 자리에 scarf-2를 얹어 봄(목에 맞게 걸림). 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 전단을 든 플로라의 말하는 부리
+- 사용자 지적("전단지를 든 플로라 입모양 수정. 한번 수정했는데도 또 이상하게 나오는 원인 분석 후 해결"):
+  - 원인 1: 12-14에 입 조각을 107×81로 다시 잘랐지만 `index.html` `MOUTHS['flora:poster']`는 예전 상자 [115,107,107,112] 그대로였다. 그래서 조각이 세로로 늘어나 31px 위에 얹혔고, 말할 때 눈 아래까지 덮고 부리가 길게 늘어났다(그때 기록에는 [115,138,107,81]로 바꿨다고 적혀 있으나 코드에는 들어가지 않았음).
+  - 원인 2: 그 조각은 6명을 한 장에 그린 그림에서 가져와 부리 모양부터 원래 그림과 달랐다.
+  - 원인 3: 부리를 벌리면 닫힌 부리가 있던 자리가 비어야 하는데, 조각은 원래 그림 위에 얹힐 뿐이라 그 틈으로 원래 부리(또는 그림의 크림색 배경)가 보였다.
+- 해결:
+  - 플로라 전단 그림을 참조로 부리만 살짝 벌린 그림 1장(Higgsfield Nano Banana 3 2K, 0.75크레딧, job `41b7dcd5`, `assets/characters/mouths/flora-poster-mouth-gemini-original.jpg`).
+  - `scripts/make-pose-mouth.py`에 `flora:poster`를 더함. 얼굴을 맞춰 달라진 부리만 잘라 `mouths/flora-poster-closed|open.webp`(134,110,119,137)를 만들고, 벌린 그림에서 그림 바깥과 이어진 배경(부리 끝 사이 포함)을 찾아 그 틈을 조각에서는 투명하게, `flora-poster.webp`에서도 비움. 평소에는 닫힌 조각이 그 자리를 덮어 모습이 그대로다.
+  - `MOUTHS['flora:poster']`를 새 상자로.
+  - 스크립트의 예전 세션 스크래치 경로에 쓰던 줄을 뺌. 원래 `flora-poster.webp`는 스크래치패드에만 보관.
+- 확인: 초록·흰·검은 바탕에서 닫힘/벌림을 비교(눈·머리 그대로, 틈으로 바탕이 보임). 5177 페이지에서 게임과 같은 방식(그림 + 입 조각 두 장)으로 얹어 닫힘/벌림 확인, 이음매 없음. 인라인 스크립트 검사 ok 2. 5176 반영.
+- 못 한 것: 꽃집에서 플로라가 실제로 말하는 장면은 걸어가서 보지 않음.
+- **다음**: 사용자 확인.
+
+## 2026-12-15 · Claude · (이 커밋) — 아기 고양이: 카페·은행 자리 맞바꿈, 베티 길에 go straight, 그레이 길 새로
+- 사용자: go straight가 이 사건에 필요. 처음엔 조작을 돌기/앞으로 가기로 나누는 시안(`design/walk-controls-options.html`, 눌러서 걷는 판)을 만들었으나, 사용자 질문("실제로 사람들이 이렇게 인식해?")에 따라 되짚음: 길 안내는 모퉁이마다 한 마디로 듣는 것이라 go straight는 "모퉁이를 꺾지 않고 건넘"이어야 하고, 지금 조작(화살표 하나 = 그 길로 다음 지점까지)이 맞음. 베티 길에 건너는 모퉁이가 없던 것이 문제 → 지도에서 카페와 은행 자리를 맞바꾸기로 결정(그레이 길도 함께 고려).
+- 지도: Higgsfield Nano Banana 3 2K(사용자 지정), 0.75크레딧, job `53eb498e`. 원본 지도를 참조로 카페·은행 건물만 바꿈(원본과 비교해 바뀐 곳은 그 두 건물, 그림의 0.6%). `assets/places/lostchild/townmap-top-swap-gemini-original.jpg`(2272×1817) → 3000×2400으로 늘려 `townmap-top.webp`. 예전 4K 원본은 그대로 둠. 사용자 OK 받고 넣음.
+- `index.html` `KITTEN_CASE.walk`: midW 문 1 = BANK, midE 문 1 = CAFE, `shops`의 두 건물 자리와 `SIGN_AT` 간판 자리 맞바꿈, 그레이 구간 출발 `midE`(서쪽을 봄).
+- 베티 b1: "Yes! She went outside a minute ago. Turn left and go straight past the bakery. At the corner, turn left. She went into the shop on your right." 노트 빈칸 Turn left · go straight · past · right, 보기 go straight · turn left · turn right · past · next to · right · left. 녹음 Vera job `a56745eb`(0.45크레딧).
+- 그레이 d1: "Yes! She was here a minute ago. Turn right and go to the corner. Turn left. She went into the shop on your right, across from the post office." 빈칸 Turn right · right · across from(보기 그대로). 녹음 Opal job `35ee7472`(0.45크레딧; 처음 약 0.3이라 했던 녹음 비용은 줄당 0.45).
+- 해석(answersKo), 표현(phrases: go straight 넣고 on your left 뺌), 문법 줄 고침. `design/case-lost-child.md`(지도 그림·걷기 규칙·대사·보기), `design/case-lost-child-recording.md`, `audio/kitten/README.md`, `assets/places/README.md` 고침.
+- 확인(5177 뒤쪽 탭): 서점 앞에서 동쪽 화살표 세 번(sw를 건너 빵집 앞, se까지), 북쪽 화살표로 카페 앞, 들어가기 → Cafe·그레이. 카페에서 나와 ↑(ne) → ←(north) → 꽃집 문 앞 들어가기. 서쪽 길 가운데 문은 Bank·노라. 콘솔 오류 없음. 인라인 스크립트 검사 ok 2. 5176 반영.
+- 못 한 것: 새 녹음 두 개는 귀로 들어 보지 않음. 노트에서 새 빈칸을 직접 채워 보지는 않음.
+- 조작 시안 `design/walk-controls-options.html`·`walk-controls-base.jpg`는 휴지통으로(쓰지 않기로 함).
+- **다음**: 사용자 지시 대기(새 녹음 두 개 들어 보기, 베티·그레이 노트 채워 보기).
+
+## 2026-12-15 · Claude · (이 커밋) — 아기 고양이: 베티는 전단을 완성한 뒤에 나타남
+- 사용자 요청("페블과 전단지를 완성하기 전까지 베티가 나오게 하지 말아줘. 전단지를 완성하면 나오는 등장인물로").
+  - 베티의 등장(`unlocks:{ quiet:['betty'] }`)을 페블 p0("What's wrong?")에서 전단 만들기 행동(look)으로 옮김.
+  - 엔진 `closeMontage`: 다 만들었을 때 행동의 `unlocks`도 풂.
+  - 예전 저장에서 전단을 아직 안 만들었으면 베티를 등장 목록에서 뺌(불러오기 정리).
+- 확인(5177 뒤쪽 탭 `?case=kitten&preview=talk`, 직접 진행):
+  - p0 뒤에는 베티 없음. 전단을 "That's my Poppy!"까지 완성하고 닫으면 서점에 베티와 ! 표시가 나옴.
+  - 콘솔 오류 없음, 인라인 스크립트 ok 2.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 아기 고양이: 서점→카페 길 안내에서 go straight 뺌
+- 사용자 보고("서점에서 카페로 가는데 설명 오류… 이상한 루트", "왼쪽으로 돌고 바로 또 왼쪽으로 돌고 플레이어 오른쪽에 있는데. 고스트레이트가 왜 나오냐고", 그림 수정 X, 대본 수정 O):
+  - 서점 문이 모퉁이(sw)에 붙어 있어 왼쪽으로 돌면 바로 모퉁이다. "go straight one block"은 틀린 안내였다. 말대로 한 블록을 가면 se에서 돌아 은행에 닿았다.
+  - 처음 고친 "go straight to the corner"도 쭉 갈 길이 없어 같은 문제가 남아 다시 고침.
+- 베티 b1: "Yes! She went outside a minute ago. Turn left. At the corner, turn left again. She went into the shop on your right." / 응! 조금 전에 밖으로 나갔어. 왼쪽으로 돌아. 모퉁이에서 또 왼쪽으로 돌아. 오른쪽 가게로 들어갔어.
+  - 노트 빈칸 [Turn left] / At the [corner], [turn left] again / on your [right]. 보기 단어에 go straight는 헷갈리게 하는 보기로 남김.
+  - 사건 표현에서 go straight를 뺌(phrases, 문법 연결 줄).
+  - 녹음: Higgsfield MiniMax Vera, 감정 없음, job `7e1c9dce`, 8.8초, 문장 사이 쉼 4번. 이번 일로 0.45크레딧 두 번을 씀(앞의 to the corner 판 `2f792127`은 쓰지 않음).
+  - `design/case-lost-child.md`, 녹음 대본, `audio/kitten/README.md`도 고침. 거리 그림·경로 데이터는 그대로.
+- 확인(5177 뒤쪽 탭): 노트 빈칸 4개가 정상. 복습 단어 장에 go straight가 없고 turn left·corner가 있음. 콘솔 오류 없음, 인라인 스크립트 ok 2.
+  - 이 사건 열쇠의 '길 안내' 문법 카드에는 Go straight 설명 장이 그대로 남아 있음(일반 표현 소개).
+  - 못 한 것: 실제로 걸어서 카페에 닿는 것, 새 녹음 듣기.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 숫자 듣기 숫자만, 베티 첫 인사, 은행 노라 바닥에
+- **레시피 복습 숫자 듣기** (사용자 요청 "음성에 PAGE 붙이지마. 숫자 발음만"):
+  - `audio/recipe/num-*.wav` 10개를 "Sixteen."처럼 숫자만으로 다시 만듦(Kokoro af_heart, `scripts/kokoro-recipe-numbers.py`, 0크레딧). 0.75–0.96초.
+- **아기 고양이: 베티 첫 인사** (사용자 요청: 고양이가 사라진 건 전단을 보여 준 뒤에 아는 일):
+  - "Oh no! A little kitten is lost?" → "Hi, Detective! What's up?" / 안녕, 탐정! 무슨 일이야?
+  - Higgsfield MiniMax Vera, 감정 없음, 0.15크레딧, job `8c9b4567`. `audio/kitten/betty-hello.mp3`를 바꿈.
+  - 일본어 번역과 `design/case-lost-child.md`, 녹음 대본, `audio/kitten/README.md`도 고침.
+- **아기 고양이: 은행 노라** (사용자 요청: 줄 위에 서 있어 떠 보임):
+  - 은행 `floorShow` .08 → .36으로 바닥을 더 보이게 함.
+  - 노라 `floor` 103 → 122로 내려 줄 앞 바닥에 서게 함.
+- 확인(5177 뒤쪽 탭):
+  - 은행 현장 화면에서 노라가 줄 앞 바닥에 서 있음. 확인하는 동안만 미리보기가 은행에서 열리게 바꿨다가 되돌림.
+  - 콘솔 오류 없음, 인라인 스크립트 ok 2.
+  - 못 한 것: 노라 대화 확대 화면, 베티 새 인사가 실제로 재생되는 장면(미리보기에서는 인사가 이미 지나 있음), 새 녹음 듣기.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 시크릿 레시피: 사건에 나온 단어 6개 → 30개
+- 사용자 요청("레시피 스테이지 사건에 나온 단어가 현저히 부족… 레시피북에 있는 레시피들도 단어에 포함… 스테이지 더 분석해서 단어 추가"): 사건 단어는 노트 빈칸(recipe·locked·word·note·shelf·five)뿐이었음.
+  - 사건 데이터에 `caseWords`(단어, 본·들은 문장, 그 문장 녹음) 24개를 더함.
+    - 주방 살펴보기 대사: kitchen·snowing·warm·apron·stove·pot·minutes·wooden.
+    - 할머니 쪽지: password·letters.
+    - 레시피북 재료·만드는 법: flour·sugar·eggs·milk·butter·honey·cups·mix·bake·pour·melt·boil.
+    - 결말: lemon·cake.
+  - 엔진:
+    - `learnedWords`가 사건을 푼 뒤 `caseWords`를 '사건에 나온 단어'에 넣음. ▶는 그 문장 녹음(탐정·수지)을 틀고, 녹음 없는 문장(쪽지·레시피북)은 단어 발음을 틀음.
+    - 학습 단어장(`studyPool`·`packWords`·`caseWordKeys`)에도 들어감.
+  - WORDS·DICT 뜻, 일본어 뜻 20개를 더함. Kokoro(af_heart)로 단어 발음 24개 → `audio/words/*.wav`, `WORD_RECORDED`에 등록(shelf는 있던 녹음).
+- 확인(5177 뒤쪽 탭, `?case=recipe&review=1`): 복습 마지막 장 30/30, 단어·숫자·시간·장소로 나뉨. apron ▶ → `detective-apron.mp3`, flour ▶ → `words/flour.wav` 재생. 콘솔 오류 없음, 인라인 스크립트 ok 2.
+  - 미리보기(`?preview=review`)는 사건을 푼 기록이 없어 6개만 보임(실제 흐름은 해결 기록 뒤 복습이 열림).
+  - 테스트용으로 5177 해결 기록에 recipe-box를 넣었다가 뺌. 새 단어 발음은 들어 보지 않음(minutes는 사전에 없어 추정 발음).
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 작업대 레시피 상자를 넓은 주방 각도로 다시 그림
+- 사용자 요청("테이블 위의 비밀레시피 박스도 구도가 뭔가 이상하고 모서리 끝에 라인이 오류", 2번 새로 그리기, "상자 만든거 게임에 넣어줘"): 예전 상자는 세로 주방(비스듬히 내려다본 깊은 작업대)에서 오려 와 각도가 안 맞고 왼쪽 위에 벽 모서리 선이 붙어 있었음.
+  - 제미나이 API(Nano Banana 3, 3:2 2K, 약 ₩90, 남은 크레딧 추정 ₩14,671): 넓은 주방 원본 `kitchen-wide-api-original.jpg`와 소품 시트의 닫힌 상자를 참조로, 같은 주방 작업대 왼쪽에 같은 상자를 작업대와 같은 각도로 → `assets/places/recipe/kitchen-wide-box-gemini-original.jpg`(프롬프트 `design/recipe-box-table-prompt.txt`). 주방의 나머지는 거의 그대로(평균 차이 1.7/255).
+  - `scripts/cut-recipe-box-table.py`: 빈 주방과 다른 픽셀 중 상자 가운데와 이어진 것 + 둘레의 옅은 그림자 → `scene-box-wide.webp` 346×237, 주방 그림 (1706,772). 상자 누르는 칸(clue 0)도 새 자리(x 62, y 60, w 12.6, h 18.4)로.
+- 비교 그림 `design/recipe-box-table-new.jpg`는 휴지통으로.
+- 확인(5177 뒤쪽 탭 `?case=recipe`): 상자가 작업대 위에 그림자와 함께 놓임, 모서리 선 없음, 누르는 칸이 상자와 같은 자리. 콘솔 오류 없음, 인라인 스크립트 ok 2. 사건 표지 `cover.webp`(예전 주방 그림 기준)는 그대로. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 레시피북 메모: 정답일 때만 "상자에 넣어 보자"
+- 사용자 요청("알파벳을 틀리게 맞춰도 박스에 가서 조합해보자라고 달튼이 이야기 하는건 아닌것같아. 정답을 넣었을 경우만"): 메모 다섯 칸이 L E M O N(`rbMemoRight`)일 때만 탐정이 "L, E, M, O, N. Let's try the box!"(녹음 `detective-memo-full.mp3`)를 말함. 틀린 글자로 다 차면 아무 말도 하지 않음(브라우저 목소리로 읽던 것 없어짐).
+- 확인(5177 뒤쪽 탭 `?case=recipe&preview=book`): R 다섯 개로 채우면 말 없음, 칸을 비우고 40·16·30·18·90쪽 글자를 넣으면 대사 나옴. 콘솔 오류 없음, 인라인 스크립트 ok 2. 5176 반영.
+- 함께 진행 중: 작업대 레시피 상자를 제미나이로 다시 그림(`assets/places/recipe/kitchen-wide-box-gemini-original.jpg`, 프롬프트 `design/recipe-box-table-prompt.txt`, 약 ₩90, 남은 크레딧 추정 ₩14,671). 비교 그림 `design/recipe-box-table-new.jpg`를 보여 드림, 넣을지 사용자 OK 대기.
+- **다음**: (위 항목에서 새 상자 넣음)
+
+## 2026-12-15 · Claude · (이 커밋) — 숫자 듣기 화면을 학습 퀴즈 카드로(A안)
+- 사용자 선택("A로 해줘", `design/recipe-numbers-options.html`): 복습 숫자 듣기를 학습 퀴즈와 같은 종이 패널(`.sx-card`)에 큰 둥근 재생 버튼(`.sx-play.big`), 그림 알약 `천천히`, 크림 그림 숫자 버튼 두 개(`.sx-opt`: 맞으면 초록, 틀리면 꿀색에 줄)로. 맞으면 "맞았어요!". 예전 `.rv-quiz` 상자 모양과 `.rv-play` CSS는 숫자 듣기에서 뺌(다시 들을 문장은 그대로 `.rv-quiz`).
+- 시안 파일은 게임에 들어가 휴지통으로.
+- 확인(5177 뒤쪽 탭 390×844 `?case=recipe&preview=review`): 시안 A와 같은 모양, 틀리게 고르면 꿀색·줄과 맞는 쪽 초록. 콘솔 오류 없음, 인라인 스크립트 ok 2. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 시크릿 레시피: 선반 책 누끼, 책에 남는 쪽지, 숫자 듣기 녹음·바로 넘어가기, 숫자 듣기 시안
+- 사용자 요청(시크릿 레시피 수정 1–5):
+  1. 선반 위 레시피북 누끼: 예전 조각은 리본 둘레에 옛 선반 네모가 붙고 분홍 테두리가 있었음. `scripts/cut-recipe-shelf-book.py`가 두 Higgsfield 주방(`kitchen-props-`·`kitchen-higgsfield-original.png`)의 다른 픽셀 중 책 가운데와 이어진 것만 남겨 다시 오림 → `scene-book-wide.webp` 148×264, 주방 그림 (955,240)(`ART.kitchen`). 크레딧 없음.
+  2. 펼친 레시피북의 할머니 쪽지(`.rb-note`)가 읽고 소지품에 넣은 뒤에도 책 위쪽에 끼워진 채 남음. 누르면 다시 열림.
+  3. 복습 숫자 듣기 녹음 `audio/recipe/num-<n>.wav` 10개("Page sixteen." 등)를 Windows Zira에서 Kokoro `af_heart` 0.95(단어장과 같은 무료 목소리, 사전 발음 기호)로 다시 만듦: `scripts/kokoro-recipe-numbers.py`. -teen은 뒤, -ty는 앞에 강세.
+  5. 숫자를 고르면 맞으면 0.7초, 틀리면 맞는 숫자를 1.4초 보여 준 뒤 저절로 다음 문제(마지막이면 다음 장). `다음` 버튼 없앰.
+  4. 숫자 듣기 화면 디자인은 시안 `design/recipe-numbers-options.html`(5179) A–D, 추천 A. → 위 항목에서 A 적용.
+- 확인(5177 뒤쪽 탭): 주방 선반에 새 책(리본이 선반 앞으로 내려옴, 네모 없음), `?preview=book` 쪽지가 책 위에 끼워져 보임, 숫자 듣기에서 고르자 1/5 → 2/5로 저절로 넘어가고 `num-40.wav`·`num-16.wav` 재생. 콘솔 오류 없음, 인라인 스크립트 ok 2. 새 녹음은 귀로 들어 보지 않음. 5176 반영.
+- **다음**: (위 항목에서 A안 적용)
+
+## 2026-12-15 · Claude · (이 커밋) — 테스트 버튼 학습에 담기 뒤 단어장이 비던 것
+- 사용자 요청("스테이지 학습에 담기를 눌렀는데 단어장에 아무것도 안보이는 현상 수정"):
+  - 원인: 단어장은 학습하기로 배운 단어(`detective.srs`에 있는 것)만 보여 줌. 버튼은 사건을 푼 것으로만 적어서 단어가 '아직 안 배운 단어'로만 남았음.
+  - `devStudyShow`: 그 사건 단어 중 아직 안 배운 것을 오늘 배운 1단계(내일 복습)로 넣음. 이미 배운 단어는 그대로.
+- 확인(5177 뒤쪽 탭, 이름을 넣고 Case 11로 버튼): 알림 "단어 39개, 문법 3개", 단어장 전체 39개 줄, 1단계 막대. 콘솔 오류 없음, 인라인 스크립트 ok 2. 시험 뒤 5177 기록은 되돌림. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 초콜릿 사건: 잘못 담긴 꽃은 늘 2개, 수지 대답 줄임
+- 사용자 요청("1개가 잘못 주문된 거 말고 2개로 잘못 주문된걸로", 수지의 "오늘 아침에 분홍하트 초콜릿을 많이 만들었거든!"은 필요 없음):
+  - `VAL_SHORT`를 늘 2로(새 게임마다 1–3 무작위였음). 1·3개용 그림·녹음은 그대로 두고 `?short=1|3`으로만 볼 수 있음. 저장에 남은 1·3도 이제 2로.
+  - 수지 s1 대답에서 마지막 문장을 뺌(영어·해석·일본어 번역·노트 세 번째 줄 `a lot of` 빈칸·보기 `a lot of`/`a few`·열쇠 밑줄 `suzy:s1`). 녹음 `audio/valentine/suzy-s1.mp3`는 새로 만들지 않고 "chocolates." 뒤 쉼(5.2–5.7초)에서 잘라 0.2초 줄여 끝냄(8.0초 → 5.45초, 크레딧 없음).
+  - `a lot of`는 교실 책장·선물 상자 살펴보기에서 그대로 들림. 예습 카드의 예문 "I made a lot of pink heart chocolates."는 남김(사건 대사는 아니게 됨).
+  - 설계서 `design/case-valentine-chocolate.md`, HANDOFF 고침.
+- 확인(5177 뒤쪽 탭): `?preview=review` 요약 "꽃 초콜릿은 두 개 모자라고 분홍 하트는 두 개 남았다", 빈칸 13개(14였음). `?preview=pack` 큰 상자에 꽃 6개. `?preview=slip` 화면에 "this morning" 문장 없음. 콘솔 오류 없음, 인라인 스크립트 ok 2. 잘라 낸 녹음은 귀로 들어 보지 않음. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-15 · Claude · (이 커밋) — 걷는 로딩 화면: 아바타 찌그러짐, 도착 뒤 제자리 걷기
+- 사용자 요청("로딩화면의 아바타가 찌그러지지 않게", "도착하면 화면 넘어가기 전까지 제자리에서 걷게"):
+  - 원인: `.wl-me`가 막대 끝(left 94%)에 가면 오른쪽 남은 폭이 좁아져 그림(`max-width:100%`)이 가로로 눌림. `.wl-me{width:max-content}`, 그림 `width:auto;max-width:none`.
+  - `walkToVillage`: 막대 끝에 닿은 뒤 0.9초 동안 걷는 그림 네 장을 계속 넘겨 제자리에서 걷고 화면이 넘어감(걷는 그림 없는 동물·움직임 줄이기는 그대로 0.25초).
+- 확인(5177 뒤쪽 탭 390×844, 여우 로딩 화면을 띄워 끝까지 감): left 94%에서 그림 비율 0.573 = 원본 298×520. 인라인 스크립트 ok 2. 캐릭터 고르기부터 실제로 눌러 보지는 않음. 5176 반영.
+- **다음**: 사용자 지시 대기.
+
 ## 2026-12-15 · Claude · (이 커밋) — 앞을 보는 올리 적용, 사건 해결 대사 녹음 점검
 - 사용자 결정("앞을 보는 올리 그림도 넣어줘"): `scripts/cut-ollie-front.py`(마젠타 빼기, 700px) → `assets/characters/ollie-front.png/.webp`(496×700). `SPRITES.ollie`를 앞모습으로, 예전 옆을 보는 그림은 `'ollie:work'`(대화 밖 현장에서). 입: `scripts/make-flowerbed-mouths.py`에 `ollie-front`(그려진 Y자 입 아래를 털색으로 덮고 시트의 수달 벌린 입, 코에서 내려오는 선은 남김) → `mouths/ollie-front-closed|open.webp`, `MOUTHS.ollie`(file ollie-front)·`MOUTHS['ollie:work']`(예전 입). 스크립트가 다시 만든 다른 입 png는 저장소에 없던 것이라 휴지통(webp는 그대로 같음).
 - 확인(5177 화단 첫 대화): 현장에서는 옆모습, 대화에서는 앞모습과 앞모습 입(벌린 입을 켜서 이음매 없음 확인). 콘솔 오류 없음, 구문 검사 ok 2. 확인용 5176 반영. 결말 장면(ending)에서는 :work 규칙대로 옆모습.

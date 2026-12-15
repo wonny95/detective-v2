@@ -18,7 +18,7 @@ Claude 제작, 2026-11-27. Higgsfield `text2speech_v2` MiniMax, 감정 없음. �
 | `penny-end1.mp3` | `4da84499-bc82-404e-a335-47d03cc4e26f` |
 | `penny-end2.mp3` | `25bb3890-9da0-45c8-9ffe-70a2177ec25b` |
 | `suzy-hello.mp3` | `5fe27cd6-4dc0-43df-9ffb-dc7a2250605d` |
-| `suzy-s1.mp3` | `e743b1ee-c7a1-48b4-804c-ec16324c1650` |
+| `suzy-s1.mp3` | `e743b1ee-c7a1-48b4-804c-ec16324c1650` (2026-12-15 마지막 문장 "I made a lot of pink heart chocolates this morning!"을 잘라 냄, 5.45초) |
 | `suzy-s2.mp3` | `4b8de1a5-756e-4097-a939-162b6a33e35e` |
 | `suzy-here-flowers-1.mp3` | `01820928-e76d-4448-8258-88fdc5709b25` |
 | `suzy-here-flowers-2.mp3` | `ae7a9165-f116-42b1-ade0-d93d999a4a0b` |

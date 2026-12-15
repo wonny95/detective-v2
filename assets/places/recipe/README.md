@@ -17,3 +17,5 @@
 | `scene-box-wide.webp`(239×203, 띠의 1720,812)·`scene-book-wide.webp`(166×296, 945,226) | `scene-box`·`scene-book`을 1.2배로 키우고 `scripts/cut-recipe-wide.py`가 조각 둘레의 예전 벽·탁자 색을 지움(가장자리에서 비슷한 색을 채워 지우기), 책은 옆 흰 책 끝과 예전 선반 줄도 잘라 냄 | 넓은 주방의 작업대 왼쪽·선반 빈자리에 코드로 얹음 |
 
 2026-12-12: `scene-box`·`scene-box-wide`의 아래가 흐리던 것(쪽지 자리를 빼며 깎이고 가장자리를 4px 흐림)을 고침. `scripts/cut-recipe-places.py`가 소품 그림 원본에서 상자의 잉크 테두리 안쪽만 남기고(바깥을 채워 지움, 붙은 벽·탁자 선은 떼어 냄) 0.6px만 흐림. 표지 `cover.webp`는 상자 쪽으로 확대(`scripts/make-recipe-cover.py`, 사용자 요청). 해결 뒤 그림 원본 `lemon-cake-gemini-original.jpg`(제미나이 3:2 2K, 약 ₩90, `design/recipe-lemon-cake-prompt.txt`).
+
+2026-12-15: 선반 책 `scene-book-wide.webp`(148×264, 955,240)을 `scripts/cut-recipe-shelf-book.py`로 두 주방 원본 비교에서 다시 오림(리본 둘레 옛 선반 네모·분홍 테두리 없앰). 작업대 상자는 `kitchen-wide-box-gemini-original.jpg`(Claude 제작, 제미나이 API Nano Banana 3 3:2 2K 2496×1664, 약 ₩90, 사용자 OK; 넓은 주방 원본 + 소품 시트 닫힌 상자 참조, 프롬프트 `design/recipe-box-table-prompt.txt`)에서 `scripts/cut-recipe-box-table.py`로 오린 `scene-box-wide.webp`(346×237, 1706,772, 옅은 그림자 포함)로 바꿈. 예전 `scene-box`·`scene-book`(1376 폭 세로 주방용)은 더 쓰지 않음.

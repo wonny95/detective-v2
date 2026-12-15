@@ -4,7 +4,7 @@
 
 > 사용자 결정(2026-11-26): **쉬운 난이도**(Case 01–04 정도). 선생님은 **새 인물 고슴도치 페니**(펭귄은 크리스마스의 니코와 겹쳐 바꿈). 가게 주인은 **새 인물 다람쥐 수지의 초콜릿 가게**(빵집은 초콜릿을 보통 팔지 않음). 이 사건의 기획은 Codex가 아니라 Claude Code가 사용자와 함께 한다. 범인 없는 사건. 발렌타인데이에 **선생님이 학생들에게** 줄 초콜릿. 탐정의 일은 **주문한 개수를 듣고, 온 개수를 세어, 몇 개가 틀렸는지 찾는 것**. 초콜릿 모양은 **3가지**(하트·꽃·네모).
 >
-> **모자라는 개수는 새 게임마다(사용자 결정 2026-11-27):** 꽃이 1·2·3개 중 하나로 모자라고 분홍 하트가 그만큼 남는다(종류는 늘 분홍 하트 ↔ 꽃). 이 문서의 숫자는 3개일 때다. 바뀌는 것: 수지가 포장한 개수(분홍 하트 8+n · 꽃 8−n), 포장 결과(다 찬 상자 8−n · 꽃이 빈 상자 n), 쪽지 How many? 정답, 수지 "Here are three flower chocolates."(1개면 "Here is one flower chocolate."), 탐정 끝 장면 "Suzy gave me three flower chocolates."(앞 문장과 나눔), 소지품 대사와 그림(낱개 초콜릿), 복습 요약. 녹음은 이 네 줄을 개수마다(3개 기준 +8줄).
+> **모자라는 개수는 늘 2개(사용자 결정 2026-12-15, 전에는 2026-11-27부터 새 게임마다 1·2·3개 중 하나):** 꽃이 2개 모자라고 분홍 하트가 그만큼 남는다(종류는 늘 분홍 하트 ↔ 꽃). 이 문서의 숫자는 3개일 때다. 바뀌는 것: 수지가 포장한 개수(분홍 하트 8+n · 꽃 8−n), 포장 결과(다 찬 상자 8−n · 꽃이 빈 상자 n), 쪽지 How many? 정답, 수지 "Here are three flower chocolates."(1개면 "Here is one flower chocolate."), 탐정 끝 장면 "Suzy gave me three flower chocolates."(앞 문장과 나눔), 소지품 대사와 그림(낱개 초콜릿), 복습 요약. 녹음은 이 네 줄을 개수마다(3개 기준 +8줄).
 
 > **메인 표현(사용자 결정 2026-11-26, ①안):** 숫자 세기와 How many는 초등 수준이라 메인으로 삼지 않는다. 메인은 **수량을 말하는 표현 too many / not enough / enough · a lot of / a few · some / any**. 숫자 세기는 퍼즐을 푸는 도구로만 쓴다.
 
@@ -33,7 +33,7 @@
 | **enough** | 결말 페니 "Now there are enough flower chocolates for everyone!" | 듣기 |
 
 - 페니는 **이상하다는 것만** 말한다("Some shapes look wrong."). 어느 모양이 많고 모자란지는 플레이어가 포장해 보고 정한다(점검 1A).
-- 수지의 s1은 **주문은 맞았다**는 확인이다. 주문 실수가 아니라 담을 때 틀렸다는 단서가 되고, a lot of가 여기서 들린다(점검 3). 오늘 분홍 하트를 많이 만들었다는 말은 가게 사정일 뿐, 상자 속 개수를 말하지 않는다.
+- 수지의 s1은 **주문은 맞았다**는 확인이다. 주문 실수가 아니라 담을 때 틀렸다는 단서가 되고, (2026-12-15 사용자 결정: "오늘 아침에 분홍 하트 초콜릿을 많이 만들었거든!"은 어색해서 뺐다. a lot of는 교실 책장·선물 상자 살펴보기에서 들린다.)
 - 포장하면 메인 표현이 눈으로 보인다: **갈 곳 없는 분홍 하트 = too many**, **비어 있는 꽃 홈 = not enough**.
 - too many / not enough는 플레이어가 쪽지에서 먼저 쓰고, 수지가 그 말을 받아 확인한다. 탐정이 먼저 말하지 않는다.
 - 남은 초콜릿(s2)은 **무엇이 모자란지 알게 된 뒤**에 묻는다(점검 2).
@@ -118,8 +118,8 @@
 
 #### suzy:s1 · 주문이 맞았는지 (메인 표현)
 - **질문** · Was Ms. Penny's order right? / 페니 선생님의 주문은 맞았어?
-- **대답** · Yes, it was. Let me see my note… Eight of each. That's thirty-two chocolates. I made a lot of pink heart chocolates this morning! / 응, 맞았어. 메모를 볼게… 종류마다 여덟. 모두 서른두 개야. 오늘 아침에 분홍 하트 초콜릿을 많이 만들었거든!
-- **노트** · {{Eight}} of each. That's {{thirty-two}} chocolates. / I made {{a lot of}} pink heart chocolates this morning.
+- **대답** · Yes, it was. Let me see my note… Eight of each. That's thirty-two chocolates. / 응, 맞았어. 메모를 볼게… 종류마다 여덟. 모두 서른두 개야.
+- **노트** · {{Eight}} of each. That's {{thirty-two}} chocolates.
 - 주문은 맞았다는 확인(점검 3). 상자 속 개수는 말하지 않는다.
 
 ### 장면 4 · 주문 확인 쪽지 (플레이어가 결론)
@@ -185,7 +185,7 @@ s1을 기록하고 포장을 마쳤으면, 수지 앞에 탐정의 선택 대사
 - **이번 사건의 열쇠(새 문법 카드):** `수량 표현`
   - **too many / not enough** · 필요한 것보다 많다 / 모자라다. There are too many pink hearts. There are not enough flowers.
   - **enough** · 충분하다. There are enough flower chocolates for everyone.
-  - **a lot of** · 많은(셀 수 있는 것). I made a lot of pink heart chocolates. There are a lot of books on the shelf. (a few는 수지 s2를 빼면서(2026-11-30) 들을 곳이 없어져 열쇠 카드에서 뺌, 사용자 결정 2026-12-02)
+  - **a lot of** · 많은(셀 수 있는 것). I made a lot of pink heart chocolates.(예문, 수지 대사에서는 뺌) There are a lot of books on the shelf. (a few는 수지 s2를 빼면서(2026-11-30) 들을 곳이 없어져 열쇠 카드에서 뺌, 사용자 결정 2026-12-02)
   - **some** · 좀, 몇몇. Some shapes look wrong. There are some flowers by the window. Some boxes have no flower. (any도 s2와 함께 들을 곳이 없어져 열쇠 카드에서 뺌, 사용자 결정 2026-12-02)
 - **같이 나오는 문법:** 복수형 -s(hearts, flowers, squares), There are ~, each + 단수 명사.
 - **사건 단어:** chocolate, heart, pink, brown, flower, square, shape, student, order, pack, others, gift box, each, enough, a lot of, a few, some, any, too many, eight, thirty-two, kitchen, wrong, Valentine's Day.

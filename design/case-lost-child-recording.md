@@ -40,15 +40,15 @@
 
 | # | 파일 | 장면 | 영어 | 해석 |
 |---|---|---|---|---|
-| 1 | `betty-hello.mp3` | 첫 인사 | Oh no! A little kitten is lost? | 어머! 아기 고양이가 없어졌어? |
-| 2 | `betty-b1.mp3` | 대답 b1 | Yes! She went outside a minute ago. Turn left and go straight one block. Turn left again. She went into the shop on your right. | 응! 조금 전에 밖으로 나갔어. 왼쪽으로 가서 한 블록 쭉 가. 또 왼쪽으로 돌아. 오른쪽 가게로 들어갔어. |
+| 1 | `betty-hello.mp3` | 첫 인사 | Hi, Detective! What's up? | 안녕, 탐정! 무슨 일이야? |
+| 2 | `betty-b1.mp3` | 대답 b1 | Yes! She went outside a minute ago. Turn left and go straight past the bakery. At the corner, turn left. She went into the shop on your right. | 응! 조금 전에 밖으로 나갔어. 왼쪽으로 돌아서 빵집을 지나 쭉 가. 모퉁이에서 왼쪽으로 돌아. 오른쪽 가게로 들어갔어. |
 
 ## 그레이 (2줄)
 
 | # | 파일 | 장면 | 영어 | 해석 |
 |---|---|---|---|---|
 | 1 | `gray-hello.mp3` | 첫 인사 | Welcome! Some hot chocolate? | 어서 와요! 핫초코 한 잔? |
-| 2 | `gray-d1.mp3` | 대답 d1 | Yes! She was here a minute ago. Turn right and go to the corner. Turn right again. She went into the shop on your left, across from the post office. | 응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 거기서 또 오른쪽으로 돌아. 왼쪽 가게로 들어갔어, 우체국 건너편이야. |
+| 2 | `gray-d1.mp3` | 대답 d1 | Yes! She was here a minute ago. Turn right and go to the corner. Turn left. She went into the shop on your right, across from the post office. | 응! 조금 전에 여기 있었어. 오른쪽으로 가서 모퉁이까지 가. 왼쪽으로 돌아. 오른쪽 가게로 들어갔어, 우체국 건너편이야. |
 
 ## 플로라 (2줄)
 
