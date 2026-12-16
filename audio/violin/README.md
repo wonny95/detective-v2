@@ -238,3 +238,11 @@ Higgsfield MCP `text2speech_v2` · MiniMax, 감정 없음, 줄당 약 0.15크레
 | `d7440c99` | 탐정 Grady | It was Ivo. | detective-tara-act-ivo.mp3 |
 | `cfcd2730` | 탐정 Grady | There was a gold button under the curtain. Owen's sleeve is missing a button. | detective-because.mp3 |
 | `d96f025f` | 탐정 Grady | Let's go back to Tara. | detective-think-tara.mp3 |
+
+## 2026-12-16 · 틀린 물건 반응
+
+| job | 목소리 | 문장 | 파일 |
+|---|---|---|---|
+| `61d33cb4` | 타라 Evie | Hmm, that's not my violin. | tara-not-mine.mp3 |
+
+크리스마스 엘라(Petra) `cc46408a` "Hmm, that's not the star." → `audio/christmas/ella-not-star.mp3`. MiniMax, 감정 없음, 2줄 약 0.3크레딧.
