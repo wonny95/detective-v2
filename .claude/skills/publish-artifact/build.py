@@ -30,7 +30,9 @@ EXT = r'\.(?:png|jpe?g|webp|svg|mp3|wav|ogg|woff2)'
 refs = set()
 # a folder kept in a constant (`const XM = 'assets/places/christmas/'`, then `${XM}tree.jpg`, `XM + g.src`): its uses are
 # read with the folder written in, and every file in that folder goes along (some names come from data)
-for name, folder in re.findall(r"const ([A-Z_][A-Z0-9_]*) = '((?:assets|audio)/[\w./-]*/)'", code):
+# also the second name of one const line (`const A = 'assets/characters/', P = 'assets/places/lostchild/street/'`: P was
+# missed, and the 2026-12-17 page had no street arrows or shop-door icons in the kitten case)
+for name, folder in re.findall(r"(?:const|,)\s*([A-Z_][A-Z0-9_]*) = '((?:assets|audio)/[\w./-]*/)'", code):
     code = code.replace('${%s}' % name, folder)
     base = os.path.join(project, *folder.strip('/').split('/'))
     refs.update(folder + f for f in os.listdir(base) if re.search(EXT + '$', f) and 'original' not in f)
@@ -59,6 +61,13 @@ for lit in re.findall(r'`([^`]*)`', code):
 for root, _, names in os.walk(os.path.join(project, 'audio')):
     rel = os.path.relpath(root, project).replace(os.sep, '/')
     refs.update(f'{rel}/{f}' for f in names if re.search(EXT + '$', f) and 'original' not in f)
+# and every picture the developer package finds (scripts/build-dist.js: it also reads NAME + 'file' joins and checked
+# that no file the code names is left out), so the two never differ
+import subprocess
+subprocess.run(['node', os.path.join('scripts', 'build-dist.js')], cwd=project, check=True, capture_output=True)
+for root, _, names in os.walk(os.path.join(project, 'dist', 'assets')):
+    rel = os.path.relpath(root, os.path.join(project, 'dist')).replace(os.sep, '/')
+    refs.update(f'{rel}/{f}' for f in names if re.search(EXT + '$', f))
 refs = sorted(refs)
 files, missing, total = {}, [], len(html.encode('utf-8'))
 for ref in refs:

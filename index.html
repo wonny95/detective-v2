@@ -8107,7 +8107,19 @@ function stopVoice(){
 // Every stamp that lands thuds (user request): ms = when the stamp's animation hits the paper.
 function stampSound(ms = 0){ setTimeout(() => { const s = $('#stampThud'); s.currentTime = 0; s.play().catch(() => {}); }, ms); }
 const blobSrc = {};
-const seekableSrc = src => blobSrc[src] ||= fetch(src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => src);
+const blobReady = {};   // the copies already made, so a tap can play one at once (below)
+const seekableSrc = src => blobSrc[src] ||= fetch(src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => blobReady[src] = URL.createObjectURL(b)).catch(() => src);
+// One sentence of a line plays from an in-memory copy. Made on the tap, the copy came after a download, and a browser
+// that only lets a sound start inside the tap (Safari, iPad) stayed silent (user report 2026-12-17: the 표현 노트's
+// ▶ under "이 표현이 나온 문장" played nothing). So the copies are made as soon as the lines are on screen
+function warmLines(root){
+  root?.querySelectorAll('[data-replay][data-sent], [data-rv-sent]').forEach(b => {
+    const ref = b.dataset.replay || b.dataset.rvSent, [id, qid] = ref.split(':'), src = spk(id)?.audio?.[qid];
+    if(!src) return;
+    seekableSrc(src);
+    if(!SENTENCE_TIMES[ref]) autoSentenceTimes(src, sentencesOf(spk(id).answers[qid]).length);
+  });
+}
 // onDone runs once the line has finished (not when it is cut off by another line or stopVoice).
 // range: [start, end] seconds of the recording to play (one sentence); it never calls onDone.
 // as: { pitch, voice } for the browser voice of this line only (Ollie, who shares the figure with Mia)
@@ -8140,14 +8152,16 @@ function speak(text, key, who = S.cur, onDone, range, as){
     };
     // one sentence: a media fragment on an in-memory copy, which can always seek (a plain file URL can only
     // when the server answers range requests)
-    if(range) seekableSrc(src).then(url => {
+    const playRange = url => {
       play(`${url}#t=${range[0]},${range[1]}`);
       // the fragment end is only checked a few times a second; stop right at the end so the next sentence never leaks in
       const watch = setInterval(() => {
         if(turn !== speechTurn) return clearInterval(watch);
         if(clip.currentTime >= range[1] - .02){ clip.pause(); clearInterval(watch); }
       }, 15);
-    });
+    };
+    // the copy ready (warmLines): played right in the tap; otherwise after it is made, as before
+    if(range) blobReady[src] ? playRange(blobReady[src]) : seekableSrc(src).then(playRange);
     else play(src);
     return;
   }
@@ -9820,15 +9834,19 @@ function replaySentence(ref, idx){
   const go = range => range ? speak(sentencesOf(text)[idx], qid, id, undefined, range) : replayLine(ref);
   const range = SENTENCE_TIMES[ref]?.[idx];
   if(range || !src) return go(range);
+  // found earlier (warmLines): at once, inside the tap
+  const done = autoDone[`${src}|${sentencesOf(text).length}`];
+  if(done !== undefined) return go(done?.[idx]);
   // no measured times (a case without SENTENCE_TIMES, the Christmas case): found from the pauses in the recording
   stopVoice(); const turn = speechTurn;
   autoSentenceTimes(src, sentencesOf(text).length).then(times => { if(turn === speechTurn) go(times?.[idx]); });
 }
 // [start, end] per sentence from the recording itself: its n - 1 longest pauses inside the speech are the breaks (null
 // when it has fewer pauses than that or cannot be read). Kept per file
-const autoTimes = {};
+const autoTimes = {}, autoDone = {};   // autoDone: the times already found (or null), for a tap to use at once
 function autoSentenceTimes(src, n){
-  return autoTimes[`${src}|${n}`] ||= fetch(src).then(r => r.arrayBuffer())
+  const k = `${src}|${n}`;
+  return autoTimes[k] ||= fetch(src).then(r => r.arrayBuffer())
     .then(buf => new OfflineAudioContext(1, 1, 44100).decodeAudioData(buf)).then(ab => {
       const ch = ab.getChannelData(0), step = Math.round(ab.sampleRate * .02), rms = [];
       for(let i = 0; i < ch.length; i += step){ let sum = 0; const end = Math.min(ch.length, i + step); for(let j = i; j < end; j++) sum += ch[j] * ch[j]; rms.push(Math.sqrt(sum / (end - i))); }
@@ -9844,7 +9862,7 @@ function autoSentenceTimes(src, n){
       breaks.forEach(([from, to]) => { times.push([start, t(from) + .05]); start = t(to) - .05; });
       times.push([start, ab.duration]);
       return times;
-    }).catch(() => null);
+    }).catch(() => null).then(times => autoDone[k] = times);
 }
 // Switch between the conversation view and the place view. Either can be left and resumed;
 // an unfinished recording waits in the notebook until the player comes back.
@@ -12299,6 +12317,7 @@ function renderReview(dir){
     <div class="rv-dots${dir ? ' turn' : ''}" aria-label="복습 ${rv.step + 1} / ${rv.steps.length}">${rv.steps.map((x, i) => `<i${i === rv.step ? ' class="now"' : ''}></i>`).join('')}</div>
     <div class="rv-foot${foot.includes('data-rv-back') ? ' ck-foot' : ''}">${foot}</div>`;
   rvMarkNext();
+  warmLines(card);
   if(step === 'lines') rlWatch(card);
   if(dir){
     const body = card.querySelector('.rv-body');
@@ -16421,6 +16440,7 @@ function openGrammar(id, words){
   // the lines' words tapped for their meaning, as on the note (user request: sorting inside a grammar mark had no way to
   // its meaning); the marked words too, here only a highlight
   $('#grammarCard').querySelectorAll('.gline > p:not(.wko)').forEach(glossify);
+  warmLines($('#grammarCard'));
   $('#grammar').hidden = false;
   $('#grammarCard').scrollTop = 0;
 }
