@@ -1,3 +1,4 @@
+# The game plays these as MP3: after making clips, run node scripts/wav-to-mp3.js (2026-12-17).
 # Run with Windows PowerShell 5.1 from the project root. Requires Node and an installed English SAPI voice.
 # -Missing: only the files not made yet (another computer's voice may differ; existing clips stay as they are)
 param([switch]$Missing)

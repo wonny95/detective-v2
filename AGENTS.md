@@ -118,6 +118,8 @@ node scripts/update-review.js # 검증을 마친 게임을 사용자 확인용 �
 node server.js --review       # 사용자 확인: http://localhost:5176, 자동 새로고침 없음
 node server.js --test         # Claude·Codex 테스트: http://localhost:5177, 작업 파일 자동 새로고침
 node server.js --design       # 사용자 시안 보기: http://localhost:5179, 첫 화면이 시안 목록(design/*.html), 자동 새로고침
+node scripts/build-dist.js    # 개발자에게 넘길 묶음 dist/: index.html + 게임이 쓰는 그림·소리·글꼴만(design/·원본 그림·scripts·기록 제외), Git 제외
+node server.js --dist         # dist/만으로 게임 확인: http://localhost:5180
 ```
 
 기획 폴더의 5174와 개발 폴더의 서버는 서로 다른 폴더를 서빙한다. 5173(`detective-dev`)은 기존 개발 서버이며, 사용자와 AI의 동시 확인에는 아래 5176·5177을 쓴다. `PORT` 환경 변수가 남아 있으면 지정 포트를 우선하므로 비우거나 각 서버에 맞게 설정한다. 최종 공유는 claude.ai 아티팩트로 한다(`HANDOFF.md` 9절). 공개 데모 사이트(chatgpt.site)는 갱신을 멈췄으니 재배포하지 않는다.

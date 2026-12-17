@@ -765,7 +765,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .rv-file::before{content:"";position:absolute;left:50%;top:-31px;width:24px;height:33px;margin-left:-10px;background:url(assets/ui/tack-red.webp) center/100% no-repeat;z-index:2}
 .rv-file small{font-family:var(--f-display);font-size:13px;color:var(--berry)}
 .rv-file b{font-family:var(--f-display);font-weight:400;font-size:20px}
-.rv-file .stamp{position:absolute;right:-22px;top:14px;width:104px;z-index:1;transform:rotate(11deg);animation:rv-stamp .45s cubic-bezier(.3,1.6,.5,1) .2s both}
+/* down beside the case's number and title, off the photo (user request 2026-12-17): on the card's lower right corner,
+   so a short title has it beside and a long one (the whole width) just under its end */
+.rv-file .stamp{position:absolute;right:-40px;bottom:-24px;width:86px;z-index:1;transform:rotate(11deg);animation:rv-stamp .45s cubic-bezier(.3,1.6,.5,1) .2s both}
 @keyframes rv-stamp{from{opacity:0;transform:rotate(11deg) scale(1.8)}to{opacity:1;transform:rotate(11deg) scale(1)}}
 /* the case's photo (CASES[].photo): the culprit's mugshot (a height chart, the picture with its body at --cx of its width
    put in the middle, a name plate), or what was found, cut from its place like an evidence photo */
@@ -1054,9 +1056,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .wb-switch{display:flex;gap:8px}
 .blank.review{color:var(--no);background-color:rgba(194,91,91,.08);box-shadow:inset 0 0 0 1.5px var(--no)}
 /* ruled like a notebook: a line under every 38px text line, also where a sentence wraps (user request) */
-.nline.memo{padding-left:14px;text-indent:-14px}
 .nline .nquote{color:var(--ink-soft);font-weight:700}   /* the answer's quote marks (blockHTML) */
-.nline.memo::before{content:"•";display:inline-block;width:14px;text-indent:0;color:var(--ink-soft);font-weight:700}   /* text-indent is inherited: without 0 the dot sat 14px further left and was cut */
+/* memo lines (.memo) have no bullet any more (user request 2026-12-17: the dot sat against the “ and the ruled lines already
+   part the lines) */
 .nline{font-family:var(--f-hand);font-size:17px;line-height:38px;min-height:38px;background:linear-gradient(to top,var(--line) 0 2px,transparent 2px) 0 0/100% 38px}   /* every answer on ruled lines, a one-line one too (user request 2026-12-15) */
 .empty-note{font-size:13px;color:var(--ink-soft);line-height:1.6;padding-block:8px}
 /* written answers are in neutral pen ink. A blank is a faint rounded slot (user decision: no dashed underline) */
@@ -1163,7 +1165,12 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.hint-light{animation-duration:1.8s;animation-timing-function:steps(1,end)}}
 #art .scene-npc.hinted{animation:none}
 #foldBtn.hinted,.wiggle{animation:find-wiggle .6s ease-in-out}
-@keyframes find-wiggle{20%{transform:rotate(-8deg) scale(1.08)}45%{transform:rotate(7deg) scale(1.08)}70%{transform:rotate(-4deg)}}
+/* rotate / scale on their own, not transform: a thing placed by its transform (a map pin's translate(-50%,-85%)) stays where
+   it is while it wiggles (user report 2026-12-17: a hinted building jumped across the map) */
+@keyframes find-wiggle{20%{rotate:-8deg;scale:1.08}45%{rotate:7deg;scale:1.08}70%{rotate:-4deg;scale:1}}
+/* a map pin (a big building) only swells and settles where it stands: turned like a button it swung far */
+#map .pin.wiggle{animation:pin-hint .7s ease-in-out}
+@keyframes pin-hint{35%{scale:1.1}70%{scale:.98}}
 .find-edge{position:absolute;z-index:5;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,247,230,.95);border:2px solid var(--ink);
   color:var(--ink);font:700 24px/1 var(--f-display);display:grid;place-items:center;padding-bottom:2px;box-sizing:border-box;box-shadow:0 0 14px 4px rgba(255,204,84,.8);pointer-events:none;animation:find-edge .6s ease-in-out 3}
 .find-edge i{font-style:normal}
@@ -1171,7 +1178,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .find-edge.left i{transform:scaleX(-1)}
 .find-edge.right{right:8px;--dx:5px}
 @keyframes find-edge{50%{translate:var(--dx) 0}}
-@media(prefers-reduced-motion:reduce){#foldBtn.hinted,.wiggle,.find-edge{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){#foldBtn.hinted,.wiggle,#map .pin.wiggle,.find-edge{animation-duration:.01s}}
 .deduce-head h2{--b9-tl:url(assets/ui/parts/b9/btn-cream-tl.webp);--b9-t:url(assets/ui/parts/b9/btn-cream-t.webp);--b9-tr:url(assets/ui/parts/b9/btn-cream-tr.webp);--b9-l:url(assets/ui/parts/b9/btn-cream-l.webp);--b9-c:url(assets/ui/parts/b9/btn-cream-c.webp);--b9-r:url(assets/ui/parts/b9/btn-cream-r.webp);--b9-bl:url(assets/ui/parts/b9/btn-cream-bl.webp);--b9-b:url(assets/ui/parts/b9/btn-cream-b.webp);--b9-br:url(assets/ui/parts/b9/btn-cream-br.webp);--bw:15px;display:inline-flex;align-items:center;box-sizing:border-box;min-height:36px;margin:0;padding:0 14px;border:2px solid transparent;
   --b9h:var(--bw);--b9w:calc(var(--bw) * 1.03);background:var(--b9-tl) left top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-tr) right top / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-bl) left bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-br) right bottom / var(--b9w) var(--b9h) no-repeat border-box,var(--b9-t) center top / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-b) center bottom / calc(100% - 2 * var(--b9w) + 2px) var(--b9h) no-repeat border-box,var(--b9-l) left center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-r) right center / var(--b9w) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box,var(--b9-c) center / calc(100% - 2 * var(--b9w) + 2px) calc(100% - 2 * var(--b9h) + 2px) no-repeat border-box;font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);white-space:nowrap;}
 
@@ -2896,6 +2903,9 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
    place: no X, and no panel with the directions (user request 2026-12-11: they are in the notebook, which opens over the
    street and closes back to it) */
 .app.map-open.walking .top-back,.app.map-open.walking .acorn-hint{display:grid;z-index:31}
+/* the board maps keep the magnifier too, just left of their X (user pick 2026-12-17, design A: where it stands in a
+   place); a tap lights the pin of where to go (useMapHint) */
+.app.map-open:not(.walking):not(.ending):not(.deducing) .acorn-hint{display:grid;z-index:31;right:60px}
 .sheet.walk-on .map-head{display:none}
 .app.map-open.walking .note-scrim{z-index:32}
 .app.map-open.walking .dock{z-index:33}
@@ -3743,13 +3753,13 @@ const PICNIC_CASE = {
     // the close look at the bag Rosie hands over (user requests 2026-11-24): it opens as the bag lands in 소지품 (as Ella's
     // umbrella), shut first, 열기 opens it (as the violin case); a tap inside says what is in it (its 소지품 line,
     // recorded). 〈 goes back to Rosie. Never on the map
-    { id:'baglook', inspect:true, back:'picnic', flip:['가방 열기', '가방 닫기'], label:'Picnic Table', artWidth:1376, artHeight:768,
+    { id:'baglook', inspect:true, behind:true, back:'picnic', flip:['가방 열기', '가방 닫기'], label:'Picnic Table', artWidth:1376, artHeight:768,
       clues:[ { label:'Inside the bag', prop:true, en:'There is a hammer, a saw, and some nails inside.', ko:'안에 망치, 톱, 그리고 못이 들어 있어.',
         audio:'audio/picnic/detective-item-bag-ben-tools.mp3' } ],
       spots:[ { clue:0, x:40, y:32, w:15, h:14, open:true } ] },
     // the bag Ben gave back (user request 2026-11-24: check it before handing it to Rosie): opens when the player talks to
     // Rosie with it (her lookWhen), again from 소지품; seen: Rosie's give waits for it
-    { id:'roselook', inspect:true, back:'picnic', flip:['가방 열기', '가방 닫기'], label:'Picnic Table', artWidth:1376, artHeight:768,
+    { id:'roselook', inspect:true, behind:true, back:'picnic', flip:['가방 열기', '가방 닫기'], label:'Picnic Table', artWidth:1376, artHeight:768,
       clues:[ { label:'Inside the bag', prop:true, seen:true, en:'There is a red lunch box and a yellow bottle inside.', ko:'안에 빨간 도시락과 노란 물병이 들어 있어.',
         audio:'audio/picnic/detective-item-bag-rosie-in.mp3' } ],
       spots:[ { clue:0, x:40, y:32, w:15, h:14, open:true } ] },
@@ -3785,7 +3795,7 @@ const PICNIC_CASE = {
   // Ollie, whose give button was open): Ben's blue bag in 소지품, find its owner (not saying whose); Rosie's bag back
   // from Ben, take it to her
   hintFirst:[
-    { when:['@bag-rosie'], not:'picnic', el:'#mapTab', key:'bag-rosie-map', toast:'로지에게 가방을 돌려주자',
+    { when:['@bag-rosie'], not:'picnic', el:'#mapTab', go:'picnic', key:'bag-rosie-map', toast:'로지에게 가방을 돌려주자',
       en:"Let's take the bag back to Rosie.", ko:'로지에게 가방을 돌려주자.' },
     { when:['@bag-rosie'], at:'picnic', el:'.scene-npc[data-talk="rosie"]', key:'bag-rosie', toast:'로지에게 가방을 돌려주자',
       en:"Let's take the bag back to Rosie.", ko:'로지에게 가방을 돌려주자.' },
@@ -4837,7 +4847,7 @@ const RECIPE_CASE = {
   // the word lock on the box (design 장면 4): each wheel the right letter, the letter of the -ty page heard wrong for it,
   // and one more
   // the review's number listening (the recipe case check ④, user decision 2026-11-30): each page of the note with its -ty
-  // pair, one of the two said ("Sixteen.", the number only (user request 2026-12-15 "PAGE 붙이지마"), Kokoro af_heart since 2026-12-15, audio/recipe/num-<n>.wav, scripts/kokoro-recipe-numbers.py), the player picks which
+  // pair, one of the two said ("Sixteen.", the number only (user request 2026-12-15 "PAGE 붙이지마"), Kokoro af_heart since 2026-12-15, audio/recipe/num-<n>.mp3, scripts/kokoro-recipe-numbers.py then wav-to-mp3.js), the player picks which
   numberQuiz:[[40, 14], [16, 60], [30, 13], [18, 80], [90, 19]],
   // the case's words beyond the note blanks (user request 2026-12-15: "레시피북에 있는 레시피들도 단어에 포함", 사건에
   // 나온 단어 was only the blanks): [key, the line it was seen or heard in (null: its note line), the line's recording
@@ -5147,7 +5157,7 @@ const TWINS_CASE = {
       // telling him who it was (user decision 2026-11-24, as the robbery case's sketch: hear, write down, remember, look,
       // then tell): everything written down and both twins looked at, he asks; after a wrong answer he asks again only
       // once the player has been back to look at them (pick.back). The first answer counts for the stars (guess)
-      pick:{ when:[...TWINS_DONE, 'station-0', 'station-1', 'van-0', 'workshop-0'], back:'station', ask:{ key:'which', en:'Which one is the driver?', ko:'둘 중 누가 운전자야?' },
+      pick:{ when:[...TWINS_DONE, 'station-0', 'station-1', 'workshop-0'], back:'station', ask:{ key:'which', en:'Which one is the driver?', ko:'둘 중 누가 운전자야?' },
         again:{ key:'again', en:'Please look at them again.', ko:'두 사람을 다시 한번 봐 줘.' } },
       actions:[
         { id:'evan', when:['!pick-open'], guess:'right', en:"It's Evan.", ko:'에반이야.', ending:true, lines:[
@@ -5261,8 +5271,8 @@ const TWINS_CASE = {
     { id:'workshop', doorOnly:true, x:85, y:92, label:'Repair Shop', artWidth:2752, artHeight:1288, sizeRef:768,   // wide (2026-12-10, scripts/cut-workshop-wide.py)
       clues:[ { label:'Music box', prop:true, seen:true, audio:'audio/twins/detective-workshop-musicbox.mp3', en:"It's a music box. The name tag says Victor.", ko:'오르골이야. 이름표에 빅터라고 적혀 있어.' }, { label:'Door', go:'outside' } ],
       spots:[ { clue:0, x:35.5, y:70, w:9.5, h:19 }, { clue:1, x:62.6, y:39, w:14.6, h:68, door:true, arrow:'down' } ] },
-    // inside the van (user decision 2026-11-25): only the wheel is needed (Terry's question); the rest is there to be
-    // looked at, so the player picks out what matters. search: a tap on nothing stays (the picture fills the screen)
+    // inside the van (user decision 2026-11-25): there to be looked at; since 2026-12-17 nothing in it is needed (the bent
+    // wheel no longer holds up Terry's question). search: a tap on nothing stays (the picture fills the screen)
     { id:'van', inspect:true, search:true, back:'outside', label:'Inside the Van', artWidth:2400, artHeight:1600,   // wide 3:2 (2026-12-10, scripts/make-van-wide.py)
       clues:[
         { label:'Steering wheel', prop:true, seen:true, audio:'audio/twins/detective-van-wheel.mp3', en:'The steering wheel is bent.', ko:'핸들이 휘었어.' },
@@ -5295,12 +5305,14 @@ const TWINS_CASE = {
   // only where to go, never what it means
   thoughts:[
     { when:[...TWINS_DONE], unless:['station-0', 'station-1'], line:{ key:'think-station', en:"Let's go and look at the twins.", ko:'쌍둥이를 보러 가자.' } },
-    { when:[...TWINS_DONE, 'station-0', 'station-1', 'van-0', 'workshop-0'], line:{ key:'think-terry', en:"Let's talk to Officer Terry.", ko:'테리 경관님과 이야기하자.' } },
+    { when:[...TWINS_DONE, 'station-0', 'station-1', 'workshop-0'], line:{ key:'think-terry', en:"Let's talk to Officer Terry.", ko:'테리 경관님과 이야기하자.' } },
     // said once, when one or more of these is still to be looked at (missing)
-    { when:[...TWINS_DONE, 'station-0', 'station-1'], missing:['van-0', 'workshop-0'], line:{ key:'think-look', en:'I should look around again.', ko:'다시 둘러봐야겠어.' } }
+    { when:[...TWINS_DONE, 'station-0', 'station-1'], missing:['workshop-0'], line:{ key:'think-look', en:'I should look around again.', ko:'다시 둘러봐야겠어.' } }
   ],
   needed:[],
-  ready:['station-0', 'station-1', 'van-0', 'workshop-0'],   // what Terry's question waits for (pick); the hint points at them
+  // what Terry's question waits for (pick); the hint points at them. Not the van's wheel (user decision 2026-12-17: it
+  // tells why his head hurt, not who drove; the van inside stays, only looked at if the player likes)
+  ready:['station-0', 'station-1', 'workshop-0'],
   positions:{ evan:{ x:50.8, floor:79, height:44 }, badger:{ x:53.5, floor:110, height:35 }, iris:{ x:44, floor:104, height:31 }, victor:{ x:50, floor:118, height:54 }, ada:{ x:52, floor:114, height:44 } },
   sprites:{
     evan:{src:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', w:300, h:560, face:'0 0 300 300', anchor:.5},
@@ -6032,7 +6044,7 @@ const VIOLIN_CASE = {
       img:'assets/places/violin/cutters.webp', w:302, h:460, crop:[-169, -10, 640, 480] },
     // handed over by Tara after t1 (held out, tapped; the detective's line about it)
     'tara-photo':{ label:'Photo from Tara', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.',
-      img:'assets/places/violin/tara-photo.jpg', w:1024, h:765, crop:[0, 0, 1024, 765] }
+      img:'assets/places/violin/tara-photo.webp', w:1024, h:765, crop:[0, 0, 1024, 765] }
   },
   previewHandback:['violin-case'],
   // Tara holding her case photo out (scripts/cut-tara-give.py; her face where it is in the plain sprite)
@@ -6057,7 +6069,8 @@ const VIOLIN_CASE = {
       // one caught; was o3 "Maybe Momo moved it…"); the button or Owen's sleeve
       { claim:true, accept:['@gold-button', 'sleeves-owen-0'],
         lines:[ { who:'owen', key:'o13', en:'No. I stayed next to the door the whole time.', ko:'아니. 난 줄곧 문 옆에 있었어.' } ],
-        hit:[ { det:true, key:'d2', en:'This matches the button on your sleeve. The other one is missing.', ko:'이건 네 소매의 단추와 같아. 다른 쪽 단추는 없어졌고.' } ] },
+        // facts only (check ⑳ 2026-12-16: "This matches…" compared for the player), the button's and the sleeve's
+        hit:[ { det:true, key:'d2', en:'This gold button was under the curtain. One button on your sleeve is missing.', ko:'이 금색 단추는 커튼 아래에 있었어. 네 소매의 단추 하나가 없어.' } ] },
       { ask:true, key:'d2-question', en:'Why was this button under the curtain?', ko:'왜 이 단추가 커튼 아래에 있었을까?' },
       { lines:[ { who:'owen', key:'o6', mood:'nervous', en:'My sleeve caught on the curtain hook. I hid the case behind the curtain.', ko:'소매가 커튼 고리에 걸렸어. 내가 케이스를 커튼 뒤에 숨겼어.' } ] },
       { ask:true, key:'d5', en:'Why did you do that?', ko:'왜 그랬니?' },
@@ -6375,7 +6388,7 @@ const CHRISTMAS_CASE = {
         { label:'Long ribbon', prop:true, en:'What a long ribbon!', ko:'리본이 정말 기네!' },
         { label:'Snowflakes', prop:true, en:'So many snowflakes!', ko:'눈송이가 정말 많네!' },
         { label:'Bow', prop:true, en:'That one looks nice.', ko:'저거 예쁘네!' },
-        // Coco's hand-over slip folded on her snowflake table (in tent.jpg); tapped, it opens unfolded in its close look
+        // Coco's hand-over slip folded on her snowflake table (in tent.webp); tapped, it opens unfolded in its close look
         // 'cocoslip', where it is photographed (user request 2026-11-16). Always tappable: it is always on the table
         // (user report: waiting for Coco's m3 left a paper in plain sight doing nothing)
         { label:"Coco's slip", inspect:'cocoslip' },
@@ -6431,14 +6444,14 @@ const CHRISTMAS_CASE = {
         { clue:2, x:22.2, y:80.4, w:11.8, h:27.4 },
         { clue:3, x:11.2, y:80.4, w:11, h:22.3 },
         { clue:4, x:68.1, y:46.2, w:23.7, h:30.8, when:['tess:t3', 'tent-5', 'nico:n4'], unless:['!table-seen'] },
-        // the five boxes as redrawn the same (user request 2026-11-16: they looked different; sleigh.jpg's boxes from
+        // the five boxes as redrawn the same (user request 2026-11-16: they looked different; sleigh.webp's boxes from
         // sleigh-boxes-higgsfield-original.png), each over its visible part
         { clue:5, x:36.3, y:54.7, w:4.6, h:13.6, when:['!open-order'], unless:['!box-open'] },
         { clue:6, x:41, y:57.8, w:5.2, h:16.7, when:['!open-order'], unless:['!box-open'] },
         { clue:7, x:46.2, y:65, w:7.3, h:16.9, when:['!open-order'], unless:['!box-open'] },
         { clue:8, x:53.6, y:61.1, w:5.9, h:15.8, when:['!open-order'], unless:['!box-open'] },
         { clue:9, x:59.5, y:64.2, w:5.8, h:9.6, when:['!open-order'], unless:['!box-open'] },
-        // nothing more to tap once the star is taken out: the box is empty (sleigh-nobox.jpg + box-empty.webp)
+        // nothing more to tap once the star is taken out: the box is empty (sleigh-nobox.webp + box-empty.webp)
         // (clue 10 "A star inside the box." is no longer tapped: the star's back opens with the box, user request
         // 2026-11-16; back at the sleigh before its photo, the open box opens it again)
         { clue:11, x:41.9, y:63.7, w:13.3, h:19.6, when:['!box-open'], unless:['!took:star'] },
@@ -6455,7 +6468,7 @@ const CHRISTMAS_CASE = {
       spots:[0, 1, 2, 3, 4].map(n => ({ clue:n, box:n, x:(688 + (n - 2) * 76 - 33) / 13.76, y:73, w:4.8, h:8.5 }))
         .concat([{ clue:5, plate:0, x:37.5, y:44, w:9.5, h:19 }, { clue:6, plate:1, x:53, y:44, w:9.5, h:19 },
           { clue:7, plate:0, x:39, y:61, w:6.5, h:8 }, { clue:8, plate:1, x:54.5, y:61, w:6.5, h:8 }]) },
-    // outside the storeroom's back door (corner.jpg): the marks by the wooden post and the ones toward the Tree Square,
+    // outside the storeroom's back door (corner.webp): the marks by the wooden post and the ones toward the Tree Square,
     // matched with the sleigh's photo by the same post (deduce step 3)
     { id:'backyard', inspect:true, back:'storeroom', label:'Storeroom', artWidth:1200, artHeight:896, snow:true,
       // the back door again: back inside (user request), the storeroom's own door button (door:true, go)
@@ -6536,9 +6549,9 @@ const CHRISTMAS_CASE = {
   // said before the place's own hint while the questioning waits for the weighing (user request 2026-12-07: the hint
   // said to talk to Nico): where the scale is, where it goes, then 소지품 (el: what wiggles; at / not: in that place or not)
   hintFirst:[
-    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', el:'#mapTab', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
-    { when:['!open-order', '!took:scale'], unless:['!box-open'], not:'sleigh', el:'#mapTab', key:'scale-sleigh', en:"Let's take the scale to the sleigh.", ko:'저울을 썰매로 가져가자.' },
-    { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#itemsTab', glow:'#art .spot[data-clue="5"], #art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' }
+    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', el:'#mapTab', go:'storeroom', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
+    { when:['!open-order', '!took:scale'], unless:['!box-open'], not:'sleigh', el:'#mapTab', go:'sleigh', key:'scale-sleigh', en:"Let's take the scale to the sleigh.", ko:'저울을 썰매로 가져가자.' },
+    { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#art .spot[data-clue="5"]', glow:'#art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' }
   ],
   thoughts:[
     // off (user request): Ella's e2 just said the storeroom and it shows on the map; the place is kept for the saved thoughts
@@ -7164,7 +7177,7 @@ const GRAMMAR = {
         lines:[['{My notebook} is green.', '내 공책은 초록색이야.'], ['This toy is {mine}.', '이 장난감은 내 거야.'], ['That scarf is not {mine}.', '저 목도리는 내 거 아니야.']] }
     ] },
   // the umbrella case's key (v2, user decision 2026-11-18): one card, the form its answers keep using (Mine is…, Is it
-  // yours?); whose is heard once only. Recordings: ownership-3's (audio/examples/mine-1*.wav, copied)
+  // yours?); whose is heard once only. Recordings: ownership-3's (audio/examples/mine-1*.mp3, copied)
   mine: { name:'내 것·네 것', pattern:'mine / yours', ko:'mine·yours는 뒤에 물건 이름 없이 혼자 써서 내 것·네 것이라고 말해요.',
     examples:[
       { head:'mine / yours', ko:'내 것 / 네 것', mean:[['mine','나의 것'],['yours','너의 것']], why:'뒤에 물건 이름 없이 혼자 써요. my umbrella = mine, your umbrella = yours.', match:'\\b(mine|yours)\\b',
@@ -8294,14 +8307,17 @@ const playIcon = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 L1
 
 // the magnifier top right (user decision 2026-11-27: hints are magnifiers, three a case; acorns now open new cases, so
 // the jar no longer pays for hints)
-const acornsLeft = () => Math.max(0, S.hints);
-function spendAcorn(){ if(S.hints > 0) S.hints--; }
+// the first case's hints are free (check ⑤′, user decision 2026-12-17): a new player has no cheese yet to buy more, so
+// there the magnifier never runs out and shows no count
+const hintsFree = () => CASE_ID === CASES[0].id;
+const acornsLeft = () => hintsFree() ? Infinity : Math.max(0, S.hints);
+function spendAcorn(){ if(!hintsFree() && S.hints > 0) S.hints--; }
 function renderHint(){
   const button = $('#acornHint'); if(!button) return;
-  const n = acornsLeft();
-  button.innerHTML = `<img src="assets/ui/icons-v2/magnifier.webp" alt="" draggable="false"><span class="n">${n}</span>`;
+  const n = acornsLeft(), free = hintsFree();
+  button.innerHTML = `<img src="assets/ui/icons-v2/magnifier.webp" alt="" draggable="false">${free ? '' : `<span class="n">${n}</span>`}`;
   button.classList.toggle('empty', n <= 0);
-  button.setAttribute('aria-label', `돋보기 힌트 ${n}개 남음`);
+  button.setAttribute('aria-label', free ? '돋보기 힌트' : `돋보기 힌트 ${n}개 남음`);
 }
 
 // S.view: a person's id (the 인물 tab), 'evidence' or 'memo'. notePerson: the person page last shown, for the 인물 tab.
@@ -8338,7 +8354,7 @@ function togglePin(key){
 }
 // what was written for a checked question, blanks filled
 // A note line starting with "- " is a detective's memo line (user pick A: short memo lines, not the answer word for
-// word); it shows as a bullet. Its blanks are still words heard in the answer.
+// word); no bullet since 2026-12-17 (the answer's quote marks frame it). Its blanks are still words heard in the answer.
 const memoLine = line => line.startsWith('- '), noteText = line => memoLine(line) ? line.slice(2) : line;
 const writtenLines = (id, qid) => spk(id).notes[qid].map(line => noteText(line).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, bid, ans) => per(id).notes[bid] || ans));
 // the note of one answer as one text (memo lines joined with a dot)
@@ -9582,10 +9598,17 @@ $('#slip').addEventListener('click', e => {
 let inspectFrom = null;   // the place a close look was opened from (a clue there), where 〈 goes back to
 // the time capsule case's map: the place it was opened at, behind it and in the title (user report 2026-12-09: it said
 // Main Gate on the playground too); anywhere else (a conversation, the map screen) the gate
-const capLookAt = () => ['gate', 'field', 'gym'].includes(inspectFrom) ? inspectFrom : 'gate';
+// a close look with behind (the picnic bags, user report 2026-12-17: opened at Ben's house it showed the picnic table):
+// the place the detective was in when it opened, blurred behind it and in the title; its back place if none
+let lookBehind = null;
+const behindAt = pl => lookBehind && placeOf(lookBehind) && !placeOf(lookBehind).inspect && ART[lookBehind] ? lookBehind : pl.back;
+const behindPic = pl => ART[behindAt(pl)]?.().match(/<image href="([^"]+)"/)?.[1] || '';
+// (the yard at the end, stumpyard, its own picture too: user request 2026-12-17)
+const capLookAt = () => ['gate', 'field', 'gym', 'stumpyard'].includes(inspectFrom) ? inspectFrom : 'gate';
 function openInspect(id = PLACES.find(p => p.inspect)?.id, from = null){
   if(!id) return;
   inspectFrom = from;
+  if(!placeObj()?.inspect) lookBehind = S.place;   // the place the detective stood in (behind: drawn behind the look)
   S.unfolded = false;
   if(placeOf(id).balance){ plates = [null, null]; weighFrom = 0; }
   if(placeOf(id).capMap) capBlink();   // the time capsule case's map: its spot stickers pop as it opens
@@ -9765,7 +9788,7 @@ function pronounceWord(key){
   stopVoice();
   const turn = speechTurn;
   const voice = $('#wordVoice'), file = key.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  voice.src = `audio/words/${file}.wav`;
+  voice.src = `audio/words/${file}.mp3`;   // made as WAV, played as MP3 (scripts/wav-to-mp3.js, 2026-12-17)
   voice.preservesPitch = true;
   voice.playbackRate = S.slow ? .75 : 1;
   voice.play().catch(() => { if(turn === speechTurn && !ttsSay(WORDS[key][3] || key)) toast('발음을 재생하지 못했어요. 다시 눌러 주세요.'); });
@@ -9780,12 +9803,12 @@ function ttsSay(text, who = {}, onEnd){
   speechSynthesis.speak(u);
   return true;
 }
-// A form or an example sentence of 이번 사건의 열쇠: its bundled clip (audio/examples/<grammar>-<page>.wav for the
-// form, <grammar>-<page>-<line>.wav for a sentence; the word book's local voice), never a person's recording.
+// A form or an example sentence of 이번 사건의 열쇠: its bundled clip (audio/examples/<grammar>-<page>.mp3 for the
+// form, <grammar>-<page>-<line>.mp3 for a sentence; the word book's local voice), never a person's recording.
 function playExample(file){
   stopVoice();
   const turn = speechTurn, voice = $('#wordVoice');
-  voice.src = `audio/examples/${file}.wav`;
+  voice.src = `audio/examples/${file}.mp3`;
   voice.preservesPitch = true;
   voice.playbackRate = S.slow ? .75 : 1;
   voice.play().catch(() => { if(turn === speechTurn) toast('예문을 재생하지 못했어요. 다시 눌러 주세요.'); });
@@ -10049,8 +10072,7 @@ function openSheet(name){
   if(name) setNotes(false);
   if(name === 'map'){
     renderPlaces();
-    if(mapHintGo) focusPins = new Set([mapHintGo]);   // the map opens on the pin a hint named
-    centerMap();
+    centerMap();   // as always (a hinted pin no longer moves the view to itself: showMapHint)
     showMapHint();
     setMapNew(false);
     clearTimeout(freshTimer);
@@ -10206,7 +10228,10 @@ function placeLines(lines, onDone, n = 0){
   function outside(e){
     if(!think.isConnected){ stage.removeEventListener('click', outside, true); return; }
     if(think.contains(e.target)) return;
-    e.stopPropagation(); e.preventDefault();
+    // on the scale, a box, a pan or 열기 tapped over the last line: the line goes and the tap does its job too (check ㉒
+    // 2026-12-16: the first 열기 after a line seemed to do nothing)
+    const through = placeObj()?.balance && n === lines.length - 1 && e.target.closest('#art .spot');
+    if(!through){ e.stopPropagation(); e.preventDefault(); }
     stopVoice(); next();
   }
   stage.addEventListener('click', outside, true);
@@ -10361,8 +10386,23 @@ $('#mapTab').onclick = () => { if(talkLocked()) return lockedTabLine();
   // behind; he leaves the street by a door, or by the back button
   if(walkView?.walking() && $('#sheet-map').classList.contains('open')) return;
   openSheet($('#sheet-map').classList.contains('open') ? null : 'map'); };
+// the deduction open (check ㉓ 2026-12-16: the hint said there was nothing here): the choices open, all of them; else the
+// question's blank or its O / X; never the right one, no hint spent
+// the detective's own question over the place (det-pick: the Christmas case's "Who do you think took the star?"): its answers
+function deduceHint(){
+  const pick = [...document.querySelectorAll('.det-pick [data-pick]')];
+  const opts = pick.length ? pick : !$('#deduceDrop').hidden ? [...document.querySelectorAll('#deduceDrop .dz-opt:not(.tried)')] : [];
+  const els = opts.length ? opts : [...document.querySelectorAll('#deduceCard [data-dslot], #deduceCard [data-dox]')];
+  els.slice(1).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
+  freeHint(els[0] || null, '모은 단서를 떠올려 직접 골라 보세요.');
+}
 $('#acornHint').onclick = () => {
   if(walkView && $('#app').classList.contains('map-open')) return walkView.hint();
+  if($('#app').classList.contains('map-open')) return useMapHint();
+  if(!$('#deduce').hidden || document.querySelector('.det-pick [data-pick]')) return deduceHint();
+  // a photo going into the notebook (captureEvidence): it is not cancelled, nothing spent (check ㉑ 2026-12-16: the hint
+  // cancelled it and pointed at the same thing again)
+  if(document.querySelector('.art-stage .capture-view:not(.talk-photo)')) return toast('사진을 노트에 넣은 뒤에 써 보세요.');
   const p = st();
   if(!S.investigate && p.phase === 'record' && p.recording && S.view === S.cur) return useHint();
   if(S.investigate) return useFindHint();
@@ -11109,7 +11149,7 @@ const ENDING = PACK ? PACK.ending : {
     { key:'end3', en:"Fine, I went out for a while. But I was never at the library!", ko:'좋아요, 잠깐 나갔었어요. 하지만 도서관에는 가지도 않았어요!', accept:['library-2'],   // → the orange fur
       det:{ key:'hit4', en:'This orange fur was on the library door.', ko:'이 주황색 털이 도서관 문에 걸려 있었어요.' } },
     { key:'end4', en:"Lots of animals have orange fur!", ko:'주황색 털을 가진 동물은 많잖아요!', accept:['library-1'],   // → the purple jam
-      det:{ key:'hit5', en:'Blueberry jam on the library window. Just like your pies.', ko:'도서관 창문에 블루베리 잼이 묻어 있었어요. 당신 파이처럼요.' } }
+      det:{ key:'hit5', en:'There was blueberry jam on the library window.', ko:'도서관 창문에 블루베리 잼이 묻어 있었어요.' } }   // no "Just like your pies." (check ⑳ 2026-12-16)
   ],
   miss:{ key:'endMiss', en:"That has nothing to do with me.", ko:'그건 저랑 아무 상관 없어요.' },
   confession:[
@@ -11507,7 +11547,10 @@ $('#drawer').addEventListener('click', e => {
   const card = e.target.closest('[data-pick]');
   // a thing with a close look of its own (use.anywhere + inspect: Rosie's bag, Ella's umbrella), picked in 소지품: the
   // close look itself opens, not its picture (user request 2026-11-24); 〈 goes back to where the detective was
-  const look = drawerBrowse && !ending && isItemRef(card?.dataset.pick) && itemLook(card.dataset.pick.slice(1));
+  // a thing used here (use.at: the scale at the sleigh) opens its close look the same way (check ㉒ 2026-12-16: the
+  // scale picked in 소지품 seemed to do nothing, its 쓰기 button below the picture)
+  const pickId = isItemRef(card?.dataset.pick) && card.dataset.pick.slice(1);
+  const look = drawerBrowse && !ending && pickId && (itemLook(pickId) || ITEMS[pickId]?.use?.at && itemUsable(pickId) && ITEMS[pickId].use.inspect);
   if(look){ closeDrawer(); if(S.place !== look || !S.investigate) openInspect(look, lookFrom()); return; }
   if(card){ if(card.dataset.line !== undefined) drawerLines[card.dataset.pick] = +card.dataset.line; return pickEvidence(card.dataset.pick); }
   const give = e.target.closest('[data-present]');
@@ -12397,7 +12440,7 @@ function replayReviewQuestion(ref){
   speechSynthesis.speak(u);
 }
 function playNumber(slow){
-  const was = S.slow; S.slow = !!slow; detectiveSay(`audio/recipe/num-${rv.nq.items[rv.nq.at].say}.wav`); S.slow = was;
+  const was = S.slow; S.slow = !!slow; detectiveSay(`audio/recipe/num-${rv.nq.items[rv.nq.at].say}.mp3`); S.slow = was;
 }
 function reviewNext(){
   stopVoice();
@@ -12569,10 +12612,10 @@ const XM_TOP = { sleigh:260 };
 const XM_WIDE = { get tent(){ return S.flags.has('table-seen') ? 'tent-wrapped-wide.webp' : 'tent-wide.webp'; }, sleigh:'sleigh-wide.webp' };
 const xmasLook = (room, inner) => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>
   ${XM_WIDE[room] ? `<image href="${XM}${XM_WIDE[room]}" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/>`
-    : `<image href="${XM}${room}.jpg" y="${-(XM_TOP[room] || 0)}" width="1376" height="${768 + (XM_TOP[room] || 0)}" filter="url(#inspectBlur)"/>`}<rect width="1376" height="768" fill="#2E2219" opacity=".38"/>${inner}`;
+    : `<image href="${XM}${room}.webp" y="${-(XM_TOP[room] || 0)}" width="1376" height="${768 + (XM_TOP[room] || 0)}" filter="url(#inspectBlur)"/>`}<rect width="1376" height="768" fill="#2E2219" opacity=".38"/>${inner}`;
 // Tess's delivery list on her clipboard (AI pictures write poorly): the six names, the ticks for what is wrapped
 // (two at first, four once the table has moved on)
-// Coco's hand-over slip: folded on her snowflake table in tent.jpg (scripts/add-christmas-coco-slip-table.py), unfolded
+// Coco's hand-over slip: folded on her snowflake table in tent.webp (scripts/add-christmas-coco-slip-table.py), unfolded
 // in the close look 'cocoslip' (coco-slip.webp, scripts/make-christmas-coco-slip.py), user request 2026-11-16: the slip the
 // game drew on the table looked forced
 // Tess's list (user request: a picture, not words over the table). gift-list-2/-4.webp: the clipboard seen from the front (Higgsfield,
@@ -12922,7 +12965,8 @@ function capStumpArt(){
 // the school map close look
 // behind the map (the gate) and the opened tin (the sports ground): the place dimmed, not blurred (user request
 // 2026-12-08: no blur in this stage), its band fitted to the close look's height
-const capLookBg = id => { const k = 768 / CAP_H; return `<image href="assets/places/capsule/${id}.webp" x="${(1376 - CAP_W * k) / 2}" width="${CAP_W * k}" height="768"/><rect width="1376" height="768" fill="#2E2219" opacity=".45"/>`; };
+// (the yard's picture is taller than the bands: kept in shape, its top at the top)
+const capLookBg = id => { const k = 768 / CAP_H; return `<image href="assets/places/capsule/${id}.webp" x="${(1376 - CAP_W * k) / 2}" width="${CAP_W * k}" height="${(placeOf(id)?.artHeight || CAP_H) * k}"/><rect width="1376" height="768" fill="#2E2219" opacity=".45"/>`; };
 // the map picture, its objects and the fourteen spots (× on those marked), in a box at (M.x, M.y), M.k per map unit: the
 // map's close look and the classmates' map under their bubble (openCapTalk) draw the same.
 // B3 (user pick 2026-12-09, from a mockup now removed): the map and the objects that are not spots faded
@@ -13274,14 +13318,14 @@ const ART = {
   // taken out (user requests 2026-11-16: no closed box under it, the boxes as natural as in the picture)
   sleigh: () => xmasSleighClips() + `<image href="${XM}sleigh-wide.webp" width="2752" height="1288"/>` +
     (S.flags.has('box-open') ? xmasOpen(XMAS_BOXES.star, S.flags.has('took:star') ? 'empty' : 'star') : ''),
-  // over a plain Christmas pattern, not the blurred sleigh (user request 2026-11-16; weigh-pattern.jpg repeats seamlessly,
+  // over a plain Christmas pattern, not the blurred sleigh (user request 2026-11-16; weigh-pattern.webp repeats seamlessly,
   // scripts/make-weigh-pattern.py), a soft light behind the scale and the boxes
   // the pattern drifts to the bottom right, as behind the character pick (user request 2026-12-07); still with 동작 줄이기.
   // begin: on from the clock, so a redraw (a box on a pan) does not jump it back
-  weigh: () => `<defs><pattern id="weighPattern" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${XM}weigh-pattern.jpg" width="420" height="420"/>${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : `<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="420 420" dur="40s" begin="-${(performance.now() / 1000 % 40).toFixed(2)}s" repeatCount="indefinite"/>`}</pattern>` +
+  weigh: () => `<defs><pattern id="weighPattern" patternUnits="userSpaceOnUse" width="420" height="420"><image href="${XM}weigh-pattern.webp" width="420" height="420"/>${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : `<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="420 420" dur="40s" begin="-${(performance.now() / 1000 % 40).toFixed(2)}s" repeatCount="indefinite"/>`}</pattern>` +
     `<radialGradient id="weighGlow" cx="50%" cy="58%" r="45%"><stop offset="0" stop-color="#FBF3E2" stop-opacity=".22"/><stop offset="1" stop-color="#FBF3E2" stop-opacity="0"/></radialGradient></defs>` +
     `<rect x="-400" y="-400" width="2176" height="1568" fill="url(#weighPattern)"/><rect width="1376" height="768" fill="url(#weighGlow)"/>${weighArt()}`,
-  backyard: () => `<image href="${XM}corner.jpg" width="1200" height="896"/>`,
+  backyard: () => `<image href="${XM}corner.webp" width="1200" height="896"/>`,
   // front and back the same glitter picture (a toy has no pattern on either side), the back mirrored so the turn shows
   toystar: () => xmasLook('tent', `<image href="${XM}toy-star-back.webp" x="498" y="190" width="380" height="365"${S.unfolded ? ' transform="translate(1376 0) scale(-1 1)"' : ''}/>`),
   starback: () => xmasLook('sleigh', S.unfolded ? `<image href="${XM}star-back.webp" x="498" y="192" width="380" height="361"/>` : `<image href="${XM}star-front.webp" x="498" y="192" width="380" height="359"/>`),
@@ -13342,14 +13386,14 @@ const ART = {
   // Rosie's backpack is in her hands, not on the table (carry, user request 2026-11-24). The wide picture (2026-12-10,
   // scripts/cut-picnic-wide.py) is drawn without it, so the old cover piece (picnic-nobag) is no longer laid over it
   picnic: () => `<image href="assets/places/picnic-storyboard/picnic-table-wide.webp" width="2752" height="1288"/>`,   // drawn without the backpack
-  // the bag close up over the picnic table blurred: shut (bag-blue), then open (scripts/cut-picnic-bag-open.py), same height
-  // the bag Ben gave back the same way, also at the picnic table (open: Rosie's lunch box and bottle)
+  // the bag close up over the place it was opened in, blurred (behind; the picnic table if none): shut (bag-blue), then
+  // open (scripts/cut-picnic-bag-open.py), same height; the bag Ben gave back the same way (open: Rosie's lunch box and bottle)
   roselook: () => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <image href="assets/places/picnic-storyboard/picnic-table-wide.webp" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
+    <image href="${behindPic(placeOf('roselook'))}" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
     ? '<image href="assets/places/picnic-storyboard/bag-rosie-open.webp" x="498" y="175" width="380" height="370"/>'
     : '<image href="assets/places/picnic-storyboard/bag-blue.webp" x="500" y="175" width="376" height="370"/>'),
   baglook: () => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <image href="assets/places/picnic-storyboard/picnic-table-wide.webp" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
+    <image href="${behindPic(placeOf('baglook'))}" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>` + (S.unfolded
     ? '<image href="assets/places/picnic-storyboard/bag-ben-open.webp" x="498" y="175" width="380" height="370"/>'
     : '<image href="assets/places/picnic-storyboard/bag-blue.webp" x="500" y="175" width="376" height="370"/>'),
   daycafe: () => `<image href="assets/places/picnic-storyboard/daycafe-wide.webp" width="2752" height="1288"/>`,
@@ -13375,9 +13419,9 @@ const ART = {
   // the side passage (wide since 2026-12-10, passage-wide.webp from the Gemini API picture):
   // its doorway on the right looks into the backstage room, the red curtain behind it
   passage: () => `<image href="assets/places/violin/passage-wide.webp" width="2752" height="1288"/>`,
-  // the board alone (cut from winners.jpg, the Higgsfield close-up) in the close look's visible width, over the lobby blurred
-  winners: () => closeLookBg('lobby') + '<image href="assets/places/violin/winners-board.jpg" x="483" y="50" width="410" height="619"/>',
-  taraphoto: () => `<image href="assets/places/violin/tara-photo.jpg" width="1024" height="765"/>`,
+  // the board alone (cut from winners.webp, the Higgsfield close-up) in the close look's visible width, over the lobby blurred
+  winners: () => closeLookBg('lobby') + '<image href="assets/places/violin/winners-board.webp" x="483" y="50" width="410" height="619"/>',
+  taraphoto: () => `<image href="assets/places/violin/tara-photo.webp" width="1024" height="765"/>`,
   // the case found behind the curtain, close up over the backstage room blurred: shut, then open (the broken strings)
   violincase: () => closeLookBg('backstage-open') + (S.unfolded
     ? '<image href="assets/places/violin/case-open.webp" x="526" y="110" width="325" height="500"/>'
@@ -13389,66 +13433,66 @@ const ART = {
 // the kite case's close looks: the park around one kite, KITE_ZOOM times larger (kiteView)
 KITE_SLOTS.forEach(k => { const v = kiteView(k);
   // kite-look: in the close look the covers sway a little (user request 2026-11-18), not in the park itself
-  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${kiteZoom(k)}) translate(${-v.x} ${-v.y})"><image href="assets/places/kite/park-v6-floor.jpg" y="${KITE_H}" width="${KITE_W}" height="560"/>${ART.park()}</g>`; });
+  ART[`look-${k.n}`] = () => `<g class="kite-look" transform="scale(${kiteZoom(k)}) translate(${-v.x} ${-v.y})"><image href="assets/places/kite/park-v6-floor.webp" y="${KITE_H}" width="${KITE_W}" height="560"/>${ART.park()}</g>`; });
 // Floor below each picture's bottom edge (Higgsfield outpaint, cut at the seam). Only the
 // conversation camera shows it, behind the question buttons; investigation keeps the original frame.
 // The picture's continuation above its top edge, shown only in the conversation and ending camera. None now: the lit
-// square's sky and gold star were one (tree-lit-sky.jpg), and the wide lit square has its star in the picture (2026-12-10)
+// square's sky and gold star were one (tree-lit-sky.webp), and the wide lit square has its star in the picture (2026-12-10)
 const ART_SKY = {};
 const ART_FLOOR = {
-  flowerbed:{ src:'assets/places/flowerbed/garden-floor.jpg', h:560 },   // the flowerbed case
-  yard:{ src:'assets/places/flowerbed/yard-floor.jpg', h:560 },
-  kitchen:{ src:'assets/places/recipe/kitchen-wide-floor.jpg', h:547 },   // the recipe box case: the wide picture's own floor (scripts/cut-recipe-wide.py)
-  classroom:{ src:'assets/places/valentine/classroom-floor.jpg', h:560 }, chocshop:{ src:'assets/places/valentine/shop-floor.jpg', h:560 },   // the Valentine case (scripts/cut-valentine-places.py)
-  outside: { src:'assets/places/twins/outside-wide-floor.jpg', h:547 },   // the wide picture's own street (scripts/cut-outside-wide.py)
-  road: { src:'assets/places/twins/road-wide-floor.jpg', h:547 },   // the wide picture's own dirt road (scripts/cut-road-wide.py)
-  hospital: { src:'assets/places/twins/hospital-wide-floor.jpg', h:547 },   // the wide picture's own tiles (scripts/cut-hospital-wide.py)
-  workshop: { src:'assets/places/twins/workshop-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-workshop-wide.py)
-  library:{ src:'assets/places/library-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-library-wide.py)
-  bakery: { src:'assets/places/bakery-wide-floor.jpg', h:547 },   // the wide picture's own tiles (scripts/cut-bakery-wide.py)
-  cafe:   { src:'assets/places/cafe-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-cafe-wide.py)
-  hill:   { src:'assets/places/hill-wide-floor.jpg', h:547 },   // the wide picture's own grass (scripts/cut-hill-wide.py)
+  flowerbed:{ src:'assets/places/flowerbed/garden-floor.webp', h:560 },   // the flowerbed case
+  yard:{ src:'assets/places/flowerbed/yard-floor.webp', h:560 },
+  kitchen:{ src:'assets/places/recipe/kitchen-wide-floor.webp', h:547 },   // the recipe box case: the wide picture's own floor (scripts/cut-recipe-wide.py)
+  classroom:{ src:'assets/places/valentine/classroom-floor.webp', h:560 }, chocshop:{ src:'assets/places/valentine/shop-floor.webp', h:560 },   // the Valentine case (scripts/cut-valentine-places.py)
+  outside: { src:'assets/places/twins/outside-wide-floor.webp', h:547 },   // the wide picture's own street (scripts/cut-outside-wide.py)
+  road: { src:'assets/places/twins/road-wide-floor.webp', h:547 },   // the wide picture's own dirt road (scripts/cut-road-wide.py)
+  hospital: { src:'assets/places/twins/hospital-wide-floor.webp', h:547 },   // the wide picture's own tiles (scripts/cut-hospital-wide.py)
+  workshop: { src:'assets/places/twins/workshop-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-workshop-wide.py)
+  library:{ src:'assets/places/library-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-library-wide.py)
+  bakery: { src:'assets/places/bakery-wide-floor.webp', h:547 },   // the wide picture's own tiles (scripts/cut-bakery-wide.py)
+  cafe:   { src:'assets/places/cafe-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-cafe-wide.py)
+  hill:   { src:'assets/places/hill-wide-floor.webp', h:547 },   // the wide picture's own grass (scripts/cut-hill-wide.py)
   // drawn as one tall picture with its floor (user decision), so there is no seam
-  bettyhome:{ src:'assets/places/betty-home-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-betty-home-wide.py)
+  bettyhome:{ src:'assets/places/betty-home-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-betty-home-wide.py)
   // the picnic case (user decision: the note covered the speaker's face without a floor to lift the camera onto)
-  picnic:  { src:'assets/places/picnic-storyboard/picnic-table-wide-floor.jpg', h:547 },   // the wide picture's own grass (scripts/cut-picnic-wide.py)
-  daycafe: { src:'assets/places/picnic-storyboard/daycafe-wide-floor.jpg', h:547 },   // the wide picture's own floor (scripts/cut-daycafe-wide.py)
-  benhome: { src:'assets/places/picnic-storyboard/benhome-wide-floor.jpg', h:547 },   // the wide picture's own floor (scripts/cut-benhome-wide.py)
-  garden:  { src:'assets/places/picnic-storyboard/garden-wide-floor.jpg', h:547 },   // the wide picture's own grass (scripts/cut-garden-wide.py)
+  picnic:  { src:'assets/places/picnic-storyboard/picnic-table-wide-floor.webp', h:547 },   // the wide picture's own grass (scripts/cut-picnic-wide.py)
+  daycafe: { src:'assets/places/picnic-storyboard/daycafe-wide-floor.webp', h:547 },   // the wide picture's own floor (scripts/cut-daycafe-wide.py)
+  benhome: { src:'assets/places/picnic-storyboard/benhome-wide-floor.webp', h:547 },   // the wide picture's own floor (scripts/cut-benhome-wide.py)
+  garden:  { src:'assets/places/picnic-storyboard/garden-wide-floor.webp', h:547 },   // the wide picture's own grass (scripts/cut-garden-wide.py)
   // overlap: the floor starts this many picture px higher and fades in over the picture's bottom (its outpaint
   // drew the planks the other way); h counts only the part below the picture
   lobby:   { src:'assets/places/picnic-storyboard/lobby-floor.webp', h:531, overlap:110 },
   // the umbrella case: one tall picture each, as Betty's home
-  hall:    { src:'assets/places/umbrella/hall-floor.jpg', h:560 },
-  park:    { src:'assets/places/kite/park-v6-floor.jpg', h:560 },
+  hall:    { src:'assets/places/umbrella/hall-floor.webp', h:560 },
+  park:    { src:'assets/places/kite/park-v6-floor.webp', h:560 },
   // the time capsule case: wide as the park (scripts/cut-capsule-places.py)
-  gate:    { src:'assets/places/capsule/gate-floor.jpg', h:560 },
-  field:   { src:'assets/places/capsule/field-floor.jpg', h:560 },
-  gym:     { src:'assets/places/capsule/gym-floor.jpg', h:560 },
+  gate:    { src:'assets/places/capsule/gate-floor.webp', h:560 },
+  field:   { src:'assets/places/capsule/field-floor.webp', h:560 },
+  gym:     { src:'assets/places/capsule/gym-floor.webp', h:560 },
   // the lost kitten case's places: each wide picture's own floor (scripts/cut-lostchild.py)
-  kbooks:{ src:'assets/places/lostchild/bookstore-floor.jpg', h:547 },
-  kcafe:{ src:'assets/places/lostchild/cafe-floor.jpg', h:547 },
-  kflowers:{ src:'assets/places/lostchild/flowershop-floor.jpg', h:547 },
-  kbank:{ src:'assets/places/lostchild/bank-floor.jpg', h:547 },
-  ktoys:{ src:'assets/places/lostchild/toyshop-floor.jpg', h:547 },
-  kpost:{ src:'assets/places/lostchild/postoffice-floor.jpg', h:547 },
-  stumpyard:{ src:'assets/places/capsule/stumpyard-floor.jpg', h:560 },   // the capsule case's ending place
-  shop:    { src:'assets/places/montage/shop-floor.jpg', h:560 },
-  toynest: { src:'assets/places/umbrella/toynest-floor.jpg', h:1015 },
-  windmill:{ src:'assets/places/umbrella/windmill-floor.jpg', h:1025 },
+  kbooks:{ src:'assets/places/lostchild/bookstore-floor.webp', h:547 },
+  kcafe:{ src:'assets/places/lostchild/cafe-floor.webp', h:547 },
+  kflowers:{ src:'assets/places/lostchild/flowershop-floor.webp', h:547 },
+  kbank:{ src:'assets/places/lostchild/bank-floor.webp', h:547 },
+  ktoys:{ src:'assets/places/lostchild/toyshop-floor.webp', h:547 },
+  kpost:{ src:'assets/places/lostchild/postoffice-floor.webp', h:547 },
+  stumpyard:{ src:'assets/places/capsule/stumpyard-floor.webp', h:560 },   // the capsule case's ending place
+  shop:    { src:'assets/places/montage/shop-floor.webp', h:560 },
+  toynest: { src:'assets/places/umbrella/toynest-floor.webp', h:1015 },
+  windmill:{ src:'assets/places/umbrella/windmill-floor.webp', h:1025 },
   // the violin case: one tall picture each as well
-  foyer:    { src:'assets/places/violin/lobby-wide-floor.jpg', h:547 },   // the wide picture's own planks and carpet (scripts/cut-lobby-wide.py)
-  waiting:  { src:'assets/places/violin/waiting-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-waiting-wide.py)
-  stage:    { src:'assets/places/violin/stage-wide-floor.jpg', h:547 },   // the wide picture's own stage floor (scripts/cut-stage-wide.py)
-  backstage:{ src:'assets/places/violin/backstage-wide-floor.jpg', h:547 },   // the wide pictures' own planks, the same in both (scripts/cut-backstage-wide.py)
-  passage:  { src:'assets/places/violin/passage-wide-floor.jpg', h:547 },   // the wide picture's own planks (scripts/cut-passage-wide.py)
+  foyer:    { src:'assets/places/violin/lobby-wide-floor.webp', h:547 },   // the wide picture's own planks and carpet (scripts/cut-lobby-wide.py)
+  waiting:  { src:'assets/places/violin/waiting-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-waiting-wide.py)
+  stage:    { src:'assets/places/violin/stage-wide-floor.webp', h:547 },   // the wide picture's own stage floor (scripts/cut-stage-wide.py)
+  backstage:{ src:'assets/places/violin/backstage-wide-floor.webp', h:547 },   // the wide pictures' own planks, the same in both (scripts/cut-backstage-wide.py)
+  passage:  { src:'assets/places/violin/passage-wide-floor.webp', h:547 },   // the wide picture's own planks (scripts/cut-passage-wide.py)
   // the Christmas star case: one tall picture each
   // the night and the lit square have their own darker floor (user: a day floor under the night picture looked wrong)
   // the decorated tree (user request) by day, at night and lit, all cut alike (scripts/make-christmas-decorated-tree.py)
-  tree:     { get src(){ return `assets/places/christmas/tree${S.flags?.has('lit') ? '-lit' : S.flags?.has('night') ? '-night' : ''}-wide-floor.jpg`; }, h:547 },   // each wide picture's own snow
-  storeroom:{ get src(){ return `assets/places/christmas/storeroom${S.flags?.has('took:scale') ? '-noscale' : ''}-wide-floor.jpg`; }, h:547 },   // each wide picture's own planks (the scale's base reaches below the band)
-  tent:     { get src(){ return `assets/places/christmas/tent${S.flags?.has('table-seen') ? '-wrapped' : ''}-wide-floor.jpg`; }, h:547 },   // each wide picture's own planks (scripts/cut-tent-wide.py; the same in both)
-  sleigh:   { src:'assets/places/christmas/sleigh-wide-floor.jpg', h:547 }   // the wide picture's own snow (scripts/cut-sleigh-wide.py)
+  tree:     { get src(){ return `assets/places/christmas/tree${S.flags?.has('lit') ? '-lit' : S.flags?.has('night') ? '-night' : ''}-wide-floor.webp`; }, h:547 },   // each wide picture's own snow
+  storeroom:{ get src(){ return `assets/places/christmas/storeroom${S.flags?.has('took:scale') ? '-noscale' : ''}-wide-floor.webp`; }, h:547 },   // each wide picture's own planks (the scale's base reaches below the band)
+  tent:     { get src(){ return `assets/places/christmas/tent${S.flags?.has('table-seen') ? '-wrapped' : ''}-wide-floor.webp`; }, h:547 },   // each wide picture's own planks (scripts/cut-tent-wide.py; the same in both)
+  sleigh:   { src:'assets/places/christmas/sleigh-wide-floor.webp', h:547 }   // the wide picture's own snow (scripts/cut-sleigh-wide.py)
 };
 
 // a close look (violin case): the cut-out (w: its width at 300 tall) in the middle, 260 tall, over its room blurred and
@@ -13456,7 +13500,7 @@ const ART_FLOOR = {
 // (a room already redrawn wide uses its wide picture: the lobby, 2026-12-10)
 const CLOSE_BG_WIDE = { lobby:'lobby-wide.webp', waiting:'waiting-wide.webp', stage:'stage-wide.webp', 'backstage-open':'backstage-open-wide.webp' };
 const closeLookBg = room => `<defs><filter id="inspectBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-  <image href="assets/places/violin/${CLOSE_BG_WIDE[room] || room + '.jpg'}" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>`;
+  <image href="assets/places/violin/${CLOSE_BG_WIDE[room] || room + '.webp'}" width="1376" height="768" preserveAspectRatio="xMidYMid slice" filter="url(#inspectBlur)"/><rect width="1376" height="768" fill="#2E2219" opacity=".38"/>`;
 const closeLook = (room, pic, w) => `${closeLookBg(room)}
   <image href="assets/places/violin/${pic}.webp" x="${688 - w * 13 / 30}" y="200" width="${w * 13 / 15}" height="260"/>`;
 function placeObj(){ return PLACES.find(p => p.id === S.place); }
@@ -14142,7 +14186,7 @@ function evidenceNeed(){
 let evShown = null;
 function renderSceneHead(){
   const pl = placeObj(), { got, of } = evidenceNeed(), chip = $('#evCount');
-  $('#sceneTitle').textContent = pl ? (pl.capMap ? placeOf(capLookAt()).label : pl.label) : '';
+  $('#sceneTitle').textContent = pl ? (pl.capMap ? placeOf(capLookAt()).label : pl.behind ? placeOf(behindAt(pl)).label : pl.label) : '';
   $('#foldFoot').hidden = !(S.investigate && pl?.inspect && pl.spots.some(s => s.folded || s.open));
   // flip: one word both ways (the toy star), or [shut, open] (the violin case: 열기, 닫기)
   $('#foldBtn').textContent = Array.isArray(pl?.flip) ? pl.flip[+S.unfolded] : pl?.flip || (S.unfolded ? '접기' : '펼치기');
@@ -14196,6 +14240,11 @@ function stillNeeded(){
   // questioning answer, which a hint cannot point at; looked at is enough for the board, it is no photo)
   if(PACK) [...(PACK.needed || []), ...(PACK.ready || [])].forEach(key => { if(!isSayRef(key) && !cond(key)) want.add(key); });
   else { LIB_READY.forEach(key => { if(!cond(key)) want.add(key); }); if(!S.found.bakery?.has(2)) want.add('bakery-2'); }
+  // what someone's question (pick) waits for, not there yet (check ⑭ 2026-12-16: Tara's waits for all three sleeves, the
+  // hint knew only Owen's); what someone's close look waits to have looked at (lookWhen, check ⑦: Rosie's bag, its inside)
+  PEOPLE_ORDER.forEach(id => { const sp = spk(id); if(!sp) return;
+    if(sp.pick && !pickOn(id)) sp.pick.when.forEach(key => { if(key !== 'all-talked' && !isSayRef(key) && !cond(key)) want.add(key); });
+    if(lookDue(id)) want.add(sp.lookWhen.until); });
   want.forEach(key => refsFor(key).forEach(r => refs.add(r)));
   // a needed spot not there yet because a tap has to come first (the violin's curtain before the gold button under it)
   [...refs].forEach(r => { const at = r.lastIndexOf('-'), pl = placeOf(r.slice(0, at)), i = +r.slice(at + 1);
@@ -14274,6 +14323,9 @@ const todoSomewhere = () => { const refs = stillNeeded(); return [...S.known].so
 const HINT_RANK = { ask:1, need:1, act:3, final:4 };
 function placeRank(id, refs){
   const pl = placeOf(id); if(!pl || pl.inspect) return 9;
+  // after a wrong answer to someone's question (pick-again): the place they sent the player back to comes first (check ⑬
+  // 2026-12-16: the hint only said there was nothing here; the twins' police station, the violin's backstage, the bakery)
+  if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) return 0;
   let r = 9;
   pl.spots.forEach(s => { if(s.talk || !spotOn(s)) return;
     if(refs.has(`${pl.id}-${s.clue}`) || pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, new Set([pl.id]))) r = Math.min(r, 0);
@@ -14307,11 +14359,37 @@ function hintGo(id, key, why = ''){
   wiggle($('#mapTab')); hintLight($('#mapTab'));
   toast(`돋보기 힌트: ${why}지도를 열고 ${to.mapLabel || to.label}에 가 보세요.`);
 }
-// the map opened after such a hint: it opens on that pin, which wiggles in the light once the sheet is up
+// the magnifier on a board map (user pick 2026-12-17): the pin of the best place to go lights where it stands, the
+// current one too (then: look here again); a place hint (hintFirst with go) first. Nothing to go to: says so, free
+function useMapHint(){
+  if($('#map .pin.wiggle')) return;
+  const firsts = (PACK?.hintFirst || []).filter(h => h.when.every(cond) && !(h.unless || []).some(cond) && h.not !== S.place);
+  const first = firsts.find(h => h.go), say = !first && firsts.find(h => !h.at && h.toast);
+  const best = first ? { id:first.go } : say ? null : hintGoPlace(stillNeeded(), null);
+  // a place hint that names no place (the picnic bag's owner, never whose): its own words, the same hint as in a place
+  if(say){ const key = `first-${say.key}`; if(acornsLeft() <= 0 && !hintPaid(key)) return askHintBuy(useMapHint);
+    payHint(key); saveGame(); renderHint(); return toast(`돋보기 힌트: ${say.toast}`); }
+  if(!best) return toast('지금은 갈 곳이 없어요. 지도를 닫고 돋보기를 써 보세요.');
+  const key = first ? `first-${first.key}` : `go-${best.id}`;
+  if(acornsLeft() <= 0 && !hintPaid(key)) return askHintBuy(useMapHint);
+  payHint(key); saveGame(); renderHint();
+  const at = mapPlaceFor(best.id), to = placeOf(at), here = at === mapPlaceFor(S.place);
+  mapHintGo = at; showMapHint();
+  toast(`돋보기 힌트: ${to.mapLabel || to.label}${here ? '에서 다시 찾아보세요.' : '에 가 보세요.'}`);
+}
+// the map opened after such a hint: it opens where it always does and that pin wiggles in the light where it stands, once
+// the sheet is up (user request 2026-12-17: the map jumped to the pin); only a pin out of view is scrolled just into it
 function showMapHint(){
   const id = mapHintGo; if(!id) return;
   mapHintGo = null;
-  setTimeout(() => { const pin = $(`#map .pin[data-places~="${id}"]`); if(!pin || !$('#sheet-map').classList.contains('open')) return;
+  const pin = $(`#map .pin[data-places~="${id}"]`), stage = $('.map-stage');
+  if(pin && stage){
+    const s = stage.getBoundingClientRect(), r = pin.getBoundingClientRect(), k = s.width / stage.clientWidth || 1, pad = 24;
+    const dx = r.left < s.left + pad ? r.left - s.left - pad : r.right > s.right - pad ? r.right - s.right + pad : 0;
+    const dy = r.top < s.top + pad ? r.top - s.top - pad : r.bottom > s.bottom - pad ? r.bottom - s.bottom + pad : 0;
+    if(dx || dy){ stage.scrollLeft += dx / k; stage.scrollTop += dy / k; }
+  }
+  setTimeout(() => { if(!pin || !pin.isConnected || !$('#sheet-map').classList.contains('open')) return;
     wiggle(pin); hintLight(pin); }, 700);   // once the sheet is up (.5s) and still
 }
 // in the recipe book (the recipe case check ⑤, user decision 2026-11-30): Grandma's note first while it is unread
@@ -14346,10 +14424,16 @@ function packHintTarget(){
   return null;
 }
 // on the scale (the Christmas star case): until two different weights have been on the pans, the first box not on one
+// once weighed (check ㉒ 2026-12-16: the hint then said there was nothing here): both pans full, both 열기 together (never
+// which one); else a box not on a pan
 function weighHintTarget(pl){
-  if(!pl.balance.flag || S.flags.has(pl.balance.flag)) return null;
+  if(!pl.balance.flag) return null;
+  if(S.flags.has(pl.balance.flag) && plates.every(n => n !== null)){
+    const els = pl.spots.filter(s => pl.clues[s.clue].openPlate !== undefined).map(s => $(`#art .spot[data-clue="${s.clue}"]`)).filter(Boolean);
+    if(els.length) return { el:els[0], also:els.slice(1), key:'weigh-open' };
+  }
   const s = pl.spots.find(s => pl.clues[s.clue].weigh !== undefined && spotShown(s)), el = s && $(`#art .spot[data-clue="${s.clue}"]`);
-  return el ? { el, key:'weigh-box' } : null;
+  return el ? { el, key:S.flags.has(pl.balance.flag) ? 'weigh-box2' : 'weigh-box' } : null;
 }
 function findHintTarget(){
   const pl = placeObj();
@@ -14409,20 +14493,28 @@ let hintLightN = 0;
 function hintLight(el){
   const app = document.getElementById('app'); if(!el || !app) return;
   const id = 'hintLight' + (++hintLightN), g = 18;
+  // round for what is in the picture (a thing, a person, a map pin); a button keeps its rounded box (user 2026-12-17:
+  // "사각 버튼들은 원형으로 바꿀 필요 없음")
+  const round = !!el.closest('#art, .scene-npc, #map .pin');
   const box = document.createElement('div'); box.className = 'hint-light'; box.setAttribute('aria-hidden', 'true');
   box.innerHTML = `<svg><defs><filter id="${id}B" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>`
-    + `<mask id="${id}M"><rect width="100%" height="100%" fill="#fff"/><rect class="cut" fill="#000" filter="url(#${id}B)"/></mask></defs>`
+    + `<mask id="${id}M"><rect width="100%" height="100%" fill="#fff"/><${round ? 'ellipse' : 'rect'} class="cut" fill="#000" filter="url(#${id}B)"/></mask></defs>`
     + `<rect width="100%" height="100%" fill="rgba(44,27,16,.55)" mask="url(#${id}M)"/></svg>`;
   const cut = box.querySelector('.cut');
   // placed again every frame: the camera may still be settling (a talk just ended) when the hint is pressed
   const place = () => {
     const a = app.getBoundingClientRect(), k = a.width / app.offsetWidth || 1, r = el.getBoundingClientRect(), st = el.closest('.art-stage')?.getBoundingClientRect();
     const L = Math.max(r.left, st ? st.left : -1e9), R = Math.min(r.right, st ? st.right : 1e9);
-    if(R <= L || !r.height){ cut.setAttribute('width', 0); return; }   // off the screen: the edge arrow shows the way
+    if(R <= L || !r.height){ cut.setAttribute('rx', 0); return; }   // off the screen: the edge arrow shows the way
     const w = (R - L) / k + 2 * g, h = r.height / k + 2 * g;
-    [['x', (L - a.left) / k - g], ['y', (r.top - a.top) / k - g], ['width', w], ['height', h], ['rx', Math.min(w, h) / 2 > 60 ? 40 : Math.min(w, h) / 2]].forEach(([n, v]) => cut.setAttribute(n, v));
+    if(!round) return [['x', (L - a.left) / k - g], ['y', (r.top - a.top) / k - g], ['width', w], ['height', h], ['rx', Math.min(w, h) / 2 > 60 ? 40 : Math.min(w, h) / 2]].forEach(([n, v]) => cut.setAttribute(n, v));
+    // round, not a box (user request 2026-12-17: "원형을 기본 베이스로, 타원형이나"): an ellipse around the thing with its
+    // corners inside (x1.25 the half sizes with the margin), a circle when it is nearly square
+    let rx = w / 2 * 1.25, ry = h / 2 * 1.25;
+    if(Math.max(rx, ry) / Math.min(rx, ry) < 1.5) rx = ry = Math.max(rx, ry);
+    [['cx', (L - a.left) / k - g + w / 2], ['cy', (r.top - a.top) / k - g + h / 2], ['rx', rx], ['ry', ry]].forEach(([n, v]) => cut.setAttribute(n, v));
   };
-  place(); if(+cut.getAttribute('width') <= 0) return;   // off the screen at the start: no dark at all, only the edge arrow
+  place(); if(+cut.getAttribute('rx') <= 0) return;   // off the screen at the start: no dark at all, only the edge arrow
   app.appendChild(box);
   const end = performance.now() + 1850;
   const tick = t => { if(t > end || !box.isConnected) return box.remove(); place(); requestAnimationFrame(tick); };
@@ -14446,6 +14538,8 @@ function useFindHint(){
   if(first){
     payHint(key); saveGame(); renderSceneHead(); closePropSay(); cancelCapture();
     placeLines([{ key:`hint-${first.key}`, en:first.en, ko:first.ko }]);
+    // go: the place it sends to, whose pin lights when the map opens (check ⑪ 2026-12-16: back to Rosie, no pin lit)
+    if(first.go) mapHintGo = mapPlaceFor(first.go);
     const el = $(first.el); if(el){ el.classList.add('hinted'); wiggle(el); hintLight(el); setTimeout(() => el.classList.remove('hinted'), 1800); }
     // toast: the hint's own words in the toast instead of the wiggling button's name (the picnic case, user request
     // 2026-12-15: 가방 주인을 찾아주세요, never whose)
@@ -14529,6 +14623,8 @@ const DETECTIVE = {
   'home-new':{ en:"A new request just came in.\nLet's check the case board.", ko:'새로운 의뢰가 들어왔어.\n사건 보드를 살펴보자.' },
   'home-again':{ en:"Some words slipped past my ears. Let's check my notebook.", ko:'몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.' },
   'home-quiet':{ en:'A quiet day in the forest.', ko:'숲속의 조용한 하루야.' },
+  // a word game locks the next case (check ⑧ 2026-12-16)
+  'home-train':{ en:"Before the next case, let's train our ears.", ko:'다음 사건 전에 귀를 훈련하자.' },
   // 홈, right after a case's review: the detective's line for that case (key clear-<case id>; user request 2026-11-18,
   // after the feedback mock-up: a finished case goes back to 홈, not the case cards, and the detective says it)
   'clear-lost-kitten':{ en:'We found Poppy together!', ko:'포피를 함께 찾았어!' },
@@ -14918,11 +15014,11 @@ const CASES = [
     focus:'누구의 것인지 듣기', keys:['mine'],
     photo:{ img:'assets/places/umbrella/ruby-umbrella.webp', pos:'50% 40%' },
     summary:'마을회관에 남은 별무늬 우산의 주인을 찾았다. 핀의 우산은 무늬가 없었고, 테스와 루비 중 안쪽이 금빛인 우산의 주인은 루비였다.' },
-  { id:'honey-robber', no:'Case 03', title:'꿀 가게 강도', en:'The Honey Shop Robber', art:'shop', cover:{ src:'assets/places/montage/cover.jpg', alt:'얼굴이 가려진 수배 전단', bg:'#B98A5E', fit:'contain' },
+  { id:'honey-robber', no:'Case 03', title:'꿀 가게 강도', en:'The Honey Shop Robber', art:'shop', cover:{ src:'assets/places/montage/cover.webp', alt:'얼굴이 가려진 수배 전단', bg:'#B98A5E', fit:'contain' },
     // solved (user request 2026-12-12): the review's photo, the wanted poster's face
-    coverSolved:{ src:'assets/places/montage/wanted.jpg', alt:'완성된 수배 전단의 곰 얼굴', pos:'50% 58%' }, playable:true,
+    coverSolved:{ src:'assets/places/montage/wanted.webp', alt:'완성된 수배 전단의 곰 얼굴', pos:'50% 58%' }, playable:true,
     focus:'생김새·옷차림 듣기', keys:['has-wearing'],
-    photo:{ img:'assets/places/montage/wanted.jpg', pos:'50% 58%' },
+    photo:{ img:'assets/places/montage/wanted.webp', pos:'50% 58%' },
     summary:'꿀 가게 돈통을 들고 달아난 곰의 몽타주를 만들었다. 브루노는 얼굴, 토비는 모자와 귀, 베티는 옷차림을 기억했다. 몽타주는 테리 경관에게 넘겼다.' },
   // the flowerbed (design/case-flowerbed-ball.md): Case 04, after the robbery (user decision 2026-11-23: as easy as 1-3)
   { id:'flowerbed', no:'Case 04', title:'누가 화단을 망쳤을까?', en:'Who Stepped on the Flowers?', art:'flowerbed', cover:{ src:'assets/places/flowerbed/garden-cover.webp', alt:'둥근 자국이 난 화단' },   // closer on the bed (user request 2026-12-12): scripts/make-flowerbed-cover.py
@@ -14988,7 +15084,7 @@ const CASES = [
     // the review's 사건 요약 (user decision: the case is solved, so the review may tell it): who died, who did it, how
     summary:'후트 교수가 도서관에서 쓰러진 채 발견됐다. 피오나는 신문 리뷰에 화가 나 교수를 찾아갔고, 말다툼 중 교수가 미끄러져 큰 시계에 부딪혔다. 피오나는 창문으로 달아났다.' },
   // the education plan's order (L1-05 B, handed over 2026-11-09): the Christmas star after the library; no pictures yet
-  { id:'christmas-star', no:'Case 12', title:'사라진 크리스마스트리의 별', en:'Missing Christmas Star', art:'tree', cover:{ src:'assets/places/christmas/tree-cover.jpg', alt:'축제 광장의 크리스마스트리' },
+  { id:'christmas-star', no:'Case 12', title:'사라진 크리스마스트리의 별', en:'Missing Christmas Star', art:'tree', cover:{ src:'assets/places/christmas/tree-cover.webp', alt:'축제 광장의 크리스마스트리' },
     // solved (user request 2026-12-13): the square at night, the gold star lit on top, on the list and the review's first
     // photo (scripts/make-christmas-covers.py)
     coverSolved:{ src:'assets/places/christmas/tree-lit-cover.webp', alt:'꼭대기에 금별이 빛나는 밤의 크리스마스트리' }, playable:true,
@@ -14997,7 +15093,7 @@ const CASES = [
     summary:'사라진 금별은 니코의 썰매 위 선물 상자에 있었다. 코코가 준 상자는 넷인데 썰매엔 다섯. 무게를 재서 찾은 별 뒷면에 잎사귀 무늬가 있었다.' },
   // the time capsule (design/case-time-capsule-promise.md, planned in Claude Code 2026-12-08): its place in the list not
   // decided yet (the design suggests near Case 06), so last for now; pictures drawn by code until the Higgsfield ones
-  { id:'time-capsule', no:'Case 13', title:'10년 전의 약속', en:'The Ten-Year Promise', art:'gate', cover:{ src:'assets/places/capsule/cover.jpg', alt:'시계가 달린 학교 건물과 정문 앞마당' },
+  { id:'time-capsule', no:'Case 13', title:'10년 전의 약속', en:'The Ten-Year Promise', art:'gate', cover:{ src:'assets/places/capsule/cover.webp', alt:'시계가 달린 학교 건물과 정문 앞마당' },
     // solved (user request 2026-12-13): the classmates and Mrs. Penny round the opened capsule (scripts/make-capsule-covers.py)
     coverSolved:{ src:'assets/places/capsule/reunion-cover.webp', alt:'열린 타임캡슐과 옛 반 사진을 함께 보며 웃는 페니 선생님과 동창들' }, playable:true,
     focus:'예전에 있던 것의 위치 듣기', keys:['there-was'],
@@ -15471,7 +15567,7 @@ const WG_BANK = SAFE_WORDS;   // the general word list for now (see pickGameWord
    Only words with a recording (audio/words, WORD_RECORDED) are used: the games say the word. */
 const WG_SEEN_KEY = 'detective.wordGameSeen', WG_MISS_KEY = 'detective.wordGameMissed';
 const WG_CASE_SHARE = .4;
-// audio/words/<key>.wav that exist (update when word recordings are added). Every clip is Kokoro
+// audio/words/<key>.mp3 that exist (update when word recordings are added). Every clip is Kokoro
 // af_heart, made free on this computer (scripts/kokoro-word-audio.py, user pick 2026-12-14); none is the old Windows
 // voice any more
 const WORD_RECORDED = new Set(['wind', 'park', 'bird', 'two', 'long', 'what-s-wrong', 'fall', 'look-like', 'what-color', 'tail', 'lost', 'folding',
@@ -16502,6 +16598,10 @@ function homeState(){
   const solved = solvedCases(), c = CASES.find((x, i) => x.playable && !solved.includes(x.id) && caseOpenAt(i, solved));
   const again = CASES.filter(x => solved.includes(x.id)).flatMap(x => caseStats()[x.id]?.missed || []).length;
   if(c) return (caseStarted && c.id === CASE.id) || !!localStorage.getItem(caseSaveKey(c.id)) ? { key:'home-going', button:'이어서 수사', go:'case' } : { key:'home-new', button:'사건 시작', go:'case' };
+  // a word game standing before the next case (caseOpenAt): that game, not 복습 (check ⑧ 2026-12-16: 홈 said 복습하기
+  // while the spelling game locked the next case)
+  const g = CASES.findIndex((x, i) => hasGame(i) && solved.includes(x.id) && !gameDone(i) && CASES[i + 1] && !solved.includes(CASES[i + 1].id));
+  if(g >= 0) return { key:'home-train', button:gameName(g), go:`${gameName(g) === '단어 짝맞추기' ? 'match' : 'spell'}:${CASES[g].id}` };
   if(again) return { key:'home-again', button:'복습하기', go:'again' };
   return { key:'home-quiet' };
 }
@@ -17549,6 +17649,10 @@ $('#caseList').addEventListener('click', e => {
       const next = CASES.find((c, i) => c.playable && !solved.includes(c.id) && caseOpenAt(i, solved));
       return startCase(false, next?.id || CASES[0].id);
     }
+    // the word game before the next case (homeState 'home-train')
+    const [game, gameCase] = note.dataset.note.split(':');
+    if(game === 'spell') return openSpellGame(gameCase);
+    if(game === 'match') return openMatchGame(gameCase);
     homeTab = 'study'; studyMode = 'again'; renderHome(); return;
   }
   const play = e.target.closest('[data-wplay]');
@@ -18422,13 +18526,15 @@ const caseGuide = (() => {
     { id:'ko', text:'가 버튼을 누르면 우리말 해석을 볼 수 있어요.', tap:true, at:() => $('#sayBubble [data-say-ko]'), when:() => !S.investigate },
     { id:'ask', text:'질문을 누르면 대답을 들을 수 있어요.', at:() => $('#askPanel [data-q]'),
       when:() => !S.investigate && st().phase === 'choose' && !document.getElementById('app').classList.contains('notes-open') },
-    { id:'replay', text:'잘 못 들었으면 다시 들어요.', tap:true, at:() => $('#replay'), when:() => recording() },
+    { id:'replay', now:true, text:'잘 못 들었으면 다시 들어요.', tap:true, at:() => $('#replay'), when:() => recording() },
     // the speed chip beside it (user request 2026-12-14: 다시듣기 설명 이후 이 버튼도); any tap goes on, so the speed stays as it was
-    { id:'slow', text:'1× 버튼을 누르면 더 천천히 들을 수 있어요.', tap:true, at:() => $('#slow'), when:() => recording() },
+    { id:'slow', now:true, text:'1× 버튼을 누르면 더 천천히 들을 수 있어요.', tap:true, at:() => $('#slow'), when:() => recording() },
+    // now: shown as soon as the note opens, while the answer is still playing (user request 2026-12-17: 노트가 처음 등장할때
+    // 튜토리얼들이 바로, 토비가 답을 끝내면 나오게 하지 말고)
     // the note's guide runs on in a row, up to 기록 완료, and then the player fills it alone (user request 2026-12-14:
     // 노트에 있는 모든 튜토리얼 가이드는 연속으로, 정답 맞추는 버튼까지 나오고 플레이어가 문제를 풀게끔): any tap goes on
-    { id:'bank', text:'들은 단어를 눌러 빈칸을 채워요.', tap:true, at:() => $('#bank'), when:() => recording() },
-    { id:'finish', text:'다 채웠으면 기록 완료를 눌러요.', tap:true, at:() => $('#finish'), when:() => recording() },
+    { id:'bank', now:true, text:'들은 단어를 눌러 빈칸을 채워요.', tap:true, at:() => $('#bank'), when:() => recording() },
+    { id:'finish', now:true, text:'다 채웠으면 기록 완료를 눌러요.', tap:true, at:() => $('#finish'), when:() => recording() },
     // the first answer written right: its pin, then its words (user request 2026-12-15: 듣기정답을 맞추면 이 기능에 대한
     // 설명도); told, any tap goes on, one gliding to the other
     { id:'pin', text:'압정을 누르면 메모에 붙여 둘 수 있어요.', tap:true, at:() => $('#dockBody .nblock .qlabel .nb-pin'), when:() => checked() },
@@ -18463,8 +18569,9 @@ const caseGuide = (() => {
   const checked = () => !S.investigate && document.getElementById('app').classList.contains('notes-open') && !!$('#dockBody .nblock .question-state.ok');
   const done = () => { try { return JSON.parse(localStorage.getItem(CASE_GUIDE_KEY)); } catch(e){ return null; } };
   const save = list => { try { localStorage.setItem(CASE_GUIDE_KEY, JSON.stringify(list)); } catch(e){} };
-  const busy = () => !clip.paused || !$('#evidenceVoice').paused || window.speechSynthesis?.speaking || !!document.querySelector('.talking')
-    || [...document.querySelectorAll('.modal, #discovery, .stage-card, .sheet')].some(seen);
+  const busy = () => talking() || covered();
+  const talking = () => !clip.paused || !$('#evidenceVoice').paused || window.speechSynthesis?.speaking || !!document.querySelector('.talking');
+  const covered = () => [...document.querySelectorAll('.modal, #discovery, .stage-card, .sheet')].some(seen);
   // on the screen: not hidden, laid out, not made invisible (a closed sheet waits below the screen, visibility hidden)
   const seen = el => { if(!el || el.hidden || el.offsetParent === null || getComputedStyle(el).visibility === 'hidden') return false;
     const r = el.getBoundingClientRect(); return r.width > 0 && r.top < innerHeight && r.bottom > 0; };
@@ -18568,7 +18675,7 @@ const caseGuide = (() => {
     if(begun() && (!visit || !$('#caseList').hidden)) return endAll();
     // the first step not yet done that fits the screen now, not only the next in order: a case already further on (a
     // guide started again, 튜토리얼 초기화 or 플레이 방법 다시 보기) waited for ever on 질문을 누르면 (user report 2026-12-14)
-    const next = !ending && !busy() ? STEPS.find(x => !list.includes(x.id) && x.when() && seen(x.at())) : null;
+    const next = !ending && !covered() ? STEPS.find(x => !list.includes(x.id) && x.when() && seen(x.at()) && (x.now || !talking())) : null;
     if(step){ if(step !== next) hide(); else if(!gliding) place(); return; }
     if(!next){ since = 0; return; }
     if(!since){ since = Date.now(); return; }
@@ -18876,7 +18983,7 @@ const JA = {
   '모두 해제':'全部解除', '모두 저장':'全部保存', '문장 듣기':'文を聞く', '복습 닫기':'復習を閉じる', '저장 해제':'保存解除', '저장':'保存',
   '이 기기에서 질문을 재생할 수 없어요.':'この端末では質問を再生できません。', '살펴보기':'調べる',
   '증거를 기록하고 소지품에 넣었어요.':'証拠を記録して持ち物に入れました。', '증거를 노트에 기록했어요.':'証拠をノートに記録しました。',
-  '접기':'閉じる', '여기서는 찾을 게 없어요.':'ここでは探すものがありません。',
+  '접기':'閉じる', '여기서는 찾을 게 없어요.':'ここでは探すものがありません。', '지금은 갈 곳이 없어요. 지도를 닫고 돋보기를 써 보세요.':'今は行く場所がありません。地図を閉じて虫めがねを使ってみましょう。',
   '여기서는 찾을 게 없어요. 돌아가서 써 보세요.':'ここでは探すものがありません。もどって使ってみてください。',
   '여기서는 찾을 게 없어요. 다른 장소에 가서 써 보세요.':'ここでは探すものがありません。ほかの場所に行って使ってみてください。',
   '사건 시작':'事件開始', '예문 듣기':'例文を聞く', '준비 중이에요':'準備中です', '수사 중':'捜査中', '해결':'解決',
@@ -18924,7 +19031,7 @@ const JA = {
   '내 큰 귀는 어떤 말도 놓치지 않지.':'ぼくの大きな耳は、どんな言葉も聞きのがさないよ。',
   '네가 새 조수구나. 이름이 뭐야?':'きみが新しい助手だね。名前は何？', '멋진 이름이야! 이제 일하러 가자!':'すてきな名前だね！さあ、仕事に行こう！',
   '끝내지 못한 사건이 있어. 마무리하자.':'まだ終わっていない事件がある。片づけよう。', '새로운 의뢰가 들어왔어. 사건 보드를 살펴보자.':'新しい依頼が来たよ。事件ボードを見てみよう。',
-  '몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.':'いくつかの言葉が耳からこぼれちゃった。手帳を確かめよう。', '숲속의 조용한 하루야.':'森の静かな一日だ。',
+  '몇 마디가 내 귀를 빠져나갔어. 수첩을 확인해 보자.':'いくつかの言葉が耳からこぼれちゃった。手帳を確かめよう。', '숲속의 조용한 하루야.':'森の静かな一日だ。', '다음 사건 전에 귀를 훈련하자.':'次の事件の前に、耳をきたえよう。',
   '토비의 연을 함께 찾았어!':'いっしょにトビーのたこを見つけたね！', '우리가 같이 범인 그림을 완성했어!':'いっしょに犯人の似顔絵を完成させたね！',
   '우산 주인을 함께 찾았어!':'いっしょにかさの持ち主を見つけたね！', '맞는 가방을 함께 찾았어!':'いっしょに正しいかばんを見つけたね！',
   '바이올린을 함께 찾았어!':'いっしょにバイオリンを見つけたね！', '도서관 사건을 함께 해결했어!':'いっしょに図書館の事件を解決したね！',
@@ -19659,7 +19766,7 @@ Object.assign(JA, {
   "조명이 다시 켜졌을 때 이보는 모모를 사다리 위에서 봤어. 핍은 바로 그때 케이스가 옮겨지는 걸 봤고.":"照明がまたついたとき、イーヴォははしごの上のモモを見ていた。ピップはちょうどそのとき、ケースが運ばれるのを見たんだ。",
   "그럼 다른 누군가였겠지. 난 문 옆에 있었어.":"じゃあ、ほかのだれかだろう。ぼくはドアのそばにいたよ。",
   "케이스는 의자 옆에 있었어. 의자는 문 옆에 있고. 아무도 못 봤다고?":"ケースはいすのそばにあった。いすはドアのそばにある。だれも見ていないって？",
-  "이건 네 소매의 단추와 같아. 다른 쪽 단추는 없어졌고.":"これはきみのそでのボタンと同じだ。もう片方のボタンはなくなっている。",
+  "이 금색 단추는 커튼 아래에 있었어. 네 소매의 단추 하나가 없어.":"この金色のボタンはカーテンの下にあった。きみのそでのボタンがひとつない。",
   "왜 이 단추가 커튼 아래에 있었을까?":"どうしてこのボタンがカーテンの下にあったんだろう？",
   "소매가 커튼 고리에 걸렸어. 내가 케이스를 커튼 뒤에 숨겼어.":"そでがカーテンのフックにひっかかったんだ。ぼくがケースをカーテンの後ろにかくした。",
   "케이스를 옮겼을 뿐이야. 바이올린을 망가뜨리지는 않았어.":"ケースを動かしただけだよ。バイオリンはこわしていない。",
@@ -20049,7 +20156,7 @@ Object.assign(JA, {
   "좋아요, 잠깐 나갔었어요. 하지만 도서관에는 가지도 않았어요!":"わかりました、ちょっと出かけていました。でも、図書館には行っていません！",
   "이 주황색 털이 도서관 문에 걸려 있었어요.":"このオレンジ色の毛が、図書館のドアにひっかかっていました。",
   "주황색 털을 가진 동물은 많잖아요!":"オレンジ色の毛の動物なんて、たくさんいるでしょう！",
-  "도서관 창문에 블루베리 잼이 묻어 있었어요. 당신 파이처럼요.":"図書館の窓にブルーベリージャムがついていました。あなたのパイのように。",
+  "도서관 창문에 블루베리 잼이 묻어 있었어요.":"図書館の窓にブルーベリージャムがついていました。",
   "그건 저랑 아무 상관 없어요.":"それはわたしとは何の関係もありません。",
   "알았어요… 오늘 신문에서 교수님 리뷰를 읽고 너무 화가 났어요. 그 글을 거둬 달라고 하려고 도서관에 갔어요.":"わかりました…今日の新聞で教授のレビューを読んで、すごく腹が立ったんです。その記事を取り消してもらおうと、図書館に行きました。",
   "우리는 말다툼을 했어요. 교수님이 뒤로 물러서다 미끄러져 큰 시계에 부딪혔어요. 그리고 교수님이 움직이질 않으셨어요.":"わたしたちは言い争いになりました。教授は後ろに下がったとき、すべって大時計にぶつかったんです。そして教授は動かなくなってしまいました。",
@@ -21673,7 +21780,7 @@ Object.assign(JA, {
   '박물관은 공원 맞은편에 있어.':'博物館は公園の向かいにあるよ。', '체육관은 역 맞은편에 있어.':'体育館は駅の向かいにあるよ。', '우리 집은 동물원 건너편에 있어.':'うちは動物園の向かいにあるよ。',
   // hints (2026-12-15)
   '돌아가서 주변을 살펴보세요.':'もどってまわりを調べてみましょう。', '모은 단서를 떠올려 직접 골라 보세요.':'集めた手がかりを思い出して、自分で選んでみましょう。',
-  '반짝이는 질문을 해 보세요.':'光っている質問をしてみましょう。', '소지품의 물건을 다시 살펴보고 주인을 찾아 보세요.':'持ち物をもう一度よく見て、持ち主をさがしてみましょう。', '말풍선을 눌러 넘긴 뒤에 써 보세요.':'ふきだしをおして進めてから使ってみましょう。', '말이 끝난 뒤에 써 보세요.':'話が終わってから使ってみましょう。', '다시 듣고 맞는 모습을 골라 보세요.':'もう一度聞いて、合う姿を選んでみましょう。', '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.':'もう一度聞いて、記憶と合わない場所に×をつけてみましょう。', '닫고 이야기를 이어 가세요.':'閉じてお話を続けましょう。',
+  '반짝이는 질문을 해 보세요.':'光っている質問をしてみましょう。', '소지품의 물건을 다시 살펴보고 주인을 찾아 보세요.':'持ち物をもう一度よく見て、持ち主をさがしてみましょう。', '말풍선을 눌러 넘긴 뒤에 써 보세요.':'ふきだしをおして進めてから使ってみましょう。', '말이 끝난 뒤에 써 보세요.':'話が終わってから使ってみましょう。', '사진을 노트에 넣은 뒤에 써 보세요.':'写真をノートに入れてから使ってみましょう。', '다시 듣고 맞는 모습을 골라 보세요.':'もう一度聞いて、合う姿を選んでみましょう。', '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.':'もう一度聞いて、記憶と合わない場所に×をつけてみましょう。', '닫고 이야기를 이어 가세요.':'閉じてお話を続けましょう。',
   '길 안내를 천천히 들어 보세요.':'道案内をゆっくり聞いてみましょう。', '돋보기 1개를 샀어요. 쓰려면 돋보기를 눌러요.':'虫めがねを1つ買いました。使うときは虫めがねをおしてください。',
   '플레이 방법 안내가 다시 나와요.':'遊び方の案内がもう一度出ます。', '철자 쓰기를 마치면 열려요':'スペル書きを終えると開きます',
   // 마이 backgrounds and the montage
@@ -21779,6 +21886,9 @@ JA_RULES.unshift(
   [/^([^:：]+?)[와과] 할 일은 끝났어요\.$/, (who) => `${who}とのやることは終わりました。`],
   [/^([^:：]+?)[와과]의 대화는 여기까지예요\.\s*(.*)$/, (who, rest) => `${who}との会話はここまでです。${rest ? jaOne(rest) : ''}`],
   [/^지도를 열고 (.+)에 가 보세요\.$/, (to) => `地図を開いて${jaOne(to)}に行ってみましょう。`],
+  // the board map's magnifier (useMapHint)
+  [/^(.+)에 가 보세요\.$/, (to) => `${jaOne(to)}に行ってみましょう。`],
+  [/^(.+)에서 다시 찾아보세요\.$/, (to) => `${jaOne(to)}でもう一度探してみましょう。`],
   [/^(.+)를 마치면 열려요$/, (what) => `${jaOne(what)}を終えると開きます`],
   [/^(.+) (소지품|현장 사진)$/, (what, kind) => `${what}（${jaOne(kind)}）`]
 );

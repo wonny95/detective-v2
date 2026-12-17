@@ -89,7 +89,7 @@
 | `53354373` | Owen, did you move Tara's case? | detective-d0.mp3 |
 | `4d52d80a` | Ivo saw Momo on the ladder when the light came back on. Pip saw the case move at that moment. | detective-d1.mp3 |
 | `07f04d13` | The case was next to the chair. The chair is next to the door. You didn't see anyone? | detective-d8.mp3 |
-| `152258a8` | This matches the button on your sleeve. The other one is missing. | detective-d2.mp3 (2026-11-09 다시) |
+| `6e63ae7f` | This gold button was under the curtain. One button on your sleeve is missing. | detective-d2.mp3 (2026-12-17 다시, 사실만; 예전 `152258a8` "This matches the button…") |
 | `bbb8efb0` | Why was this button under the curtain? | detective-d2-question.mp3 |
 | `db39a836` | Momo says he lent you these cutters. Did you borrow them? | detective-d6.mp3 |
 | `769f5826` | This piece looks like a broken string from the violin. | detective-d7.mp3 |

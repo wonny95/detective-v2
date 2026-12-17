@@ -12,9 +12,11 @@ const path = require('path');
 const REVIEW = process.argv.includes('--review');
 const TEST = process.argv.includes('--test');
 const DESIGN = process.argv.includes('--design');
-if (REVIEW + TEST + DESIGN > 1) throw new Error('Choose one of --review, --test or --design.');
-const ROOT = REVIEW ? path.join(__dirname, '.preview', 'review') : __dirname;
-const PORT = Number(process.env.PORT) || (REVIEW ? 5176 : TEST ? 5177 : DESIGN ? 5179 : 5173);
+const DIST = process.argv.includes('--dist');   // the developer package from scripts/build-dist.js
+if (REVIEW + TEST + DESIGN + DIST > 1) throw new Error('Choose one of --review, --test, --design or --dist.');
+const ROOT = REVIEW ? path.join(__dirname, '.preview', 'review') : DIST ? path.join(__dirname, 'dist') : __dirname;
+const PORT = Number(process.env.PORT) || (REVIEW ? 5176 : TEST ? 5177 : DESIGN ? 5179 : DIST ? 5180 : 5173);
+if (DIST && !fs.existsSync(path.join(ROOT, 'index.html'))) throw new Error('Build the package first: node scripts/build-dist.js');
 if (REVIEW && !fs.existsSync(path.join(ROOT, 'index.html'))) {
   throw new Error('Create the review snapshot first: node scripts/update-review.js');
 }
@@ -109,11 +111,11 @@ http.createServer((req, res) => {
     headers['Content-Length'] = data.length;
     res.writeHead(200, headers).end(data);
   });
-}).listen(PORT, () => console.log(`Detective ${REVIEW ? 'review (no auto reload)' : TEST ? 'test' : DESIGN ? 'design (mockups)' : 'dev'} server: http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Detective ${REVIEW ? 'review (no auto reload)' : DIST ? 'dist (developer package, no auto reload)' : TEST ? 'test' : DESIGN ? 'design (mockups)' : 'dev'} server: http://localhost:${PORT}`));
 
 // Debounced reload on any change in this folder (editors often write a file in several steps).
 let timer;
-if (!REVIEW) fs.watch(ROOT, { recursive: true }, (_event, name) => {
+if (!REVIEW && !DIST) fs.watch(ROOT, { recursive: true }, (_event, name) => {
   // .git changes whenever the story worktree (Codex) commits or checks its status: not a change to the game
   if (!name || name.startsWith('.git') || name.startsWith('.claude') || name.startsWith('.preview') || name.startsWith('node_modules')) return;
   clearTimeout(timer);

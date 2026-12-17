@@ -1,3 +1,4 @@
+# The game plays these as MP3: after making clips, run node scripts/wav-to-mp3.js (2026-12-17).
 # Word-book recordings (audio/words) in Kokoro af_heart with the dictionary phonemes (misaki). Free, on this computer.
 # Tools live outside the repo in ../tools/kokoro next to the dev folder (E:\GPT\Detective-v2\tools\kokoro on the first
 # computer; ~350MB, not in git): its venv, kokoro-v1.0.onnx, voices-v1.0.bin, readings.json (times read aloud).

@@ -1,3 +1,4 @@
+// The game plays these as MP3: after making clips, run node scripts/wav-to-mp3.js (2026-12-17).
 // Record the clips of 이번 사건의 열쇠 (예습) with a Gemini API voice, in place of the Windows voice of
 // generate-example-audio.ps1 (user decision 2026-12-14: the lost kitten case's directions with the voice Despina).
 // The key is read from GEMINI_API_KEY (set by the user, never written in a file).

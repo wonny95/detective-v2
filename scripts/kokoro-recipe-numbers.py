@@ -1,3 +1,4 @@
+# The game plays these as MP3: after making clips, run node scripts/wav-to-mp3.js (2026-12-17).
 # The recipe case review's number listening (audio/recipe/num-<n>.wav, "Sixteen.", the number only: user request 2026-12-15 "PAGE 붙이지마"), made again in the word book's
 # free voice, Kokoro af_heart at 0.95 with the dictionary phonemes (user request 2026-12-15 "무료로 단어 녹음했던거 활용";
 # they were the Windows voice Zira). Same tools as scripts/kokoro-word-audio.py (../tools/kokoro, KOKORO_DIR overrides).

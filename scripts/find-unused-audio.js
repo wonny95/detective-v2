@@ -111,7 +111,7 @@ function fits(f, parts, d, depth = 0) {
   return go(0, 0);
 }
 
-// audio/words/<slug of a WORDS key>.wav · audio/examples/<grammar>-<page>(-<line>).wav
+// audio/words/<slug of a WORDS key>.mp3 · audio/examples/<grammar>-<page>(-<line>).mp3 (made as WAV, scripts/wav-to-mp3.js)
 const literal = name => {
   const i = html.indexOf(`const ${name} = {`), j = html.indexOf('{', i);
   let d = 0, k = j;
@@ -119,12 +119,12 @@ const literal = name => {
   return eval('(' + html.slice(j, k + 1) + ')');
 };
 const dataUsed = new Set();
-for (const w of Object.keys(literal('WORDS'))) dataUsed.add(`audio/words/${w.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.wav`);
+for (const w of Object.keys(literal('WORDS'))) dataUsed.add(`audio/words/${w.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.mp3`);
 const GRAMMAR = literal('GRAMMAR');
 for (const g in GRAMMAR) (GRAMMAR[g].examples || []).forEach((e, n) => {
   if (!e.lines?.length) return;
-  dataUsed.add(`audio/examples/${g}-${n + 1}.wav`);
-  e.lines.forEach((_, i) => dataUsed.add(`audio/examples/${g}-${n + 1}-${i + 1}.wav`));
+  dataUsed.add(`audio/examples/${g}-${n + 1}.mp3`);
+  e.lines.forEach((_, i) => dataUsed.add(`audio/examples/${g}-${n + 1}-${i + 1}.mp3`));
 });
 const deduceUsed = f => {
   const m = f.match(/^audio\/(?:([a-z]+)\/)?deduce\/([a-z]+?)(\d*)\.mp3$/);
