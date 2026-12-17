@@ -173,12 +173,27 @@ html = html.replace('<script>', shim + '<script>', 1)
 import base64
 for ref in [r for r in files if r.endswith('.png') and r[:-4] + '.webp' in files and r not in code]:
     total -= os.path.getsize(files.pop(ref))
-INLINE = 'assets/characters/mouths/'
-inline = {r: 'data:image/webp;base64,' + base64.b64encode(open(files[r], 'rb').read()).decode() for r in files if r.startswith(INLINE) and r.endswith('.webp')}
-for r in inline: del files[r]
-img_shim = '''<script>(() => {
-const IMG = %s, RE = /assets\/characters\/mouths\/[\w.-]+?\.webp/g;
-const fix = v => typeof v === 'string' && v.includes('assets/characters/mouths/') ? v.replace(RE, m => IMG[m] || m) : v;
+# 2026-12-17 the page passed 511 files again (949: the town walk, the kitten case, the hand-drawn UI parts), so every
+# small picture (under SMALL bytes: UI parts, icons, sprites, the talking mouths) goes inside data files img-data-<n>.js
+# as data: URIs, at most PER_FILE a file (a file with several hundred data: URIs cannot be reviewed for sharing). The
+# page loads them first (plain <script src>), then a small script swaps any such path for its data: URI wherever the
+# game writes it (innerHTML, outerHTML, insertAdjacentHTML, img.src, setAttribute), and rewrites the <style> and the
+# markup already parsed above it once (their url(...) and src/href/style).
+SMALL, PER_FILE = 32 * 1024, 140
+MIMES = {'.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml'}
+small = sorted(r for r in files if r.startswith('assets/') and os.path.splitext(r)[1] in MIMES
+               and (r.startswith('assets/characters/mouths/') or os.path.getsize(files[r]) < SMALL))
+datafiles = []
+for n in range(0, len(small), PER_FILE):
+    part = {r: f'data:{MIMES[os.path.splitext(r)[1]]};base64,' + base64.b64encode(open(files[r], 'rb').read()).decode() for r in small[n:n + PER_FILE]}
+    name = f'img-data-{len(datafiles)}.js'
+    open(os.path.join(out, name), 'w', encoding='utf-8').write('Object.assign(window.__IMG ||= {}, %s);\n' % json.dumps(part, separators=(',', ':')))
+    datafiles.append(name)
+for r in small: del files[r]
+for name in datafiles: files[name] = os.path.abspath(os.path.join(out, name)).replace(chr(92), '/')
+IMG_SHIM = r"""<script>(() => {
+const IMG = window.__IMG || {}, RE = /assets\/[\w\/.-]+?\.(?:webp|png|jpe?g|svg)/g;
+const fix = v => typeof v === 'string' && v.includes('assets/') ? v.replace(RE, m => IMG[m] || m) : v;
 const wrap = (proto, prop) => { const d = Object.getOwnPropertyDescriptor(proto, prop);
   Object.defineProperty(proto, prop, { ...d, set(v){ d.set.call(this, fix(v)); } }); };
 wrap(Element.prototype, 'innerHTML'); wrap(Element.prototype, 'outerHTML'); wrap(HTMLImageElement.prototype, 'src');
@@ -186,8 +201,14 @@ const iah = Element.prototype.insertAdjacentHTML;
 Element.prototype.insertAdjacentHTML = function(pos, h){ return iah.call(this, pos, fix(h)); };
 const sa = Element.prototype.setAttribute;
 Element.prototype.setAttribute = function(n, v){ return sa.call(this, n, /^(src|href|xlink:href|style)$/.test(n) ? fix(v) : v); };
+// what is written in the page itself: the stylesheet's url(...) and the markup's src/href/style, now and once the
+// markup below this script is read too
+const page = () => { document.querySelectorAll('style').forEach(st => { const t = fix(st.textContent); if(t !== st.textContent) st.textContent = t; });
+  document.querySelectorAll('[src],[href],[style]').forEach(el => ['src', 'href', 'style'].forEach(a => { const v = el.getAttribute(a); if(v && v.includes('assets/') && fix(v) !== v) sa.call(el, a, fix(v)); })); };
+page(); document.addEventListener('DOMContentLoaded', page);
 })();</script>
-''' % json.dumps(inline, separators=(',', ':'))
+"""
+img_shim = ''.join(f'<script src="{name}"></script>\n' for name in datafiles) + IMG_SHIM
 html = html.replace('<script>', img_shim + '<script>', 1)
 
 # Speed (2026-11-30): the host sends every file with max-age=0, and the game asks for a place's pictures only when it
