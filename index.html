@@ -9783,15 +9783,16 @@ function replayLine(ref){
   speak(spk(id).answers[qid], qid, id);
 }
 // Word-book playback uses a bundled pronunciation, never the sentence that taught the word.
-function pronounceWord(key){
-  if(!Object.prototype.hasOwnProperty.call(WORDS, key)) return;
+// orElse: what to play when the word has no clip (the review word list falls back to the line the word was in)
+function pronounceWord(key, orElse){
+  if(!Object.prototype.hasOwnProperty.call(WORDS, key)) return orElse?.();
   stopVoice();
   const turn = speechTurn;
   const voice = $('#wordVoice'), file = key.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   voice.src = `audio/words/${file}.mp3`;   // made as WAV, played as MP3 (scripts/wav-to-mp3.js, 2026-12-17)
   voice.preservesPitch = true;
   voice.playbackRate = S.slow ? .75 : 1;
-  voice.play().catch(() => { if(turn === speechTurn && !ttsSay(WORDS[key][3] || key)) toast('발음을 재생하지 못했어요. 다시 눌러 주세요.'); });
+  voice.play().catch(() => { if(turn !== speechTurn) return; if(orElse) return orElse(); if(!ttsSay(WORDS[key][3] || key)) toast('발음을 재생하지 못했어요. 다시 눌러 주세요.'); });
 }
 // the browser voice for a word or a line with no recording (false when the browser has none)
 function ttsSay(text, who = {}, onEnd){
@@ -12275,7 +12276,7 @@ function renderReview(dir){
         return !list.length ? '' : `<h3 class="rv-wsec">${label}</h3>` + list.map(w => {
           const [, ko, say] = WORDS[w.key], on = rv.keep.has(w.key);
           return `<div class="rv-word${on ? ' kept' : ''}"><span><span class="wword">${esc(w.word)}</span>${say && say.toLowerCase() !== w.word.toLowerCase() ? `<span class="wsay">${esc(say)}</span>` : ''}<span class="wko">${esc(ko)}</span></span>
-            <button class="play-btn" type="button" ${w.aud !== undefined ? (w.aud ? `data-rv-aud="${w.aud}"` : `data-rv-word="${esc(w.key)}"`) : w.mt ? `data-rv-mt="${w.ref}"` : w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="${w.aud === '' ? '발음 듣기' : '문장 듣기'}"></button>
+            <button class="play-btn" type="button" data-rv-say="${esc(w.key)}" ${w.aud !== undefined ? (w.aud ? `data-rv-aud="${w.aud}"` : `data-rv-word="${esc(w.key)}"`) : w.mt ? `data-rv-mt="${w.ref}"` : w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="발음 듣기"></button>
             ${keepButton('data-rv-keep', w.key, on)}</div>`;
         }).join('');
       }).join('');
@@ -12467,6 +12468,13 @@ function closeReview(){
 }
 $('#review').addEventListener('click', e => {
   if(!rv) return;
+  // the 사건에 나온 단어 list's ▶ says the word itself from its Kokoro clip (audio/words, user request 2026-12-17:
+  // it played the case line every time); a word with no clip still plays the line it was in, as below
+  const say = e.target.closest('.play-btn[data-rv-say]');
+  if(say){
+    if(say.dataset.rvLine) delete say.dataset.rvLine;   // the clip was missing: go on to the line below
+    else return pronounceWord(say.dataset.rvSay, () => { say.dataset.rvLine = '1'; say.click(); });
+  }
   const grammar = e.target.closest('[data-grammar]');
   if(grammar) return openGrammar(grammar.dataset.grammar, grammar.dataset.words);
   const sent = e.target.closest('[data-rv-sent]');
