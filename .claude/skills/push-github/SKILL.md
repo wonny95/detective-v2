@@ -33,7 +33,6 @@ git remote get-url origin          # https://github.com/wonny95/detective-v2.git
   git ls-files -z | xargs -0 du -k | sort -rn | head -3   # 파일당 100MB 제한(50MB부터 경고)
   ```
 
-- `sites/detective-demo/`는 `.gitignore`로 빠져 있어야 한다. 별도 Git 체크아웃이라 올리지 않는다.
 
 ## 2. GitHub 쪽 변경 먼저 받기
 

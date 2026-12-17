@@ -5,6 +5,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 항목 형식:
 
 ```
+## 2026-12-17 · Claude · (이 커밋) — 웹 관련 파일 정리(예전 공개 데모 삭제)
+
+- 사용자 요청: "웹은 따로 알아서 하고 있어. 이 폴더에서 웹 관련된건 지워줘." 오늘 만든 소개 사이트 시안·달튼 시트·기록은 이미 `E:\GPT\Detective_web`로 옮김.
+- 휴지통으로 보냄(사용자 승인): 갱신을 멈춘 예전 공개 데모(chatgpt.site)의 독립 Git 체크아웃 `sites/detective-demo/`(55MB, 원격 없음, 미커밋 `build.mjs` 수정 하나 있었음)와 그 준비 스크립트 `scripts/prepare-demo.mjs`.
+- 문서에서 데모 설명을 뺌: `HANDOFF.md` 1.1절·파일 구조 두 줄·협업 줄의 데모 문장, `AGENTS.md` 실행 절의 재배포 금지 문장, `.gitignore`의 `/sites/detective-demo/`, `push-github` 스킬의 확인 줄. 예전 CHANGELOG 항목의 언급은 이력이라 그대로 둠.
+- 앱 이름·로고(`design/branding-dalton.md`, `logo-temp.svg`)와 배포 묶음 `dist/`는 앱 것이라 남김.
+- 다음: 사용자 지시 대기
+
 ## YYYY-MM-DD HH:MM · 작업자(Codex / Claude) · 커밋
 - 바뀐 점 (사용자 요청이면 그렇다고 적는다)
 - 확인한 것 / 못 한 것
