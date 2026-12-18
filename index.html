@@ -9154,10 +9154,11 @@ function ask(qid){
   const turn = speechTurn + 1;   // detectiveSay starts a new turn; 다시 듣기 or leaving starts another
   const still = () => turn === speechTurn && S.cur === who && !S.investigate && per(who).recording === qid;
   const answer = () => { if(still()) speak(cur().answers[qid], qid, who, pose ? () => setMood(who, null) : undefined); };
-  // the first case: the note's guide (다시 듣기 … 기록 완료) is told first, and then the answer is heard (user request
-  // 2026-12-18: 튜토리얼 끝나고 토비의 대답음성이 나오게)
-  detectiveSay(askAudio(who, qid), () => setTimeout(() => { if(still() && !caseGuide.holdNote(answer)) answer(); }, 300),
-    null, qs(cur()).find(question => question.id === qid).en);
+  // the first case: the note's guide (다시 듣기 … 기록 완료) is told first, and then the question and right after it the
+  // answer are heard (user requests 2026-12-18: 튜토리얼 끝나고 토비의 대답음성이 나오게; 탐정의 질문 음성도 튜토리얼
+  // 이후로, 탐정 보이스 나오고 바로 토비 답변)
+  const say = () => detectiveSay(askAudio(who, qid), () => setTimeout(answer, 300), null, qs(cur()).find(question => question.id === qid).en);
+  if(!caseGuide.holdNote(() => { if(S.cur === who && !S.investigate && per(who).recording === qid) say(); })) say();
 }
 // an action is offered while its conditions hold (when) and until what it does is done (flag)
 // an action that hands a thing over (hold) goes once the thing is taken or handed on (user request 2026-11-18: no
@@ -18770,7 +18771,7 @@ const caseGuide = (() => {
     },
     // a step done by doing it before the guide told it (a question asked): not told afterwards
     did(id){ const list = done(); if(KITE && tick && list && !list.includes(id)){ list.push(id); save(list); if(step?.id === id) hide(); } },
-    // the first answer of the first case: kept silent while the guide is to tell the note (its lines show at once)
+    // the first question and answer of the first case: kept silent while the guide is to tell the note (its lines show at once)
     holdNote(say){
       const list = done();
       if(!KITE || !tick || !list || NOTE.every(id => list.includes(id))) return false;
