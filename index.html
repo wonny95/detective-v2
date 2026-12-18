@@ -16892,7 +16892,12 @@ const markForm = t => esc(t).replace(/\{([^}]+)\}/g, '<mark>$1</mark>');
 function gramEntry(id){
   const [g, head] = id.split('#'), gr = GRAMMAR[g], ex = head ? gr?.examples?.find(x => x.head === head) : null;
   // this case's lines of it (none from another case: its data is not on this page)
-  const uses = !gr || (head && !ex) ? [] : ex ? grammarUses(g).filter(u => exampleForm(ex).test(u.words)) : grammarUses(g);
+  const found = !gr || (head && !ex) ? [] : ex ? grammarUses(g).filter(u => exampleForm(ex).test(u.words)) : grammarUses(g);
+  // the same sentence said by two people shows once (user report 2026-12-18: Ollie's and Pablo's "No, I didn't." twice)
+  const seen = new Set(), uses = found.filter(u => {
+    const t = grammarLine(u.id, u.qid, u.words).html.replace(/<[^>]*>/g, '').replace(/[^a-z0-9' ]/gi, '').trim().toLowerCase();   // "No, I didn't!" too
+    return !seen.has(t) && seen.add(t);
+  });
   return { gr, ex, head, uses };
 }
 // The grammar book: what was saved with its bookmark in a review
