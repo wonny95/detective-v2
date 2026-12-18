@@ -975,7 +975,6 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .gexplain ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
 .gexplain li + li{margin-top:6px}
 .gexplain .gex-en{display:block;margin-top:1px;font-family:var(--f-hand);font-weight:700;font-size:14.5px;color:var(--ink)}
-.rv-grammar-more{width:100%;justify-content:center;min-height:42px}
 /* evidence notebook: two photos per row so several fit on screen at once */
 /* the list: two photo cards per row, each with only its name and where it was found; a card opens it */
 .evidence-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:stretch}
@@ -12602,7 +12601,7 @@ function openReview(fromHome){
     nq:PACK?.numberQuiz && { at:0, ok:0, pick:null, items:PACK.numberQuiz.map(pair => {
       const say = pair[Math.random() < .5 ? 0 : 1]; return { say, show:Math.random() < .5 ? pair : [pair[1], pair[0]] }; }) },
     words, keep:new Set(kept ? words.filter(w => kept.includes(w.key)).map(w => w.key) : words.map(w => w.key)),
-    grammar, extraGrammarOpen:false, gmoreOpen:new Set(), openWords:new Set() };
+    grammar, gmoreOpen:new Set(), openWords:new Set() };
   rv.gmoreOpen.add(reviewGrammar()[0]?.head);   // the first form's card starts open
   // a first review starts with no word kept: the player picks
   if(!fromHome && !kept) rv.keep.clear();
@@ -12706,8 +12705,10 @@ function renderReview(dir){
     body = `<h2 class="rv-title">이번 사건의 문법·표현</h2>
       <h3 class="rv-wsec">이번 사건의 열쇠</h3><div class="rv-grams">` + reviewGrammar().map(({ head, name, why, more, use, form, save }) => {
       return grammarRow(head, head, name, use ? grammarLineParts(use) : form && formLineParts(form), why, more, save);
-    }).join('') + `</div>${extras.length ? `<button class="pill rv-grammar-more" type="button" data-rv-extra aria-expanded="${rv.extraGrammarOpen}">${rv.extraGrammarOpen ? '다른 문법 접기' : `다른 문법 ${extras.length}개 보기`}</button>` : ''}` +
-      (rv.extraGrammarOpen ? `<div class="rv-grams">${extras.map(([g]) => reviewExtraGrammar(g)).join('')}</div>` : '');
+    // the case's other grammar under its own heading, there from the start (user request 2026-12-18: no 다른 문법 n개 보기
+    // button, "한번에 다 나오는게"); its cards start folded, so the page stays short
+    }).join('') + `</div>` +
+      (extras.length ? `<h3 class="rv-wsec">다른 문법</h3><div class="rv-grams">${extras.map(([g]) => reviewExtraGrammar(g)).join('')}</div>` : '');
     foot = `${prev}<button class="pill big" type="button" data-rv-next>다음</button>`;
   }
   if(step === 'words'){
@@ -13015,11 +13016,6 @@ $('#review').addEventListener('click', e => {
     gmore.setAttribute('aria-expanded', open);
     rv.gmoreOpen[open ? 'add' : 'delete'](gmore.dataset.rvGmore);
     foldGramBody(gmore.closest('.rv-gram').querySelector('.rv-gram-body'), open);
-    return;
-  }
-  if(e.target.closest('[data-rv-extra]')){
-    rv.extraGrammarOpen = !rv.extraGrammarOpen;
-    const scroll = $('#reviewCard .rv-body').scrollTop; renderReview(); $('#reviewCard .rv-body').scrollTop = scroll;
     return;
   }
   // a word row with other meanings opens and closes (not on its ▶ or bookmark)
@@ -19512,7 +19508,7 @@ const JA = {
   '아직 확인한 진술이 없어요.':'まだ確認した証言がありません。', '건네주기':'渡す', '심문 시작':'尋問開始', '증거 내밀기':'証拠をつきつける',
   '가방 건네주기':'かばんを渡す', '모순!':'矛盾！', '사건 요약':'事件のまとめ', '특징':'特徴', '없음':'なし',
   '처음에 맞힌 빈칸':'最初に正解した空欄', '처음에 맞힌 특징':'最初に当てた特徴', '다시 들을 문장':'もう一度聞く文', '사건에 나온 단어':'事件に出た単語',
-  '대답 듣기':'答えを聞く', '숫자 듣기':'数字を聞く', '이번 사건의 문법':'この事件の文法', '이번 사건의 열쇠':'この事件のカギ', '다른 문법 접기':'ほかの文法を閉じる',
+  '대답 듣기':'答えを聞く', '숫자 듣기':'数字を聞く', '이번 사건의 문법':'この事件の文法', '이번 사건의 열쇠':'この事件のカギ', '다른 문법':'ほかの文法',
   '모두 해제':'全部解除', '모두 저장':'全部保存', '문장 듣기':'文を聞く', '복습 닫기':'復習を閉じる', '저장 해제':'保存解除', '저장':'保存',
   '이 기기에서 질문을 재생할 수 없어요.':'この端末では質問を再生できません。', '살펴보기':'調べる',
   '증거를 기록하고 소지품에 넣었어요.':'証拠を記録して持ち物に入れました。', '증거를 노트에 기록했어요.':'証拠をノートに記録しました。',
@@ -19625,7 +19621,6 @@ const JA_RULES = [
   [/^(.+) 열기$/, (what) => `${jaOne(what)}を開ける`],
   [/^(.+) 크게 보기$/, (what) => `${jaOne(what)}を大きく見る`],
   [/^별 (\d+)개$/, (n) => `星${n}つ`],
-  [/^다른 문법 (\d+)개 보기$/, (n) => `ほかの文法を${n}つ見る`],
   [/^복습 (\d+) \/ (\d+)$/, (a, b) => `復習 ${a} / ${b}`],
   [/^(.+?)으?로 가기$/, (where) => `${jaOne(where)}へ行く`],
   [/^(.+)[와과] 대화$/, (who) => `${jaOne(who)}と話す`],
