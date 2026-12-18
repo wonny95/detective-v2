@@ -11,6 +11,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 3스테이지(꿀 도둑) 복습 단어 Gemini 녹음
+
+- 사용자 요청: "3스테이지 단어 이어서 녹음." 꿀 도둑(MONTAGE_CASE) 복습 단어 19개 중 1·2스테이지와 겹치지 않는 17개(bandage, scarf, face, shop, window, money, box, eyes, sign, awning, stripes, round, jars, witnesses, honey, counter, picture)를 Gemini Despina로 녹음해 `audio/words/*.mp3`를 바꿈(예전 Kokoro 녹음은 스크래치 백업).
+- 비용: 오디오 토큰 320, 약 ₩6. 오늘 Gemini TTS 요청 58+17 = 75/100(남은 25).
+- 확인: 17개 mp3 0.52–1.38초. 5176 갱신.
+- 다음: 4스테이지 이후 단어 녹음(사용자 지시가 있을 때). 남은 단어 265개.
+
 ## 2026-12-18 · Claude · (이 커밋) — 2스테이지(우산) 복습 단어 Gemini 녹음
 
 - 사용자 요청: "2스테이지 단어 이어서 녹음." 우산 복습 단어 27개 중 1스테이지와 겹치지 않는 24개(left, lost, dark blue, handle, gold, stars, inside, folding, no, pattern, what is it like?, umbrella, dark, village, hall, sunny, notes, pictures, board, pot, poster, festival, fabric, plain)를 `scripts/gemini-word-audio.js --case unclaimed-umbrella --only …`(Despina, gemini-3.8-flash-tts)로 녹음해 `audio/words/*.mp3`를 바꿈(예전 Kokoro 녹음은 저장소 밖 스크래치 백업).
