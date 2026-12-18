@@ -14806,12 +14806,13 @@ function playerDoll(id = playerAnimal(), outfit = playerOutfit()){
   if(outfit.top || outfit.bag) parts.splice(WARDROBE.findIndex(p => p.part === 'glasses'), 0, head);
   // the body: whole when nothing is worn over its drawn clothes; else the bare part and the drawn T-shirt, shorts and
   // sneakers (assets/characters/player/base/, scripts/cut-player-base-clothes.py), each cut to what is worn over it
-  const B = `assets/characters/player/base/${id}`, spanOf = part => CLOTH_CLIP[outfit[part]]?.span;
+  // (each path written out whole: the artifact and dist builds find pictures by their paths)
+  const spanOf = part => CLOTH_CLIP[outfit[part]]?.span;
   const body = outfit.top || outfit.bottom || outfit.shoes
-    ? `<img class="doll-body" src="${B}-rest.webp" alt="">` +
-      clipTo(`<img src="${B}-tee.webp" alt="">`, spanOf('top')) +
-      clipTo(clipTo(`<img src="${B}-shorts.webp" alt="">`, spanOf('bottom')), hemOf) +
-      clipTo(`<img src="${B}-shoes.webp" alt="">`, spanOf('shoes'))
+    ? `<img class="doll-body" src="assets/characters/player/base/${id}-rest.webp" alt="">` +
+      clipTo(`<img src="assets/characters/player/base/${id}-tee.webp" alt="">`, spanOf('top')) +
+      clipTo(clipTo(`<img src="assets/characters/player/base/${id}-shorts.webp" alt="">`, spanOf('bottom')), hemOf) +
+      clipTo(`<img src="assets/characters/player/base/${id}-shoes.webp" alt="">`, spanOf('shoes'))
     : `<img class="doll-body" src="${playerSrc(id)}" alt="">`;
   return `<span class="doll">${body}${parts.join('')}</span>`;
 }
