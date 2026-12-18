@@ -11,6 +11,12 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 6스테이지(레시피 상자) 단어 Gemini 녹음
+
+- 사용자 요청("6스테이지 단어 이어서 녹음"): 레시피 상자 복습 단어 35개 중 아직 Kokoro였던 31개(recipe, locked, word, five, note, lock, pages, spoons, rolling pin, wall, snowing, warm, apron, stove, minutes, wooden, password, letters, flour, sugar, eggs, milk, butter, cups, mix, bake, pour, melt, boil, lemon, cake)를 `scripts/gemini-word-audio.js --case recipe-box --only …`(Despina)로 녹음 → mp3. 31개 모두 됨, 약 ₩11. 예전 Kokoro mp3는 scratchpad `words-kokoro-backup2/`에. 길이만 확인(word 0.38초로 짧음), 귀로는 못 들음.
+- 오늘 Gemini 하루 한도(100번, 한국 시간 오후 5시에 새로 채워짐) 중 56번 씀, 약 44번 남음.
+- 다음: 사용자 지시 대기(남은 단어 녹음: 7스테이지 아기 고양이부터).
+
 ## 2026-12-18 · Claude · (이 커밋) — 장소 좌우 화살표 1.5배, 5스테이지 단어 Gemini 녹음
 
 - 사용자: "이 왔다갔다 버튼 너무 작게 들어간 것 같지 않음?" 장소의 좌우 화살표(`.room-arrow`)와 힌트의 가장자리 화살표(`.find-edge`)를 24px → 36px 높이, 누르는 자리 44 → 56px.
