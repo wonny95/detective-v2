@@ -5,7 +5,8 @@ CLOTH_CLIP lines to paste in:
           rows the piece covers, only what lies inside the piece's left and right edge stays; above and below, all
   hem   - for tops only: what is under a top (a bottom, the drawn shorts) shows only below its hem, so a skirt is not
           seen beside a coat (beside the sleeves, below the body's hem)
-  fit   - for long tops only: their width just above the hem; a wider bottom is narrowed into it
+  fit   - per top: c, the middle of its hem (%), and for each bottom wider than the hem where it comes out under
+          it, the factor that narrows it to exactly the hem's width (user requests 2026-12-18: skirt, then trousers)
   python scripts/fit-player-clips.py
 """
 import re, json
@@ -48,25 +49,47 @@ def hem(a, ox, oy, tuck=4):
     return 'polygon(' + ','.join(P) + ')'
 
 def fit(a, ox, oy):
-    # a long top (its hem below the knee line, LONG): how wide it is just above its hem, [left %, right %]; a bottom wider
-    # than that is narrowed into it (user request 2026-12-18: the skirt under the trench coat, cut flat at its sides)
-    aw, ah = a.size; px = a.load()
+    # every top: how wide its body is just above its hem, [left %, right %]; a bottom wider than that is narrowed into
+    # it (user requests 2026-12-18: the skirt under the trench coat, then under the vest and sweater, cut flat at its
+    # sides). Per row only the run of opaque pixels through the middle column counts, so sleeves and cuffs beside the
+    # hem are left out.
+    aw, ah = a.size; px = a.load(); m = aw // 2
     bot = max(y for y in range(ah) for x in range(0, aw, 3) if px[x, y] > 100)
-    if (oy + bot) / H * 100 < LONG: return None
-    best = max(((xs[0], xs[-1]) for y in range(bot - 35, bot - 8) for xs in [[x for x in range(aw) if px[x, y] > 100]] if xs), key=lambda r: r[1] - r[0])
-    return [round((ox + best[0] + 2) / W * 100, 2), round((ox + best[1] - 2) / W * 100, 2)]
-LONG = 84                # % of the doll's height
+    def run(y):
+        if px[m, y] <= 100: return None
+        l = m; r = m
+        while l > 0 and px[l - 1, y] > 100: l -= 1
+        while r < aw - 1 and px[r + 1, y] > 100: r += 1
+        return l, r
+    rows = [r for y in range(bot - 14, bot - 3) for r in [run(y)] if r]
+    best = max(rows, key=lambda r: r[1] - r[0])
+    return ox + best[0] + 2, ox + best[1] - 2, oy + bot   # doll px: left, right, hem row
+
+def width_at(a, ox, oy, y):
+    # a bottom's widest opaque run, doll px, a few rows under the given doll row (where it comes out below the hem)
+    aw, ah = a.size; px = a.load(); best = None
+    for yy in range(int(y - oy) + 2, int(y - oy) + 8):
+        if not 0 <= yy < ah: continue
+        xs = [x for x in range(aw) if px[x, yy] > 100]
+        if xs and (best is None or xs[-1] - xs[0] > best[1] - best[0]): best = (xs[0], xs[-1])
+    return best and (ox + best[0], ox + best[1])
 
 out = {}
 for id_, src, w, l, t in items:
     a, ox, oy = placed(src, float(w), float(l), float(t))
     out[id_] = {'span': span(a, ox, oy)}
+bottoms = [(id_, placed(src, float(w), float(l), float(t))) for id_, src, w, l, t in items if 'outfit/bottom' in src]
 for id_, src, w, l, t in items:
     if 'outfit/coat' in src or 'outfit/top' in src:
         a, ox, oy = placed(src, float(w), float(l), float(t))
         out[id_]['hem'] = hem(a, ox, oy)
-        fw = fit(a, ox, oy)
-        if fw: out[id_]['fit'] = fw
+        hl, hr, hy = fit(a, ox, oy)
+        # per bottom: how much narrower it must be where it comes out under the hem, and the middle to narrow about
+        ks = {}
+        for b, (ba, bx, by) in bottoms:
+            r = width_at(ba, bx, by, hy)
+            if r and r[1] - r[0] > hr - hl: ks[b] = round((hr - hl) / (r[1] - r[0]), 3)
+        if ks: out[id_]['fit'] = {'c': round((hl + hr) / 2 / W * 100, 2), **ks}
 for k, v in out.items():
     j = json.dumps(v, separators=(',', ':'))
     for key in ('span', 'hem', 'fit'): j = j.replace(f'"{key}"', key)
