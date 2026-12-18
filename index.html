@@ -9138,6 +9138,7 @@ function ask(qid){
   p.feedback = null;
   p.phase = 'record'; p.recording = qid;
   if(!p.order.includes(qid)) p.order.push(qid);
+  caseGuide.did('ask');   // the first case: a question asked is its guide's 질문을 누르면 done
   hideBubble();
   // Open the current question immediately, so the player can write while listening.
   S.view = S.cur;
@@ -18594,7 +18595,9 @@ const caseGuide = (() => {
     // glides from one to the other (see finish)
     { id:'again', text:'재생 버튼을 누르면 다시 들을 수 있어요.', tap:true, at:() => $('#sayBubble [data-say-again]'), when:() => !S.investigate },
     { id:'ko', text:'가 버튼을 누르면 우리말 해석을 볼 수 있어요.', tap:true, at:() => $('#sayBubble [data-say-ko]'), when:() => !S.investigate },
-    { id:'ask', text:'질문을 누르면 대답을 들을 수 있어요.', at:() => $('#askPanel [data-q]'),
+    // quick: shown the moment the questions come up, so the first one is not tapped before it; one asked before it showed
+    // counts as told (user report 2026-12-18: 버튼을 먼저 누르는 게 있는데 그다음 질문 버튼에서 튜토리얼이 뜸)
+    { id:'ask', quick:true, text:'질문을 누르면 대답을 들을 수 있어요.', at:() => $('#askPanel [data-q]'),
       when:() => !S.investigate && st().phase === 'choose' && !document.getElementById('app').classList.contains('notes-open') },
     { id:'replay', now:true, text:'잘 못 들었으면 다시 들어요.', tap:true, at:() => $('#replay'), when:() => recording() },
     // the speed chip beside it (user request 2026-12-14: 다시듣기 설명 이후 이 버튼도); any tap goes on, so the speed stays as it was
@@ -18751,6 +18754,7 @@ const caseGuide = (() => {
     const next = !ending && !covered() ? STEPS.find(x => !list.includes(x.id) && x.when() && seen(x.at()) && (x.now || !talking())) : null;
     if(step){ if(step !== next) hide(); else if(!gliding) place(); return; }
     if(!next){ since = 0; return; }
+    if(next.quick) return show(next);
     if(!since){ since = Date.now(); return; }
     if(Date.now() - since > 600) show(next);   // still so for a moment: not in the gap between a question and its answer
   }
@@ -18764,6 +18768,8 @@ const caseGuide = (() => {
       if(!KITE || !tick || !list || INTRO.every(id => list.includes(id))) return false;
       introWait = say; return true;
     },
+    // a step done by doing it before the guide told it (a question asked): not told afterwards
+    did(id){ const list = done(); if(KITE && tick && list && !list.includes(id)){ list.push(id); save(list); if(step?.id === id) hide(); } },
     // the first answer of the first case: kept silent while the guide is to tell the note (its lines show at once)
     holdNote(say){
       const list = done();
