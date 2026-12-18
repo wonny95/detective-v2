@@ -913,11 +913,28 @@ button.chip:disabled{cursor:default;box-shadow:none}
 /* the form's ▶ is pinned to the card's top right corner (user request), clear of the form however it wraps */
 .ck-key .gpattern .replay-q{position:absolute;top:2px;right:2px;width:34px;height:34px;margin:0}
 .rv-wsec{margin:4px 0 -4px;font-family:var(--f-display);font-weight:400;font-size:14px;color:var(--ink-soft)}
-.rv-word{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 10px;background:#FFFDF7;border:2px solid var(--line);border-radius:12px}
-.rv-word.kept{border-color:#9FBF9F;background:#F2F7EC}
-.rv-word .wword{font-family:var(--f-hand);font-weight:700;font-size:17px}
+.rv-word{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:0 4px;border:10px solid transparent;border-radius:0;
+  /* the case paper in nine parts (user pick 2 2026-12-18, design/review-word-meaning-frames.html); its side edges keep their
+     own proportions (10px auto, the top of the drawn edge): squeezed into a short row they bent (user report) */
+  --b9-tl:url(assets/ui/parts/b9/case-paper-tl.webp);--b9-t:url(assets/ui/parts/b9/case-paper-t.webp);--b9-tr:url(assets/ui/parts/b9/case-paper-tr.webp);--b9-l:url(assets/ui/parts/b9/case-paper-l.webp);--b9-c:url(assets/ui/parts/b9/case-paper-c.webp);--b9-r:url(assets/ui/parts/b9/case-paper-r.webp);--b9-bl:url(assets/ui/parts/b9/case-paper-bl.webp);--b9-b:url(assets/ui/parts/b9/case-paper-b.webp);--b9-br:url(assets/ui/parts/b9/case-paper-br.webp);
+  background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);
+  background-position:left top,right top,left bottom,right bottom,left 9px top 0,left 9px bottom 0,left 0 top 9px,right 0 top 9px,left 9px top 9px;
+  background-size:10px 10px,10px 10px,10px 10px,10px 10px,calc(100% - 18px) 10px,calc(100% - 18px) 10px,10px auto,10px auto,calc(100% - 18px) calc(100% - 18px);
+  background-repeat:no-repeat;background-origin:border-box;background-clip:border-box}
+.rv-word.kept{box-shadow:inset 0 0 0 999px rgba(159,191,159,.16)}   /* the saved row's green, over the paper */
+.rv-word[data-rv-open]{cursor:pointer}
+.rv-word .wword{font-family:var(--f-hand);font-weight:700;font-size:18px}
 .rv-word .wsay{display:block;font-size:12px;color:var(--ink-soft)}
-.rv-word .wko{display:block;margin-top:3px;font-size:13px;color:var(--berry)}
+.rv-word .wko{display:block;margin-top:3px;font-size:14px;color:var(--berry)}
+/* other meanings (WORD_SENSES, user request 2026-12-18 "처음보는 뜻이 있을 수도"): 뜻 +n by the word, the row opens on a tap */
+.rv-word .wmore{margin-left:6px;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--ink-soft);vertical-align:2px}
+.rv-word.open .wmore{color:var(--berry)}
+.rv-senses{grid-column:1 / -1;margin:8px 0 2px;padding:8px 0 0;border-top:1.5px dashed var(--line);list-style:none;font-size:14px;line-height:1.6}
+.rv-word:not(.open) .rv-senses{display:none}
+.rv-senses li{display:flex;gap:6px}
+.rv-senses .pos{flex:none;width:22px;color:var(--ink-soft)}
+.rv-senses .here{color:var(--berry);font-weight:700}
+.rv-senses .tag{margin-left:4px;font-size:11px;color:var(--ink-soft)}
 /* saving a word (user pick: a bookmark, stars already score the cases): an outline, filled once saved; as tall as the ▶ */
 .rv-word .keep{display:grid;place-items:center;flex:none;width:20px;height:32px;padding:0;border:0;background:none;cursor:pointer}   /* as wide as the bookmark: a 32px box left a wide gap after ▶ (user request 2026-12-07) */
 /* the drawn bookmark, as in the word book (user report 2026-12-07: the review page still had the line icon; assets/ui/study) */
@@ -7350,6 +7367,28 @@ const WORDS = {
   'go straight':['x','직진하다, 곧장 가다',null,'Go straight'], 'turn left':['x','왼쪽으로 돌다',null,'Turn left'], 'turn right':['x','오른쪽으로 돌다',null,'Turn right'],
   'across from':['x','~ 맞은편에, 건너편에'], 'on your right':['x','(가는 사람의) 오른쪽에'], 'on your left':['x','(가는 사람의) 왼쪽에'],
 };
+// A word's meanings in the dictionary, for 복습's 사건에 나온 단어 (user request 2026-12-18: "이 단어를 아는 줄 알았더니 처음보는
+// 뜻이 있을 수도"): [품사, 뜻, 1 = the meaning this game uses]. Only words with another common meaning (영한사전의 주요 뜻);
+// a word not here shows its one meaning as before. Filled case by case, the kite case first.
+const WORD_SENSES = {
+  wind:[['명', '바람', 1], ['동', '(실·태엽을) 감다 (발음 [와인드])']],
+  park:[['명', '공원', 1], ['동', '주차하다']],
+  long:[['형', '긴', 1], ['부', '오래, 오랫동안'], ['동', '간절히 바라다 (long for)']],
+  fall:[['동', '떨어지다, 넘어지다', 1], ['명', '가을 (미국)']],
+  tail:[['명', '꼬리', 1], ['명', '(동전의) 뒷면 (tails)']],
+  kite:[['명', '연', 1], ['명', '솔개 (새)']],
+  diamond:[['명', '마름모', 1], ['명', '다이아몬드 (보석)'], ['명', '(카드의) 다이아몬드']],
+  butterfly:[['명', '나비', 1], ['명', '접영 (수영)']],
+  star:[['명', '별', 1], ['명', '스타, 인기인'], ['동', '주연을 맡다']],
+  orange:[['형', '주황색의', 1], ['명', '오렌지 (과일)']],
+  blue:[['형', '파란색의', 1], ['형', '우울한']],
+  green:[['형', '초록색의', 1], ['형', '환경친화적인'], ['명', '잔디밭']],
+  short:[['형', '짧은', 1], ['형', '키가 작은'], ['형', '부족한 (be short of)']],
+  lamp:[['명', '가로등', 1], ['명', '램프, 등, 전등']],
+  glass:[['명', '유리', 1], ['명', '유리잔'], ['명', '안경 (glasses)']],
+  plant:[['명', '식물', 1], ['동', '(식물을) 심다'], ['명', '공장']],
+  leaves:[['명', '잎들 (leaf 여러 개)', 1], ['동', '떠나다, 두고 가다 (leave의 3인칭 단수)']]
+};
 // a case's own meaning of a word the other cases use otherwise (PACK.words: the lost kitten case's left is 왼쪽, not leave's past)
 if(PACK?.words) Object.assign(WORDS, PACK.words);
 // 노트의 단어 뜻 (user request: once a question is written down right, every word on the note can be tapped for its
@@ -12557,7 +12596,7 @@ function openReview(fromHome){
     nq:PACK?.numberQuiz && { at:0, ok:0, pick:null, items:PACK.numberQuiz.map(pair => {
       const say = pair[Math.random() < .5 ? 0 : 1]; return { say, show:Math.random() < .5 ? pair : [pair[1], pair[0]] }; }) },
     words, keep:new Set(kept ? words.filter(w => kept.includes(w.key)).map(w => w.key) : words.map(w => w.key)),
-    grammar, extraGrammarOpen:false, gmoreOpen:new Set() };
+    grammar, extraGrammarOpen:false, gmoreOpen:new Set(), openWords:new Set() };
   rv.gmoreOpen.add(reviewGrammar()[0]?.head);   // the first form's card starts open
   // a first review starts with no word kept: the player picks
   if(!fromHome && !kept) rv.keep.clear();
@@ -12673,9 +12712,11 @@ function renderReview(dir){
         const list = rv.words.filter(w => WORDS[w.key][0] === g);
         return !list.length ? '' : `<h3 class="rv-wsec">${label}</h3>` + list.map(w => {
           const [, ko, say] = WORDS[w.key], on = rv.keep.has(w.key);
-          return `<div class="rv-word${on ? ' kept' : ''}"><span><span class="wword">${esc(w.word)}</span>${say && say.toLowerCase() !== w.word.toLowerCase() ? `<span class="wsay">${esc(say)}</span>` : ''}<span class="wko">${esc(ko)}</span></span>
+          const senses = WORD_SENSES[w.key], open = senses && rv.openWords.has(w.key);
+          return `<div class="rv-word${on ? ' kept' : ''}${open ? ' open' : ''}"${senses ? ` data-rv-open="${esc(w.key)}" aria-expanded="${!!open}"` : ''}><span><span class="wword">${esc(w.word)}</span>${senses ? `<span class="wmore">뜻 +${senses.length - 1}</span>` : ''}${say && say.toLowerCase() !== w.word.toLowerCase() ? `<span class="wsay">${esc(say)}</span>` : ''}<span class="wko">${esc(ko)}</span></span>
             <button class="play-btn" type="button" data-rv-say="${esc(w.key)}" ${w.aud !== undefined ? (w.aud ? `data-rv-aud="${w.aud}"` : `data-rv-word="${esc(w.key)}"`) : w.mt ? `data-rv-mt="${w.ref}"` : w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="발음 듣기"></button>
-            ${keepButton('data-rv-keep', w.key, on)}</div>`;
+            ${keepButton('data-rv-keep', w.key, on)}${senses ? `<ul class="rv-senses">${senses.map(([pos, m, here]) =>
+              `<li><span class="pos">${esc(pos)}</span><span>${here ? `<span class="here">${esc(m)}</span><span class="tag">이 사건</span>` : esc(m)}</span></li>`).join('')}</ul>` : ''}</div>`;
         }).join('');
       }).join('');
     foot = `${prev}<button class="pill big" type="button" data-rv-done>완료</button>`;
@@ -12973,6 +13014,14 @@ $('#review').addEventListener('click', e => {
   if(e.target.closest('[data-rv-extra]')){
     rv.extraGrammarOpen = !rv.extraGrammarOpen;
     const scroll = $('#reviewCard .rv-body').scrollTop; renderReview(); $('#reviewCard .rv-body').scrollTop = scroll;
+    return;
+  }
+  // a word row with other meanings opens and closes (not on its ▶ or bookmark)
+  const openRow = !e.target.closest('button') && e.target.closest('.rv-word[data-rv-open]');
+  if(openRow){
+    const k = openRow.dataset.rvOpen, open = !rv.openWords.has(k);
+    if(open) rv.openWords.add(k); else rv.openWords.delete(k);
+    openRow.classList.toggle('open', open); openRow.setAttribute('aria-expanded', open);
     return;
   }
   const keep = e.target.closest('[data-rv-keep]');
