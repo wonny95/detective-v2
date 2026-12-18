@@ -318,6 +318,11 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .montage.view .mt-paper{height:auto;max-height:100%}
 .montage.view .mt-frame{flex:0 1 auto;aspect-ratio:var(--mt-ar)}   /* the picture's own shape (renderMontage), smaller on a short screen */
 .mt-paper{position:relative;display:flex;flex-direction:column;width:min(100%,380px);height:100%;padding:0 0 2px;box-sizing:border-box;border:20px solid transparent;filter:drop-shadow(0 8px 14px rgba(40,26,16,.32));/* the case paper (Poppy's poster card, the case page), in nine parts so it stretches (user request 2026-12-15) */--b9-tl:url(assets/ui/parts/b9/case-paper-tl.webp);--b9-t:url(assets/ui/parts/b9/case-paper-t.webp);--b9-tr:url(assets/ui/parts/b9/case-paper-tr.webp);--b9-l:url(assets/ui/parts/b9/case-paper-l.webp);--b9-c:url(assets/ui/parts/b9/case-paper-c.webp);--b9-r:url(assets/ui/parts/b9/case-paper-r.webp);--b9-bl:url(assets/ui/parts/b9/case-paper-bl.webp);--b9-b:url(assets/ui/parts/b9/case-paper-b.webp);--b9-br:url(assets/ui/parts/b9/case-paper-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left 19px top 0,left 19px bottom 0,left 0 top 19px,right 0 top 19px,left 19px top 19px;background-size:20px 20px,20px 20px,20px 20px,20px 20px,calc(100% - 38px) 20px,calc(100% - 38px) 20px,20px calc(100% - 38px),20px calc(100% - 38px),calc(100% - 38px) calc(100% - 38px);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;animation:item-show-in .3s cubic-bezier(.2,.9,.3,1.15) both}
+.montage.solid .mt-paper{border-width:30px;   /* the lost kitten poster: real paper with a gently rough edge and one pencil line
+  (user request 2026-12-18 "실제로 종이 느낌", Higgsfield job 38e751be, scripts/cut-poster-paper.py), 60 px parts drawn at 30 */
+  --b9-tl:url(assets/ui/parts/b9/poster-paper-tl.webp);--b9-t:url(assets/ui/parts/b9/poster-paper-t.webp);--b9-tr:url(assets/ui/parts/b9/poster-paper-tr.webp);--b9-l:url(assets/ui/parts/b9/poster-paper-l.webp);--b9-c:url(assets/ui/parts/b9/poster-paper-c.webp);--b9-r:url(assets/ui/parts/b9/poster-paper-r.webp);--b9-bl:url(assets/ui/parts/b9/poster-paper-bl.webp);--b9-b:url(assets/ui/parts/b9/poster-paper-b.webp);--b9-br:url(assets/ui/parts/b9/poster-paper-br.webp);
+  background-position:left top,right top,left bottom,right bottom,left 29px top 0,left 29px bottom 0,left 0 top 29px,right 0 top 29px,left 29px top 29px;
+  background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 58px) 30px,calc(100% - 58px) 30px,30px calc(100% - 58px),30px calc(100% - 58px),calc(100% - 58px) calc(100% - 58px)}
 .mt-paper.shake{animation:mt-shake .35s ease}
 @keyframes mt-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .mt-close{position:absolute;top:-32px;right:-30px;z-index:2}
@@ -18535,11 +18540,11 @@ const previewDeduced = () => {
 };
 /* ---------- 찾는 아이 전단 (PACK.items.poster) ---------- */
 /* The lost kitten case's poster in 소지품 (design/case-lost-child.md 6절): Poppy's own parts (assets/poster/<part>-0.webp,
-   as matched on PACK.montage) put together on a card. The card is the game's own case paper (assets/ui/case-page-paper.webp,
-   user pick 2026-12-11), drawn in nine pieces so its hand-drawn edge keeps its width on the taller poster. */
+   as matched on PACK.montage) put together on a card. The card is real paper with a gently rough pencil edge (assets/ui/poster-paper.webp,
+   user request 2026-12-18; was the case paper), drawn in nine pieces so its edge keeps its width on the taller poster. */
 const POSTER_W = 600, POSTER_H = 960, POSTER_KIT = [127, 118, .85], posterImg = {};   // the kitten's place and size on the card
 let posterMade = '';
-if(KITTEN) Object.entries({ paper:'assets/ui/case-page-paper.webp', fur:'assets/poster/fur-0.webp', hat:'assets/poster/hat-0.webp', scarf:'assets/poster/scarf-0.webp' })
+if(KITTEN) Object.entries({ paper:'assets/ui/poster-paper.webp', fur:'assets/poster/fur-0.webp', hat:'assets/poster/hat-0.webp', scarf:'assets/poster/scarf-0.webp' })
   .forEach(([k, src]) => { posterImg[k] = new Image(); posterImg[k].src = src; });
 function paper9(g, im, W, H, k = 70){ const w = im.naturalWidth, h = im.naturalHeight, sx = [0, k, w - k, w], sy = [0, k, h - k, h], dx = [0, k, W - k, W], dy = [0, k, H - k, H];
   for(let i = 0; i < 3; i++) for(let j = 0; j < 3; j++) g.drawImage(im, sx[i], sy[j], sx[i + 1] - sx[i], sy[j + 1] - sy[j], dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j]); }
@@ -18549,8 +18554,8 @@ function posterSrc(){
   if(![paper, fur, hat, scarf].every(im => im?.complete && im.naturalWidth)) return '';
   const c = document.createElement('canvas'); c.width = POSTER_W; c.height = POSTER_H;
   const g = c.getContext('2d'), [kx, ky, k] = POSTER_KIT, x = 0, y = 0;
-  { const z = 2.6, p = document.createElement('canvas'); p.width = POSTER_W / z; p.height = POSTER_H / z;   // drawn small and enlarged, so its thin
-    paper9(p.getContext('2d'), paper, p.width, p.height, 40); g.drawImage(p, 0, 0, POSTER_W, POSTER_H); }   // hand-drawn edge still shows on the small card
+  { const z = 1.6, p = document.createElement('canvas'); p.width = POSTER_W / z; p.height = POSTER_H / z;   // drawn small and enlarged, so its thin
+    paper9(p.getContext('2d'), paper, p.width, p.height, 40); g.drawImage(p, 0, 0, POSTER_W, POSTER_H); }   // pencil edge still shows on the small card (real paper, user request 2026-12-18)
   g.save(); g.translate(kx, ky); g.scale(k, k);
   g.drawImage(fur, x, y);
   const sw = scarf.naturalWidth * POSTER_SCARF.s, sh = scarf.naturalHeight * POSTER_SCARF.s;

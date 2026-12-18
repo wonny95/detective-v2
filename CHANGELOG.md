@@ -11,6 +11,15 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 아기 고양이 전단 종이: 둥근 테두리 → 실제 종이 느낌
+
+- 사용자 요청: "전단지 만드는 스테이지에 사용된 프레임 수정… 둥근 테두리보단 실제로 종이 느낌이 더 살아있게, 힉스필드 나노바나나3로 한장만." Higgsfield nano_banana_3 2K 세 번(각 약 0.75 크레딧): ① 72b60183 찢긴 종이 → "너무 찢은 느낌, 더 밝게, 9등분 고려" ② dbfb57f7 밝은 종이지만 안쪽 선이 한 줄 더 → "찢긴 느낌 다 없애라는 건 아니었는데… 안쪽 선 없이" ③ 38e751be 살짝 거친 가장자리 + 갈색 연필선 한 줄, 밝은 아이보리 → "이걸로 바꿔줘".
+- 새 스크립트 `scripts/cut-poster-paper.py`: 마젠타를 풀어내 자르고(가장자리 분홍 번짐 없앰) `assets/ui/poster-paper.webp`(600폭)와 9조각 `assets/ui/parts/b9/poster-paper-*.webp`(800폭에서 60px 모서리)를 만듦. 원본 `assets/ui/poster-paper-v3-higgsfield-original.png`.
+- 전단 만드는 화면(`.montage.solid .mt-paper`, 아기 고양이 사건만; 꿀 도둑 몽타주는 그대로): 9조각을 30px 모서리로. 소지품의 완성된 전단 카드(`posterSrc`): 같은 종이를 9조각으로 그려 1.6배로 키움(작은 카드에서도 연필선이 보이게).
+- 확인(5177 아기 고양이): 전단 만드는 화면 모서리·아래 가장자리 곧게 이어짐, 소지품 전단 카드에 새 종이와 포피, 콘솔 오류 없음, 인라인 스크립트 검사 ok 2. 5176 갱신.
+- 안 쓰는 시도 그림 `poster-paper-higgsfield-original.png`(①)·`poster-paper-v2-higgsfield-original.png`(②)는 커밋하지 않음(지울지 사용자 확인).
+- 다음: 사용자 지시 대기.
+
 ## 2026-12-18 · Claude · (이 커밋) — 4스테이지(화단) 복습 단어 Gemini 녹음
 
 - 사용자 요청: "4스테이지 단어 이어서 녹음." 화단 복습 단어 중 앞 스테이지와 겹치지 않는 12개(flowers, flower, pollen, allergy, ball, sneezed, broken, mark, soil, water, grass, smell)를 Gemini Despina로 녹음해 `audio/words/*.mp3`를 바꿈(예전 Kokoro 녹음은 스크래치 백업).
