@@ -11,6 +11,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 장소 좌우 화살표 1.5배, 5스테이지 단어 Gemini 녹음
+
+- 사용자: "이 왔다갔다 버튼 너무 작게 들어간 것 같지 않음?" 장소의 좌우 화살표(`.room-arrow`)와 힌트의 가장자리 화살표(`.find-edge`)를 24px → 36px 높이, 누르는 자리 44 → 56px.
+- 사용자 요청("5스테이지에 나오는 단어도 할 수 있는데까지 녹음 진행하자"): 발렌타인 초콜릿 복습 단어 32개 중 아직 Kokoro였던 25개(chocolates, students, wrong, eight, each, some, squares, others, suzy's, thirty-two, student, hearts, order, class, books, pretty, paper, gift, classroom, square, shapes, chocolate, shelf, kitchen, door)를 `scripts/gemini-word-audio.js --case valentine-chocolate --only …`(Despina)로 녹음 → mp3. 25개 모두 됨(하루 한도 걸리지 않음), 약 ₩10. 예전 Kokoro mp3는 scratchpad `words-kokoro-backup2/`에. 길이만 확인했고 귀로는 못 들음(pretty 0.37초로 짧음).
+- 확인(5177 화단 사건 정원): 화살표 56×36으로 양쪽에 보임, 인라인 스크립트 검사 ok 2. 5176 갱신.
+- 다음: 사용자 지시 대기(남은 단어 녹음: 6스테이지 레시피 상자부터).
+
 ## 2026-12-18 · Claude · (이 커밋) — 철자 쓰기 미니게임: 정답 줄의 COMPLETE 도장 뺌
 
 - 사용자 요청: "단어 스펠링 맞추는 미니게임에서 컴플릿 도장 삭제". 철자 쓰기에서 단어를 맞히면 나오던 줄이 도장 + "잘했어요!"였는데, 도장을 빼고 "잘했어요!"만(`swCheck`), `.sw-fb img` CSS도 지움. 사건 복습 첫 장의 COMPLETE 도장은 그대로.
