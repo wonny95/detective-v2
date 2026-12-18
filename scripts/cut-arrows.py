@@ -26,7 +26,12 @@ for name, box in BOXES.items():
     # clips its filter, user report 2026-12-18 "아직도 잘려있음")
     from PIL import ImageFilter
     W = Image.new('RGBA', (part.width + 20, part.height + 20), (0, 0, 0, 0)); W.paste(part, (10, 10))
-    edge = W.split()[3].point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(0.8))
+    # a round spread (a square MaxFilter made the white flat at the arrow's tip, as if cut, user report 2026-12-18)
+    A = np.asarray(W.split()[3]) > 40; D = np.zeros_like(A); R = 6
+    for dy in range(-R, R + 1):
+        for dx in range(-R, R + 1):
+            if dx * dx + dy * dy <= R * R + 1: D |= np.roll(np.roll(A, dy, 0), dx, 1)
+    edge = Image.fromarray((D * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
     white = Image.new('RGBA', W.size, (255, 255, 255, 0)); white.putalpha(edge)
     white.alpha_composite(W); part = white
     part.save(OUT + name + '.webp', quality=90); print(name, part.size)
