@@ -15,7 +15,7 @@
   - 핀: No, it's not mine. Mine is plain. / 아니, 내 거 아니야. 내 건 민무늬야.
   - 테스: No, it's not mine. Mine is dark blue inside. / 아니, 내 거 아니야. 내 건 안쪽이 남색이야.
   - 루비: Yes, it's mine! Gold stars, and it's gold inside too. (기존 녹음) → 결말 시작.
-- **결말**: (토이 네스트) 탐정 Here you go. → `우산 건네주기` → 루비 **So I left it at the village hall! Thank you, Detective.** / 회관에 두고 왔구나! 고마워, 탐정. → 생각 "엘라에게 알려 주자." · `Village Hall로 가기` → 탐정 I gave the umbrella back to Ruby. → 엘라 Wonderful! Thank you for your help, Detective. → 복습.
+- **결말**: (토이 네스트) 탐정 Here you go. → `우산 건네주기` → 루비 **So I left it at the village hall! Thank you, Detective.** / 회관에 두고 왔구나! 고마워, 탐정. → (같은 회관이라 생각·이동 없이 바로, 2026-12-18 사용자 요청) 탐정 I gave the umbrella back to Ruby. → 엘라 Wonderful! Thank you for your help, Detective. → 복습.
 - **우산 건네받기(2026-11-18 사용자 요청)**: 엘라의 "Of course. Here you go."와 함께 엘라가 접힌 우산을 양손에 들고 내미는 그림(`ella-give.png`)으로 바뀌고, 엘라 손 위의 우산을 눌러야 소지품에 들어온다(그때까지 질문은 숨음). 누르면 원래 모습으로 돌아오고 우산 확대 조사가 열린다. 회관 우산꽂이의 우산은 엘라가 들고 있는 동안 비어 보인다.
 - **핀의 우산은 접이식(2026-11-18 사용자 결정: 세 우산이 다 비슷함)**: f1 대답 **Mine is a small folding umbrella. It's dark blue.** / 내 거는 작은 접이식 우산이야. 남색이야. 노트: Finn's umbrella: a small [folding] umbrella · It's [dark blue]. (2026-12-18 사용자 요청: 빈칸만 남은 줄에 들리는 말 It has/It's를 살림) 건네기 거절 **No, it's not mine. Mine is a folding umbrella.** / 아니, 내 거 아니야. 내 건 접이식 우산이야. f2(무늬 없음)는 그대로. 테스·루비는 그대로라 안감 색으로 가르는 단서는 유지된다.
 - **건네기 알림과 버튼(2026-11-18 사용자 요청)**: 세 사람의 특징 질문을 모두 적고 우산을 가지고 있으면 탐정 생각 **Let's give the umbrella back to its owner.** / 우산을 주인에게 돌려주자. (어디로 갈지만 말하고 주인은 말하지 않음). 세 사람에게 다시 말을 걸면 질문 대신 초록 버튼 **Finn에게 우산 주기 · Tess에게 우산 주기 · Ruby에게 우산 주기**가 나오고, 누르면 탐정이 "Is this umbrella yours?"라고 묻는다(그 뒤는 위와 같음). 탐정 생각 녹음(`detective-think-give.mp3`)은 아직 없음.
@@ -359,7 +359,7 @@ Q1은 비 때문에 실내로 옮긴 바자회를 확인해 토이 네스트를 
 | 토이 네스트 · 루비 앞 | 탐정 | Ruby, I found this at the village hall. Is this umbrella yours? | 루비, 회관에서 이걸 찾았어. 이 우산 네 거야? | |
 | 토이 네스트 | 루비 | Yes, it's mine! Gold stars, and it's gold inside too. | 응, 내 거야! 금빛 별에 안쪽도 금빛이야. | 겉무늬와 안감으로 잃어버린 자기 우산임을 확인 |
 | 토이 네스트 | 탐정 | Here you go. | 여기 있어. | 우산을 소지품에서 골라 건네기 |
-| 토이 네스트 | 루비 | So I left it at the bazaar! Thank you, Detective. | 바자회에 두고 왔구나! 고마워, 탐정. | 반환 완료. 생각 “엘라에게 알려 주자.” · `Village Hall로 가기` |
+| 토이 네스트 | 루비 | So I left it at the bazaar! Thank you, Detective. | 바자회에 두고 왔구나! 고마워, 탐정. | 반환 완료. 바로 엘라에게 보고(생각 “엘라에게 알려 주자.”는 2026-12-18 사용자 요청으로 뺌) |
 | 회관 · 의뢰인 보고 | 탐정 | I gave the umbrella back to Ruby. | 루비에게 우산을 돌려줬어. | 반환 완료 뒤에만 말할 수 있음 |
 | 회관 | 엘라 | Wonderful! Thank you for your help, Detective. | 잘됐다! 도와줘서 고마워, 탐정. | 이 대사 뒤 사건 완료·복습 |
 
