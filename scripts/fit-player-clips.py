@@ -5,6 +5,7 @@ CLOTH_CLIP lines to paste in:
           rows the piece covers, only what lies inside the piece's left and right edge stays; above and below, all
   hem   - for tops only: what is under a top (a bottom, the drawn shorts) shows only below its hem, so a skirt is not
           seen beside a coat (beside the sleeves, below the body's hem)
+  fit   - for long tops only: their width just above the hem; a wider bottom is narrowed into it
   python scripts/fit-player-clips.py
 """
 import re, json
@@ -46,6 +47,16 @@ def hem(a, ox, oy, tuck=4):
     P = [pt(0, cols[0][1])] + [pt(x, y) for x, y in cols] + [pt(W, cols[-1][1]), '100% 100%', '0% 100%']
     return 'polygon(' + ','.join(P) + ')'
 
+def fit(a, ox, oy):
+    # a long top (its hem below the knee line, LONG): how wide it is just above its hem, [left %, right %]; a bottom wider
+    # than that is narrowed into it (user request 2026-12-18: the skirt under the trench coat, cut flat at its sides)
+    aw, ah = a.size; px = a.load()
+    bot = max(y for y in range(ah) for x in range(0, aw, 3) if px[x, y] > 100)
+    if (oy + bot) / H * 100 < LONG: return None
+    best = max(((xs[0], xs[-1]) for y in range(bot - 35, bot - 8) for xs in [[x for x in range(aw) if px[x, y] > 100]] if xs), key=lambda r: r[1] - r[0])
+    return [round((ox + best[0] + 2) / W * 100, 2), round((ox + best[1] - 2) / W * 100, 2)]
+LONG = 84                # % of the doll's height
+
 out = {}
 for id_, src, w, l, t in items:
     a, ox, oy = placed(src, float(w), float(l), float(t))
@@ -54,5 +65,9 @@ for id_, src, w, l, t in items:
     if 'outfit/coat' in src or 'outfit/top' in src:
         a, ox, oy = placed(src, float(w), float(l), float(t))
         out[id_]['hem'] = hem(a, ox, oy)
+        fw = fit(a, ox, oy)
+        if fw: out[id_]['fit'] = fw
 for k, v in out.items():
-    print(f"  {k}:{json.dumps(v, separators=(',', ':')).replace(chr(34) + 'span' + chr(34), 'span').replace(chr(34) + 'hem' + chr(34), 'hem')},")
+    j = json.dumps(v, separators=(',', ':'))
+    for key in ('span', 'hem', 'fit'): j = j.replace(f'"{key}"', key)
+    print(f"  {k}:{j},")
