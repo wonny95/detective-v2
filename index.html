@@ -935,7 +935,8 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .rv-senses li{display:flex;gap:6px}
 .rv-senses .pos{flex:none;width:22px;color:var(--ink-soft)}
 .rv-senses .here{color:var(--berry);font-weight:700}
-.rv-senses .tag{margin-left:4px;font-size:11px;color:var(--ink-soft)}
+/* the meaning the case used: its line on a soft honey ground, no 이 사건 tag (user pick C 2026-12-18, design mockup since deleted) */
+.rv-senses li.on{margin:0 -6px;padding:0 6px;border-radius:6px;background:rgba(242,207,115,.28)}
 /* saving a word (user pick: a bookmark, stars already score the cases): an outline, filled once saved; as tall as the ▶ */
 .rv-word .keep{display:grid;place-items:center;flex:none;width:32px;height:32px;margin-left:-3px;padding:0;border:0;background:url(assets/ui/buttons/round-cream.webp) center/100% no-repeat;cursor:pointer}
 /* the drawn bookmark, as in the word book (user report 2026-12-07: the review page still had the line icon; assets/ui/study) */
@@ -12723,7 +12724,7 @@ function renderReview(dir){
           return `<div class="rv-word${on ? ' kept' : ''}${open ? ' open' : ''}"${senses ? ` data-rv-open="${esc(w.key)}" aria-expanded="${!!open}"` : ''}><span><span class="wword">${esc(w.word)}</span>${senses ? `<span class="wmore">뜻 +${senses.length - 1}</span>` : ''}${say && say.toLowerCase() !== w.word.toLowerCase() ? `<span class="wsay">${esc(say)}</span>` : ''}<span class="wko">${esc(ko)}</span></span>
             <button class="play-btn" type="button" data-rv-say="${esc(w.key)}" ${w.aud !== undefined ? (w.aud ? `data-rv-aud="${w.aud}"` : `data-rv-word="${esc(w.key)}"`) : w.mt ? `data-rv-mt="${w.ref}"` : w.question ? `data-rv-question="${w.ref}"` : `data-rv-sent="${w.ref}" data-sent="${w.sent}"`} aria-label="발음 듣기"></button>
             ${keepButton('data-rv-keep', w.key, on)}${senses ? `<ul class="rv-senses">${senses.map(([pos, m, here]) =>
-              `<li><span class="pos">${esc(pos)}</span><span>${here ? `<span class="here">${esc(m)}</span><span class="tag">이 사건</span>` : esc(m)}</span></li>`).join('')}</ul>` : ''}</div>`;
+              `<li${here ? ' class="on"' : ''}><span class="pos">${esc(pos)}</span><span${here ? ' class="here"' : ''}>${esc(m)}</span></li>`).join('')}</ul>` : ''}</div>`;
         }).join('');
       }).join('');
     foot = `${prev}<button class="pill big" type="button" data-rv-done>완료</button>`;
