@@ -17,7 +17,7 @@
   - 루비: Yes, it's mine! Gold stars, and it's gold inside too. (기존 녹음) → 결말 시작.
 - **결말**: (토이 네스트) 탐정 Here you go. → `우산 건네주기` → 루비 **So I left it at the village hall! Thank you, Detective.** / 회관에 두고 왔구나! 고마워, 탐정. → 생각 "엘라에게 알려 주자." · `Village Hall로 가기` → 탐정 I gave the umbrella back to Ruby. → 엘라 Wonderful! Thank you for your help, Detective. → 복습.
 - **우산 건네받기(2026-11-18 사용자 요청)**: 엘라의 "Of course. Here you go."와 함께 엘라가 접힌 우산을 양손에 들고 내미는 그림(`ella-give.png`)으로 바뀌고, 엘라 손 위의 우산을 눌러야 소지품에 들어온다(그때까지 질문은 숨음). 누르면 원래 모습으로 돌아오고 우산 확대 조사가 열린다. 회관 우산꽂이의 우산은 엘라가 들고 있는 동안 비어 보인다.
-- **핀의 우산은 접이식(2026-11-18 사용자 결정: 세 우산이 다 비슷함)**: f1 대답 **Mine is a small folding umbrella. It's dark blue.** / 내 거는 작은 접이식 우산이야. 남색이야. 노트: Finn's umbrella: a small [folding] umbrella · [dark blue]. 건네기 거절 **No, it's not mine. Mine is a folding umbrella.** / 아니, 내 거 아니야. 내 건 접이식 우산이야. f2(무늬 없음)는 그대로. 테스·루비는 그대로라 안감 색으로 가르는 단서는 유지된다.
+- **핀의 우산은 접이식(2026-11-18 사용자 결정: 세 우산이 다 비슷함)**: f1 대답 **Mine is a small folding umbrella. It's dark blue.** / 내 거는 작은 접이식 우산이야. 남색이야. 노트: Finn's umbrella: a small [folding] umbrella · It's [dark blue]. (2026-12-18 사용자 요청: 빈칸만 남은 줄에 들리는 말 It has/It's를 살림) 건네기 거절 **No, it's not mine. Mine is a folding umbrella.** / 아니, 내 거 아니야. 내 건 접이식 우산이야. f2(무늬 없음)는 그대로. 테스·루비는 그대로라 안감 색으로 가르는 단서는 유지된다.
 - **건네기 알림과 버튼(2026-11-18 사용자 요청)**: 세 사람의 특징 질문을 모두 적고 우산을 가지고 있으면 탐정 생각 **Let's give the umbrella back to its owner.** / 우산을 주인에게 돌려주자. (어디로 갈지만 말하고 주인은 말하지 않음). 세 사람에게 다시 말을 걸면 질문 대신 초록 버튼 **Finn에게 우산 주기 · Tess에게 우산 주기 · Ruby에게 우산 주기**가 나오고, 누르면 탐정이 "Is this umbrella yours?"라고 묻는다(그 뒤는 위와 같음). 탐정 생각 녹음(`detective-think-give.mp3`)은 아직 없음.
 - **새 녹음 5줄**(감정 happy, Higgsfield 웹): ella-e1, tess-hello3, tess-give, finn-give, ruby-end2v. 목록은 `case-02-unclaimed-umbrella-recording.md`의 **녹음 필요**. 탐정의 "Is this umbrella yours?"는 기존 녹음(`detective-end-ruby1-yours.mp3`)을 복사해 쓴다.
 - **튜토리얼**: 소풍 그림 그대로 둔다(사용자 결정: 튜토리얼 팝업은 나중에 다시 정함).
@@ -219,7 +219,7 @@ e2는 조사 전에도 물을 수 있으므로 this/that 대신 it으로 묻는�
 
 | ID | 질문 / 해석 | 대답 / 해석 | 노트 빈칸 | 단어 카드 | 채점 뒤 해금 |
 |---|---|---|---|---|---|
-| finn:f1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Finn's umbrella: [dark blue]<br>• [blue] [handle] | dark blue · white · blue · red · handle · star | 없음 |
+| finn:f1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Finn's umbrella: [dark blue]<br>• It has a [blue] [handle] | dark blue · white · blue · red · handle · star | 없음 |
 | finn:f2 | What pattern is on your umbrella? / 네 우산에는 어떤 무늬가 있어? | Mine has no pattern. It's plain. / 내 거는 무늬가 없어. 민무늬야. | • Finn's umbrella: [no] [pattern]<br>• [plain] | no · gold · pattern · stars · plain · small | 없음 |
 
 사용자 결정: 핀에게도 테스·루비와 같은 무늬 질문을 한다(탐정이 실물의 별무늬를 먼저 말하지 않게).
@@ -229,7 +229,7 @@ e2는 조사 전에도 물을 수 있으므로 this/that 대신 it으로 묻는�
 | ID | 질문 / 해석 | 대답 / 해석 | 노트 빈칸 | 단어 카드 | 채점 뒤 해금 |
 |---|---|---|---|---|---|
 | tess:t0 | It rained that day. Did you bring an umbrella? / 그날 비가 왔잖아. 우산 가져왔어? | Yes. But I often lend mine to friends. I'm not sure where it is now. / 응. 그런데 친구들에게 우산을 자주 빌려줘서, 지금 어디 있는지 잘 모르겠어. | • Tess brought his umbrella that day<br>• Tess's habit: to [lend] his umbrella to friends<br>• not sure [where] his umbrella is now | lend · borrow · where · when | 없음 · 채점 뒤 t1–t5 표시 |
-| tess:t1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Tess's umbrella: [dark blue]<br>• [blue] [handle] | dark blue · black · blue · red · handle · bottle | 없음 |
+| tess:t1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Tess's umbrella: [dark blue]<br>• It has a [blue] [handle] | dark blue · black · blue · red · handle · bottle | 없음 |
 | tess:t2 | What pattern is on your umbrella? / 네 우산에는 어떤 무늬가 있어? | Mine has gold stars. / 내 거에는 금빛 별무늬가 있어. | • Tess's umbrella: [gold] [stars] | gold · silver · stars · stripes | 없음 |
 | tess:t3 | What color is your umbrella inside? / 네 우산 안쪽은 무슨 색이야? | Mine is dark blue inside. / 내 거는 안쪽이 남색이야. | • Tess's umbrella: [dark blue] [inside] | dark blue · gold · inside · outside | 없음 |
 | tess:t4 | Who else was at the bazaar? / 바자회에 또 누가 있었어? | Ask Ruby, too. She works here. We were at the bazaar together. / 루비한테도 물어봐. 여기서 일하는 친구야. 그날 바자회에 함께 있었어. | • ask [Ruby]<br>• Ruby works at Toy Nest (“[here]”)<br>• Tess and Ruby were at the bazaar [together] | Ruby · Finn · here · there · together · alone | 루비 발견 · 토이 네스트의 새 대화 상대 |
@@ -245,7 +245,7 @@ t5는 우산을 찾는 핀에게 문의할 이유와 만날 장소를 알려 준
 
 | ID | 질문 / 해석 | 대답 / 해석 | 노트 빈칸 | 단어 카드 | 채점 뒤 해금 |
 |---|---|---|---|---|---|
-| ruby:r1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Ruby's umbrella: [dark blue]<br>• [blue] [handle] | dark blue · black · blue · red · handle · star | 없음 |
+| ruby:r1 | What is your umbrella like? / 네 우산은 어떻게 생겼어? | Mine is dark blue. It has a blue handle. / 내 거는 남색이야. 파란 손잡이가 있어. | • Ruby's umbrella: [dark blue]<br>• It has a [blue] [handle] | dark blue · black · blue · red · handle · star | 없음 |
 | ruby:r2 | What pattern is on your umbrella? / 네 우산에는 어떤 무늬가 있어? | Mine has gold stars. / 내 거에는 금빛 별무늬가 있어. | • Ruby's umbrella: [gold] [stars] | gold · silver · stars · stripes | 없음 |
 | ruby:r3 | What color is your umbrella inside? / 네 우산 안쪽은 무슨 색이야? | Mine is gold inside. / 내 거는 안쪽이 금빛이야. | • Ruby's umbrella: [gold] [inside] | gold · dark blue · inside · outside | 없음 |
 
