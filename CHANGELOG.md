@@ -11,6 +11,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 1스테이지 단어 33개를 Gemini Despina로 다시 녹음
+
+- 사용자 요청: "단어 발음들이 부정확한것 같은데… 예습에 쓰인 문장 녹음처럼 단어도 진행하면 비용이 얼마나 들까?" → "1스테이지부터 진행해줘." 예습 녹음과 같은 `gemini-3.8-flash-tts` Despina.
+- 새 스크립트 `scripts/gemini-word-audio.js --case <사건 id> [--only a,b]`: 그 사건 복습 단어(노트 빈칸·표현·reviewWords·caseWords 중 `WORDS`에 있는 것)를 단어만 보내 녹음, `audio/words/<파일>.wav`로 저장(그 뒤 `wav-to-mp3.js audio/words`). 표현은 카드 글자에서 ~를 뺀 말(What color?). 분당·하루 제한은 예습 스크립트처럼 기다림.
+- 사라진 연 33개(wind, park, bird, red, yellow, two, long, What's wrong?, fall, look like, What color?, tail, big, trees와 caseWords 19개)를 Kokoro 녹음 위에 덮어씀. 길이 0.33(blue)–1.24초(look like). 오디오 토큰 607, 약 ₩11. 오늘 3.8 사용 33/100.
+- 확인(5177 연 복습): What's wrong?·blue·diamond·look like ▶가 새 파일(길이 일치) 재생, 오류 없음. 앞부분이 바로 소리로 시작하는 클립이 있으나 예습 클립(is-has-1)도 같음. 귀로 듣지는 않음. 예전 Kokoro mp3는 scratchpad `words-kokoro-backup/`, Gemini wav 원본은 `gemini-wav/`(저장소 밖, 임시). 5176 갱신.
+- 다음: 사용자가 1스테이지 소리를 듣고 괜찮으면 다음 사건부터 하루 100개 안에서 같은 스크립트로(`--case <id>`).
+
 ## 2026-12-18 · Claude · (이 커밋) — 다른 사건 복습에도 사건에서 들은 단어 추가
 
 - 사용자 요청: "다른 사건도 진행." 1스테이지와 같은 기준: 사건 대사(탐정의 조사 대사, 인물의 대답)에서 실제로 들리는 명사·형용사 중심으로 사건마다 `caseWords`를 넣음(레시피·연은 기존 목록에 덧붙임). 이름, 기능어, 단어 보기에만 있는 단어는 뺌. 도서관 사건(case01)은 이미 48개라 손대지 않음.
