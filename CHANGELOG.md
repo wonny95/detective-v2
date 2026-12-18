@@ -17,7 +17,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 새 스크립트 `scripts/cut-poster-paper.py`: 마젠타를 풀어내 자르고(가장자리 분홍 번짐 없앰) `assets/ui/poster-paper.webp`(600폭)와 9조각 `assets/ui/parts/b9/poster-paper-*.webp`(800폭에서 60px 모서리)를 만듦. 원본 `assets/ui/poster-paper-v3-higgsfield-original.png`.
 - 전단 만드는 화면(`.montage.solid .mt-paper`, 아기 고양이 사건만; 꿀 도둑 몽타주는 그대로): 9조각을 30px 모서리로. 소지품의 완성된 전단 카드(`posterSrc`): 같은 종이를 9조각으로 그려 1.6배로 키움(작은 카드에서도 연필선이 보이게).
 - 확인(5177 아기 고양이): 전단 만드는 화면 모서리·아래 가장자리 곧게 이어짐, 소지품 전단 카드에 새 종이와 포피, 콘솔 오류 없음, 인라인 스크립트 검사 ok 2. 5176 갱신.
-- 안 쓰는 시도 그림 `poster-paper-higgsfield-original.png`(①)·`poster-paper-v2-higgsfield-original.png`(②)는 커밋하지 않음(지울지 사용자 확인).
+- 안 쓰는 시도 그림 `poster-paper-higgsfield-original.png`(①)·`poster-paper-v2-higgsfield-original.png`(②)는 커밋하지 않고, 사용자 승인("휴지통으로 보내줘") 뒤 휴지통으로.
 - 다음: 사용자 지시 대기.
 
 ## 2026-12-18 · Claude · (이 커밋) — 4스테이지(화단) 복습 단어 Gemini 녹음
