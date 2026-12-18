@@ -11,6 +11,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 1스테이지 복습에 사건에서 들은 단어 추가
+
+- 사용자 요청: "복습페이지에서 사건에 나온 단어가 너무 부족해 … 다이아몬드 스타 등등 … 1스테이지에서 진행 하지만 재생버튼을 누르면 그 단어가 나온 대사 녹음이 진행되는게 아니라 무료프로그램으로 녹음 진행해서 넣기." 원인: 복습 단어는 노트 빈칸 정답·표현·`reviewWords`/`caseWords`만 가져오고, 연 사건엔 추가 목록이 없었으며 diamond 등은 `WORDS`에 뜻도 없었음.
+- 연 사건에 `caseWords` 19개: 다른 연과 공원 물건을 설명하는 탐정 대사에서 들은 단어(kite, diamond, butterfly, star, purple, pink, orange, blue, green, short, bench, brown, lamp, tall, glass, plant, leaves, fence, pointy). 단어 보기에만 있고 들리지 않는 단어(rain, snow, fish 등)는 넣지 않음. 새 단어 13개를 `WORDS`에 뜻과 함께 추가하고, Kokoro(af_heart, `scripts/kokoro-word-audio.py`)로 단어만 녹음해 `audio/words/*.mp3`로 넣음(`WORD_RECORDED`에도 추가). ▶는 대사 녹음이 아니라 이 단어 녹음을 틂. star는 이미 있던 녹음 사용.
+- 확인(5177 `?case=kite&preview=review`): 사건에 나온 단어 12개 → 31개, diamond·pointy·pink ▶가 `audio/words/<단어>.mp3` 재생(오류 없음), 콘솔 오류 없음. 귀로 듣지는 않음. 5176 갱신.
+- 다음: 사용자가 1스테이지를 보고 괜찮다고 하면 다른 사건에도 같은 기준(사건에서 실제로 들은 단어, Kokoro 단어 녹음)으로 넣기
+
 ## 2026-12-18 · Claude · (이 커밋) — 아티팩트(261217)에 첫 질문 음성 순서 반영
 
 - 사용자 요청: "커밋해 주고 아티팩트 업데이트." f1dd161 기준 `build.py` 묶음(469개)에서 바뀐 것은 `index.html` 하나. `.preview/art-261217d`에 넣어 5177 `?case=kite&preview=tutorial`로 열어 봄: 첫 안내 표시, 스크립트 오류 없음, 깨진 그림 0.
