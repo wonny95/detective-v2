@@ -21,4 +21,12 @@ for name, box in BOXES.items():
     ys, xs = np.where(alpha[Y0:Y1, X0:X1] > 0.03); P = 10
     part = Image.fromarray(rgba[Y0 + ys.min() - P:Y0 + ys.max() + 1 + P, X0 + xs.min() - P:X0 + xs.max() + 1 + P])
     part = part.resize((round(part.width * 160 / part.height), 160), Image.LANCZOS)   # 160px tall
+    # the white cut edge drawn into the picture (round, 6px at 160 tall, about 1.5px on screen) on a 10px clear border:
+    # done in CSS as four drop-shadows it was cut off at the picture's edges while the arrow nudged (the animated layer
+    # clips its filter, user report 2026-12-18 "아직도 잘려있음")
+    from PIL import ImageFilter
+    W = Image.new('RGBA', (part.width + 20, part.height + 20), (0, 0, 0, 0)); W.paste(part, (10, 10))
+    edge = W.split()[3].point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(0.8))
+    white = Image.new('RGBA', W.size, (255, 255, 255, 0)); white.putalpha(edge)
+    white.alpha_composite(W); part = white
     part.save(OUT + name + '.webp', quality=90); print(name, part.size)
