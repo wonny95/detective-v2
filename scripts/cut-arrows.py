@@ -16,7 +16,9 @@ out[..., 2] = np.where(purple, np.minimum(B, G * 0.85), B); out[..., 0] = np.whe
 rgba = np.dstack([out, alpha * 255]).astype(np.uint8)
 for name, box in BOXES.items():
     X0, Y0, X1, Y1 = [int(v * K) for v in box]
-    ys, xs = np.where(alpha[Y0:Y1, X0:X1] > 0.5)
-    part = Image.fromarray(rgba[Y0 + ys.min():Y0 + ys.max() + 1, X0 + xs.min():X0 + xs.max() + 1])
-    part = part.resize((round(part.width * 160 / part.height), 160), Image.LANCZOS)   # 160px tall, shown at ~24px
+    # cropped round every faint edge pixel with a clear margin (was alpha > 0.5 and no margin: the soft rim was cut flat
+    # at the picture's edges, and the white outline drawn round it showed the cut, user report 2026-12-18)
+    ys, xs = np.where(alpha[Y0:Y1, X0:X1] > 0.03); P = 10
+    part = Image.fromarray(rgba[Y0 + ys.min() - P:Y0 + ys.max() + 1 + P, X0 + xs.min() - P:X0 + xs.max() + 1 + P])
+    part = part.resize((round(part.width * 160 / part.height), 160), Image.LANCZOS)   # 160px tall
     part.save(OUT + name + '.webp', quality=90); print(name, part.size)

@@ -11,6 +11,13 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 화살표 흰 테두리가 끝에서 잘리던 것 고침
+
+- 사용자 보고: "화살표 버튼 묘하게 흰색부분이 끝에 잘린 것 같은데". 원인: `scripts/cut-arrows.py`가 화살표를 불투명도 50% 넘는 곳에 딱 맞춰, 여백 없이 잘라서 그림이 네 변에 닿음. 흰 테두리(drop-shadow)는 그림 안에서만 그려져 꼬리 끝·화살촉·위아래가 평평하게 잘려 보였음.
+- 고침: 흐린 가장자리까지 포함하고 사방 10px 여백을 둬 다시 자름(`arrow-tail.webp` 240×160, 네 변 모두 투명). 여백만큼 작아지지 않게 화살표 칸 36 → 40px, 버튼 56 → 60px(보이는 화살표는 이전과 거의 같은 크기). 문 위 화살표(`.spot-door`)도 같은 그림이라 같이 고쳐짐.
+- 확인: 예전·새 그림에 흰 테두리를 그려 비교(예전은 네 변에서 잘림, 새것은 빙 둘러짐), 5177 화단 정원에서 화살표 표시, 인라인 스크립트 검사 ok 2. 5176 갱신.
+- 다음: 사용자 지시 대기(남은 단어 녹음: 7스테이지 아기 고양이부터).
+
 ## 2026-12-18 · Claude · (이 커밋) — 6스테이지(레시피 상자) 단어 Gemini 녹음
 
 - 사용자 요청("6스테이지 단어 이어서 녹음"): 레시피 상자 복습 단어 35개 중 아직 Kokoro였던 31개(recipe, locked, word, five, note, lock, pages, spoons, rolling pin, wall, snowing, warm, apron, stove, minutes, wooden, password, letters, flour, sugar, eggs, milk, butter, cups, mix, bake, pour, melt, boil, lemon, cake)를 `scripts/gemini-word-audio.js --case recipe-box --only …`(Despina)로 녹음 → mp3. 31개 모두 됨, 약 ₩11. 예전 Kokoro mp3는 scratchpad `words-kokoro-backup2/`에. 길이만 확인(word 0.38초로 짧음), 귀로는 못 들음.
