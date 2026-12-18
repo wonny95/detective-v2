@@ -17,7 +17,7 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - 새 스크립트 `scripts/make-keep-icons.py`: ▶ 아이콘(`play.webp`)의 꿀색 무늬와 진한 갈색 테두리를 그대로 따라 `assets/ui/icons/plus.webp`(꿀색 ＋)·`minus.webp`(크림색 －), 동그란 크림 버튼을 꿀색으로 옮긴 `assets/ui/buttons/round-honey.webp`를 만듦.
 - 복습 줄(`.rv-word`, 단어·문법 카드)의 저장 버튼: 저장 전 크림 동그라미에 ＋, 저장하면 꿀색 동그라미에 －(다시 누르면 빠짐). ▶와 같은 32px, 같은 높이. 단어장 등 다른 화면의 북마크는 그대로.
 - 확인(5177 연 복습): ＋·－ 바뀜, 크기·위치 ▶와 같음(32px, top 142), 콘솔 오류 없음, 인라인 스크립트 검사 ok 2. 5176 갱신.
-- 이제 안 쓰는 파일(지우기 전 사용자 확인): `design/review-save-options.html`(시안), `assets/ui/study/bookmark-off-thin.webp`·`bookmark-on-thin.webp`, `scripts/thin-bookmark.py`.
+- 이제 안 쓰는 파일은 사용자 승인("휴지통으로 보내줘") 뒤 휴지통으로: `design/review-save-options.html`(시안, 커밋 안 됨), `assets/ui/study/bookmark-off-thin.webp`·`bookmark-on-thin.webp`, `scripts/thin-bookmark.py`.
 - 다음: 다른 사건 단어의 `WORD_SENSES` 채우기.
 
 ## 2026-12-18 · Claude · (이 커밋) — 복습: 저장한 줄 초록색 없앰
