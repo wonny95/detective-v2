@@ -11,6 +11,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
+## 2026-12-18 · Claude · (이 커밋) — 2스테이지(우산) 복습 단어 Gemini 녹음
+
+- 사용자 요청: "2스테이지 단어 이어서 녹음." 우산 복습 단어 27개 중 1스테이지와 겹치지 않는 24개(left, lost, dark blue, handle, gold, stars, inside, folding, no, pattern, what is it like?, umbrella, dark, village, hall, sunny, notes, pictures, board, pot, poster, festival, fabric, plain)를 `scripts/gemini-word-audio.js --case unclaimed-umbrella --only …`(Despina, gemini-3.8-flash-tts)로 녹음해 `audio/words/*.mp3`를 바꿈(예전 Kokoro 녹음은 저장소 밖 스크래치 백업).
+- "What is ~ like?" 카드는 ~를 빼면 "What is like?"로 읽혀서 스크립트 `READ`에 `what is it like?`를 더하고 다시 녹음(0.97초).
+- 비용: 오디오 토큰 543, 약 ₩11. 오늘 Gemini TTS 요청 33+25 = 58/100(남은 42).
+- 확인: 24개 mp3 0.46–1.27초, 인라인 스크립트 영향 없음(소리 파일만). 5176 갱신.
+- 다음: 3스테이지 이후 단어 녹음(사용자 지시가 있을 때). 남은 단어 282개.
+
 ## 2026-12-18 · Claude · (이 커밋) — 우산 결말: "엘라에게 알려 주자." 생각 없앰
 
 - 사용자 요청: "우산 건네주고 나면 엘라에게 알려주자. 이러는데 이거 필요없지 않아?" 엘라가 같은 회관에 있어 생각과 `다음` 탭 하나만 더 있던 단계. 결말 두 번째 차례의 `go`·`goLabel`을 빼서, 루비의 고마움 다음 탭하면 바로 엘라 앞에서 "I gave the umbrella back to Ruby."로 이어짐. 안 쓰는 일본어 문구도 지움. 설계서 `case-02-unclaimed-umbrella.md` 결말도 고침.

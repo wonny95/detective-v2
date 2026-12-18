@@ -30,7 +30,7 @@ for(const list of ['phrases', 'reviewWords', 'caseWords']){
 const only = opt.only && opt.only.split(',');
 const words = [...new Set(keys)].filter(k => WORDS[k] && (!only || only.includes(k)));
 // what is read: the word as the card shows it, without "~" (What color ~? -> What color?), numbers as words
-const READ = { 'two':'two' };
+const READ = { 'two':'two', 'what is it like?':'What is it like?' };   // a card with ~ in the middle reads its own words
 const say = k => READ[k] || (WORDS[k][3] || k).replace(/\s*~\s*/g, ' ').replace(/\s+([?.!])/g, '$1').trim();
 const file = k => k.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function wav(pcm, rate){
