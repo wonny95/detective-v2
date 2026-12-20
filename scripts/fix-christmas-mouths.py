@@ -3,7 +3,7 @@ the drawing as it is; only the open ones are made again, over the same boxes as 
 the pixels that change are laid on (edges softened), so no box shows.
 - Coco (mae): the drawn smile under the nose is painted over with her muzzle's cream (the nose and the short line
   under it stay), and an open smile is drawn in its place (dark inside, pink tongue, the drawing's brown line).
-- Nico: the beak parts along its own drawn middle line: the lower beak (its orange and outline under the line, down to
+- Nico (no longer used, 2026-12-20: scripts/make-nico-open-beaks.py makes his open beaks): the beak parts along its own drawn middle line: the lower beak (its orange and outline under the line, down to
   the white face) drops 3 px, and where it was shows the dark inside of the beak.
 Run from the project folder."""
 from PIL import Image, ImageChops, ImageDraw, ImageFilter

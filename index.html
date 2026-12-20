@@ -88,6 +88,12 @@ html.fit-zoom .devtools{zoom:calc(1 / var(--fit-z, 1))}
 .held-item::after{content:"";position:absolute;right:14%;top:-18%;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z' fill='%23FFF6C8'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 3px #FFD45A);animation:held-twinkle 1.6s ease-in-out infinite;pointer-events:none}
 .held-item .held-art{position:relative;filter:drop-shadow(0 0 3px #FFF3B8) drop-shadow(0 0 7px rgba(255,214,90,.95)) drop-shadow(0 2px 3px rgba(60,35,20,.25))}
 .held-item .held-paws{position:absolute;inset:0}
+/* flat (Tara's photo, user report 2026-12-20: the oval light looked odd on it): an even light round its own straight edge */
+.held-item.flat::before{content:none}
+.held-item.flat::after{right:-7px;top:-9px}
+.held-item.flat .held-art{animation:held-glow-flat 1.6s ease-in-out infinite}
+@keyframes held-glow-flat{0%,100%{filter:drop-shadow(0 0 2px rgba(255,243,184,.8)) drop-shadow(0 0 4px rgba(255,214,90,.5))}50%{filter:drop-shadow(0 0 3px #FFF3B8) drop-shadow(0 0 9px rgba(255,214,90,1))}}
+@media (prefers-reduced-motion: reduce){.held-item.flat .held-art{animation:none}}
 @keyframes held-glow{0%,100%{opacity:.55;scale:.96}50%{opacity:1;scale:1.04}}
 @keyframes held-twinkle{0%,100%{opacity:0;scale:.4;rotate:0deg}50%{opacity:1;scale:1;rotate:45deg}}
 @media (prefers-reduced-motion: reduce){.held-item::before,.held-item::after{animation:none}.held-item::after{opacity:1}}
@@ -161,7 +167,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
    talk (assets/characters/mouths, MOUTHS); quiet, the closed one shows */
 .npc-mouth{pointer-events:none}
 .npc-mouth.open{opacity:0}
-.scene-npc.talking .npc-mouth.open,.det.talking .npc-mouth.open{animation:npc-mouth-open var(--talk-cycle,.74s) steps(1,end) infinite}
+.scene-npc.talking .npc-mouth.open,.det.talking .npc-mouth.open,.room-mouth.talking .npc-mouth.open{animation:npc-mouth-open var(--talk-cycle,.74s) steps(1,end) infinite}
 .scene-npc.talking .npc-mouth.closed,.det.talking .npc-mouth.closed{animation:npc-mouth-closed var(--talk-cycle,.74s) steps(1,end) infinite}
 /* two people in one picture (Mia & Ollie): only the one speaking moves their mouth (setTalking) */
 .scene-npc.talking .npc-mouth.quiet.open,.scene-npc.talking .npc-mouth.quiet.closed{animation:none}
@@ -744,14 +750,17 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .rl-tabs::-webkit-scrollbar{display:none}
 .rl-tab.pill.sm{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 4px;font-size:13px;font-weight:700}
 .rl-tab .mini,.rl-head .mini{width:26px;height:26px;border-width:1.5px}
-.rv-body.lines{gap:18px;scroll-behavior:auto}
+.rv-body.lines{gap:16px;scroll-behavior:auto}
 .rl-sec{display:flex;flex-direction:column;gap:10px}
-.rl-head{display:flex;align-items:center;gap:8px;margin:0;font:700 16px var(--f-body);color:var(--ink)}
-.rl-qa{display:flex;flex-direction:column;gap:4px;padding:0 0 12px;border-bottom:1.5px dashed rgba(90,63,44,.22);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+/* a pale honey band under each name, so it shows where one person ends and the next begins (user pick B, 2026-12-20);
+   the question starts where its answer does */
+.rl-head{display:flex;align-items:center;gap:8px;margin:0 0 2px;padding:6px 10px;border-radius:10px;background:#F4E3B4;font:700 16px var(--f-body);color:var(--ink)}
+.rl-qa{display:flex;flex-direction:column;gap:4px;margin-inline:10px;padding:0 0 12px;border-bottom:1.5px dashed rgba(90,63,44,.22);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
 .rl-qa.in{opacity:1;transform:none}
 .rl-sec .rl-qa:last-child{border-bottom:0}
 .rl-qa:has(+ .rl-qa.more){border-bottom:0;padding-bottom:4px}   /* a sketch's lines: one question over them all */
 #review .rl-a{display:grid;grid-template-columns:1fr auto auto;align-items:start;gap:6px;margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+#review .rl-qa .rv-qblock{padding-inline:0}
 #review .rl-qa .qtext{font-size:14px;color:var(--ink-soft)}
 .rl-a .replay-q{width:32px;height:32px;margin:0}
 .rl-a .pill.sm{width:32px;height:32px;min-height:32px;padding:0}
@@ -884,7 +893,7 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .replay-q svg{display:none}
 .play-btn{flex:none;width:32px;height:32px;padding:0}
 /* a small pill beside a ▶ (해석, 천천히) is as tall as the ▶ (user request: 32px) */
-.ck-note .pill.sm,.office-foot .pill.sm,.bubble.say .say-foot .pill.sm,.deduce-q-row .pill.sm,.drawer-row .pill.sm,.np-actions .pill.sm,.ev-btns .pill.sm,.rv-word .pill.sm,.rv-nq > .pill.sm,.wcard > .pill.sm[data-wko],.wbtns .pill.sm,.gline .wtop .pill.sm{box-sizing:border-box;min-height:32px;height:32px;padding:0 10px}
+.ck-note .pill.sm,.office-foot .pill.sm,.bubble.say .say-foot .pill.sm,.deduce-q-row .pill.sm,.drawer-row .pill.sm,.np-actions .pill.sm,.ev-btns .pill.sm,.rv-word .pill.sm,.rv-nq > .pill.sm,.wcard > .pill.sm[data-wko],.wl .pill.sm,.gline .wtop .pill.sm{box-sizing:border-box;min-height:32px;height:32px;padding:0 10px}
 .ck-note .pill.sm{grid-row:1;grid-column:3}
 .ck-note > *{position:relative} /* 쪽지 filter 안에서 2·3쪽의 해석 버튼 글자·해석 줄이 그려지지 않는 크로뮴 문제를 막는다 */
 .ck-note:not(.ko-on) .ko{display:none}
@@ -981,6 +990,9 @@ button.chip:disabled{cursor:default;box-shadow:none}
 .gexplain ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
 .gexplain li + li{margin-top:6px}
 .gexplain .gex-en{display:block;margin-top:1px;font-family:var(--f-hand);font-weight:700;font-size:14.5px;color:var(--ink)}
+/* word pairs (find → found), two a row; long ones (I · he · she · it → was) one a row */
+.gpairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:4px 0;font-family:var(--f-hand);font-weight:700;font-size:15px;line-height:1.5;color:var(--ink)}
+.gpairs.wide{grid-template-columns:1fr}
 /* evidence notebook: two photos per row so several fit on screen at once */
 /* the list: two photo cards per row, each with only its name and where it was found; a card opens it */
 .evidence-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:stretch}
@@ -2109,7 +2121,6 @@ button.polaroid:active{transform:rotate(var(--tilt)) translateY(2px) scale(.98);
 .wwho{display:flex;align-items:center;gap:6px;font-family:var(--f-display);font-size:14px}
 .wwho .mini{width:26px;height:26px}
 .wq{font-size:12px;color:var(--ink-soft)}
-.wbtns{display:flex;gap:6px}
 .rv-case{flex-direction:row;align-items:center;gap:10px}
 .rv-case > span{flex:1;min-width:0}
 /* 학습 (user pick 2026-11-30: 시안 B "연습 먼저" with 오늘의 연습 1 "종이 카드 둘", design/study-page-options.html,
@@ -2274,12 +2285,19 @@ button.st-chip:active,.st-card:not([disabled]):active .st-chip{transform:transla
 .sx-fnote{margin:4px 0 14px;padding:12px 14px;border:3px solid transparent;font-size:15.5px;line-height:1.6;--b9-tl:url(assets/ui/parts/b9/panel-wide-tl.webp);--b9-t:url(assets/ui/parts/b9/panel-wide-t.webp);--b9-tr:url(assets/ui/parts/b9/panel-wide-tr.webp);--b9-l:url(assets/ui/parts/b9/panel-wide-l-short.webp);--b9-c:url(assets/ui/parts/b9/panel-wide-c.webp);--b9-r:url(assets/ui/parts/b9/panel-wide-r-short.webp);--b9-bl:url(assets/ui/parts/b9/panel-wide-bl.webp);--b9-b:url(assets/ui/parts/b9/panel-wide-b.webp);--b9-br:url(assets/ui/parts/b9/panel-wide-br.webp);background-image:var(--b9-tl),var(--b9-tr),var(--b9-bl),var(--b9-br),var(--b9-t),var(--b9-b),var(--b9-l),var(--b9-r),var(--b9-c);background-position:left top,right top,left bottom,right bottom,left calc(30px - 1px) top 0,left calc(30px - 1px) bottom 0,left 0 top calc(30px - 1px),right 0 top calc(30px - 1px),left calc(30px - 1px) top calc(30px - 1px);background-size:30px 30px,30px 30px,30px 30px,30px 30px,calc(100% - 30px - 30px + 2px) 30px,calc(100% - 30px - 30px + 2px) 30px,30px calc(100% - 30px - 30px + 2px),30px calc(100% - 30px - 30px + 2px),calc(100% - 30px - 30px + 2px) calc(100% - 30px - 30px + 2px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-origin:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box;background-clip:border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box,border-box}
 .sx-fnote p{margin:0 0 4px}.sx-fnote u{text-decoration:none;border-bottom:1.5px solid rgba(125,106,88,.5)}.sx-fnote small{color:var(--ink-soft);font-size:12px}
 /* 문장 / 해석 on 학습: soft paper chips, the one on in honey (no ink outline) */
-/* 틀린 문장 다시 듣기: the name, then ▶ 문장 해석 together on the right (as 다시 듣기 · 해석 in a bubble), the question under
-   them, what is opened under that */
-#home-study .wcard .wtop .wbtns{margin-left:auto;align-items:center}
-#home-study .wcard .wtop .wbtns .replay-q{margin:0}
-#home-study .wcard .wq{font-size:13px}
-#home-study .wcard .wline{margin-top:2px;font-family:var(--f-body);font-size:15px;color:var(--ink)}
+/* 틀린 문장 다시 듣기 (user pick A 2026-12-21): who and the question small on top, the answer with the missed words blank,
+   ▶ and 해석 side by side under it as in a speech bubble (user request) */
+#home-study .wcard.missed{gap:6px;padding-block:14px}
+#home-study .wcard.missed .wq{font-size:13px}
+#home-study .wcard.missed .wline{font-family:var(--f-body);font-size:16px;line-height:1.75;color:var(--ink)}
+#home-study .wcard.missed .wl{display:flex;align-items:center;gap:8px;margin-top:4px}
+#home-study .wcard.missed .replay-q{width:34px;height:34px;margin:0}
+#home-study .wcard.missed .wko{word-break:keep-all}
+.wgp{white-space:nowrap}
+.wgap{display:inline-block;box-sizing:border-box;min-width:4.5em;height:28px;margin:0 2px;padding:0 8px;border:0;border-radius:8px;background:rgba(242,207,115,.6);font:inherit;line-height:28px;vertical-align:middle;text-align:center;cursor:pointer}
+.wgap span{visibility:hidden}
+.wgap.on{background:rgba(94,138,99,.18);font-weight:700;color:var(--ok)}
+.wgap.on span{visibility:visible}
 .qz-after{margin-top:16px}
 .qz-after .ok{margin:0 0 8px;font-family:var(--f-display);font-size:16px}
 .qz-after .st-chip{width:100%;margin-top:12px}
@@ -4059,10 +4077,10 @@ const KITE_CASE = {
       },
       swaps:{ b2:[['d'],['e']] },
       notes:{
-        b0:["- the {{a|wind}} took his kite","- it fell somewhere in the {{b|park}}"],
-        b1:["- a {{c|bird}} kite"],
-        b2:["- {{d|red}} and {{e|yellow}}"],
-        b3:["- {{f|two}} {{g|long}} tails"]
+        b0:["- The {{a|wind}} took my kite.","- It fell somewhere in the {{b|park}}."],
+        b1:["- It's a {{c|bird}} kite."],
+        b2:["- It is {{d|red}} and {{e|yellow}}."],
+        b3:["- Yes. It has {{f|two}} {{g|long}} tails."]
       },
       bank:{ b0:['rain','wind','snow','park','pond','school'], b1:['fish','bird','butterfly','star'],
         b2:['blue','red','green','yellow','purple','orange'], b3:['one','two','three','short','long','big'] }
@@ -4568,11 +4586,10 @@ const FLOWERBED_CASE = {
       audio:Object.fromEntries(['hello', 'n0', 'n1', 'ending', 'who'].map(key => [key, `audio/flowerbed/ollie-${key}.mp3`])),
       hello:[ { key:'hello', en:"Oh, hi! It's me, Ollie.", ko:'어, 안녕! 나야, 올리.' } ],
       // once Gus has sneezed at the flower, the player comes back and taps Ollie: she asks who it was and the detective names
-      // one of the two (user decision 2026-11-30, the twins case's pick); a wrong name sends the player back to the yard first
-      pick:{ when:['!gus-sneezed'], back:'yard', ask:{ key:'who', en:'Who ruined my flowerbed?', ko:'누가 내 화단을 망쳤어?' },
-        // (loop check A4, user decision 2026-11-30: not Ollie, who does not know who it was, but the detective thinking
-        // again, without saying who; the same line if Ollie is tapped before the yard is seen again)
-        again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
+      // one of the two (user decision 2026-11-30, the twins case's pick)
+      pick:{ when:['!gus-sneezed'], ask:{ key:'who', en:'Who ruined my flowerbed?', ko:'누가 내 화단을 망쳤어?' } },
+      // a wrong name (loop check A4, user decision 2026-11-30): not Ollie, who does not know who it was, but the detective
+      // thinking again, without saying who
       actions:[
         { id:'gus', when:['!pick-open'], guess:'right', en:'It was Gus.', ko:'거스였어.', ending:true, lines:[
           { det:true, key:'because', en:'Gus sneezed at the flower. You heard a sneeze by your flowers.', ko:'거스가 꽃 냄새에 재채기를 했어. 네가 꽃 옆에서 재채기 소리를 들었잖아.' } ] },
@@ -5143,7 +5160,9 @@ const CAP_ANSWER = 'bush';
 const CAP_W = 2752, CAP_H = 1444;   // the places' bands (scripts/cut-capsule-places.py)
 // the stump close look (scripts/cut-capsule-stump.py): from inside the yard toward the wall, 768 high (STUMP_K) from the
 // left edge STUMP_X, and the four bush clumps over the stump (x, y, width, height in the close look; the back two first)
-const STUMP_K = 768 / 896, STUMP_X = 174;
+// STUMP_PAD: what the -wide pictures have more on each side (scripts/widen-capsule-stump.py): a wide window's sides were
+// empty (user report 2026-12-21)
+const STUMP_K = 768 / 896, STUMP_X = 174, STUMP_PAD = 440;
 const CAP_BUSHES = [[500, 405, 260, 118], [650, 372, 245, 177], [495, 455, 270, 170], [660, 450, 245, 171]];
 const capPct = ([x, y, w, h]) => ({ x:x / 13.76, y:y / 7.68, w:w / 13.76, h:h / 7.68 });
 const CAPSULE_CASE = {
@@ -5331,13 +5350,14 @@ const CAPSULE_CASE = {
     // design 7절: the capsule out of the ground, opened together
     handoff:[
       // everyone round the stump in the yard (the opened tin's lines are over its close look, capsuleopen): two on each side
-      // (close together: a phone's wide shot takes in about a third of the picture; Lulu and Bo a step behind)
-      { to:'penny', visit:{ lulu:{ place:'stumpyard', x:38.5, floor:84, height:31 }, penny:{ place:'stumpyard', x:44, floor:89, height:32 },
-        max:{ place:'stumpyard', x:57, floor:89, height:31 }, bo:{ place:'stumpyard', x:62.5, floor:84, height:34 } },
+      // (a phone's wide shot takes in about a third of the picture, so they are a little smaller and side by side, none over
+      // another: user report 2026-12-21, Lulu stood over Penny; Lulu and Bo a step behind)
+      { to:'penny', visit:{ lulu:{ place:'stumpyard', x:37.2, floor:86, height:27 }, penny:{ place:'stumpyard', x:46, floor:90, height:27.5 },
+        max:{ place:'stumpyard', x:55, floor:90, height:26.5 }, bo:{ place:'stumpyard', x:63.8, floor:86, height:29.5 } },
         open:{ who:'penny', key:'end2', en:'There was a big tree here. I remember now.', ko:'여기 큰 나무가 있었지. 이제 기억나.' },
         lines:[
           // the camera pulls back to all four round the stump (user request 2026-12-10: everyone gathered there)
-          { key:'end3', wide:{ x:50.5, w:34 }, en:'Thank you, Detective!', ko:'고마워, 탐정!' }
+          { key:'end3', wide:{ x:50.5, w:35.5 }, en:'Thank you, Detective!', ko:'고마워, 탐정!' }
         ] }
     ]
   }
@@ -5391,17 +5411,16 @@ const TWINS_CASE = {
         t2:'Each twin says he was with Ada in the repair shop and the other twin went out.'
       },
       notes:{
-        t0:['- A blue {{a|van}} {{b|hit}} Victor.', '- Evan and Milo are {{c|twins}}.'],
-        t1:['- Iris is still on the {{d|road}}.', '- Victor is in the {{e|hospital}}.'],
+        t0:["- A blue {{a|van}} {{b|hit}} Victor and drove away.","- It belongs to Evan and Milo.","- They're {{c|twins}}."],
+        t1:["- Yes. Iris saw it.","- She is still on the {{d|road}}.","- Victor is in the {{e|hospital}} now."],
         t2:['- Each twin says he was with Ada in the {{f|repair shop}} and the other twin {{g|went out}}.']
       },
       bank:{ t0:['car', 'van', 'twins', 'hit', 'hid', 'friends'], t1:['road', 'hotel', 'school', 'house', 'roof', 'hospital'],
         t2:['repair shop', 'woke up', 'came in', 'hospital', 'bookshop', 'went out'] },
       // telling him who it was (user decision 2026-11-24, as the robbery case's sketch: hear, write down, remember, look,
-      // then tell): everything written down and both twins looked at, he asks; after a wrong answer he asks again only
-      // once the player has been back to look at them (pick.back). The first answer counts for the stars (guess)
-      pick:{ when:[...TWINS_DONE, 'station-0', 'station-1', 'workshop-0'], back:'station', ask:{ key:'which', en:'Which one is the driver?', ko:'둘 중 누가 운전자야?' },
-        again:{ key:'again', en:'Please look at them again.', ko:'두 사람을 다시 한번 봐 줘.' } },
+      // then tell): everything written down and both twins looked at, he asks; after a wrong answer he asks again the
+      // next time he is talked to. The first answer counts for the stars (guess)
+      pick:{ when:[...TWINS_DONE, 'station-0', 'station-1', 'workshop-0'], ask:{ key:'which', en:'Which one is the driver?', ko:'둘 중 누가 운전자야?' } },
       actions:[
         { id:'evan', when:['!pick-open'], guess:'right', en:"It's Evan.", ko:'에반이야.', ending:true, lines:[
           { det:true, key:'because', en:'Iris said the driver held his head.', ko:'아이리스는 운전자가 머리를 감싸 쥐었다고 했어.' },
@@ -5422,8 +5441,8 @@ const TWINS_CASE = {
         i2:'I was far away, but he was a meerkat. He held his head.'
       },
       notes:{
-        i1:['- The driver {{a|got out}} and looked at the victim.', '- Then he {{b|drove}} away.'],
-        i2:['- The driver was a {{c|meerkat}}.', '- He {{d|held}} his {{e|head}}.']
+        i1:["- He {{a|got out}} and looked at the victim.","- Then he {{b|drove}} away."],
+        i2:["- I was far away, but he was a {{c|meerkat}}.","- He {{d|held}} his {{e|head}}."]
       },
       bank:{ i1:['walked', 'drew', 'drove', 'got out', 'got in', 'got up'], i2:['hid', 'held', 'head', 'meerkat', 'hand', 'raccoon'] }
     },
@@ -5440,8 +5459,8 @@ const TWINS_CASE = {
         v2:"Twins? I'm not sure, but the driver's shirt was blue."
       },
       notes:{
-        v1:['- Victor says it was the {{a|man}} at the repair shop.', '- Victor {{b|took}} his music box there.'],
-        v2:["- Victor isn't {{c|sure}}, but the driver's {{d|shirt}} was {{e|blue}}."]
+        v1:["- Yes! It was the {{a|man}} at the repair shop.","- I {{b|took}} my music box there this morning."],
+        v2:["- Twins? I'm not {{c|sure}}, but the driver's {{d|shirt}} was {{e|blue}}."]
       },
       bank:{ v1:['van', 'man', 'woman', 'fixed', 'broke', 'took'], v2:['shirt', 'black', 'blue', 'sure', 'sorry', 'skirt'] }
     },
@@ -5463,10 +5482,10 @@ const TWINS_CASE = {
         a3:'No. He stayed with me until the police called.'
       },
       notes:{
-        a1:['- One twin {{a|worked}} with Ada.', '- The other one {{b|went out}}.'],
-        a4:['- Ada is {{g|new}} at the repair shop.', '- The twins look the {{h|same}} to her.'],
-        a2:['- One twin and Ada {{c|fixed}} a clock.', '- He cut his {{d|finger}}.'],
-        a3:['- He {{e|stayed}} with Ada until the {{f|police}} called.']
+        a1:["- Yes. One of them {{a|worked}} with me.","- The other one {{b|went out}}."],
+        a4:["- No, I don't.","- I'm {{g|new}} here, and they look the {{h|same}} to me."],
+        a2:["- We {{c|fixed}} a clock.","- He cut his {{d|finger}}, so I put a bandage on it."],
+        a3:["- No. He {{e|stayed}} with me until the {{f|police}} called."]
       },
       bank:{ a1:['went out', 'sat down', 'waited', 'worked', 'came in', 'walked'], a4:['some', 'new', 'now', 'near', 'same', 'save'], a2:['finger', 'mixed', 'foot', 'found', 'fixed', 'face'],
         a3:['started', 'driver', 'stopped', 'police', 'doctor', 'stayed'] }
@@ -5785,8 +5804,8 @@ const UMBRELLA_CASE = {
       },
       notes:{
         // only what helps (user request 2026-11-18: no filler lines such as "Ella does not know the owner")
-        e0:["- someone {{d|left}} the umbrella at the village hall"],
-        e1:["- three friends {{b|lost}} their umbrellas"]
+        e0:["- Someone {{d|left}} an umbrella here.","- Can you help me?"],
+        e1:["- Three friends came here.","- They said they {{b|lost}} their umbrellas."]
       },
       bank:{ e0:['lost','left','lent','felt','let','lift','leave','laughed'], e1:['lose','lost','left','lent','last','lots','loss','list'] }
     },
@@ -5818,9 +5837,9 @@ const UMBRELLA_CASE = {
         t3:'Mine is dark blue inside.'
       },
       notes:{
-        t1:["- Tess's umbrella: {{c|dark blue}}","- It has a {{d|blue}} {{e|handle}}"],
-        t2:["- Tess's umbrella: {{f|gold}} {{g|stars}}"],
-        t3:["- Tess's umbrella: {{h|dark blue}} {{i|inside}}"]
+        t1:["- Mine is {{c|dark blue}}.","- It has a {{d|blue}} {{e|handle}}."],
+        t2:["- Mine has {{f|gold}} {{g|stars}}."],
+        t3:["- Mine is {{h|dark blue}} {{i|inside}}."]
       },
       bank:{ t1:['black','dark blue','red','blue','green','bottle','handle','strap'], t2:['silver','gold','cold','white','stripes','stars','stairs','dots'],
         t3:['gold','dark blue','silver','dark green','outside','inside','under','behind'] }
@@ -5851,9 +5870,9 @@ const UMBRELLA_CASE = {
         r3:'Mine is gold inside.'
       },
       notes:{
-        r1:["- Ruby's umbrella: {{a|dark blue}}","- It has a {{b|blue}} {{c|handle}}"],
-        r2:["- Ruby's umbrella: {{d|gold}} {{e|stars}}"],
-        r3:["- Ruby's umbrella: {{f|gold}} {{g|inside}}"]
+        r1:["- Mine is {{a|dark blue}}.","- It has a {{b|blue}} {{c|handle}}."],
+        r2:["- Mine has {{d|gold}} {{e|stars}}."],
+        r3:["- Mine is {{f|gold}} {{g|inside}}."]
       },
       bank:{ r1:['black','dark blue','red','blue','green','star','handle'], r2:['silver','gold','cold','white','stripes','stars','stairs','dots'], r3:['dark blue','gold','silver','cold','outside','inside','under','behind'] }
     },
@@ -5880,8 +5899,8 @@ const UMBRELLA_CASE = {
         f2:"Mine has no pattern. It's plain."
       },
       notes:{
-        f1:["- Finn's umbrella: a small {{a|folding}} umbrella","- It's {{b|dark blue}}"],
-        f2:["- Finn's umbrella: {{d|no}} {{e|pattern}}"]   // "plain" said the same again (user request 2026-11-18)
+        f1:["- Mine is a small {{a|folding}} umbrella.","- It's {{b|dark blue}}."],
+        f2:["- Mine has {{d|no}} {{e|pattern}}.","- It's plain."]   // "plain" said the same again (user request 2026-11-18)
       },
       bank:{ f1:['folding','long','dark blue','white','red','green'], f2:['gold','no','stars','stripes','pattern','small'] }
     }
@@ -6062,7 +6081,6 @@ const VIOLIN_CASE = {
   noBoard:true,   // no deduction board (user decision 2026-12-01): telling Tara who it was is the solving
   leaveOpen:true,
   accused:'owen',
-  hideEvidenceCount:true,
   people:{
     tara: { id:'tara', name:'Tara Ferret', ko:'족제비 타라', job:'의뢰인', place:'foyer', witness:true, required:true, pitch:1.3, voice:2, bg:'#EADCEB', openingQuestion:'t0',
       hello:[ { key:'hello', en:"Hello, Detective. I'm Tara.", ko:'안녕, 탐정. 난 타라야.' } ],
@@ -6084,8 +6102,8 @@ const VIOLIN_CASE = {
         t1:'I left it in its case, next to the left chair in the waiting room.'
       },
       notes:{
-        t0:["- Tara's violin is {{a|missing}}","- asked me to {{b|find}} it before the contest"],
-        t1:["- Tara left it {{e|in}} its case","- {{f|next to}} the left chair in the {{g|waiting room}}"]
+        t0:["- My violin is {{a|missing}}.","- Can you {{b|find}} it before the contest?"],
+        t1:["- I left it {{e|in}} its case, {{f|next to}} the left chair in the {{g|waiting room}}."]
       },
       bank:{ t0:['fine','leave','find','mixing','broken','missing'], t1:['next to','in','under','behind','lobby','on','waiting room'], },
       // her photo of the case, handed over once t1 is written down (user decision 2026-12-02, as Ella's umbrella): she holds it
@@ -6094,19 +6112,18 @@ const VIOLIN_CASE = {
       after:{ t1:{ lines:[
         { key:'photo-give', en:"Here's a photo of my case.", ko:'내 케이스 사진이야.', mood:'give' }
       ], give:'tara-photo', thenThought:true,
-        // art: the photo cut out of tara-give.webp (her paws left as holes), at artBox; paws: hers on top
+        // art: the photo cut out of tara-give.webp along its edge, at artBox; paws: hers on top, at pawsBox
         // (scripts/cut-tara-photo.py); said: the detective's line once it is taken
-        hold:{ mood:'give', box:[184, 354, 372, 529], art:'assets/characters/tara-give-photo.webp', paws:'assets/characters/tara-give-paws.webp', artBox:[188, 358, 368, 525],
+        hold:{ mood:'give', box:[184, 354, 372, 529], art:'assets/characters/tara-give-photo.webp', paws:'assets/characters/tara-give-paws.webp', artBox:[188, 358, 368, 525], pawsBox:[158, 384, 400, 456], flat:true,
           // fly: what flies to 소지품 once tapped, the photo alone (the cut one has her paws as holes; user 2026-12-16,
           // scripts/cut-violin-sleeves-photo.py)
-          fly:'assets/characters/tara-photo-clean.webp',
+          fly:'assets/characters/tara-photo-clean.webp', look:'taraphoto',
           said:{ det:true, key:'photo', en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.' } } } },
       // no deduction board (user decision 2026-12-01, as cases 1-8): once everyone has been heard, the case and the button
       // found and Owen's sleeves seen, Tara asks who it was and the detective names one (the twins case's pick); the right
-      // name starts Owen's questioning, a wrong one sends the player back to the backstage room first
-      pick:{ when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], back:'backstage',
-        ask:{ key:'who', en:'Who took my violin?', ko:'누가 내 바이올린을 가져갔어?' },
-        again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
+      // name starts Owen's questioning
+      pick:{ when:[...VIOLIN_DONE, '@violin-case', '@gold-button'],
+        ask:{ key:'who', en:'Who took my violin?', ko:'누가 내 바이올린을 가져갔어?' } },
       actions:[
         { id:'owen', when:['!pick-open'], guess:'right', en:'It was Owen.', ko:'오웬이었어.', ending:true, lines:[
           { det:true, key:'because', en:"There was a gold button under the curtain. Owen's sleeve is missing a button.", ko:'커튼 아래에 금색 단추가 있었어. 오웬의 소매에는 단추가 하나 없어.' } ] },
@@ -6136,7 +6153,7 @@ const VIOLIN_CASE = {
         o1:'No. I stayed next to the door the whole time.'
       },
       notes:{
-        o1:["- Owen did not see a violin","- stayed {{a|next to}} the door the {{b|whole time}}"]
+        o1:["- No. I stayed {{a|next to}} the door the {{b|whole time}}."]
       },
       bank:{ o1:['behind','last time','under','next to','whole day','whole time'] },
       actions:[ { id:'sleeves', en:'Can I look at your sleeves?', ko:'소매 좀 봐도 될까?', when:['@gold-button'], answer:'My sleeves? OK.', answerKo:'내 소매? 그래.', inspect:'sleeves-owen' } ]
@@ -6159,7 +6176,7 @@ const VIOLIN_CASE = {
         i1:'No. I was next to the music stand on the stage.'
       },
       notes:{
-        i1:["- Ivo did not see a violin","- was {{a|next to}} the {{b|music stand}}","- {{c|on}} the {{d|stage}}"]
+        i1:["- No. I was {{a|next to}} the {{b|music stand}} {{c|on}} the {{d|stage}}."]
       },
       bank:{ i1:['behind','under','stage','music stand','lobby','next to','on','toolbox'] },
       actions:[ { id:'sleeves', en:'Can I look at your sleeves?', ko:'소매 좀 봐도 될까?', when:['@gold-button'], answer:'Sure. Take a look.', answerKo:'그럼. 봐.', inspect:'sleeves-ivo' } ]
@@ -6183,8 +6200,8 @@ const VIOLIN_CASE = {
         m2:'Pip was by the side passage. I was busy with the light.'
       },
       notes:{
-        m1:["- Momo did not see a violin","- {{a|fixed}} the light {{b|next to}} the ladder","- light went out after rehearsal"],
-        m2:["- {{g|Pip}}: by the side passage","- Momo was busy with the {{h|light}}"]
+        m1:["- No. I {{a|fixed}} the light {{b|next to}} the ladder.","- It went out after rehearsal."],
+        m2:["- {{g|Pip}} was by the side passage.","- I was busy with the {{h|light}}."]
       },
       bank:{ m1:['behind','next to','found','mixed','fixed','under'],
         m2:['light','Tara','right','night','Pip','Ivo'] },
@@ -6200,7 +6217,7 @@ const VIOLIN_CASE = {
         p1:'No, but someone carried a black case behind the curtain when the light came back on.'
       },
       notes:{
-        p1:["- Pip did not see a violin","- someone carried a {{a|black case}} {{b|behind}} the curtain","- when the light came back on"]
+        p1:["- No, but someone carried a {{a|black case}} {{b|behind}} the curtain when the light came back on."]
       },
       bank:{ p1:['black toolbox','black case','next to','behind','black bag','under'] }
     }
@@ -6330,23 +6347,23 @@ const VIOLIN_CASE = {
       spots:[ { clue:1, x:41, y:13, w:18, h:72, unless:['!took:violin-case'] } ] },
     // never on the map: Tara's photo (shown in her talk; she hands it over, 소지품 'tara-photo'), each person's sleeves
     // (their action's close look)
-    { id:'taraphoto', inspect:true, label:'Photo', artWidth:1024, artHeight:765,
+    { id:'taraphoto', inspect:true, fixed:true, label:'Photo', artWidth:1376, artHeight:768,
       clues:[ { label:'Case photo from Tara', prop:true, en:'There is a yellow moon sticker on this case.', ko:'이 케이스에는 노란 달 스티커가 있네.' } ],
-      spots:[ { clue:0, x:0, y:0, w:100, h:100, photo:{x:0,y:0,w:1020,h:765} } ] },
+      spots:[ { clue:0, x:37.3, y:26.4, w:25.4, h:38.8, photo:{x:525,y:215,w:324,h:243} } ] },
+    // looked at, not photographed (user decision 2026-12-20: the questioning needs only the button); all three count as
+    // seen for Tara's question (seen)
     { id:'sleeves-owen', inspect:true, label:'Sleeves', artWidth:1376, artHeight:768,
-      clues:[ { label:"Owen's sleeves", en:'One sleeve has a gold button. The button on the other sleeve is missing.', ko:'한쪽 소매에는 금색 단추가 있어. 다른 쪽 소매의 단추는 없어졌네.' } ],
-      spots:[ { clue:0, x:35.5, y:23, w:29, h:36, photo:{x:488,y:174,w:400,h:300} } ] },
-    // every sleeve is photographed (user request 2026-11-17: only Owen's being taken gave him away)
+      clues:[ { label:"Owen's sleeves", prop:true, seen:true, en:'One sleeve has a gold button. The button on the other sleeve is missing.', ko:'한쪽 소매에는 금색 단추가 있어. 다른 쪽 소매의 단추는 없어졌네.' } ],
+      spots:[ { clue:0, x:35.5, y:23, w:29, h:36 } ] },
     { id:'sleeves-ivo', inspect:true, label:'Sleeves', artWidth:1376, artHeight:768,
-      clues:[ { label:"Ivo's sleeves", en:'There are dark buttons on both sleeves.', ko:'양쪽 소매에 어두운 단추가 있어.' } ],
-      spots:[ { clue:0, x:35.5, y:23, w:29, h:36, photo:{x:488,y:174,w:400,h:300} } ] },
+      clues:[ { label:"Ivo's sleeves", prop:true, seen:true, en:'There are dark buttons on both sleeves.', ko:'양쪽 소매에 어두운 단추가 있어.' } ],
+      spots:[ { clue:0, x:35.5, y:23, w:29, h:36 } ] },
     { id:'sleeves-momo', inspect:true, label:'Sleeves', artWidth:1376, artHeight:768,
-      clues:[ { label:"Momo's sleeves", en:'There are small silver buttons on both sleeves.', ko:'양쪽 소매에 작은 은색 단추가 있어.' } ],
-      spots:[ { clue:0, x:35.5, y:23, w:29, h:36, photo:{x:488,y:174,w:400,h:300} } ] }
+      clues:[ { label:"Momo's sleeves", prop:true, seen:true, en:'There are small silver buttons on both sleeves.', ko:'양쪽 소매에 작은 은색 단추가 있어.' } ],
+      spots:[ { clue:0, x:35.5, y:23, w:29, h:36 } ] }
   ],
-  // the photos and the things the deduction needs (design 8절, user decision 2026-11-07)
-  needed:['sleeves-owen-0'],
-  ready:['@violin-case', '@gold-button'],
+  // what the deduction needs (design 8절, user decision 2026-11-07): no photos in this case since 2026-12-20
+  ready:['@violin-case', '@gold-button', 'sleeves-owen-0'],
   // the detective's thoughts, once each, when their conditions are met (design 8절; the cutters' once m5 opens, user
   // decision 2026-11-07)
   thoughts:[
@@ -6399,8 +6416,9 @@ const VIOLIN_CASE = {
     script:[
       { ask:true, key:'d0', en:"Owen, did you move Tara's case?", ko:'오웬, 네가 타라의 케이스를 옮겼니?' },
       // one claim: he says again what he told the detective (o1, user decision 2026-12-02: the lie heard earlier is the
-      // one caught; was o3 "Maybe Momo moved it…"); the button or Owen's sleeve
-      { claim:true, accept:['@gold-button', 'sleeves-owen-0'],
+      // one caught; was o3 "Maybe Momo moved it…"); the button only (2026-12-20, no photo of
+      // his sleeve any more)
+      { claim:true, accept:['@gold-button'],
         lines:[ { who:'owen', key:'o13', en:'No. I stayed next to the door the whole time.', ko:'아니. 난 줄곧 문 옆에 있었어.' } ],
         // facts only (check ⑳ 2026-12-16: "This matches…" compared for the player), the button's and the sleeve's
         hit:[ { det:true, key:'d2', en:'This gold button was under the curtain. One button on your sleeve is missing.', ko:'이 금색 단추는 커튼 아래에 있었어. 네 소매의 단추 하나가 없어.' } ] },
@@ -6410,7 +6428,7 @@ const VIOLIN_CASE = {
       { lines:[ { who:'owen', key:'o7', mood:'sad', en:"I wanted to win. I'm sorry.", ko:'내가 이기고 싶었어. 미안해.' } ] }
     ],
     // the gauge: one step per claim
-    confront:[ { accept:['@gold-button', 'sleeves-owen-0'] } ],
+    confront:[ { accept:['@gold-button'] } ],
     miss:{ who:'owen', key:'wrong', en:"That doesn't explain anything.", ko:'그걸로는 아무것도 설명이 안 되잖아.' },
     // then the violin back to Tara in the lobby (design 9절 end)
     handoff:[
@@ -6510,11 +6528,22 @@ const CHRISTMAS_CASE = {
       questions:[ { id:'b0', en:"What's missing?", ko:'뭐가 없어졌는데?' } ],
       answers:{ b0:"The town's Christmas star is missing. Ask Ella at the information desk for more details." },
       notes:{
-        b0:["- the town's Christmas star is missing","- ask {{a|Ella}} at the {{b|information desk}}"]
+        b0:["- The town's Christmas star is missing.","- Ask {{a|Ella}} at the {{b|information desk}} for more details."]
       },
       // written down → Ella shows at the desk (no thought line: the note already says where to go, user pick C 2026-11-11)
       unlocks:{ b0:{ people:['ella'] } },
-      bank:{ b0:['Ellie','Emma','Ella','gift shop','information desk','front door'] } },
+      bank:{ b0:['Ellie','Emma','Ella','gift shop','information desk','front door'] },
+      // the solving (user decision 2026-12-20 "경찰에게 범인을 말하는 방식", as the library case): everything talked and
+      // found, he is back at the square and asks who did it, before anything is weighed; a wrong name: asked again. Nico:
+      // straight to the sleigh and the question about his boxes (lead), where the questioning starts. det-picked: told
+      // already (off he goes again; Nico's question stays open if the player leaves it)
+      pick:{ when:['all-talked', ...CHRISTMAS_READY], unless:['!det-picked', '!open-order', '!confessed'],
+        ask:{ key:'who', en:'Detective! Did you find out who did it?', ko:'탐정! 범인을 알아냈어?' } },
+      actions:[
+        { id:'nico', when:['!pick-open'], guess:'right', en:'It was Nico.', ko:'니코였어.', lines:[], flag:'det-picked', lead:['nico', 'challenge'] },
+        ...[['mae', 'Coco', '코코'], ['tess', 'Tess', '테스'], ['holly', 'Daisy', '데이지']].map(([id, en, ko]) => ({ id, when:['!pick-open'], guess:'wrong',
+          en:`It was ${en}.`, ko:`${ko}였어.`, lines:[ { det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } ] }))
+      ] },
     ella: { id:'ella', name:'Ella Deer', ko:'사슴 엘라', job:'의뢰인', place:'tree', witness:true, required:true, pitch:1.2, voice:2, bg:'#E8E0D0', openingQuestion:'e0',
       hello:[
         { det:true, key:'ella-greeting', en:"Hi, Ella! I'm looking into the missing star.", ko:'안녕, 엘라! 사라진 별을 조사하고 있어.' },
@@ -6528,7 +6557,7 @@ const CHRISTMAS_CASE = {
       needs:{ e1:['ella:e0'], e2:['ella:e0'] },
       // no culprit pick (user decision 2026-12-07: the weighing and the star in the box are what show it was Nico; Ella
       // asking "Who took the star?" before the questioning told her the end first). The questioning starts at Nico's
-      // (his action challenge); she comes with the officer in the middle
+      // (his action challenge, once he is named to Officer Terry); she comes with the officer in the middle
       actions:[],
       // only the storeroom is told (design 장면 3); Daisy stands there unnamed in the notice (quiet, user request: Ella
       // never mentions her)
@@ -6539,9 +6568,9 @@ const CHRISTMAS_CASE = {
         e2:'I left it in its case on the storeroom shelf.'
       },
       notes:{
-        e0:["- showed the children around the festival","- came back → the {{a|star}} was {{b|missing}}"],
-        e1:["- real {{c|gold}}, very {{d|heavy}}","- small {{e|leaf}} pattern on the back"],
-        e2:["- left it in its {{f|case}}","- on the {{g|storeroom}} {{h|shelf}}"]
+        e0:["- I went to show the children around the festival.","- When I came back, the {{a|star}} was {{b|missing}}."],
+        e1:["- It's real {{c|gold}}, so it's very {{d|heavy}}.","- It has a small {{e|leaf}} pattern on the back."],
+        e2:["- I left it in its {{f|case}} on the {{g|storeroom}} {{h|shelf}}."]
       },
       bank:{ e0:['string','star','start','shining','moving','missing'], e1:['glass','silver','gold','light','heavy','leaf','line'], e2:['box','case','storeroom','gift tent','shelf','table','floor'] },
       // once all of Ella's questions are written down right (user request: it came after e2 even with e1 still to ask)
@@ -6568,9 +6597,9 @@ const CHRISTMAS_CASE = {
         h3:"They're working in the gift tent."
       },
       notes:{
-        h1:["- {{a|sorting}} {{b|decorations}} for the festival","- helping Ella"],
-        h2:["- Coco and Tess {{c|came}} in {{d|together}}","- for wrapping {{j|supplies}}","- then they {{i|left}}"],
-        h3:["- Coco, Tess: {{e|working}} in the {{f|gift tent}}"]
+        h1:["- I'm {{a|sorting}} {{b|decorations}} for the Christmas festival.","- I'm helping Ella."],
+        h2:["- Coco and Tess {{c|came}} in {{d|together}} for wrapping {{j|supplies}}.","- Then they {{i|left}}."],
+        h3:["- They're {{e|working}} in the {{f|gift tent}}."]
       },
       bank:{ h1:['carrying','sorting','selling','gifts','decorations','mittens'], h2:['come','came','alone','together','supplies','snacks','left','leave'], h3:['wrapping','working','sleeping','storeroom','Tree Square','gift tent'] } },
     mae: { id:'mae', name:'Coco Koala', unnamed:'Koala', ko:'코알라 코코', job:'선물 포장', place:'tent', witness:true, required:true, pitch:1.4, voice:2, bg:'#EDE3DA', openingQuestion:'m0',
@@ -6595,10 +6624,10 @@ const CHRISTMAS_CASE = {
         m4:"He's a volunteer, too. He's taking the gifts to the sleigh."
       },
       notes:{
-        m0:["- needed {{a|wrapping paper}}","- for the children's {{b|gifts}}"],
-        m1:["- {{c|making}} {{d|snowflakes}} for the tree","- helping Daisy"],
-        m3:["- {{e|not}} wrapping now","- wrapped mittens in {{f|four}} boxes","- {{g|Nico}} took them"],
-        m4:["- Nico: a {{h|volunteer}}, too","- {{i|taking}} the gifts to the {{j|sleigh}}"]
+        m0:["- I needed {{a|wrapping paper}} for the children's {{b|gifts}}."],
+        m1:["- I'm {{c|making}} {{d|snowflakes}} for the tree.","- I'm helping Daisy."],
+        m3:["- No, I'm {{e|not}} wrapping now.","- I wrapped mittens in {{f|four}} boxes, and {{g|Nico}} took them."],
+        m4:["- He's a {{h|volunteer}}, too.","- He's {{i|taking}} the gifts to the {{j|sleigh}}."]
       },
       bank:{ m0:['drawing paper','wrapping paper','ribbons','toys','gifts','bags'], m1:['making','wrapping','cutting','mittens','stars','snowflakes'], m3:['not','now','five','four','Nico','Tess'], m4:['visitor','volunteer','taking','making','sleigh','tent'] } },
     tess: { id:'tess', name:'Tess Tortoise', ko:'거북 테스', job:'자원봉사자', place:'tent', witness:true, required:true, pitch:1.0, voice:1, bg:'#E2E8D8',
@@ -6626,9 +6655,9 @@ const CHRISTMAS_CASE = {
         t3:"No, I'm still wrapping. They're not ready yet."
       },
       notes:{
-        storeroom:["- {{i|needed}} some {{j|empty}} {{k|boxes}}","- for the gifts"],
-        t1:["- {{a|wrapping}} {{b|toys}}","- gifts for the children"],
-        t3:["- {{c|still}} wrapping, {{d|not}} ready yet"]   // one line, one card in the drawer (user request 2026-12-07: "너무 세분화했어")
+        storeroom:["- I {{i|needed}} some {{j|empty}} {{k|boxes}} for the gifts."],
+        t1:["- I'm {{a|wrapping}} {{b|toys}}.","- These are gifts for the children."],
+        t3:["- No, I'm {{c|still}} wrapping. They're {{d|not}} ready yet."]   // one line, one card in the drawer (user request 2026-12-07: "너무 세분화했어")
       },
       bank:{ storeroom:['wanted','needed','empty','full','bags','boxes','ribbons'],
         t1:['wrapping','carrying','fixing','mittens','toys','books'], t3:['still','already','not','now'] },
@@ -6661,10 +6690,10 @@ const CHRISTMAS_CASE = {
       },
       swaps:{ n2:[['d'],['p']] },   // "Tess and Coco" is right too (user request 2026-11-24)
       notes:{
-        n1:["- {{a|getting ready}} for the delivery","- not {{b|delivering}} yet"],
-        n2:["- loading some {{c|gifts}}","- {{d|Coco}} and {{p|Tess}} {{e|wrapped}} them"],
-        n3:["- {{f|not}} {{g|wrapping}} {{h|gifts}}","- only delivers them"],
-        n4:["- not {{i|sure}}","- thinks he saw {{j|Tess}} taking a {{k|star}}"]
+        n1:["- I'm {{a|getting ready}} for the delivery.","- I'm not {{b|delivering}} yet."],
+        n2:["- I'm loading some {{c|gifts}}.","- {{d|Coco}} and {{p|Tess}} {{e|wrapped}} them."],
+        n3:["- No, I'm {{f|not}} {{g|wrapping}} {{h|gifts}}.","- I only deliver them."],
+        n4:["- I'm not {{i|sure}}.","- But I think I saw {{j|Tess}} taking a {{k|star}}."]
       },
       bank:{ n1:['getting ready','loading','opening','delivering','decorating','wrapping'], n2:['mittens','gifts','Coco','Daisy','Tess','wrapped','opened'],
         n3:['now','not','loading','wrapping','decorations','mittens','gifts'], n4:['sorry','happy','sure','Coco','Daisy','Tess','star','box'] },
@@ -6782,7 +6811,7 @@ const CHRISTMAS_CASE = {
         { clue:5, x:31.5, y:69, w:23.5, h:19, when:['tess:t1'] },
         // the star's box, over the table's spot (later spots lie on top)
         { clue:6, x:48, y:71, w:6.5, h:14, front:true } ] },
-    { id:'sleigh', x:18, y:54, mapArt:{ src:'assets/places/world/map-sleigh.webp', w:28 }, label:'Delivery Sleigh', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true, snow:true,   // wide (2026-12-10, scripts/cut-sleigh-wide.py): the storeroom far off on the left, the sack on the snow
+    { id:'sleigh', x:18, y:54, mapArt:{ src:'assets/places/world/map-sleigh.webp', w:28 }, label:'Delivery Sleigh', artWidth:2752, artHeight:1288, sizeRef:768, overFloor:true, snow:true, openAt:{ x:52, when:['!open-order', '!took:scale'], unless:['!box-open'] },   // openAt: with the scale in hand the place opens on the boxes, not on the people. wide (2026-12-10, scripts/cut-sleigh-wide.py): the storeroom far off on the left, the sack on the snow
       clues:[
         // the boxes only looked at (user decision 2026-12-07: one piece of evidence a claim, Coco's slip answers claim-may;
         // the player counts them, the line does not); the marks only looked at (user decision 2026-12-07: too hard as evidence, no photo)
@@ -6876,7 +6905,7 @@ const CHRISTMAS_CASE = {
     { id:'starback', inspect:true, back:'sleigh', flip:'뒤집기', label:'Delivery Sleigh', artWidth:1376, artHeight:768,
       // give: photographed, the star goes into 소지품 (user request 2026-11-16: the star is taken once it is checked);
       // flag: the box it came out of is open (the previews that start with the star carried)
-      clues:[ { label:'Back of the star', give:'star', flag:'box-open', en:'A small leaf pattern on the back of the star.', ko:'별 뒷면에 작은 잎사귀 모양이 있어.' },
+      clues:[ { label:'Back of the star', give:'star', thing:'star-back', flag:'box-open', en:'A small leaf pattern on the back of the star.', ko:'별 뒷면에 작은 잎사귀 모양이 있어.' },
         { label:'Front of the star', prop:true, en:'A heavy gold star.', ko:'무거운 금별이야.' } ],   // the 소지품 line (detective-item-star, copied)
       spots:[ { clue:0, x:36.2, y:25, w:27.6, h:47, open:true, photo:{ x:408, y:162, w:560, h:420 } },
         { clue:1, x:36.2, y:25, w:27.6, h:47, folded:true } ] }
@@ -6885,6 +6914,7 @@ const CHRISTMAS_CASE = {
   // looked at, seen); needed: those that must be in the evidence notebook
   needed:['cocoslip-0'],   // the gift list, the boxes and Tess's star only looked at (2026-12-07), in ready
   ready:CHRISTMAS_READY,
+  foundLine:{ key:'hint-talk-nico', en:"Let's talk to Nico.", ko:'니코와 이야기해 보자.' },   // the star found: on with the questioning (scriptFound; the hint's recording)
   // the detective's thoughts, once each, when their conditions are met (design 2절)
   // 단서 찾기 힌트: what the detective says with the sparkle (user request 2026-11-16: the arrow alone was not clear).
   // Only where to look or who to talk to, never what it is or what it means. Keyed by what is pointed at: a spot
@@ -6922,7 +6952,10 @@ const CHRISTMAS_CASE = {
   hintFirst:[
     { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', el:'#mapTab', go:'storeroom', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
     { when:['!open-order', '!took:scale'], unless:['!box-open'], not:'sleigh', el:'#mapTab', go:'sleigh', key:'scale-sleigh', en:"Let's take the scale to the sleigh.", ko:'저울을 썰매로 가져가자.' },
-    { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#art .spot[data-clue="5"]', glow:'#art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' }
+    { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#art .spot[data-clue="5"]', glow:'#art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' },
+    // the star found and the questioning not gone on with (left, 2026-12-21): whom to talk to
+    { when:['!open-order', '!took:star'], unless:['!confessed'], not:'sleigh', el:'#mapTab', go:'sleigh', key:'talk-nico', en:"Let's talk to Nico.", ko:'니코와 이야기해 보자.' },
+    { when:['!open-order', '!took:star'], unless:['!confessed'], at:'sleigh', el:'#art .scene-npc[data-talk="nico"]', key:'talk-nico', en:"Let's talk to Nico.", ko:'니코와 이야기해 보자.' }
   ],
   thoughts:[
     // off (user request): Ella's e2 just said the storeroom and it shows on the map; the place is kept for the saved thoughts
@@ -6940,13 +6973,9 @@ const CHRISTMAS_CASE = {
     // stays optional, design 상자 고르기): the storeroom line again, where to go only
     { when:['!open-order'], unless:['!took:scale', '!box-open'], line:{ key:'storeroom-thought', en:'I should check the storeroom.', ko:'창고를 확인해야겠어.' } },
     // everything found (Ella's pick waits for it, user decision 2026-12-07): who to go to only
-    // the detective asks the player who took the star (user decision 2026-12-07: "넣어줘, 틀리면 별 2개"): a wrong first
-    // answer caps the stars at 2 (guess-wrong); the right one opens Nico's challenge (det-picked). In place of "Let's go see Nico."
-    { when:['all-talked', ...CHRISTMAS_READY], unless:['!open-order'], pick:{ flag:'det-picked', right:'nico',
-      ask:{ key:'think-who', en:'Who do you think took the star?', ko:'누가 별을 가져갔을까?' },
-      yes:{ key:'think-agree', en:"I think so too. Let's go see Nico.", ko:'나도 그렇게 생각해. 니코한테 가 보자.' },
-      no:{ key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' },
-      choices:[ { id:'nico', en:'Nico', ko:'펭귄 니코' }, { id:'mae', en:'Coco', ko:'코알라 코코' }, { id:'tess', en:'Tess', ko:'거북 테스' }, { id:'holly', en:'Daisy', ko:'양 데이지' } ] } },
+    // who to tell only (user decision 2026-12-20: Officer Terry asks who did it, his pick; it was the detective asking the
+    // player wherever they stood)
+    { when:['all-talked', ...CHRISTMAS_READY], unless:['!det-picked', '!open-order'], line:{ key:'think-terry', en:"Let's go tell Officer Terry.", ko:'테리 경관님께 알리러 가자.' } },
   ],
   positions:{
     badger:{x:73, floor:114, height:40},   // the wide square (2026-12-10): right of Ella, clear of the booth and of the path up the hill
@@ -6960,7 +6989,7 @@ const CHRISTMAS_CASE = {
   // umbrella case keeps her front-on). scripts/cut-tess-work.py
   sprites:{ 'tess:work':{src:'assets/characters/tess-work.webp', w:524, h:700, anchor:.57} },
   // where the officer and Ella stand once they come to the sleigh, and everyone at the lighting (design 7·9절)
-  joinPositions:{ badger:{x:56, floor:97.8, height:34.4}, ella:{x:69, floor:97.8, height:34.4} },   // both in the first view of the sleigh (about 27–73%), clear of the sack (user request 2026-12-07: the officer stood off the screen at 14)
+  joinPositions:{ badger:{x:69, floor:127.5, height:31}, ella:{x:92, floor:108, height:34.4} },   // on the snow: the officer below the sleigh's front, Ella right of Nico (user reports 2026-12-21: in front of the sleigh's side they seemed to float, then beside Nico all three were bunched up); clear of the sleigh, all three in one view
   items:{
     // titles say what the thing is, never whose (design)
     // the star by itself once taken from the box (user request: the box picture read "inside the box" in the bag);
@@ -7080,7 +7109,7 @@ const CHRISTMAS_CASE = {
 CHRISTMAS_CASE.places.forEach(pl => pl.clues.forEach((c, i) => { if(!c.take && c.en) c.audio = `audio/christmas/detective-${pl.id}-${i}.mp3`; }));
 CHRISTMAS_CASE.places.find(pl => pl.id === 'sleigh').clues.forEach(c => { if(c.label === 'Box') c.wait = BOX_WAIT; });
 Object.entries(CHRISTMAS_CASE.items).forEach(([id, it]) => { it.audio = `audio/christmas/detective-item-${id}.mp3`; });
-Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-check', 'open-order', 'take'],
+Object.entries({ badger:['hello', 'b0', 'check-in', 'suspicious', 'reason-to-check', 'open-order', 'take', 'who'],
   ella:['hello', 'e0', 'e1', 'e2', 'who', 'check-supplies', 'check-in', 'weigh-hint', 'star-heavy', 'confirm-owner', 'thanks', 'lighting-invite', 'countdown', 'merry', 'not-star'],
   holly:['h1', 'h2', 'h3', 'hello', 'ready'],
   mae:['hello', 'm0', 'm1', 'm3', 'm4', 'ready', 'star'],
@@ -7122,10 +7151,9 @@ const LIBRARY_PEOPLE = {
     after:{ done:{ lines:[ { key:'b3', en:'Look around the library carefully. When you know who did it, come and tell me.', ko:'도서관을 꼼꼼히 둘러보세요. 누가 범인인지 알게 되면 저에게 알려 주세요.' } ] } },
     // no deduction board (user decision 2026-12-04, as cases 1-9): once everyone is heard and the clues for the
     // questioning are found (LIB_READY), Terry asks who did it and the detective names one; Fiona starts her questioning,
-    // a wrong name sends the player off to look again (the bakery) before Terry asks again
-    pick:{ when:['all-talked', ...LIB_READY], back:'bakery',
-      ask:{ key:'call1', en:'Detective! Did you find out who did it?', ko:'탐정님! 범인을 알아내셨나요?' },
-      again:{ det:true, key:'think-miss', en:"Hmm… that doesn't fit. Let me look again.", ko:'음… 뭔가 안 맞아. 다시 살펴보자.' } },
+    // after a wrong name Terry asks again the next time he is talked to
+    pick:{ when:['all-talked', ...LIB_READY],
+      ask:{ key:'call1', en:'Detective! Did you find out who did it?', ko:'탐정님! 범인을 알아내셨나요?' } },
     actions:[
       { id:'fiona', when:['!pick-open'], guess:'right', say:false, en:'Yes. It was Fiona Fox.', ko:'응. 여우 피오나야.', ending:'interview', lines:[
         { det:true, key:'call-fiona', en:'Yes. It was Fiona Fox.', ko:'응. 여우 피오나야.' },
@@ -7142,12 +7170,12 @@ const LIBRARY_PEOPLE = {
       b2:"Mrs. Mole, the librarian, found him. We think it happened between eight and nine. She is still inside, so please talk to her."
     },
     notes:{
-      b1:["- Victim: Professor {{a|Hoot}}.","- Place: the Old {{b|Library}}.","- He was found at {{c|9 PM/9/nine}}."],
-      b2:["- {{d|Mrs. Mole/mrs mole}} found him. She is the {{e|librarian}}.","- It happened between {{f|8 PM/8/eight}} and {{g|9 PM/9/nine}}."]
+      b1:["- This is the Old {{b|Library}}.","- Professor {{a|Hoot}} was found here at {{c|nine/9/9 PM}} o'clock tonight.","- He was lying on the floor."],
+      b2:["- {{d|Mrs. Mole/mrs mole}}, the {{e|librarian}}, found him.","- We think it happened between {{f|eight/8/8 PM}} and {{g|nine/9/9 PM}}.","- She is still inside, so please talk to her."]
     },
     bank:{
-      b1:['Mole','Hoot','Bakery','Library','8 PM','9 PM','10 PM'],
-      b2:['Mrs. Bear','Mrs. Mole','librarian','baker','7 PM','8 PM','9 PM','10 PM']
+      b1:['Mole','Hoot','Bakery','Library','eight','nine','ten'],
+      b2:['Mrs. Bear','Mrs. Mole','librarian','baker','seven','eight','nine','ten']
     }
   },
   // the witness who found the victim — her answers name the people to look for
@@ -7168,13 +7196,13 @@ const LIBRARY_PEOPLE = {
       m3:"Today, he wrote in the newspaper that Fiona Fox's pies were too sweet. Fiona was very angry about it."
     },
     notes:{
-      m1:["- She went home at {{n|8 PM/8/eight}}.","- She came back at {{a|9 PM/9/nine}}.","- The professor was on the {{o|floor}}."],
-      m2:["- {{c|Ray Raccoon/ray raccoon}} came at 7:30 to borrow a {{d|music}} book.","- {{e|Rosie Rabbit/rosie rabbit}} came at {{f|7 PM/7/seven}} to return a book about {{g|stars}}."],
-      m3:["- Hoot wrote in the {{l|newspaper}} that {{h|Fiona Fox/fiona fox}}'s pies were too {{i|sweet}}.","- Fiona was very {{j|angry}}."]
+      m1:["- I went home at {{n|eight/8/8 PM}}.","- When I came back at {{a|nine/9/9 PM}}, the professor was on the {{o|floor}}."],
+      m2:["- {{c|Ray Raccoon/ray raccoon}} came at seven thirty to borrow a {{d|music}} book.","- And {{e|Rosie Rabbit/rosie rabbit}} came at {{f|seven/7/7 PM}} to return a book about {{g|stars}}."],
+      m3:["- Today, he wrote in the {{l|newspaper}} that {{h|Fiona Fox/fiona fox}}'s pies were too {{i|sweet}}.","- Fiona was very {{j|angry}} about it."]
     },
     bank:{
-      m1:['7 PM','8 PM','9 PM','10 PM','floor','door','chair','flower'],
-      m2:['Ray Raccoon','Rosie Rabbit','Mr. Duck','cooking','music','7 PM','8 PM','stars','flowers'],
+      m1:['seven','eight','nine','ten','floor','door','chair','flower'],
+      m2:['Ray Raccoon','Rosie Rabbit','Mr. Duck','cooking','music','seven','eight','stars','flowers'],
       m3:['Fiona Fox','Mrs. Bear','newspaper','letter','salty','sweet','angry','happy']
     }
   },
@@ -7193,12 +7221,12 @@ const LIBRARY_PEOPLE = {
       q3:"He was a regular customer who bought bread from me every morning."
     },
     notes:{
-      q1:["- Fiona was at the {{a|bakery}} from {{b|7 PM/7/seven}} to {{c|10 PM/10/ten}}.","- She was baking {{d|blueberry pies/blueberry pie}}."],
-      q2:["- She was {{e|alone}} in her kitchen.","- Baking pies takes all {{f|evening}}."],
-      q3:["- Hoot was a {{k|regular customer}} who bought {{l|bread}} from Fiona every {{m|morning}}."]
+      q1:["- I was at my {{a|bakery}} all evening, from {{b|seven/7/7 PM}} to {{c|ten/10/10 PM}}.","- I was baking {{d|blueberry pies/blueberry pie}} for the festival tomorrow."],
+      q2:["- No. I was {{e|alone}} in my kitchen.","- Baking pies takes all {{f|evening}}, you know."],
+      q3:["- He was a {{k|regular customer}} who bought {{l|bread}} from me every {{m|morning}}."]
     },
     bank:{
-      q1:['library','bakery','7 PM','9 PM','10 PM','blueberry pies','apple cakes','cookies'],
+      q1:['library','bakery','seven','nine','ten','blueberry pies','apple cakes','cookies'],
       q2:['together','alone','morning','evening','afternoon','kitchen'],
       q3:['stranger','regular customer','pies','bread','cakes','evening','morning']
     }
@@ -7213,12 +7241,12 @@ const LIBRARY_PEOPLE = {
       q3:"He borrowed my lantern last month and never gave it back. But he was a kind old owl."
     },
     notes:{
-      q1:["- Ray was at the {{a|Lake Cafe/lake cafe}}.","- He played the {{b|guitar}} from {{c|8 PM/8/eight}} to {{d|9:30 PM/9:30/nine thirty}}."],
-      q2:["- The whole {{e|cafe}} saw him.","- Witness: {{f|Mr. Duck/mr duck}}, the cafe owner."],
-      q3:["- Hoot borrowed his {{g|lantern}} and never gave it back.","- He was a kind old {{h|owl}}."]
+      q1:["- I was at the {{a|Lake Cafe/lake cafe}}.","- I played my {{b|guitar}} on stage from {{c|eight/8/8 PM}} to {{d|nine thirty/9:30/9:30 PM}}."],
+      q2:["- The whole {{e|cafe}} saw me!","- Ask {{f|Mr. Duck/mr duck}}."],
+      q3:["- He borrowed my {{g|lantern}} last month and never gave it back.","- But he was a kind old {{h|owl}}."]
     },
     bank:{
-      q1:['Lake Cafe','Moon Hill','drum','piano','guitar','8 PM','9 PM','9:30 PM'],
+      q1:['Lake Cafe','Moon Hill','drum','piano','guitar','eight','nine','nine thirty'],
       q2:['town','cafe','park','library','Mr. Duck','Mrs. Bear','Mrs. Mole'],
       q3:['umbrella','lamp','lantern','candle','owl','fox','bear']
     }
@@ -7234,13 +7262,13 @@ const LIBRARY_PEOPLE = {
       q3:"Professor Hoot taught me the names of the stars. I'm going to miss him so much."
     },
     notes:{
-      q1:["- Rosie was on {{a|Moon Hill/moon hill}} with her {{b|telescope}}.","- She was there from {{c|8 PM/8/eight}} to {{d|10 PM/10/ten}}."],
-      q2:["- {{e|Nobody/no one}} was with her.","- She saw a {{f|shooting star}} at {{g|8:45/eight forty-five/eight forty five}}.","- She wrote it in the {{h|Star Club/star club}} notebook."],
-      q3:["- Hoot taught her the names of the {{i|stars}}."]
+      q1:["- I was on {{a|Moon Hill/moon hill}} with my {{b|telescope}}, from {{c|eight/8/8 PM}} to {{d|ten/10/10 PM}}.","- The sky was so clear tonight."],
+      q2:["- {{e|Nobody/no one}} was with me.","- But I saw a {{f|shooting star}} at {{g|eight forty-five/eight forty five/8:45}}!","- I wrote it in the {{h|Star Club/star club}} notebook."],
+      q3:["- Professor Hoot taught me the names of the {{i|stars}}.","- I'm going to miss him so much."]
     },
     bank:{
-      q1:['Lake Cafe','Moon Hill','camera','blanket','telescope','8 PM','9 PM','10 PM'],
-      q2:['Nobody','Mr. Duck','shooting star','rainbow','8:15','8:45','Book Club','Star Club'],
+      q1:['Lake Cafe','Moon Hill','camera','blanket','telescope','eight','nine','ten'],
+      q2:['Nobody','Mr. Duck','shooting star','rainbow','eight fifteen','eight forty-five','Book Club','Star Club'],
       q3:['stars','flowers','birds','clouds','moon','planes']
     }
   },
@@ -7257,17 +7285,20 @@ const LIBRARY_PEOPLE = {
       d2:"No, never. I was behind the counter all night, and I watched him. He played twelve songs!"
     },
     notes:{
-      d1:["- Ray played his guitar on the {{a|stage}}.","- He played from {{b|8 PM/8/eight}} to {{c|9:30 PM/9:30/nine thirty}}."],
-      d2:["- Ray {{d|never}} left the stage.","- Mr. Duck was behind the {{e|counter}} all night.","- Ray played {{f|twelve/12}} songs."]
+      d1:["- Yes! Ray played his guitar on my {{a|stage}}, from {{b|eight/8/8 PM}} to {{c|nine thirty/9:30/9:30 PM}}."],
+      d2:["- No, {{d|never}}.","- I was behind the {{e|counter}} all night, and I watched him.","- He played {{f|twelve/12}} songs!"]
     },
     bank:{
-      d1:['counter','kitchen','stage','8 PM','9 PM','9:30 PM','10 PM'],
+      d1:['counter','kitchen','stage','eight','nine','nine thirty','ten'],
       d2:['often','never','always','counter','door','two','twelve']
     }
   },
   // the customer on Fiona's order board (user decision): a witness, but her word is needed in the interview, so
   // talking to her is required (`required`, allConversationsDone)
   betty: { id:'betty', name:'Betty Bear', ko:'곰 베티', job:'이웃', place:'bettyhome', witness:true, required:true, pitch:.9, voice:4, bg:'#F0DCCB',
+    // in the questioning's drawer her b1's last line ("…I never saw Fiona.") and all of b2 ("I waited… So I went home…")
+    // are one card (user request 2026-12-20): one story, and b2 held up alone was a miss
+    joinSay:{ q:'b1', line:2, with:'b2' },
     hello:{ key:'hello', en:"Oh, hello, detective! I'm Betty Bear. Would you like some honey tea?", ko:'어머, 안녕하세요, 탐정님! 저는 곰 부인 베티예요. 꿀차 좀 드릴까요?' },
     audio:{ hello:'audio/betty-hello.mp3', b1:'audio/betty-b1.mp3', b2:'audio/betty-b2.mp3' },
     questions:[
@@ -7279,12 +7310,12 @@ const LIBRARY_PEOPLE = {
       b2:"I waited and waited, but I got tired. So I went home with no bread."
     },
     notes:{
-      b1:["- She went to the bakery at {{a|8:30/eight thirty}}.","- She ordered a {{b|loaf}} of bread.","- She knocked, but she never saw {{c|Fiona/fiona}}."],
-      b2:["- She {{d|waited}} for a long time.","- She went {{e|home}} with no bread."]
+      b1:["- Yes, at {{a|eight thirty/8:30}}.","- I ordered a {{b|loaf}} of bread.","- I knocked and knocked, but I never saw {{c|Fiona/fiona}}."],
+      b2:["- I waited and waited, but I got tired.","- So I went {{e|home}} with no {{d|bread}}."]
     },
     bank:{
-      b1:['8:30','8:40','9 PM','cake','loaf','Fiona','Mr. Duck'],
-      b2:['danced','waited','walked','worked','library','bakery','cafe','home']
+      b1:['eight thirty','eight forty','nine','cake','loaf','Fiona','Mr. Duck'],
+      b2:['bread','pies','cake','coffee','library','bakery','cafe','home']   // "waited" is said twice, so it gives itself away as a blank
     }
   }
 };
@@ -7630,7 +7661,11 @@ Object.assign(GLOSS, {
 });
 const WORD_GROUPS = [['w','단어'], ['t','숫자·시간'], ['n','장소'], ['x','표현']];
 // the other cases' words (note blanks that are in WORDS, and phrases), for 학습 on the main page
-const packWords = c => [...new Set([...Object.values(c.people).flatMap(s => Object.values(s.notes).flat().flatMap(line => [...line.matchAll(/\{\{\w+\|([^}]+)\}\}/g)].map(m => m[1].split('/')[0].toLowerCase()))), ...c.phrases.map(([key]) => key), ...(c.reviewWords || []).map(([key]) => key), ...(c.caseWords || []).map(([key]) => key)])].filter(k => WORDS[k]);
+// the word-book key of a note blank: its first answer, or the clock time a time is kept under (the library case writes
+// "eight" as heard, its word card is 8 PM: {{n|eight/8/8 PM}}); noteWord: that answer as written
+function noteWord(ans){ const alts = ans.split('/'); return alts.find(a => /\d/.test(a) && WORDS[a.toLowerCase()]) || alts[0]; }
+function noteKey(ans){ return noteWord(ans).toLowerCase(); }
+const packWords = c => [...new Set([...Object.values(c.people).flatMap(s => Object.values(s.notes).flat().flatMap(line => [...line.matchAll(/\{\{\w+\|([^}]+)\}\}/g)].map(m => noteKey(m[1])))), ...c.phrases.map(([key]) => key), ...(c.reviewWords || []).map(([key]) => key), ...(c.caseWords || []).map(([key]) => key)])].filter(k => WORDS[k]);
 const PACK_WORDS = [['missing-kite', '사라진 연', packWords(KITE_CASE)], ['lost-kitten', '아기 고양이 포피를 찾아라', packWords(KITTEN_CASE)], ['honey-robber', '꿀 가게 강도', packWords(MONTAGE_CASE)], ['picnic-bag', '바뀐 소풍 가방', packWords(PICNIC_CASE)], ['unclaimed-umbrella', '주인 없는 우산', packWords(UMBRELLA_CASE)],
   ['missing-violin', '사라진 음악 대회 바이올린', packWords(VIOLIN_CASE)], ['christmas-star', '사라진 크리스마스트리의 별', packWords(CHRISTMAS_CASE)],
   ['flowerbed', '누가 화단을 망쳤을까?', packWords(FLOWERBED_CASE)], ['twins', '같은 얼굴의 운전자', packWords(TWINS_CASE)]];
@@ -7845,12 +7880,12 @@ const GRAMMAR = {
   // the time capsule case (design/case-time-capsule-promise.md 3절): what was there then, against what is there now
   'there-was': { name:'그때 있었던 것', pattern:'There was ~ / There were ~', ko:'"(그때) ~이 있었다"를 말할 때 써요. 하나면 There was, 여럿이면 There were. 지금 있는 것은 There is / There are로 말해요.',
     examples:[
-      { head:'There was ~', ko:'(그때) ~이 하나 있었다', mean:[['There was a cat.', '고양이가 한 마리 있었다.']],
+      { head:'There was ~', ko:'(그때) ~이 하나 있었다', mean:[['There was ~', '~이 있었다 (하나일 때)']],
         why:'뒤에 오는 것이 하나일 때 was를 써요. 지난 일이라 is 대신 was예요.', match:'\\bthere was\\b',
         more:['There is a tree. = 지금 나무가 있다.', 'There was a tree. = 그때 나무가 있었다.', '물어볼 때는 Was there ~?'],
         // three each, none from the case's own lines (user request 2026-12-09)
         lines:[['{There was} a cat on the bench.', '벤치 위에 고양이가 있었어.'], ['{There was} a park near my house.', '우리 집 근처에 공원이 있었어.'], ['{There was} a big storm last night.', '어젯밤에 큰 폭풍이 있었어.']] },
-      { head:'There were ~', ko:'(그때) ~이 여럿 있었다', mean:[['There were two cups.', '컵이 두 개 있었다.']],
+      { head:'There were ~', ko:'(그때) ~이 여럿 있었다', mean:[['There were ~', '~이 있었다 (여럿일 때)']],
         why:'뒤에 오는 것이 둘 이상이면 were를 써요.', match:'\\bthere were\\b',
         more:['There are three cups. = 지금 컵이 세 개 있다.', 'There were three cups. = 그때 컵이 세 개 있었다.'],
         lines:[['{There were} two cups on the table.', '탁자 위에 컵이 두 개 있었어.'], ['{There were} three eggs in the box.', '상자 안에 달걀이 세 개 있었어.'], ['{There were} many people at the zoo.', '동물원에 사람이 많았어.']] }
@@ -8291,9 +8326,9 @@ const MOUTHS = {
   'dalton:point':{closed:[201,276,49,41], open:[201,276,49,41]},
   'dalton:lens':{closed:[204,282,43,36], open:[204,282,43,36]},
   'dalton:wave':{closed:[182,276,74,47], open:[182,276,74,47]},
-  mole:{closed:[156,197,96,34], open:[156,197,96,41]},
-  fiona:{closed:[144,216,74,27], open:[144,216,74,31]},
-  ray:{closed:[158,194,95,26], open:[158,194,95,37]},
+  mole:{closed:[156,197,96,34], open:[156,199,96,43]},
+  fiona:{closed:[144,216,74,27], open:[144,216,74,32]},
+  ray:{closed:[158,194,80,26], open:[158,194,80,31]},
   rosie:{closed:[140,333,45,19], open:[140,333,45,19]},
   duck:{closed:[140,160,166,99], open:[140,160,166,117]},
   betty:{closed:[183,205,82,29], open:[183,205,82,34]},
@@ -8304,22 +8339,22 @@ const MOUTHS = {
   ben:{closed:[236,222,160,70], open:[272,249,92,70]},
   nora:{closed:[189,281,73,22], open:[189,281,73,28]},
   mia:{closed:[596,323,83,33], open:[596,323,83,39]},
-  'mia:ollie':{closed:[237,204,164,53], open:[237,204,164,72]},
+  'mia:ollie':{closed:[237,204,164,53], open:[237,204,164,73]},
   // the umbrella case: the closed mouth is the picture as drawn
   tess:{closed:[208,203,119,33], open:[208,203,119,50]},
   ruby:{closed:[158,226,89,32], open:[158,226,89,39]},
-  ella:{closed:[203,244,72,25], open:[203,244,72,28]},
+  ella:{closed:[203,244,72,25], open:[203,244,72,29]},
   'ella:give':{closed:[277,244,71,25], open:[277,244,71,28]},
   // Rosie holding the bag (picnic case): her drawn open smile is the closed mouth
   'rosie:give':{closed:[128,329,68,29], open:[128,329,68,29]},
-  finn:{closed:[114,145,189,50], open:[114,145,189,80]},
+  finn:{closed:[114,145,189,50], open:[114,145,189,81]},
   'fiona:nervous':{closed:[154,222,98,36], open:[154,222,98,36]},
   // the flowerbed case (scripts/make-flowerbed-mouths.py)
-  ollie:{file:'ollie-front', closed:[282,207,67,44], open:[282,207,67,44]},   // (scripts/make-flowerbed-mouths.py)
-  'ollie:work':{file:'ollie', closed:[284,217,80,46], open:[284,217,80,46]},
-  gus:{closed:[173,250,85,47], open:[173,250,85,47]},
-  'gus:sorry':{closed:[156,255,102,47], open:[156,255,102,47]},
-  pablo:{closed:[150,210,99,56], open:[150,210,99,56]},
+  ollie:{file:'ollie-front', closed:[280,206,72,45], open:[280,206,72,45]},   // (scripts/make-flowerbed-mouths.py)
+  'ollie:work':{file:'ollie', closed:[282,213,84,50], open:[282,213,84,50]},
+  gus:{closed:[162,245,98,52], open:[162,245,98,52]},
+  'gus:sorry':{closed:[154,252,106,50], open:[154,252,106,50]},
+  pablo:{closed:[148,212,103,54], open:[148,212,103,54]},
   // the twins case (scripts/make-npc-mouths.py, make-twins-talk-faces.py, cut-victor-front.py)
   iris:{closed:[141,103,116,121], open:[141,103,116,121]},
   victor:{file:'victor-front', closed:[261,136,228,107], open:[261,136,228,107]},
@@ -8330,11 +8365,11 @@ const MOUTHS = {
   'tara:give':{closed:[232,213,92,26], open:[232,213,92,37]},
   owen:{closed:[173,213,94,26], open:[173,213,94,37]},
   ivo:{closed:[191,259,75,20], open:[191,259,75,28]},
-  momo:{closed:[162,211,96,32], open:[162,211,96,41]},
+  momo:{closed:[162,207,96,36], open:[162,207,96,45]},
   pip:{closed:[186,176,98,74], open:[186,176,98,74]},
   'owen:nervous':{closed:[171,218,102,25], open:[171,214,102,35]},
   'owen:sad':{closed:[190,216,62,32], open:[190,216,62,32]},
-  detective:{closed:[229,270,100,34], open:[229,270,100,45]},
+  detective:{closed:[229,270,100,34], open:[229,270,100,46]},
   'detective:thinking':{closed:[228,271,81,35], open:[228,271,81,39]},
   'detective:point':{closed:[217,268,100,37], open:[217,268,100,47]},
   'detective:lens':{closed:[152,291,68,31], open:[152,291,68,33]},
@@ -8343,9 +8378,9 @@ const MOUTHS = {
   // with the sheet's open smile, Nico's beak opens as Pip's does (his nervous face is his sad one too)
   holly:{closed:[198,216,67,27], open:[198,216,67,28]},
   mae:{closed:[167,238,78,27], open:[167,238,78,31]},   // open: scripts/fix-christmas-mouths.py
-  nico:{closed:[170,176,68,34], open:[170,176,68,38]},   // open: scripts/fix-christmas-mouths.py (the lower beak drops)
-  'nico:nervous':{closed:[135,170,79,52], open:[135,170,79,52]},
-  'nico:sad':{closed:[135,170,79,52], open:[135,170,79,52]},
+  nico:{closed:[170,176,68,34], open:[170,168,68,64]},   // open: scripts/make-nico-open-beaks.py (the lower beak bends down), his other faces too
+  'nico:nervous':{closed:[135,170,79,52], open:[133,168,82,64]},
+  'nico:sad':{closed:[135,170,79,52], open:[133,168,82,64]},
   // the Valentine case: scripts/make-valentine-mouths.py (the round mouth patches on the character sheets); Penny's
   // front view is also her glad face at the end
   penny:{closed:[188,229,110,99], open:[188,229,110,99]},
@@ -8576,6 +8611,11 @@ function setTalking(on){
     npc.classList.toggle('talking', on && npc.dataset.talk === (talker || S.cur));
     npc.querySelectorAll('.npc-mouth[data-part]').forEach(m => m.classList.toggle('quiet', talkPart !== 'all' && m.dataset.part !== talkPart));
   });
+  setRoomTalking(on && (talker || S.cur));
+}
+// someone drawn in the place's own picture (the twins' interview rooms): who speaks, or nobody
+function setRoomTalking(who){
+  document.querySelectorAll('.room-mouth').forEach(m => { m.style.setProperty('--talk-cycle', S.slow ? '.99s' : '.74s'); m.classList.toggle('talking', m.dataset.who === who); });
 }
 // whose mouth says this line: the line's own (as.mouth), else the speaker named in it ("Mia: Mine is blue." = Mia's),
 // else the picture's own person. A line naming two speakers is split by speakerTurns before it gets here.
@@ -8864,8 +8904,8 @@ function togglePin(key){
   saveGame();
 }
 // what was written for a checked question, blanks filled
-// A note line starting with "- " is a detective's memo line (user pick A: short memo lines, not the answer word for
-// word); no bullet since 2026-12-17 (the answer's quote marks frame it). Its blanks are still words heard in the answer.
+// A note line starting with "- " is one line of the answer, written as heard, never retold by the detective (user
+// decision 2026-12-15, every case 2026-12-19); no bullet since 2026-12-17 (the answer's quote marks frame it). Its blanks are still words heard in the answer.
 const memoLine = line => line.startsWith('- '), noteText = line => memoLine(line) ? line.slice(2) : line;
 const writtenLines = (id, qid) => spk(id).notes[qid].map(line => noteText(line).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, bid, ans) => per(id).notes[bid] || ans));
 // the note of one answer as one text (memo lines joined with a dot)
@@ -9157,8 +9197,11 @@ function setDetTalking(on){
   document.querySelectorAll('.det').forEach(d => { d.style.setProperty('--talk-cycle', S.slow ? '.99s' : '.74s'); d.classList.toggle('talking', on); });
 }
 { const voice = $('#evidenceVoice');
-  voice.addEventListener('playing', () => setDetTalking(/\/detective-[\w-]+\.mp3$/.test(voice.src)));
-  ['pause', 'ended', 'error', 'waiting'].forEach(ev => voice.addEventListener(ev, () => setDetTalking(false))); }
+  voice.addEventListener('playing', () => {
+    setDetTalking(/\/detective-[\w-]+\.mp3$/.test(voice.src));
+    setRoomTalking(voice.src.match(/\/(\w+)-room\.mp3$/)?.[1]);   // the brothers' line when tapped (clue.by)
+  });
+  ['pause', 'ended', 'error', 'waiting'].forEach(ev => voice.addEventListener(ev, () => { setDetTalking(false); setRoomTalking(null); })); }
 const openPassages = new Set(), openPassageKo = new Set();   // passages shown, and of those the ones showing 해석
 let freshCheck = null;   // 'person:question' just written down right: its block animates on the next render only
 let missCheck = null;    // 'person:question' just checked with wrong blanks: they shake on the next render only
@@ -9435,7 +9478,7 @@ function talkTo(id){
   // the first meeting, or one whose greeting was cut off (user request: leaving in the middle must not lose it, e.g.
   // Rosie's request): helloCut stays until the greeting has been said to the end
   const met = per(id).phase !== 'wait', first = !met || !!per(id).helloCut;
-  autoHeld = null; pickSaid = false;
+  autoHeld = null; pickSaid = pickMissed = false;
   S.cur = id; S.view = id; S.sel = null;
   if(!ending) renderSay(null);
   if(!S.met.includes(id)) S.met.push(id);
@@ -9530,16 +9573,18 @@ const afterDue = id => Object.entries(spk(id).after || {}).some(([qid, beat]) =>
 // while every when holds and until (a seen clue) has not been seen; it counts as something to do with them
 const lookDue = id => { const l = spk(id)?.lookWhen; return !!l && !ending && l.when.every(cond) && !cond(l.until); };
 // PEOPLE[].pick (the twins case): once its conditions hold they ask (ask) and the answers are their actions ('!pick-open');
-// a wrong answer (guess) sends the player back to a place (back) before they ask again, saying `again` meanwhile
-const pickOn = id => { const l = spk(id)?.pick; return !!l && !ending && l.when.every(cond); };
-const pickDue = id => pickOn(id) && !S.flags.has('pick-again');
-let pickSaid = false;   // asked (or sent back) in this visit already
+// after a wrong answer (guess) the talk ends, and they ask again as soon as they are talked to (user decision 2026-12-20:
+// having to go and look at a place first was a bother; the stars count the first answer anyway)
+const pickOn = id => { const l = spk(id)?.pick; return !!l && !ending && l.when.every(cond) && !(l.unless || []).some(cond); };
+let pickMissed = false;   // answered wrong in this visit
+const pickDue = id => pickOn(id) && !pickMissed;
+let pickSaid = false;   // asked in this visit already
 function askWhich(){
-  const who = S.cur, l = spk(who).pick, due = pickDue(who);
+  const who = S.cur, l = spk(who).pick;
   pickSaid = true;
-  const done = () => { if(greetingId !== who) return; greetingCut?.stop(); if(due) S.flags.add('pick-open'); setGreeting(null); saveGame(); renderAsk(); };
+  const done = () => { if(greetingId !== who) return; greetingCut?.stop(); S.flags.add('pick-open'); setGreeting(null); saveGame(); renderAsk(); };
   setGreeting(who); renderAsk();
-  playLines(who, [due ? l.ask : l.again], done);
+  playLines(who, [l.ask], done);
   greetingCut = linesCut(6000, done);
 }
 const nothingToTalk = id => { const s = spk(id), p = per(id);
@@ -9561,8 +9606,6 @@ setInterval(function autoLeave(){
   if(leaveCalm < 4) return;
   leaveCalm = 0;
   if(pickOn(S.cur) && !pickSaid && per(S.cur).phase === 'done') return askWhich();
-  if(detPickRun || document.querySelector('.det-pick')) return;
-  if(detPick || findDetPick()) return showDetPick();   // the detective's question to the player, right where the talk ended
   if(nothingToTalk(S.cur)) leaveTalk();
 }, 200);
 // Tapping the scene around the person (not the person, not a button) also goes back to the whole place,
@@ -9670,11 +9713,11 @@ function doAction(aid){
   const s = cur(), a = s.actions?.find(x => x.id === aid), who = s.id;
   if(!a || S.investigate || greetingId === who || recordLocked()) return;
   clearTimeout(greetingTimer); hideBubble();
-  // an answer to their pick: the first one is kept for the stars; a wrong one waits for another look (pick.back). Kept as it is
+  // an answer to their pick: the first one is kept for the stars. Kept as it is
   // pressed, so a reload in the middle does not take it back
   if(a.guess){
     if(!S.flags.has('guess-right') && !S.flags.has('guess-wrong')) S.flags.add(`guess-${a.guess}`);
-    S.flags.delete('pick-open'); if(a.guess === 'wrong') S.flags.add('pick-again');
+    S.flags.delete('pick-open'); pickMissed = a.guess === 'wrong';
     saveGame();
   }
   // the questions stay away while the action is said and answered, as in a greeting (user request: they came back at
@@ -9704,6 +9747,9 @@ function doAction(aid){
     if(a.take && !S.items.includes(a.take) && !S.handoffRound){ S.items.push(a.take); saveGame(); setTimeout(() => gotItem(a.take), 300); }
     // the owner's yes (ending, v2 umbrella case): the hand-over starts right here
     // (the flowerbed case: Gus's action starts the questioning, ENDING.script; startScript goes on to the hand-over once owned up)
+    // lead: on to someone else and their question (the Christmas case: Nico named to the officer, then his boxes at the sleigh)
+    if(a.lead){ const [id, act] = a.lead; enterPlace(spk(id).place); talkTo(id);
+      return setTimeout(() => { if(S.cur === id && !S.investigate && !ending && !greetingId) doAction(act); }, 900); }
     // the library case: naming Fiona takes her straight to the interview room
     if(a.ending){ openSheet(null); if(a.ending === 'interview'){ accusedId = CULPRIT; return startEnding(); } return ENDING.script ? startScript() : startHandoff(); }
     if(a.inspect && S.cur === who && !S.investigate) openInspect(a.inspect);
@@ -9784,7 +9830,11 @@ function placeHeld(){
   const [x0, y0, x1, y1] = holdOut.artBox || holdOut.box;
   if(holdOut.art && btn.dataset.art !== holdOut.art){
     btn.innerHTML = `<img class="held-art" src="${holdOut.art}" alt="" draggable="false">${holdOut.paws ? `<img class="held-paws" src="${holdOut.paws}" alt="" draggable="false">` : ''}`;
-    btn.dataset.art = holdOut.art; }
+    btn.dataset.art = holdOut.art;
+    btn.classList.toggle('flat', !!holdOut.flat);
+    // pawsBox: paws that reach past the thing, in the sprite's px as artBox
+    if(holdOut.pawsBox){ const [a, b, c, d] = holdOut.pawsBox, w = x1 - x0, h = y1 - y0;
+      Object.assign(btn.querySelector('.held-paws').style, { inset:'auto', maxWidth:'none', left:`${(a - x0) / w * 100}%`, top:`${(b - y0) / h * 100}%`, width:`${(c - a) / w * 100}%`, height:`${(d - b) / h * 100}%` }); } }
   Object.assign(btn.style, { left:`${ox + x0 * k - host.left}px`, top:`${oy + y0 * k - host.top}px`, width:`${(x1 - x0) * k}px`, height:`${(y1 - y0) * k}px` });
   btn.setAttribute('aria-label', `${ITEMS[holdOut.item]?.label || ''} 받기`);
   btn.hidden = false;
@@ -9819,6 +9869,12 @@ $('#heldItem').addEventListener('click', () => {
   checkThoughts();   // the umbrella taken last of all: the thought plays over the close look
   setMood(who, null); setGreeting(null);
   // a held beat: the detective's line about it (said), then the thought it brings (thenThought)
+  // (look: Tara's photo, user request 2026-12-20: as the umbrella, its close look opens once it has landed in 소지품, and
+  // the line and the thought are said over it; closed before they are said, the thought comes back in the talk, see backTab)
+  if(beat?.hold.look){ renderAsk(); inspectDue = true;
+    return setTimeout(() => { inspectDue = false; if(S.cur !== who || S.investigate || ending) return;
+      openInspect(beat.hold.look, '#talk');
+      setTimeout(() => { if(S.place === beat.hold.look && S.investigate) placeLines([beat.hold.said], () => { if(thoughts.length) playThought(); }); }, 700); }, 1500); }
   if(beat){ renderAsk(); beats.push({ id:who, lines:beat.hold.said ? [beat.hold.said] : [], thenThought:beat.thenThought }); return setTimeout(playBeats, 900); }
   // the close look once the umbrella has landed in 소지품
   if(then && S.cur === who && !S.investigate){ inspectDue = true; setTimeout(() => { inspectDue = false; if(S.cur === who && !S.investigate && !greetingId){ openInspect(then); if(thoughts.length) setTimeout(playThought, 800); } }, 1500); }
@@ -10031,7 +10087,10 @@ function capTalkCheck(){
   if(!capTalk || capTalk.done) return;
   const { who, pend } = capTalk, left = capTheirsLeft(who);
   if(pend.some(id => !CAP_RULES[who].includes(id))){ playSfx('#retryBuzz'); capShake($('#capTalk .ct-paper')); return capTalkReply(CAP_SAY.no); }
-  if(left.some(id => !pend.includes(id))){ playSfx('#retryBuzz'); capShake($('#capTalk .ct-paper')); return capTalkReply(CAP_SAY.more); }
+  if(left.some(id => !pend.includes(id))){ playSfx('#retryBuzz'); capShake($('#capTalk .ct-paper')); capTalkReply(CAP_SAY.more);
+    // the line alone sounded like a wrong answer (user report 2026-12-21): what is marked is right, some are left
+    // (a moment later: the bubble has popped up by then, so it goes under it, not over its top)
+    return setTimeout(() => { if(capTalk?.who === who) toast(pend.length ? '지운 곳은 모두 맞아요. 아직 지울 곳이 남아 있어요.' : '아직 지울 곳이 남아 있어요.'); }, 450); }
   if(!pend.length) return closeCapTalk();   // nothing of theirs left to mark (the others' memories covered it)
   // all right: kept, as the board's map keeps a mark (the last spot circled once one is left)
   const st = capState(); st.x.push(...pend); capTalk.pend = []; capTalk.done = true; saveGame();
@@ -10372,11 +10431,9 @@ function setInvestigate(on){
   clearTimeout(greetingTimer); setGreeting(null);
   if(drawerBrowse) closeDrawer();
   cancelCapture();
-  document.querySelectorAll('.think-place, .det-pick').forEach(bubble => bubble.remove());
-  detPickRun = 0;
+  document.querySelectorAll('.think-place').forEach(bubble => bubble.remove());
   closePropSay();
   S.investigate = on;
-  if(on && (detPick || findDetPick())) setTimeout(showDetPick, 700);   // also after a reload (not in S.thought)
   stopVoice(); hideBubble(); clearSel();
   if(!ending) renderSay(null);
   $('#app').classList.remove('expanded', 'notes-open');
@@ -10620,7 +10677,10 @@ $('#backTab').onclick = () => {
     // opened from 소지품 on the map or in a conversation (ITEMS[].use.anywhere): back there
     if(to === '#map') return openSheet('map');
     // not looked into yet (lookWhen): back to the place, so it does not open again at once; talking to them opens it
-    if(to === '#talk'){ if(lookDue(S.cur)) return leaveTalk(); talkTo(S.cur); return lookClosed(was, to); }
+    if(to === '#talk'){ if(lookDue(S.cur)) return leaveTalk(); talkTo(S.cur);
+      // a thought still to say, or people it told of still to be named (Tara's photo closed early)
+      setTimeout(() => { if(S.investigate || ending || !S.cur || linesPlaying()) return; if(thoughts.length) playThought(); else revealDiscoveries(); }, 500);
+      return lookClosed(was, to); }
     to ? enterPlace(to) : talkTo(S.cur); return lookClosed(was, to); }
   // a place, a shop on the street too: ask to leave the case, as in every case (user request 2026-12-15: it went out to
   // the street; the street is the 지도 tab's)
@@ -10768,55 +10828,9 @@ function placeLines(lines, onDone, n = 0){
 // the thoughts due now (PACK.thoughts: each once, when its conditions are met and not its unless, and, with missing, one of
 // those is not), queued for playThought
 function checkThoughts(){
-  if(findDetPick() && S.investigate) setTimeout(showDetPick, 400);
   ((PACK ? PACK.thoughts : LIB_THOUGHTS) || []).forEach((t, n) => {
-    if(t.pick) return;
     if((S.thought ||= []).includes(n) || t.off || !t.when.every(cond) || (t.unless || []).some(cond) || t.missing?.every(cond)) return;
     S.thought.push(n); if(t.first) thoughts.unshift(t); else thoughts.push(t);
-  });
-}
-// PACK.thoughts[].pick: the detective asks the player (the Christmas case's "Who do you think took the star?"), over the
-// place only; the player answers silently with a button (no voice, user rule). Not counted in S.thought: asked again on
-// load until it is answered right (pick.flag). The first answer sets guess-right / guess-wrong (the stars); a wrong one
-// says pick.no and asks again
-let detPick = null, detPickRun = 0;
-const findDetPick = () => { if(detPick && !PACK?.thoughts?.includes(detPick)) detPick = null; if(detPick || !PACK) return null;
-  return detPick = (PACK.thoughts || []).find(t => t.pick && !t.off && !S.flags.has(t.pick.flag) && t.when.every(cond) && !(t.unless || []).some(cond)) || null; };
-function showDetPick(){
-  if(detPick && !PACK?.thoughts?.includes(detPick)) detPick = null;   // left over from another case
-  const t = detPick; if(!t || ending || detPickRun || S.flags.has(t.pick.flag) || !S.investigate && !S.cur) return;
-  if((t.unless || []).some(cond)){ detPick = null; return; }   // past it (the questioning already at the weighing)
-  // over the place, or in the conversation just finished (user request 2026-12-07: right as the talk with Nico ends):
-  // there the detective's own bubble, tapped on, and the buttons where the questions were
-  const inv = S.investigate, p = t.pick, run = detPickRun = Date.now(), stage = inv ? $('.art-stage') : $('#askPanel').parentElement;
-  const say = (line, then) => {
-    if(S.investigate) return placeLines([line], then);
-    renderSay(detLine(line));
-    detectiveSay(line.key, () => waitTap(() => { renderSay(null); then(); }), null, line.en);
-  };
-  say(p.ask, () => {
-    if(detPickRun !== run || S.investigate !== inv || detPick !== t) return;
-    if(!inv) $('#askPanel').innerHTML = '';
-    const box = document.createElement('div');
-    box.className = 'ask-panel det-pick';
-    box.innerHTML = `<div class="ask-top"><button class="pill sm ko-btn" type="button" data-pick-ko aria-pressed="false" aria-label="해석">가</button></div>` +
-      p.choices.map(c => `<button class="q" type="button" data-pick="${c.id}"><span class="en">${esc(c.en)}</span><span class="ko">${esc(c.ko)}</span></button>`).join('');
-    stage.appendChild(box);
-    box.addEventListener('click', e => {
-      e.stopPropagation();
-      if(e.target.closest('[data-pick-ko]')) return e.target.closest('[data-pick-ko]').setAttribute('aria-pressed', box.classList.toggle('show-ko'));
-      const b = e.target.closest('[data-pick]'); if(!b) return;
-      box.remove(); playSfx('#closeClick');
-      const right = b.dataset.pick === p.right;
-      if(!S.flags.has('guess-right') && !S.flags.has('guess-wrong')) S.flags.add(right ? 'guess-right' : 'guess-wrong');
-      if(right){ S.flags.add(p.flag); detPick = null; }
-      saveGame();
-      say(right ? p.yes : p.no, () => {
-        if(detPickRun !== run) return;
-        detPickRun = 0;
-        if(right){ checkThoughts(); if(!S.investigate) renderAsk(); } else setTimeout(showDetPick, 300);
-      });
-    });
   });
 }
 // PEOPLE[].after, once the notebook with the checked question is put away: lines in turn (playLines), then a thing handed
@@ -10909,10 +10923,8 @@ $('#mapTab').onclick = () => { if(talkLocked()) return lockedTabLine();
   openSheet($('#sheet-map').classList.contains('open') ? null : 'map'); };
 // the deduction open (check ㉓ 2026-12-16: the hint said there was nothing here): the choices open, all of them; else the
 // question's blank or its O / X; never the right one, no hint spent
-// the detective's own question over the place (det-pick: the Christmas case's "Who do you think took the star?"): its answers
 function deduceHint(){
-  const pick = [...document.querySelectorAll('.det-pick [data-pick]')];
-  const opts = pick.length ? pick : !$('#deduceDrop').hidden ? [...document.querySelectorAll('#deduceDrop .dz-opt:not(.tried)')] : [];
+  const opts = !$('#deduceDrop').hidden ? [...document.querySelectorAll('#deduceDrop .dz-opt:not(.tried)')] : [];
   const els = opts.length ? opts : [...document.querySelectorAll('#deduceCard [data-dslot], #deduceCard [data-dox]')];
   els.slice(1).forEach(e => { e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); });
   freeHint(els[0] || null, '모은 단서를 떠올려 직접 골라 보세요.');
@@ -10920,7 +10932,7 @@ function deduceHint(){
 $('#acornHint').onclick = () => {
   if(walkView && $('#app').classList.contains('map-open')) return walkView.hint();
   if($('#app').classList.contains('map-open')) return useMapHint();
-  if(!$('#deduce').hidden || document.querySelector('.det-pick [data-pick]')) return deduceHint();
+  if(!$('#deduce').hidden) return deduceHint();
   // a photo going into the notebook (captureEvidence): it is not cancelled, nothing spent (check ㉑ 2026-12-16: the hint
   // cancelled it and pointed at the same thing again)
   if(document.querySelector('.art-stage .capture-view:not(.talk-photo)')) return toast('사진을 노트에 넣은 뒤에 써 보세요.');
@@ -10939,6 +10951,18 @@ function freeHint(el, text){
   toast(`돋보기 힌트: ${text}`);
 }
 function useTalkHint(){
+  // the school map under a classmate's memory: one × put there as an example (user request 2026-12-21), the rest by the
+  // player; once a classmate (the same one again is free), never their last one left.
+  // Before the checks below: their greeting stays on while the map is open, so the magnifier only said to wait
+  if(capTalk && !capTalk.done && !$('#capTalk').hidden){
+    const { who, pend } = capTalk, rest = capTheirsLeft(who).filter(x => !pend.includes(x)), id = rest[0], key = `cap-ex-${who}`;
+    if(capTalk.ex || rest.length < 2) return freeHint($('#ctArt'), '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.');
+    if(acornsLeft() <= 0 && !hintPaid(key)) return askHintBuy(useTalkHint);
+    payHint(key); saveGame(); renderSceneHead();
+    capTalk.ex = true; pend.push(id); capDrawn = id; playSfx('#markX'); setTimeout(() => { if(capDrawn === id) capDrawn = null; }, 400);
+    renderCapTalk();
+    return toast('돋보기 힌트: 예시로 한 곳을 지웠어요. 나머지는 다시 듣고 지워 보세요.');
+  }
   // someone speaking, or their line waiting for a tap: say so (was silent)
   if(greetingId || linesPlaying()) return toast('말이 끝난 뒤에 써 보세요.');
   if(tapWait) return toast('말풍선을 눌러 넘긴 뒤에 써 보세요.');
@@ -10949,8 +10973,6 @@ function useTalkHint(){
     ['#montage .mt-arrow.l', '#montage .mt-arrow.r'].forEach(q => { const e = $(q); if(e){ e.classList.add('hinted'); setTimeout(() => e.classList.remove('hinted'), 1800); } });
     return freeHint($('#mtOk'), '다시 듣고 맞는 모습을 골라 보세요.');
   }
-  // the school map under a classmate's memory: mark it, never where
-  if(capTalk && !$('#capTalk').hidden) return freeHint($('#ctArt'), '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.');
   if(slip || $('#askPanel .hinted')) return;
   const id = S.cur, refs = stillNeeded(), kind = npcTodo(id, refs), here = placeIdOf(id);
   const go = hintGoPlace(refs, here), local = placeRank(here, refs);
@@ -11214,7 +11236,8 @@ const placeIdOf = id => S.visit[id]?.place || spk(id).place;
 const positionOf = id => S.visit[id] || NPC_POSITIONS[id];
 // a visit with from: not there until that flag is up (the lighting: the others come round Ella as the camera pulls back)
 // visit.away: out of the scene for that ending round (kitten: Betty leaves the bookshop to mother and child, user request 2026-12-14)
-const isAway = id => !!S.visit[id]?.away || !!S.visit[id]?.from && !S.flags.has(S.visit[id].from) || ((S.visit[id] ? S.visit[id].gone : spk(id).gone) || []).some(cond);
+// who went off (gone) is back while he has to ask who did it (pick: Officer Terry at the Christmas square)
+const isAway = id => !S.visit[id] && !!spk(id)?.pick && pickOn(id) ? false : !!S.visit[id]?.away || !!S.visit[id]?.from && !S.flags.has(S.visit[id].from) || ((S.visit[id] ? S.visit[id].gone : spk(id).gone) || []).some(cond);
 // one who only joins the ending (joins: Evan owning up, drawn into the interview room's picture) is not there before or
 // after it: else his empty sprite's name tag sat under the room's own name, in both rooms (user report 2026-11-30)
 const peopleAt = placeId => S.met.filter(id => placeIdOf(id) === placeId && !isAway(id) && (ending || !spk(id).joins));
@@ -11849,7 +11872,11 @@ const statements = () => PEOPLE_ORDER.flatMap(id => S.per[id] && id !== accusedI
 const sayLines = (id, qid) => spk(id).notes[qid].some(memoLine) ? writtenLines(id, qid) : [writtenText(id, qid)];
 // which line of a statement was picked (ref → line index): it alone lights up and is the one held up
 let drawerLines = {};
-const heldLine = (id, qid) => { const at = drawerLines[`${id}:${qid}`]; return at === undefined ? writtenText(id, qid) : sayLines(id, qid)[at]; };
+// two answers told as one statement (joinSay): the answer joined to this line, or null. Both written down right
+const joinedSay = (id, qid, line) => { const j = spk(id).joinSay; return j && j.q === qid && j.line === line && sayOk(`${id}:${j.with}`) ? j.with : null; };
+const joinedAway = (id, qid) => { const j = spk(id).joinSay; return !!j && j.with === qid && sayOk(`${id}:${j.q}`); };
+const cardLine = (id, qid, i) => { const more = joinedSay(id, qid, i); return [sayLines(id, qid)[i], ...(more ? sayLines(id, more) : [])].join(' '); };
+const heldLine = (id, qid) => { const at = drawerLines[`${id}:${qid}`]; return at === undefined ? writtenText(id, qid) : cardLine(id, qid, at); };
 const lineOn = (card, refs) => [].concat(refs).includes(card.dataset.pick) && (card.dataset.line === undefined || +card.dataset.line === (drawerLines[card.dataset.pick] ?? 0));
 const sayFace = id => `<i class="say-face" style="background-image:url(${faceSrc(id)});background-color:${spk(id).bg}"></i>`;
 function drawerStripHTML(){
@@ -11865,7 +11892,8 @@ function drawerStripHTML(){
     // one written line, one card in a list down the drawer (user pick B 2026-12-04, design/statement-ui-options.html: the
     // old slips cut the English off after 4 small lines); any line of the right answer is that statement
     return all.length ? all.map(ref => { const [id, qid] = ref.split(':');
-      return sayLines(id, qid).map((line, i) => `<button class="sline" type="button" data-pick="${ref}" data-line="${i}" aria-pressed="false">${sayFace(id)}<span>${esc(line)}</span></button>`).join(''); }).join('')
+      if(joinedAway(id, qid)) return '';   // on the card it is joined to
+      return sayLines(id, qid).map((line, i) => `<button class="sline" type="button" data-pick="${ref}" data-line="${i}" aria-pressed="false">${sayFace(id)}<span>${esc(cardLine(id, qid, i))}</span></button>`).join(''); }).join('')
       : '<p class="empty-note">아직 확인한 진술이 없어요.</p>';
   }
   return S.evidence.length ? [...S.evidence].reverse().map(record => {
@@ -11907,7 +11935,8 @@ function openDrawer(tab = 'photo', browse = false, keepSlots = false){
   const handing = ending?.step === 'handoff';
   $('#drawer').querySelectorAll('[data-drawer-tab]').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.drawerTab === tab);
-    b.hidden = browse || handing || (b.dataset.drawerTab === 'item' && !ending?.script);   // the violin case's questioning takes things too
+    // the violin case's questioning takes things too; a case that takes no photos (its, since 2026-12-20) has no photo tab
+    b.hidden = browse || handing || (b.dataset.drawerTab === 'item' && !ending?.script) || (b.dataset.drawerTab === 'photo' && !hasPhotos() && !S.evidence.length);
   });
   $('#drawer h3').textContent = handing || browse ? '소지품' : '증거';
   $('#drawer').setAttribute('aria-label', browse ? '소지품' : '증거 서랍');
@@ -12007,7 +12036,8 @@ function sayKo(ref){
   const [id, qid] = ref.split(':'), ko = ANSWERS_KO[id]?.[qid] || '';
   if(drawerLines[ref] === undefined || sayLines(id, qid).length < 2) return ko;
   const at = lineSentence(id, qid, sayLines(id, qid)[drawerLines[ref]]), kos = ko.split(/(?<=[.!?])\s+/);
-  return at >= 0 && kos.length === sentencesOf(spk(id).answers[qid]).length ? kos[at] : ko;
+  const more = joinedSay(id, qid, drawerLines[ref]);
+  return (at >= 0 && kos.length === sentencesOf(spk(id).answers[qid]).length ? kos[at] : ko) + (more ? ` ${ANSWERS_KO[id]?.[more] || ''}` : '');
 }
 function playPick(ref){
   if(isItemRef(ref) || !isSayRef(ref)) return playEvidence(ref);
@@ -12016,7 +12046,20 @@ function playPick(ref){
   // sentence played though the note splits them); the whole answer when the line matches none or there is one sentence
   if(drawerLines[ref] !== undefined && sayLines(id, qid).length > 1){
     const at = lineSentence(id, qid, sayLines(id, qid)[drawerLines[ref]]);
-    if(at >= 0) return replaySentence(ref, at);
+    if(at >= 0){
+      replaySentence(ref, at);
+      // joined with another answer: that one right after, unless something else is played meanwhile
+      const more = joinedSay(id, qid, drawerLines[ref]), end = SENTENCE_TIMES[ref]?.[at]?.[1], turn = speechTurn;
+      if(more && end){
+        const wait = setInterval(() => {
+          if(turn !== speechTurn) return clearInterval(wait);
+          if(!clip.src.includes('#t=') || clip.currentTime < end - .05) return;
+          clearInterval(wait);
+          setTimeout(() => { if(turn === speechTurn) speak(spk(id).answers[more], more, id); }, 350);
+        }, 50);
+      }
+      return;
+    }
   }
   speak(spk(id).answers[qid], qid, id);
 }
@@ -12117,7 +12160,7 @@ const endTap = line => endTapStep() ? () => { if(ending?.line === line) waitTap(
 function endingAction(action, who){
   const e = ending; if(!e) return;
   if(action === 'ask') return scriptAsk();
-  if(action === 'present'){ stopVoice(); openDrawer(); return; }
+  if(action === 'present'){ stopVoice(); openDrawer(hasPhotos() || S.evidence.length ? 'photo' : 'say'); return; }
   if(action === 'give'){ stopVoice(); openDrawer('item'); return; }
   if(action === 'next') endingNext();
   if(action === 'go'){ stopVoice(); handoffOpen(); }
@@ -12289,7 +12332,27 @@ function resumeScript(){
   endingFocus(accusedId); renderInterrogationGauge();
   scriptGo(si + 1);
 }
-const scriptResumeDue = () => !!S.scriptPause && !ending && ENDING.script[S.scriptPause.si].until.every(cond);
+// Those who came in the middle (join: the officer and Ella at the sleigh) stay there when the player leaves the
+// questioning (user report 2026-12-21: they were gone, and it could not be started again). It is kept where they came:
+// what it waits for not found yet, the usual wait at the place (scriptPause); found already (left), it goes on when the
+// accused is tapped, and after the owning up the hand-over goes on when the one waiting for the thing is tapped. Also on
+// load: a save from before this, or the page closed in the middle. False when nobody has come yet
+function keepJoined(){
+  const at = (ENDING.script || []).findIndex(x => x.join && x.flag && S.flags.has(x.flag)), item = ENDING.script?.[at];
+  if(!item) return false;
+  const owned = S.flags.has('confessed');
+  if(!owned || !S.handoffRound) item.join.forEach(id => {
+    S.visit[id] ||= { place:spk(PACK.accused).place, ...PACK.joinPositions[id], ...(!item.leave || item.leave.includes(id) ? { gone:['!confessed'] } : {}) };
+    if(!S.met.includes(id)) S.met.push(id);
+  });
+  if(owned) return true;
+  const si = ENDING.script.findIndex((x, n) => n > at && x.scene);
+  S.scriptPause ||= { si, round:ENDING.script.slice(0, si).filter(x => x.claim).length };
+  if(ENDING.script[S.scriptPause.si].until.every(cond)) S.scriptPause.left = true;
+  return true;
+}
+const scriptBack = id => !ending && !!PACK?.lateJoin && (S.flags.has('confessed') ? ENDING.handoff[S.handoffRound || 0]?.to === id : !!S.scriptPause?.left && id === PACK.accused);
+const scriptResumeDue = () => !!S.scriptPause && !S.scriptPause.left && !ending && ENDING.script[S.scriptPause.si].until.every(cond);
 function scriptAsk(){
   const item = ENDING.script[ending?.si];
   if(ending?.step !== 'ask' || !item?.ask) return;
@@ -12355,6 +12418,7 @@ function playInterrogationOpening(){
 function requestLeaveInterrogation(){
   if(!ending || (!ending.script && (ending.step !== 'confront' || !ending.line)) || $('.presented')) return;
   clearTimeout(endTimer); stopVoice();
+  $('#leaveInterrogationText').innerHTML = (ENDING.script?.some(x => x.join && S.flags.has(x.flag)) ? '나중에 여기서부터 이어서 할 수 있어요.' : '다시 심문할 때는 처음부터 시작해요.') + '<br>수집한 증거와 기록은 그대로 남아요.';
   $('#leaveInterrogation').hidden = false;
   $('#leaveInterrogation [data-interrogation-stay]').focus();
 }
@@ -12383,8 +12447,17 @@ function leaveEnding(){
   // the officer joined only for the questioning (violin case)
   if(ending?.joined) S.met = S.met.filter(id => id !== ending.joined);
   ending = null; endingRound = 0; S.mood = {}; $('#app').classList.remove('ending'); renderInterrogationGauge();
+  const visit = S.visit;
   leaveInterview();
   if(CULPRIT) setMood(CULPRIT, null);
+  // someone came in the middle: they stay, and the player stays there with them (no map opened over it)
+  if(ENDING.script?.some(x => x.join && S.flags.has(x.flag))){
+    S.visit = visit; keepJoined(); saveGame();
+    const next = S.flags.has('confessed') ? ENDING.handoff[S.handoffRound || 0]?.to : PACK.accused;
+    enterPlace(next ? placeIdOf(next) : returnPlace, true);
+    checkThoughts(); if(thoughts.length) setTimeout(playThought, 1500);
+    return;
+  }
   enterPlace(returnPlace, true);
   if(!ONE_PLACE) openSheet('map');   // a case in one place (the kite) has no map: back to the place itself
 }
@@ -12898,13 +12971,26 @@ function reviewGrammar(){
     });
   });
 }
+// Word pairs in an explanation (find → found, come → came, …) each in a place of its own under the sentence, not run on
+// in it (user request 2026-12-20). Cut after the whole text is put in Japanese: its pieces have no entry there.
+const WORD_PAIR = "[A-Za-z']+(?: ?[·・] ?[A-Za-z']+)* → [A-Za-z']+(?:[(（][^)）]*[)）])?";
+const WORD_PAIRS = new RegExp(`^(.*?)(${WORD_PAIR}(?:, ${WORD_PAIR})+)[.。]?\\s*(.*)$`);
+function pairsHtml(text){
+  const said = (LANG === 'ja' && jaOf(text)) || text, hit = said.match(WORD_PAIRS);
+  if(!hit) return '';
+  const [, before, list, after] = hit, pairs = list.split(', ');
+  return `${esc(before.trim().replace(/[:：]$/, ''))}<span class="gpairs${pairs.some(p => /[·・]/.test(p)) ? ' wide' : ''}">${pairs.map(p => `<span>${esc(p)}</span>`).join('')}</span>${esc(after)}`;
+}
+const explainHtml = text => pairsHtml(text) || esc(text);
 // a point's English example on its own line: the end of the point, after the last Korean
 function grammarPoint(text){
+  const pairs = pairsHtml(text);
+  if(pairs) return `<li>${pairs}</li>`;
   const hit = text.match(/^(.*[가-힣][^\sA-Za-z]*)\s+([A-Za-z"'][^가-힣]*)$/);
   return `<li>${hit ? `${esc(hit[1].replace(/\s*예:$/, ''))}<span class="gex-en">${esc(hit[2])}</span>` : esc(text)}</li>`;
 }
 const grammarExplain = (why, more) => !why && !more?.length ? '' :
-  `<div class="gexplain">${why ? `<p class="gwhy">${esc(why)}</p>` : ''}${more?.length ? `<ul>${more.map(grammarPoint).join('')}</ul>` : ''}</div>`;
+  `<div class="gexplain">${why ? `<p class="gwhy">${explainHtml(why)}</p>` : ''}${more?.length ? `<ul>${more.map(grammarPoint).join('')}</ul>` : ''}</div>`;
 const KEEP_ICON = `<i class="keep-img" aria-hidden="true"></i>`;
 const keepButton = (attr, key, on) => `<button class="keep" type="button" ${attr}="${esc(key)}" aria-pressed="${on}" aria-label="${on ? '저장 해제' : '저장'}">${KEEP_ICON}</button>`;
 // the bookmark just saved gives a small hop
@@ -13493,7 +13579,7 @@ const capState = () => { const st = (S.cap ||= { x:[], ko:{} }); if(st.x.some(id
 // the places' pictures
 const capPlace = id => `<image href="assets/places/capsule/${id}.webp" width="${CAP_W}" height="${CAP_H}"/>`;
 // the bushes close, from inside the yard toward the wall: the picture, the clumps not cleared yet (data-cover: clearCover)
-const capYard = () => `<rect width="1376" height="768" fill="#2E2219"/><image href="assets/places/capsule/stump-yard.webp" x="${STUMP_X}" width="${1200 * STUMP_K}" height="768"/>`;
+const capYard = () => `<rect width="1376" height="768" fill="#2E2219"/><image href="assets/places/capsule/stump-yard-wide.webp" x="${STUMP_X - STUMP_PAD * STUMP_K}" width="${(1200 + 2 * STUMP_PAD) * STUMP_K}" height="768"/>`;
 function capStumpArt(){
   return capYard() +
     CAP_BUSHES.map(([x, y, w, h], i) => S.flags.has(`bush-${i}`) ? ''
@@ -13582,7 +13668,7 @@ function capMapArt(){
 function capOpenArt(){   // the picture (1200 × 896) at the look's height, the tin and the photo in the middle; the yard behind, dimmed
   const k = 768 / 896;
   return capYard() + '<rect width="1376" height="768" fill="#2E2219" opacity=".45"/>' +
-    `<image href="assets/places/capsule/capsule-open.webp" x="${688 - 830 * k}" width="${1200 * k}" height="768"/>`;   // the capsule and the photo (v2, 2026-12-10) in the middle of a phone
+    `<image href="assets/places/capsule/capsule-open-wide.webp" x="${688 - (830 + STUMP_PAD) * k}" width="${(1200 + 2 * STUMP_PAD) * k}" height="768"/>`;   // the capsule and the photo (v2, 2026-12-10) in the middle of a phone
 }
 function capRedraw(){ const art = $('#art'); art.dataset.scene = ''; renderScene(); }
 // the map down to one spot: solved (Penny's tell opens); the detective's thought "Let's tell Penny."
@@ -13813,7 +13899,9 @@ const ART = {
   workshop: () => `<image href="assets/places/twins/workshop-wide.webp" width="2752" height="1288"/>`,
   van: () => `<image href="assets/places/twins/van-inside-wide.webp" width="2400" height="1600"/>`,
   // the interview pictures (scripts/make-twins-rooms.py): Evan's room, a wall, Milo's room
-  station: () => `<image href="assets/places/twins/room-${roomOn() ? 'milo' : 'evan'}.webp" width="896" height="1200"/>`,
+  station: () => `<image href="assets/places/twins/room-${roomOn() ? 'milo' : 'evan'}.webp" width="896" height="1200"/>` +
+    // the brothers are drawn in the rooms: their open mouth (one for both, the faces are the same) over the drawn one
+    `<g class="room-mouth" data-who="${roomOn() ? 'milo' : 'evan'}"><image class="npc-mouth open" href="assets/places/twins/room-mouth-open.webp" x="418" y="545" width="80" height="35"/></g>`,
   // the Valentine case (scripts/cut-valentine-places.py): the classroom with the chocolate box on the desk (the same room
   // with the desk empty once the chocolates are handed, classroom-empty), Suzy's shop, and the
   // packing close look (packArt)
@@ -13958,7 +14046,10 @@ const ART = {
   passage: () => `<image href="assets/places/violin/passage-wide.webp" width="2752" height="1288"/>`,
   // the board alone (cut from winners.webp, the Higgsfield close-up) in the close look's visible width, over the lobby blurred
   winners: () => closeLookBg('lobby') + '<image href="assets/places/violin/winners-board.webp" x="483" y="50" width="410" height="619"/>',
-  taraphoto: () => `<image href="assets/places/violin/tara-photo.webp" width="1024" height="765"/>`,
+  // the photo as she held it, white edge and all, whole on a phone, over the dimmed lobby (as the umbrella's look)
+  taraphoto: () => `${closeLookBg('lobby')}
+    <g filter="drop-shadow(0 8px 12px rgba(30,18,10,.45))"><rect x="513" y="203" width="350" height="298" rx="3" fill="#FFFDF6" stroke="#4A2E22" stroke-width="2.5"/>
+    <image href="assets/places/violin/tara-photo.webp" x="525" y="215" width="326" height="243.5"/><rect x="525" y="215" width="326" height="243.5" fill="none" stroke="#4A2E22" stroke-width="2"/></g>`,
   // the case found behind the curtain, close up over the backstage room blurred: shut, then open (the broken strings)
   violincase: () => closeLookBg('backstage-open') + (S.unfolded
     ? '<image href="assets/places/violin/case-open.webp" x="526" y="110" width="325" height="500"/>'
@@ -14153,6 +14244,9 @@ function renderScene(placeId = S.place){
   const people = peopleAt(pl.id), signature = `${pl.id}:${people.map(spriteKey).join(',')}${pl.inspect ? `:${!!S.unfolded}` : ''}${pl.rooms ? `:${roomOn()}` : ''}:${S.items.join('.')}:${S.handoffRound}:${[...S.flags].join('.')}:${pl.spots.map(s => +spotOn(s)).join('')}:${plates}`;
   if(art.dataset.scene === signature){
     art.querySelectorAll('.spot').forEach(spot => spot.classList.toggle('found', S.found[pl.id].has(+spot.dataset.clue)));
+    // drawn behind a conversation after a close look, it still had the look's band: the view was centred on the wrong width
+    // (Tara out of sight in the lobby after her photo, 2026-12-20)
+    sizeArtBand();
     return;   // the same scene: a line being said over it stays
   }
   closePropSay();
@@ -14252,6 +14346,29 @@ function playShutter(){
   shutter.currentTime = 0;
   shutter.play().catch(() => {});
 }
+// What the paused questioning waited for is found (user report 2026-12-21: the star did not seem to come into 소지품, and
+// what to do next was not clear): the photo goes into the notebook, then the thing itself flies from where it lies into
+// the bag, the place comes back with the accused in the middle, and the detective says whom to talk to (PACK.foundLine);
+// a tap goes on with the questioning. Gone off somewhere in between: the accused waits with a ! (scriptPause.left)
+function scriptFound(photo, place, clueIndex, give){
+  const scene = ENDING.script[S.scriptPause.si].scene;
+  S.scriptPause.left = true; saveGame();
+  const here = () => S.scriptPause?.left && !ending && S.investigate;
+  photoNotice(photo, place.clues[clueIndex].label || '');
+  noticeChain.then(() => {
+    const at = here() && S.place === place.id, thing = at && give ? [...$('#art').querySelectorAll('svg image')].find(i => i.getAttribute('href').includes(place.clues[clueIndex].thing)) : null;
+    if(give){
+      const b = thing?.getBoundingClientRect();
+      gotItem(give, b?.height ? { x:b.left + b.width / 2, y:b.top + b.height / 2, len:b.height, rot:0, ratio:b.width / b.height, src:thing.getAttribute('href') } : undefined);
+      if(thing) thing.style.visibility = 'hidden';
+    }
+    setTimeout(() => {
+      if(!here() || (S.place !== place.id && S.place !== scene)) return;
+      if(S.place !== scene){ sceneFocus = PACK.accused; enterPlace(scene); }
+      setTimeout(() => { if(here() && S.place === scene && !linesPlaying()) placeLines([PACK.foundLine], () => { if(here() && S.place === scene) resumeScript(); }); }, 700);
+    }, give ? 1500 : 300);
+  });
+}
 function captureEvidence(place, clueIndex){
   cancelCapture();
   stopVoice();
@@ -14276,9 +14393,8 @@ function captureEvidence(place, clueIndex){
     const give = place.clues[clueIndex].give;
     const gave = give && !S.flags.has(`took:${give}`);
     if(gave){ S.items.push(give); S.flags.add(`took:${give}`); setItemsNew(true); saveGame(); }
-    // the photo the paused questioning waits for (the star's back): it goes on at once, without the notebook opening
-    // and having to be put away (user request 2026-11-16: the box to the confession felt broken up)
-    if(scriptResumeDue()){ preview.remove(); photoNotice(photo, place.clues[clueIndex].label || ''); if(gave && ITEMS[give]?.img) itemNotice(ITEMS[give], true); saveGame(); return setTimeout(resumeScript, 900); }
+    // the photo the paused questioning waits for (the star's back): the notebook does not open (user request 2026-11-16)
+    if(scriptResumeDue()){ preview.remove(); return scriptFound(photo, place, clueIndex, gave && give); }
     S.view = 'evidence'; setNotes(true);
     evidenceOpen = `${place.id}-${clueIndex}`; renderDock();
     toast(gave ? '증거를 기록하고 소지품에 넣었어요.' : '증거를 노트에 기록했어요.');
@@ -14570,6 +14686,7 @@ $('#art').addEventListener('click', e => {
   const npc = e.target.closest('[data-talk]');
   // someone with nothing to talk about now: no zoom in, a toast (user request 2026-11-19: inside, the way out was not found)
   if(npc){ const id = npc.dataset.talk;
+    if(scriptBack(id)){ accusedId = PACK.accused; return S.flags.has('confessed') ? startHandoff() : resumeScript(); }   // the questioning left in the middle
     if(nothingToTalk(id) && !pickOn(id)) return toast(`${withJosa(spk(id).name)} 더 나눌 대화가 없어요`);
     talkTo(id); return; }
   const r = $('#art').getBoundingClientRect();
@@ -14630,7 +14747,7 @@ const nudgeAt = id => { const k = spriteKey(id), at = HEAD_AT[SPRITES[k]?.src]; 
   const x = SPRITES[k]?.flip ? 1 - at[0] : at[0];
   return `left:${(x * 100).toFixed(1)}%;bottom:${((1 - at[1]) * 100).toFixed(1)}%`; };
 // who carries the ! now: something to ask, the case not ending (in a place view the person, on the map the building)
-function talkDue(id){ return !ending && (per(id).phase !== 'done' || lookDue(id) || pickDue(id)) && hasNext(spk(id)); }
+function talkDue(id){ return scriptBack(id) || !ending && (per(id).phase !== 'done' || lookDue(id) || pickDue(id)) && hasNext(spk(id)); }
 // the same ! over a building on the map while someone there has something to ask (user request 2026-12-10 "캐릭터위에
 // 뜨는 느낌표가 지도메뉴의 건물 위에도"); not over the place the detective is in. Put on or taken off as it changes.
 function mapBangs(){
@@ -14667,7 +14784,7 @@ function enterPlace(id, fromConversation = false){
   const fromRect = !S.investigate && id === cur().place ? $('#art').getBoundingClientRect() : null;
   cameraMotion?.cancel();
   // a detective's line left over the last place (a close look left by 〈 while its line was up) goes with it
-  if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) S.flags.delete('pick-again');
+  pickMissed = false;   // out of the talk: the one who asked who did it asks again when talked to
   S.flags.delete('map-new:' + id);   // (old saves: the flag of the bouncing building, gone since 2026-12-10)
   if(S.place !== id) roomAt = 0;
   document.querySelectorAll('[data-room]').forEach(b => b.hidden = !placeOf(id).rooms);
@@ -14692,9 +14809,13 @@ function enterPlace(id, fromConversation = false){
     // the place; else the people here in the middle (user request 2026-12-02: on a wide screen they stood off to one
     // side), and a place with nobody where it is set to open
     const fx = placeOf(id).focusX, room = artWrap.scrollWidth - artWrap.clientWidth;
+    // (one who went off and is back to ask who did it: in the middle, he stood off the screen otherwise)
+    const back = peopleAt(id).find(p => spk(p).gone && pickDue(p));
     const xs = peopleAt(id).map(p => positionOf(p).x);
     const people = xs.length ? Math.min(Math.max($('#art').offsetWidth * (Math.min(...xs) + Math.max(...xs)) / 200 - artWrap.clientWidth / 2, 0), room) : null;
-    artWrap.scrollLeft = placeOf(id).fixed ? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room)) : sceneFocus ? sceneLeftFor(sceneFocus) : (fromConversation ? sceneScroll[id] : null) ?? people ?? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room));
+    const openAt = placeOf(id).openAt, at = openAt && openAt.when.every(cond) && !openAt.unless.some(cond) ? openAt.x : null;
+    if(at != null && !sceneFocus){ artWrap.scrollLeft = Math.min(Math.max($('#art').offsetWidth * at / 100 - artWrap.clientWidth / 2, 0), room); return; }
+    artWrap.scrollLeft = placeOf(id).fixed ? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room)) : sceneFocus || back ? sceneLeftFor(sceneFocus || back) : (fromConversation ? sceneScroll[id] : null) ?? people ?? (fx == null ? room / 2 : Math.min(Math.max(fx * artWrap.scrollWidth - artWrap.clientWidth / 2, 0), room));
     sceneFocus = null;
     if(!placeOf(id).fixed){
       const view = artWrap.getBoundingClientRect();
@@ -14715,7 +14836,7 @@ function enterPlace(id, fromConversation = false){
 // 2026-12-04, with the speech-bubble icon): a statement is had once its question is written down right (sayOk), so the
 // library counts 5 with Mrs. Bear's step. The picnic case has no interrogation, so no chip.
 function evidenceNeed(){
-  if(!ENDING.confront || PACK?.hideEvidenceCount) return { got:0, of:0 };
+  if(!ENDING.confront) return { got:0, of:0 };
   // a thing held up (@item, the flowerbed's flower) counts once it is in 소지품
   const found = key => { if(isSayRef(key)) return sayOk(key); if(key.startsWith('@')) return S.items.includes(key.slice(1)); const at = key.lastIndexOf('-'); return !!S.found[key.slice(0, at)]?.has(+key.slice(at + 1)); };
   return ENDING.confront.reduce((n, step) => ({ got:n.got + +step.accept.some(found), of:n.of + 1 }), { got:0, of:0 });   // either answer counts (2026-12-07)
@@ -14830,6 +14951,7 @@ function npcTodo(id, refs){
   // someone whose words are not needed for the answer (noNote: the kitten case's wrong shops, Nora, Tess, Pip) is never
   // something to do: the magnifier only points at what leads to the answer (user request 2026-12-15)
   if(!sp || sp.noNote) return null;
+  if(scriptBack(id)) return 'final';
   if(availableQuestions(sp).length || p.phase === 'wait' || p.helloCut) return 'ask';
   if(lookDue(id) || pickDue(id) || afterDue(id)) return 'act';
   let kind = null;
@@ -14860,9 +14982,6 @@ const todoSomewhere = () => { const refs = stillNeeded(); return [...S.known].so
 const HINT_RANK = { ask:1, need:1, act:3, final:4 };
 function placeRank(id, refs){
   const pl = placeOf(id); if(!pl || pl.inspect) return 9;
-  // after a wrong answer to someone's question (pick-again): the place they sent the player back to comes first (check ⑬
-  // 2026-12-16: the hint only said there was nothing here; the twins' police station, the violin's backstage, the bakery)
-  if(S.flags.has('pick-again') && Object.values(PEOPLE).some(x => x.pick?.back === id)) return 0;
   let r = 9;
   pl.spots.forEach(s => { if(s.talk || !spotOn(s)) return;
     if(refs.has(`${pl.id}-${s.clue}`) || pl.clues[s.clue].inspect && holdsNeeded(pl.clues[s.clue].inspect, refs, new Set([pl.id]))) r = Math.min(r, 0);
@@ -15790,7 +15909,7 @@ function caseKeysHTML(c){
   return `<div class="cf-keys-h">자주 나와요</div>${forms.map(({ g, ex }) => {
     const n = (GRAMMAR[g].examples || []).indexOf(ex) + 1;
     const form = formHTML(ex);
-    const mean = ex.mean ? `<p class="cf-k-mean">${ex.mean.map(([w, k]) => ex.mean.length > 1 ? `${esc(w)} <b>${esc(k)}</b>` : `<b>${esc(k)}</b>`).join(' · ')}</p>` : `<p class="cf-k-ko">${esc(ex.why || ex.ko || '')}</p>`;
+    const mean = ex.mean ? `<p class="cf-k-mean">${ex.mean.map(([w, k]) => ex.mean.length > 1 ? `${esc(w)} <b>${esc(k)}</b>` : `<b>${esc(k)}</b>`).join(' · ')}</p>` : `<p class="cf-k-ko">${explainHtml(ex.why || ex.ko || '')}</p>`;
     return `<div class="cf-k"><h3 class="cf-k-form">${form}</h3>${mean}${ex.lines.length ? `<ul class="cf-ex">${ex.lines.map(([en, ko], i) =>
       `<li><span>${markForm(en)}</span><button class="replay-q" type="button" data-ck-play="${g}-${n}-${i + 1}" aria-label="예문 듣기">${playIcon}</button><button class="pill sm ko-btn" type="button" data-ck-ko aria-pressed="false" aria-label="해석">가</button><span class="ko">${esc(ko)}</span></li>`).join('')}</ul>` : ''}</div>`;
   }).join('')}`;
@@ -16198,7 +16317,7 @@ function caseWordKeys(cid){
   const pk = packOfCase(cid); if(!pk) return [];
   const keys = [];
   Object.values(pk.people || {}).forEach(p => Object.values(p.notes || {}).forEach(lines => [].concat(lines).forEach(line =>
-    String(line).replace(/\{\{\w+\|([^}]+)\}\}/g, (m, ans) => { keys.push(ans.split('/')[0].toLowerCase()); return m; }))));
+    String(line).replace(/\{\{\w+\|([^}]+)\}\}/g, (m, ans) => { keys.push(noteKey(ans)); return m; }))));
   (pk.reviewWords || []).forEach(([k]) => keys.push(k));
   (pk.caseWords || []).forEach(([k]) => keys.push(k));
   return [...new Set(keys)];
@@ -16779,6 +16898,7 @@ function loadGame(){
   // the officer and Ella moved into the sleigh's first view (user request 2026-12-07): a save where they already came keeps
   // its own copy of the old spots (S.visit), so it takes the new ones
   if(CASE_ID === 'christmas-star') ['badger', 'ella'].forEach(id => { const v = S.visit?.[id]; if(v && v.place === 'sleigh') Object.assign(v, PACK.joinPositions[id]); });
+  if(PACK?.lateJoin) keepJoined();   // left or closed in the middle of the questioning: they are still there, and it goes on
   // Tess's t3 lost its words about Nico ("They're not ready yet.", user request 2026-11-16): a save that wrote down the old
   // one (finish · sleigh) has the new one written right
   if(CASE_ID === 'christmas-star' && S.per.tess?.questionChecks.t3 && S.per.tess.notes.d === 'finish'){
@@ -16830,9 +16950,13 @@ function libraryMigrations(){
   const mole = S.per.mole;
   ['b', 'k'].forEach(id => { delete mole.notes[id]; delete mole.marks[id]; });
   if(mole.questionChecks.m1 === 'ok'){
-    Object.assign(mole.notes, { n:'8 PM', o:'floor' });
+    Object.assign(mole.notes, { n:'eight', o:'floor' });
     Object.assign(mole.marks, { n:'ok', o:'ok' });
   }
+  // notes are written as heard (2026-12-19): the times as said, Betty's "bread" for "waited"
+  const said = { '7 PM':'seven', '8 PM':'eight', '9 PM':'nine', '10 PM':'ten', '9:30 PM':'nine thirty', '8:30':'eight thirty', '8:45':'eight forty-five' };
+  Object.values(S.per).forEach(p => Object.keys(p.notes).forEach(bid => { if(said[p.notes[bid]]) p.notes[bid] = said[p.notes[bid]]; }));
+  if(S.per.betty?.notes.d === 'waited') S.per.betty.notes.d = 'bread';
   // the bakery's note became its order board (the case's story changed): an older save's bakery photos show the picture
   // as it is now, and once the board was found its customer is there to talk to
   S.evidence.forEach(item => {
@@ -16987,7 +17111,7 @@ function openGrammar(id, words){
   const pattern = words && !verb
     ? esc(gr.pattern).replace(/[가-힣][가-힣~·\s]*[가-힣]|[가-힣]/g, k => `<em>${k}</em>`)
     : esc(ex ? ex.head : verb ? `${IRREGULAR_PAST[verb]} → ${verb}` : gr.pattern);
-  const explain = ex ? grammarExplain(ex.why || ex.ko, ex.more) : `<p class="gko">${esc(gr.ko)}</p>`;
+  const explain = ex ? grammarExplain(ex.why || ex.ko, ex.more) : `<p class="gko">${explainHtml(gr.ko)}</p>`;
   // opened from words in a line: those words on top, biggest, with their meaning; the grammar under them, smaller
   const head = words ? `<h2 class="gphrase" id="grammarTitle">${phraseWords(words)}</h2>
     ${PHRASE_KO[words] ? `<p class="gphrase-ko">${esc(PHRASE_KO[words])}</p>` : ''}
@@ -17079,7 +17203,7 @@ function caseKeyHTML(at, turn){
   const form = formHTML(ex);
   return `<div class="ck-top"><h2 class="rv-title">자주 나와요</h2><button class="close-button" type="button" data-ck-close aria-label="사건 목록으로"></button></div>
     <div class="rv-body${turn ? ' ck-turn' : ''}"><div class="ck-card">
-      <div class="ck-key"><h3 class="gpattern">${form}${ex.lines.length ? `<button class="replay-q" type="button" data-ck-play="${g}-${GRAMMAR[g].examples.indexOf(ex) + 1}" aria-label="${esc(ex.head)} 듣기">${playIcon}</button>` : ''}</h3>${ex.mean ? `<dl class="ck-mean">${ex.mean.map(([w, k]) => `${w.toLowerCase() === ex.head.toLowerCase() ? '' : `<dt>${esc(w)}</dt>`}<dd>${esc(k)}</dd>`).join('')}</dl>` : `<p class="gko">${esc(ex.why || ex.ko)}</p>`}</div></div>
+      <div class="ck-key"><h3 class="gpattern">${form}${ex.lines.length ? `<button class="replay-q" type="button" data-ck-play="${g}-${GRAMMAR[g].examples.indexOf(ex) + 1}" aria-label="${esc(ex.head)} 듣기">${playIcon}</button>` : ''}</h3>${ex.mean ? `<dl class="ck-mean">${ex.mean.map(([w, k]) => `${w.toLowerCase() === ex.head.toLowerCase() ? '' : `<dt>${esc(w)}</dt>`}<dd>${esc(k)}</dd>`).join('')}</dl>` : `<p class="gko">${explainHtml(ex.why || ex.ko)}</p>`}</div></div>
       ${ex.lines.length ? `<div class="ck-notes">${ex.lines.map(([en, ko], i) => `<p class="ck-note"><span>${markForm(en)}</span><button class="replay-q" type="button" data-ck-play="${g}-${GRAMMAR[g].examples.indexOf(ex) + 1}-${i + 1}" aria-label="예문 듣기">${playIcon}</button><button class="pill sm ko-btn" type="button" data-ck-ko aria-pressed="false" aria-label="해석">가</button><span class="ko">${esc(ko)}</span></p>`).join('')}</div>` : ''}</div>
     <div class="ck-dots" aria-label="${at + 1} / ${caseKeyPages.length}"${caseKeyPages.length < 2 ? ' hidden' : ''}>${caseKeyPages.map((x, i) => `<i${i === at ? ' class="now"' : ''}></i>`).join('')}</div>
     <div class="rv-foot ck-foot">${at ? '<button class="pill" type="button" data-ck-prev>이전</button>' : ''}<button class="pill big" type="button" data-ck-next>${last ? (caseKeyThen ? caseKeyOpts.label || '사건 시작' : '닫기') : '다음'}</button></div>`;
@@ -17114,8 +17238,8 @@ function learnedWords(){
     qs(s).forEach(q => {
       if(!knownQuestion(id, q.id)) return;
       (s.notes[q.id] || []).forEach(line => line.replace(BLANK_RE, (m, bid, ans) => {
-        const key = ans.split('/')[0].toLowerCase();
-        const first = ans.split('/')[0], starts = /^(-\s*)?\{\{/.test(line) && line.indexOf(m) === line.indexOf('{{');
+        const key = noteKey(ans);
+        const first = noteWord(ans), starts = /^(-\s*)?\{\{/.test(line) && line.indexOf(m) === line.indexOf('{{');
         if(WORDS[key] && !seen.has(key)) seen.set(key, { word:starts && first === first[0].toUpperCase() + key.slice(1) ? key : first, key, line, bid, ref:`${id}:${q.id}`, sent:sentenceFor(s.answers[q.id], ans, line) });
         return m;
       }));
@@ -17437,16 +17561,34 @@ function renderStudy(){
   $('#home-study').innerHTML = ({ main:studyMain, again:studyAgain, sx:studySession,
     words:studyWordBook, card:studyCard, record:studyRecord, grammar:() => stHead('문법·표현 노트') + studyGrammar() })[studyMode]();
 }
-// 틀린 문장 다시 듣기: by case; the line stays hidden until 문장 (listen first)
+// the answer as the note has it, only the words wrong at first as blanks (all of its blanks when an older save did not keep
+// which); a tap on a blank shows the word
+function missedText(caseId, ref, p, qid, line){
+  const lines = [].concat(p.notes?.[qid] || []).map(noteText), ids = [];
+  lines.forEach(l => l.replace(BLANK_RE, (m, bid) => { ids.push(bid); return m; }));
+  if(!ids.length) return esc(line);
+  const wrong = Object.keys(caseStats()[caseId]?.wrong?.[ref] || {}).filter(b => ids.includes(b)), slots = wrong.length ? wrong : ids;
+  return lines.map(l => {
+    let html = '', last = 0;
+    l.replace(BLANK_RE, (m, bid, ans, idx) => {
+      const w = esc(ans.split('/')[0]);
+      html += esc(l.slice(last, idx)) + (slots.includes(bid) ? `<button class="wgap" type="button" data-wgap aria-label="빈칸 보기"><span>${w}</span></button>` : w);
+      last = idx + m.length; return m;
+    });
+    return (html + esc(l.slice(last))).replace(/(<button class="wgap".*?<\/button>)([.,!?]+)/g, '<span class="wgp">$1$2</span>');   // its comma or full stop stays with it at a line's end
+  }).join(' ');
+}
+// 틀린 문장 다시 듣기: by case; the answer in sight with the missed words blank, ▶ under it (user pick A 2026-12-21: only the
+// question showed, as if it were the sentence got wrong, and the buttons stood far from it)
 function studyAgain(){
   const groups = missedLines();
   return stHead('틀린 문장 다시 듣기', `${groups.reduce((n, g) => n + g.rows.length, 0)}문장`) + (!groups.length
     ? studyEmpty('다시 들을 문장이 없어요.', '사건의 처음 확인에서 틀린 문장이 여기에 모여요.')
     : groups.map(({ c, rows }) => `<h2 class="st-sec">${esc(c.title)} <small>${rows.length}</small></h2><div class="st-card">${rows.map(({ ref, p, q, line }) => {
         const [id, qid] = ref.split(':');
-        return `<div class="wcard"><div class="wtop"><span class="wwho">${esc(p.name.split(' ')[0])}</span>
-          <span class="wbtns"><button class="replay-q" type="button" data-again="${c.id}|${ref}" aria-label="다시 듣기">${playIcon}</button><button class="pill sm" type="button" data-wen aria-pressed="false">문장</button><button class="pill sm ko-btn" type="button" data-wko aria-pressed="false" aria-label="해석">가</button></span></div>
-          <span class="wq">Q. ${esc(q)}</span><p class="wline" hidden>${esc(line)}</p><p class="wko" hidden>${esc(caseKo(c.id, id, qid))}</p></div>`;
+        return `<div class="wcard missed"><span class="wq">${esc(/^(Mrs?|Ms|Officer|Prof)/.test(p.name) ? p.name : p.name.split(' ')[0])} · ${esc(q)}</span>
+          <p class="wline">${missedText(c.id, ref, p, qid, line)}</p><p class="wko" hidden>${esc(caseKo(c.id, id, qid))}</p>
+          <div class="wl"><button class="replay-q" type="button" data-again="${c.id}|${ref}" aria-label="다시 듣기">${playIcon}</button><button class="pill sm ko-btn" type="button" data-wko aria-pressed="false" aria-label="해석">가</button></div></div>`;
       }).join('')}</div>`).join(''));
 }
 // what an empty 학습 page says, and how it fills: the bookmark as the review page shows it
@@ -17494,7 +17636,7 @@ function studyPool(){
     const pk = packOfCase(cid); if(!pk) return;
     Object.entries(pk.people || {}).forEach(([pid, p]) => Object.entries(p.notes || {}).forEach(([qid, lines]) => [].concat(lines).forEach(line => {
       String(line).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, bid, ans) => {
-        const first = ans.split('/')[0], key = first.toLowerCase();
+        const first = noteWord(ans), key = first.toLowerCase();
         if(!WORDS[key]) return m;
         const answer = p.answers?.[qid] || '', sents = answer ? sentencesOf(answer) : [];
         const sent = sents.length ? sents[sentenceFor(answer, ans, line)] : '';
@@ -17581,7 +17723,8 @@ function missedItems(){
 const sentDone = (cid, ref) => !!srsAll()[`s:${cid}|${ref}`]?.done;
 function makeF(item){
   const answer = item.pick.ans.split('/')[0], k = answer.toLowerCase();
-  const others = WORDS[k] ? otherWords(k, 3).map(wordText) : shuffle(Object.keys(WORDS).filter(x => WORDS[x][0] === 'w')).slice(0, 3);
+  const SAID_TIMES = ['seven', 'eight', 'nine', 'ten', 'eight thirty', 'nine thirty', 'eight forty-five', 'eight fifteen'];
+  const others = noteKey(item.pick.ans) !== k ? shuffle(SAID_TIMES.filter(t => t !== k)).slice(0, 3) : WORDS[k] ? otherWords(k, 3).map(wordText) : shuffle(Object.keys(WORDS).filter(x => WORDS[x][0] === 'w')).slice(0, 3);
   const wrong = item.pick.wrong && item.pick.wrong.toLowerCase() !== k ? [item.pick.wrong] : [];
   const choices = [...new Set([answer, ...wrong, ...others])].slice(0, 4);
   return { key:item.key, type:'F', item, answer, choices:shuffle(choices) };
@@ -18262,9 +18405,11 @@ $('#caseList').addEventListener('click', e => {
   if(again){ const [caseId, ref] = again.dataset.again.split('|'); return playMissed(caseId, ref); }
   const grammar = e.target.closest('[data-grammar]');
   if(grammar) return openGrammar(grammar.dataset.grammar, grammar.dataset.words);
-  const toggle = e.target.closest('[data-wko], [data-wen]');
+  const gap = e.target.closest('[data-wgap]');
+  if(gap){ gap.classList.toggle('on'); return; }
+  const toggle = e.target.closest('[data-wko]');
   if(toggle){
-    const box = toggle.closest('.wcard').querySelector(toggle.hasAttribute('data-wko') ? '.wko' : '.wline');
+    const box = toggle.closest('.wcard').querySelector('.wko');
     box.hidden = !box.hidden; toggle.setAttribute('aria-pressed', !box.hidden); return;
   }
   if(e.target.closest('[data-open-review]')) {
@@ -19324,7 +19469,7 @@ const PREVIEW_OF = {
   'recipe-box':[['key', '이번 사건의 열쇠'], ['talk', '첫 대화'], ['place', '현장 조사'], ['note', '할머니 쪽지'], ['book', '레시피북'],
     ['lock', '자물쇠'], ['handoff', '상자 열고 끝'], ['review', '복습']],
   'flowerbed':[['key', '이번 사건의 열쇠'], ['talk', '첫 대화'], ['place', '현장 조사'], ['handoff', '올리에게 알리기'], ['review', '복습']],
-  'christmas-star':[['key', '이번 사건의 열쇠'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['askNico', '니코에게 묻기'],
+  'christmas-star':[['key', '이번 사건의 열쇠'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'], ['tellOfficer', '범인 말하기'],
     ['questioning', '니코 심문'], ['weigh', '저울'], ['confess', '니코 자백'], ['return', '엘라에게 반환'], ['review', '복습']],
   'picnic-bag':[['key', '이번 사건의 열쇠'], ['talk', '첫 대화'], ['map', '지도'], ['place', '현장 조사'],
     ['handoff', '벤에게 전달'], ['handback', '로지에게 전달'], ['review', '복습']],
@@ -19344,8 +19489,8 @@ const PREVIEW_RUN = {
   // the library case: everything done, in the library where Terry asks who did it (his pick, no deduction board)
   tellTerry:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('library', true); },
   tellTara:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('foyer', true); },
-  // everything talked and found: Nico's challenge waits at the sleigh (was Ella's culprit pick, 2026-12-07)
-  askNico:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('sleigh', true); },
+  // everything talked and found: Officer Terry asks who did it at the square
+  tellOfficer:() => { previewCase(); checkThoughts(); thoughts.length = 0; enterPlace('tree', true); },
   tell:() => { previewCase(); [0, 1].forEach(i => S.found.station.add(i)); S.found.van.add(0); S.found.workshop.add(0); checkThoughts(); thoughts.length = 0; enterPlace('outside', true); },
   // the key as the player sees it now: in the case's folder on the case cards (user report 2026-11-30: the old key page
   // over the cards came up)
@@ -19405,6 +19550,7 @@ const PREVIEW_RUN = {
   // what the detective carries by then (the star, the violin case): without it the hand-over's 소지품 is empty
   // the box it came out of shown open and empty as well (its flag, took:)
   return:() => { previewCase(); previewDeduced(); openSheet(null); S.flags.add('confessed');
+    if(PACK?.lateJoin){ ENDING.script.forEach(x => x.flag && S.flags.add(x.flag)); S.flags.add('det-picked'); keepJoined(); S.place = placeIdOf(PACK.accused); }   // who came in the middle is there
     if(PACK?.previewHandback){ S.items = [...PACK.previewHandback]; S.items.forEach(id => S.flags.add(`took:${id}`));
       PLACES.forEach(pl => pl.clues.forEach(c => { if((c.take || c.give) && c.flag && PACK.previewHandback.includes(c.take || c.give)) S.flags.add(c.flag); })); }
     startScript(); },
@@ -19558,7 +19704,7 @@ const JA = {
   '이전 모습':'前の姿', '다음 모습':'次の姿', '이 모습이에요':'この姿です', '쪽지 닫기':'メモを閉じる', '확인':'確認',
   '용의자 심문에 필요한 증거를 모두 찾았어요!':'容疑者の尋問に必要な証拠を全部見つけました！', '심문 진행':'尋問を進める', '현장 조사':'現場調査', '추리하기':'推理する', '펼치기':'ひらく', '왼쪽 방':'左の部屋', '오른쪽 방':'右の部屋',
   '증거 서랍':'証拠の引き出し', '증거 서랍 닫기':'証拠の引き出しを閉じる',
-  '증거':'証拠', '사진':'写真', '진술':'証言', '소지품':'持ち物', '추리':'推理', '다시 듣기':'もう一度聞く', '해석':'和訳', '가':'あ',
+  '증거':'証拠', '사진':'写真', '진술':'証言', '소지품':'持ち物', '추리':'推理', '다시 듣기':'もう一度聞く', '빈칸 보기':'空欄を見る', '해석':'和訳', '가':'あ',
   '경찰에게 알리기':'警察に知らせる', '노트':'ノート', '노트 페이지':'ノートのページ', '증거 기록':'証拠の記録', '내 메모':'わたしのメモ',
   '‹ 증거 기록':'‹ 証拠の記録', '천천히':'ゆっくり', '기록 완료':'記録完了', '마을 지도':'村の地図', '아직 알게 된 장소가 없어요.':'まだ知っている場所がありません。',
   '지도 닫기':'地図を閉じる', '메뉴':'メニュー', '사건 지도 열기':'事件の地図を開く', '지도':'地図', '플레이 방법 닫기':'遊び方を閉じる',
@@ -19812,8 +19958,8 @@ Object.assign(JA, {
   "저울을 썰매로 가져가자.":"はかりをそりに持っていこう。",
   "저울을 꺼내 보자.":"はかりを出してみよう。",
   "여기 있는 게 상자를 확인하는 데 도움이 될지도 몰라.":"ここにあるものが箱を確かめるのに役立つかもしれない。",
-  "누가 별을 가져갔을까?":"だれが星を持っていったのかな？",
-  "나도 그렇게 생각해. 니코한테 가 보자.":"ぼくもそう思う。ニコのところに行ってみよう。",
+  "탐정! 범인을 알아냈어?":"探偵さん！犯人がわかったの？",
+  "테리 경관님께 알리러 가자.":"テリー巡査に知らせに行こう。",
   "니코는 테스가 선물을 줬다고 했어. 그다음엔 다 코코의 선물이라고 했어.":"ニコはテスがプレゼントをくれたと言った。そのあと、全部ココのプレゼントだと言った。",
   "우리 별은 진짜 금이야. 아주 무거워.":"わたしたちの星は本物の金なの。とても重いよ。",
   "그럼 그 별인지 확인해 보자. 상자 무게를 잴 수 있는 걸 찾아 줄래?":"じゃあ、その星かどうか確かめよう。箱の重さを量れるものを探してくれる？",
@@ -22139,8 +22285,8 @@ Object.assign(JA, {
   "물방울무늬, 점들":"水玉もよう、点（複数）",
   "그때 있었던 것":"そのときにあったもの",
   "\"(그때) ~이 있었다\"를 말할 때 써요. 하나면 There was, 여럿이면 There were. 지금 있는 것은 There is / There are로 말해요.":"「（そのとき）〜があった」と言うときに使います。ひとつならThere was、いくつもならThere were。今あるものはThere is / There areで言います。",
+  "~이 있었다 (하나일 때)":"〜があった（1つのとき）", "~이 있었다 (여럿일 때)":"〜があった（いくつものとき）",
   "(그때) ~이 하나 있었다":"（そのとき）〜がひとつあった",
-  "고양이가 한 마리 있었다.":"ねこが1ぴきいた。",
   "뒤에 오는 것이 하나일 때 was를 써요. 지난 일이라 is 대신 was예요.":"あとに来るものがひとつのときはwasを使います。過去のことなので、isのかわりにwasです。",
   "There is a tree. = 지금 나무가 있다.":"There is a tree. = 今、木がある。",
   "There was a tree. = 그때 나무가 있었다.":"There was a tree. = そのとき、木があった。",
@@ -22151,7 +22297,6 @@ Object.assign(JA, {
   "우리 집 근처에 공원이 있었어.":"わたしの家の近くに公園があった。",
   "어젯밤에 큰 폭풍이 있었어.":"きのうの夜、大きなあらしがあった。",
   "(그때) ~이 여럿 있었다":"（そのとき）〜がいくつもあった",
-  "컵이 두 개 있었다.":"コップが2つあった。",
   "뒤에 오는 것이 둘 이상이면 were를 써요.":"あとに来るものが2つ以上ならwereを使います。",
   "There are three cups. = 지금 컵이 세 개 있다.":"There are three cups. = 今、コップが3つある。",
   "There were three cups. = 그때 컵이 세 개 있었다.":"There were three cups. = そのとき、コップが3つあった。",
@@ -22162,6 +22307,8 @@ Object.assign(JA, {
   "비밀번호부터 찾자.":"まずパスワードを見つけよう。",
   "기록을 완료한 질문이 여기에 모여요.":"記録を終えた質問がここに集まります。",
   "달튼":"ダルトン",
+  "지운 곳은 모두 맞아요. 아직 지울 곳이 남아 있어요.":"×をつけた場所はすべて合っています。まだ残っています。",
+  "아직 지울 곳이 남아 있어요.":"まだ×をつける場所が残っています。",
   "돋보기 힌트: 반짝이는 곳을 살펴보세요.":"虫めがねヒント：きらきら光るところを調べてみましょう。",
   "~했니?":"〜した？",
   "~하니?":"〜する？",
@@ -22391,7 +22538,7 @@ Object.assign(JA, {
   '박물관은 공원 맞은편에 있어.':'博物館は公園の向かいにあるよ。', '체육관은 역 맞은편에 있어.':'体育館は駅の向かいにあるよ。', '우리 집은 동물원 건너편에 있어.':'うちは動物園の向かいにあるよ。',
   // hints (2026-12-15)
   '돌아가서 주변을 살펴보세요.':'もどってまわりを調べてみましょう。', '모은 단서를 떠올려 직접 골라 보세요.':'集めた手がかりを思い出して、自分で選んでみましょう。',
-  '반짝이는 질문을 해 보세요.':'光っている質問をしてみましょう。', '소지품의 물건을 다시 살펴보고 주인을 찾아 보세요.':'持ち物をもう一度よく見て、持ち主をさがしてみましょう。', '말풍선을 눌러 넘긴 뒤에 써 보세요.':'ふきだしをおして進めてから使ってみましょう。', '말이 끝난 뒤에 써 보세요.':'話が終わってから使ってみましょう。', '사진을 노트에 넣은 뒤에 써 보세요.':'写真をノートに入れてから使ってみましょう。', '다시 듣고 맞는 모습을 골라 보세요.':'もう一度聞いて、合う姿を選んでみましょう。', '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.':'もう一度聞いて、記憶と合わない場所に×をつけてみましょう。', '닫고 이야기를 이어 가세요.':'閉じてお話を続けましょう。',
+  '반짝이는 질문을 해 보세요.':'光っている質問をしてみましょう。', '예시로 한 곳을 지웠어요. 나머지는 다시 듣고 지워 보세요.':'例として1か所に×をつけました。残りはもう一度聞いてつけてみましょう。', '소지품의 물건을 다시 살펴보고 주인을 찾아 보세요.':'持ち物をもう一度よく見て、持ち主をさがしてみましょう。', '말풍선을 눌러 넘긴 뒤에 써 보세요.':'ふきだしをおして進めてから使ってみましょう。', '말이 끝난 뒤에 써 보세요.':'話が終わってから使ってみましょう。', '사진을 노트에 넣은 뒤에 써 보세요.':'写真をノートに入れてから使ってみましょう。', '다시 듣고 맞는 모습을 골라 보세요.':'もう一度聞いて、合う姿を選んでみましょう。', '다시 듣고 기억과 맞지 않는 곳에 ×를 쳐 보세요.':'もう一度聞いて、記憶と合わない場所に×をつけてみましょう。', '닫고 이야기를 이어 가세요.':'閉じてお話を続けましょう。',
   '길 안내를 천천히 들어 보세요.':'道案内をゆっくり聞いてみましょう。', '돋보기 1개를 샀어요. 쓰려면 돋보기를 눌러요.':'虫めがねを1つ買いました。使うときは虫めがねをおしてください。',
   '플레이 방법 안내가 다시 나와요.':'遊び方の案内がもう一度出ます。', '철자 쓰기를 마치면 열려요':'スペル書きを終えると開きます',
   // 마이 backgrounds and the montage

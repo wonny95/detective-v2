@@ -56,7 +56,7 @@ S={'badger':('sgt-badger-higgsfield.png',538,643,156,64,'smile',7,612),
    'tara-give':('tara-give.png',277,220,80,14,'smile',3.5,212),
    'owen':('owen-higgsfield.png',219,214,82,18,'smile',3,213),
    'ivo':('ivo-higgsfield.png',228,260,63,13,'smile',3,259),
-   'momo':('momo-higgsfield.png',210,213,85,22,'smile',4,211),
+   'momo':('momo-higgsfield.png',210,213,85,22,'smile',4,205),
    'owen-nervous':('owen-nervous-higgsfield.png',221,223,90,14,'nervous',3,212),
    'owen-sad':('owen-sad-higgsfield.png',221,225,52,16,'sad',3,216),
    # the Christmas case (2026-11-12, user request: talking mouths, no new picture: the same sheet): Daisy (sheep) and
@@ -73,9 +73,16 @@ NEAR=('mia-ollie','finn')   # mouths whose curled ends break off; the others are
 # cheeks and whiskers
 LIMIT=('toby','toby-sad','bruno','holly','mae','nora','mia','mia-ollie','tess','ruby','ella','ella-give','finn','tara','tara-give','owen','ivo','momo','owen-nervous','owen-sad','rosie-give')
 DARK={'mia':50}   # how much darker than the fur around a mark must be (default 22); Mia's white muzzle has crayon grain
-KEEP={'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinking':(248,252,288,276),
+KEEP={'momo':(183,170,238,214),'badger':(466,600,604,627),'detective':(256,250,298,274),'detective-thinking':(248,252,288,276),
       'detective-point':(245,250,284,274),'detective-lens':(160,270,196,295),'detective-wave':(251,250,291,276),
       'mia-ollie':(290,150,356,205),'mia':(629,318,637,341),'ruby':(185,200,220,226),'ella':(212,212,262,244),'ella-give':(285,212,335,244),'rosie-give':(155,318,167,336)}
+# a light muzzle on dark fur: only fur at least this light (0-255) colours the cover, or the dark fur round the muzzle
+# greys it where the closed mouth's ends were (user report 2026-12-19, Momo; Mia's faint spots too)
+FUR={'momo':150,'mia':205}
+# a drawn smile that hangs to one side: the new mouth's own middle and width (sprite px) instead of the drawn one's, and
+# the bottom of the nose, which the cover leaves alone (user report 2026-12-20, Ray: his mouth sat 13 px right of the nose)
+PLACE={'ray':(192,66)}
+NOSE={'ray':(170,188,214,195),'fiona':(160,205,200,218)}
 # areas never covered (sprite px): the badger's nose sits right above the curled mouth ends; Ollie's nose, Mia's line from the nose
 # the umbrella case: the closed mouth stays as drawn (the cat's and the deer's mouth under the nose, Tess's and Finn's
 # smile), only the open one is new
@@ -98,11 +105,11 @@ def components(hit, seed):
                 if 0<=a<W and 0<=b<H and p[a,b] and not o[a,b]: o[a,b]=255; q.append((a,b))
     return out
 
-def fill_from_around(reg, hole, r):
+def fill_from_around(reg, hole, r, light=None):
     """colour inside hole from the blurred colour of the fur around it (normalised blur); darker marks (the nose,
     other lines) are left out so they do not stain it"""
     lr=reg.convert('L'); base=sorted(lr.get_flattened_data())[lr.size[0]*lr.size[1]//2]
-    keep=ImageChops.multiply(ImageChops.invert(hole),lr.point(lambda v:255 if v>base-35 else 0))
+    keep=ImageChops.multiply(ImageChops.invert(hole),lr.point(lambda v:255 if v>(light or base-35) else 0))
     rgb=reg.convert('RGB'); chans=[]
     kb=keep.filter(ImageFilter.GaussianBlur(r))
     kd=list(kb.get_flattened_data())
@@ -132,14 +139,21 @@ def split_sheet():
     px=src.load()
     out=Image.new('RGBA',src.size)
     op=out.load()
+    back=px[4,4]; spill0=back[1]-max(back[0],back[2])
     for y in range(H):
         for x in range(W):
             r,g,b=px[x,y]
-            m=max(r,b)
-            spill=g-m
-            a=255 if spill<=20 else max(0,255-int((spill-20)*255/90))
-            if g>m: g=m+max(0,min(spill,8))  # despill
-            op[x,y]=(r,min(g,255),b,a)
+            # how much of the green sheet shows through (its own spill: none of the mouth); what is left of the green
+            # in the line goes with the rim below
+            t=min(1,max(0,g-max(r,b))/spill0)
+            op[x,y]=(r,min(g,max(r,b)),b,0 if t>.97 else round(255*(1-t)))
+    # the sheet's green stains the outer few px of the drawn line (olive, not only see-through): they get the line's own
+    # brown (user request 2026-12-19: a thin green rim round the mouths)
+    solid=out.getchannel('A').point(lambda v:255 if v>127 else 0)
+    inner=solid.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(.8))
+    line=Image.new('RGBA',out.size,(70,33,24,255)); line.putalpha(out.getchannel('A'))
+    rgb=Image.composite(out.convert('RGB'),line.convert('RGB'),inner)
+    rgb.putalpha(out.getchannel('A')); out=rgb
     names=['smile','smile-open','nervous','nervous-open','sad','sad-open','beak','beak-open']
     cw,ch=W//4,H//2
     for i,n in enumerate(names):
@@ -180,11 +194,13 @@ for key,(f,x,y,w,h,kind,line,top) in S.items():
     hole=comp.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
     if kind=='nervous':   # the white teeth inside the grin: cover the whole grin
         e=Image.new('L',reg.size,0); ImageDraw.Draw(e).ellipse((bb[0]-2,bb[1]-2,bb[2]+2,bb[3]+2),fill=255); hole=ImageChops.lighter(hole,e)
-    fill=fill_from_around(reg,hole,max(6,(bb[3]-bb[1])*.7))
+    fill=fill_from_around(reg,hole,max(6,(bb[3]-bb[1])*.7),FUR.get(key))
     mask=hole.filter(ImageFilter.GaussianBlur(1.5))
+    if key in NOSE: nb=NOSE[key]; ImageDraw.Draw(mask).rectangle((nb[0]-x0,nb[1]-y0,nb[2]-x0,nb[3]-y0),fill=0)
     cover=fill.copy(); cover.putalpha(ImageChops.multiply(mask,reg.getchannel('A')))
     # the new mouth sits where the drawn one was: same width, same middle
     cw=bb[2]-bb[0]; cx=x0+(bb[0]+bb[2])/2; cy=y0+(bb[1]+bb[3])/2
+    if key in PLACE: cx,cw=PLACE[key]
     ink=(58,40,34)
     for state in ['closed','open']:
         if state=='closed': art=closed_art(kind,int(cw*1.0),line,ink); ay=cy-art.size[1]/2
@@ -237,7 +253,7 @@ def beak_mouth(key, f, box, split, drop):
     d=ImageDraw.Draw(out); d.rectangle((min(dark),s,max(dark),s+drop),fill=(70,38,36,255))
     out.save(M+f'{key}-open.png',optimize=True)
     meta[key]={'closed':[box[0],box[1],W,H],'open':[box[0],box[1],W,H]}; print(key,meta[key])
-# Nico the penguin (the Christmas case); his nervous face is also his sad one in the game (nico:sad -> same files)
+# Nico the penguin (the Christmas case; his open beaks in the game are scripts/make-nico-open-beaks.py's since 2026-12-20); his nervous face is also his sad one in the game (nico:sad -> same files)
 for key,f,box,split,drop in [('nico','nico-higgsfield.png',(170,176,238,210),194,5),('nico-nervous','nico-nervous-higgsfield.png',(135,170,214,222),205,4)]:
     if not sys.argv[1:] or key in sys.argv[1:]: beak_mouth(key,f,box,split,drop)
 def face_sheet_mouths():

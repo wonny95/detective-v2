@@ -1,18 +1,20 @@
 """The twins' interview pictures (design/case-twins.md, 2026-11-25), both from one Higgsfield picture so that face, body and
 room are the same (interview-evan-v2-higgsfield-original.png, job bde5cff8-efe6-4581-b679-f56ced087be5, 2 credits):
 - Evan: the picture as drawn, its own gauze and tape (user request 2026-11-25: use the picture as made)
-- Milo: without the dressings (the first picture's forehead, which lies exactly under them), the shirt beige, a bandage
-  round a finger
+- Milo: without the dressings (the first picture's forehead, which lies exactly under them), the shirt beige, and
+  one finger with a bandage round it (milo-bandage-higgsfield-original.png, job c9523b13-81b4-4389-8192-7c51b1c58396,
+  0.75 credits, 2026-12-20: the hands of this picture drawn again with the bandage; only that finger is taken)
+- both brothers' open mouth while they speak (interview-mouth-open-higgsfield-original.png, job
+  ceea5738-ccf1-4a35-bdda-212f58ffbf8f, 0.75 credits, 2026-12-20): only the mouth and the fur just round it
 - the van on the desk photo as bright as in front of the workshop
-Writes interview-evan-v2.png, interview-milo-v2.png (1792 x 2400), room-evan.webp, room-milo.webp and evan.webp (the game's).
+Writes interview-evan-v2.png, interview-milo-v2.png (1792 x 2400), room-evan.webp, room-milo.webp and room-mouth-open.webp (the game's).
 Run from the project folder: python -I scripts/make-twins-rooms.py"""
-import colorsys, random
+import colorsys
 from PIL import Image, ImageDraw, ImageFilter
 D = 'assets/places/twins/'
 src = Image.open(D + 'interview-evan-v2-higgsfield-original.png').convert('RGB')
 W, H = src.size
 first = Image.open(D + 'interview-evan-higgsfield-original.png').convert('RGB').resize((W, H), Image.LANCZOS)
-R = random.Random(3)
 
 # the forehead of the first picture (the same drawing), between the ears and down to the eyes
 m = Image.new('L', (W, H), 0)
@@ -39,31 +41,6 @@ photo = lambda img: recolor(img, (1225, 1875, 1600, 2125), lambda x, y, h, s, v:
                lambda h, s, v: (.585, min(1, s * 1.18), min(1, v * 1.32 + .05 * min(1, v * 2))))
 base = photo(base)
 
-S = 4
-INK = (74, 54, 46, 255)
-
-
-def sketch(w, h):
-    i = Image.new('RGBA', (w * S, h * S), (0, 0, 0, 0))
-    return i, ImageDraw.Draw(i)
-
-
-def bandage(img, a, b, r0, r1):   # round a finger from a to b
-    x0, y0, x1, y1 = min(a[0], b[0]) - 60, min(a[1], b[1]) - 60, max(a[0], b[0]) + 60, max(a[1], b[1]) + 60
-    i, d = sketch(x1 - x0, y1 - y0)
-    at = lambda t: (a[0] + (b[0] - a[0]) * t - x0, a[1] + (b[1] - a[1]) * t - y0, r0 + (r1 - r0) * t)
-    for grow, c in ((3.6, INK), (0, (252, 250, 245, 255))):
-        for k in range(61):
-            x, y, r = at(k / 60); r += grow
-            d.ellipse(((x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S), fill=c)
-    for t in (.02, .24, .46, .68, .9):   # the turns
-        x, y, r = at(t)
-        d.line(((x - r * .92) * S, (y + r * .3) * S, (x + r * .92) * S, (y - r * .42) * S), fill=(190, 184, 176, 255), width=int(2.4 * S))
-    out = img.convert('RGBA')
-    out.alpha_composite(i.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
-    return out.convert('RGB')
-
-
 evan = photo(src)
 evan.save(D + 'interview-evan-v2.png')
 
@@ -80,11 +57,22 @@ ImageDraw.Draw(area).ellipse((912, 1332, 946, 1366), fill=255)   # the button
 ap = area.load()
 milo = recolor(base, (x0, y0, x1, y1), lambda x, y, h, s, v: 1 if ap[x, y] and .5 < h < .72 and s > .08 else 0,
                lambda h, s, v: (.105, min(.36, .20 + s * .16), min(.95, v * 1.42)))
-milo = bandage(milo, (1030, 1726), (1008, 1786), 17, 15)
+hands = milo.copy()
+hands.paste(Image.open(D + 'milo-bandage-higgsfield-original.png').convert('RGB').resize((600, 800), Image.LANCZOS), (600, 1320))
+m = Image.new('L', (W, H), 0)
+ImageDraw.Draw(m).rectangle((986, 1698, 1041, 1786), fill=255)
+milo = Image.composite(hands, milo, m.filter(ImageFilter.GaussianBlur(3)))
 milo.save(D + 'interview-milo-v2.png')
 
 # the game's pictures: each room whole (user request 2026-11-25: arrows change the room, no wall between), half as fine
-# again as the game's 896 x 1200; and Evan's photo for the review
+# again as the game's 896 x 1200
 for name, im in (('evan', evan), ('milo', milo)):
     im.resize((1344, 1800), Image.LANCZOS).save(D + f'room-{name}.webp', quality=88)
-evan.crop((390, 640, 1430, 1600)).resize((780, 720), Image.LANCZOS).save(D + 'evan.webp', quality=88)
+
+# the open mouth, laid over either room at MOUTH (index.html: roomMouth, half these numbers)
+MOUTH = (836, 1090, 996, 1160)
+face = Image.open(D + 'interview-mouth-open-higgsfield-original.png').convert('RGB').resize((600, 600), Image.LANCZOS)
+m = Image.new('L', (600, 600), 0)
+ImageDraw.Draw(m).ellipse((247, 301, 383, 349), fill=255)
+face.putalpha(m.filter(ImageFilter.GaussianBlur(2)))
+face.crop((MOUTH[0] - 600, MOUTH[1] - 800, MOUTH[2] - 600, MOUTH[3] - 800)).save(D + 'room-mouth-open.webp', quality=92)

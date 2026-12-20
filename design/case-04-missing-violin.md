@@ -9,11 +9,14 @@
 - **현 이야기 뺌**: 오웬은 대회에서 이기고 싶어 타라의 케이스를 커튼 뒤에 **숨기기만** 했다. 니퍼(대기실 오른쪽 의자 아래), 모모 m5 "Whose cutters are these?", 케이스 열기(끊어진 현), 탐정 생각 think-cutters, 심문의 세 번째 반박(o11·d6·o12·d7)과 d4/o10 "Did you cut the strings?"를 뺐다. 심문은 반박 하나(사용자 결정 2026-12-01, 다음 사건들의 심문 연습으로 짧게 남김): d0 "Owen, did you move Tara's case?" → 오웬 o3 "No. Maybe Momo moved it. Momo went behind the curtain." → 단추나 오웬 소매 사진을 내밀기 → d2 → d2-question → o6 자백 → d5 "Why did you do that?" → o7. 모모 반박(이보 i2)과 o4·d8("I stayed next to the door" 쪽)은 뺐다(모모는 타라의 질문에서 이미 걸러진다).
 - **결말**: 탐정 "Owen hid your case behind the curtain."(녹음된 end1의 앞 문장만 잘라 씀) → "Here is your violin." → 타라 "Thank you for finding my violin and telling me what happened." 끝. "I'm sorry about your strings.", 타라의 "My poor strings…"는 뺐다.
 - **질문 줄임(20 → 15, 2026-12-02에 9로 다시 줄임 — 아래 소매 절)**: 타라 t5(언제 알았나), 오웬 o8(왜 거기)·o2(마지막으로 본 때), 이보 i3(왜 남았나)·i4(무대에서 어떻게 봤나)를 뺐다. 순서: 타라 t0 → t1 → t2 → t4, 오웬 o1 → o9, 이보 i1 → (핍 p1 뒤) i2. 받아 적기 보기는 그대로.
-- **추리 보드 없음**: 모두의 이야기를 다 받아 적고 케이스·단추를 챙기고 오웬의 소매를 보면, 탐정이 "Let's go back to Tara."라고 생각하고 로비의 타라가 "Who took my violin?"이라고 묻는다(쌍둥이 사건의 테리, 화단 사건의 올리와 같은 방식). 고르는 말: "It was Owen." / "It was Momo." / "It was Ivo.". 오웬이면 탐정이 "There was a gold button under the curtain. Owen's sleeve is missing a button."이라고 말하고 바로 대기실에서 오웬 심문으로. 틀리면 "Hmm… that doesn't fit. Let me look again."(화단 사건 녹음을 그대로 씀) 뒤 무대 뒤에 다녀와야 다시 묻는다. 처음 고른 답이 별에 반영된다.
+- **추리 보드 없음**: 모두의 이야기를 다 받아 적고 케이스·단추를 챙기고 오웬의 소매를 보면, 탐정이 "Let's go back to Tara."라고 생각하고 로비의 타라가 "Who took my violin?"이라고 묻는다(쌍둥이 사건의 테리, 화단 사건의 올리와 같은 방식). 고르는 말: "It was Owen." / "It was Momo." / "It was Ivo.". 오웬이면 탐정이 "There was a gold button under the curtain. Owen's sleeve is missing a button."이라고 말하고 바로 대기실에서 오웬 심문으로. 틀리면 "Hmm… that doesn't fit. Let me look again."(화단 사건 녹음을 그대로 씀) 뒤 타라에게 다시 말을 걸면 바로 다시 묻는다(사용자 결정 2026-12-20). 처음 고른 답이 별에 반영된다.
 - **소매 확인이 메인 풀이**(사용자 결정 2026-12-02): 커튼 아래 금색 단추를 주운 뒤 세 사람의 소매를 보는 것이 범인을 가리는 풀이다(오웬은 금색 단추 하나가 없음, 이보는 어두운 단추, 모모는 은색 단추). 세 사람 소매를 모두 봐야 타라가 묻는다. 시간 추리 줄기를 뺐다: 오웬 o9(모모가 공구함을 들고 커튼 뒤로), 이보 i2(조명이 다시 켜졌을 때), 모모 m3(커튼 뒤에 갔니?)·m4(무엇을 들고 갔니?), 핍 p2(누군지 봤니?). 핍의 대사는 그대로 둔다(핍이 단추까지 볼 수는 없음, 사용자 결정). 질문은 9개였다(2026-12-02 아래 절에서 8개로).
+- **소매는 사진 없이 살펴보기**(사용자 결정 2026-12-20): 세 사람의 소매를 누르면 탐정이 관찰 한 줄(hall:f4·stage:ivo-sleeves·backstage:momo-sleeves)만 말하고 사진은 찍히지 않는다. 세 사람 소매를 모두 봐야 타라가 묻는 것은 그대로. 심문에서 내미는 정답은 소지품의 금색 단추 하나뿐이고, 화면 위 심문 증거 표시도 단추만 센다(`0 / 1`). 이 사건에는 사진 증거가 없다. 아래 본문의 sleeve-photo는 모두 이 결정으로 없어졌다.
 - **질문 8개, 심문 반박은 오웬의 o1**(사용자 결정 2026-12-02, "1-B, 2"): 이보 i1 "Where were you after rehearsal?"을 뺐다(풀이에 안 쓰임, 이보는 소매 확인으로만 걸러짐; 이보는 인사와 소매 보기만). 질문: 타라 t0·t1·t2·t4, 오웬 o1, 모모 m1·m2, 핍 p1. 심문의 오웬 주장을 o3 "Maybe Momo moved it…" 대신 **o13 "No. I stayed next to the door the whole time."**(오웬 o1에서 들은 거짓말을 다시 함, 녹음 `audio/violin/owen-o13.mp3`, Miles) → 금색 단추나 오웬 소매 사진 → d2 "This gold button was under the curtain. One button on your sleeve is missing."(2026-12-17, 사실만) → d2-question "Why was this button under the curtain?" → o6 자백.
+- **노트**: 노트는 들리는 대로 적는다(사용자 결정 2026-12-15, 이 사건에는 2026-12-19 적용): 대답의 문장을 그대로 쓰고 빈칸만 비운다. 아래 노트 표의 메모 문장(“Momo did not see a violin”처럼 탐정이 바꿔 쓴 것)은 예전 형식이고, 빈칸 단어는 그대로다. 지금 문장은 `index.html`의 `notes`가 기준이다.
 - **모두에게 같은 질문 "Did you see a violin?"**(사용자 결정 2026-12-02, 위 절 다음): 오웬 o1·이보 i1·모모 m1을 핍 p1과 같은 "Did you see a violin?"으로 바꾸고, 대답은 "No."로 시작한다. 오웬 "No. I stayed next to the door the whole time."(심문의 o13과 같은 문장), 이보 "No. I was next to the music stand on the stage."(이보 i1을 다시 넣음, 질문 9개), 모모 "No. I fixed the light next to the ladder. It went out after rehearsal." 노트 첫 줄은 "- <이름> did not see a violin", 빈칸은 그대로(19 → 23칸).
 - **타라는 다른 인물을 모른다**(사용자 결정 2026-12-02): 타라 t4 "Who did you see before you left?"를 뺐다. 타라에게는 t0 → t1만 묻고, t1 뒤 케이스 사진을 받으면 탐정이 **"Let's ask everyone in the music hall."**(연주회장 안의 모두에게 물어보자, 녹음 `detective-think-ask.mp3`)라고 생각하고 그때 오웬·이보·모모가 나타난다. 질문 7개(타라 2·오웬 1·이보 1·모모 2·핍 1), 빈칸 17칸.
+- **사진을 받으면 우산처럼 크게 보인다**(사용자 요청 2026-12-20): 소지품에 들어간 뒤 사진 전체가 화면에 열리고, 그 위에서 탐정의 달 스티커 줄과 "Let's ask everyone in the music hall."이 나온다. 닫으면 로비.
 - **타라 t2 뺌, 사진은 손에서 받는다**(사용자 결정 2026-12-02, 우산처럼): 타라 t2 "What does your case look like?"와 그 노트 줄(There is · yellow moon · on)을 뺐다. t1 채점 뒤 타라가 **Here's a photo of my case.**라고 하며 사진을 두 손에 들고 내민다(그림 `tara-give`). 빛나는 사진을 누르면 소지품 Photo from Tara로 들어가고, 탐정이 **There is a yellow moon sticker on this case.**라고 말한 뒤 think-ask(오웬·이보·모모 등장)가 나온다. 사진은 확대해서 살피지 않고 찍지도 않는다(사진 속 사진이므로).
 - **학습 표현 강조**(사용자 결정 2026-12-02, 1B·2·3): 탐정 말풍선·질문 버튼·노트 Q 줄에 위치 표현(in·on·under·next to·behind)과 There is·There are를 꿀색 칩으로(다른 인물 말풍선은 칩 없음). 표현이 없던 살펴보기 4줄을 바꿈: 거울 There is a big mirror on the wall. My hat looks fine. / 옆 가림막 The side curtain is open. There is a ladder behind it. / 현수막 There is a long banner over the stage. / 대걸레 양동이 There is a mop bucket next to the wall.
 - **새 녹음이 필요한 줄**(아직 없음, 브라우저 목소리로 나옴): 타라 "Who took my violin?", 탐정 "It was Owen." · "It was Momo." · "It was Ivo." · 위의 단추 줄 · "Let's go back to Tara."
@@ -229,9 +232,9 @@
 
 | 후보 · 현재 장소 | 소매에서 보이는 것 | 기록 방식 |
 |---|---|---|
-| 오웬 · 대기실 | 왼쪽에는 둥근 금색 단추, 오른쪽에는 빠진 자리와 실 | 소매를 누르면 hall:f4와 함께 찍힘(필수) · sleeve-photo |
-| 이보 · 무대 | 양쪽 소매에 납작하고 어두운 단추가 붙어 있음 | 소매를 누르면 찍힘(선택) · 새 진술·알리바이 없음 |
-| 모모 · 준비실 | 작업복 양쪽 소매에 작은 은색 똑딱이 단추가 붙어 있음 | 소매를 누르면 찍힘(선택) |
+| 오웬 · 대기실 | 왼쪽에는 둥근 금색 단추, 오른쪽에는 빠진 자리와 실 | 소매를 누르면 hall:f4(사진 없음, 2026-12-20) |
+| 이보 · 무대 | 양쪽 소매에 납작하고 어두운 단추가 붙어 있음 | 소매를 누르면 stage:ivo-sleeves(사진 없음) · 새 진술·알리바이 없음 |
+| 모모 · 준비실 | 작업복 양쪽 소매에 작은 은색 똑딱이 단추가 붙어 있음 | 소매를 누르면 backstage:momo-sleeves(사진 없음) |
 
 단추를 챙긴 뒤 세 후보에게 같은 행동 선택지 **Can I look at your sleeves?** / 소매 좀 봐도 될까? 가 생긴다. 받아쓰기는 없다. 각자의 대답 뒤 소매를 눌러 관찰한다(2026-11-07 사용자 확정).
 
@@ -245,7 +248,7 @@
 | stage:ivo-sleeves | 탐정 | **There are dark buttons on both sleeves.** / 양쪽 소매에 어두운 단추가 있어. |
 | backstage:momo-sleeves | 탐정 | **There are small silver buttons on both sleeves.** / 양쪽 소매에 작은 은색 단추가 있어. |
 
-오웬 소매를 누르면 hall:f4와 함께 sleeve-photo가 찍힌다. 이보·모모의 소매도 누르면 같은 방식으로 찍히지만(2026-11-17 사용자 결정) 선택이라 열쇠 표현 횟수에 넣지 않는다.
+세 사람의 소매는 누르면 관찰 한 줄만 나오고 사진은 찍히지 않는다(2026-12-20 사용자 결정). 이보·모모의 줄은 열쇠 표현 횟수에 넣지 않는다.
 
 ### 탐정의 생각: 막히지 않게 방향만 짚는다
 
@@ -370,7 +373,7 @@
 | 구분·ID | 이름 | 조사 지점과 열리는 때 | 살펴볼 부분과 쓰임 |
 |---|---|---|---|
 | 소지품 · violin-case | 검은 바이올린 케이스 | 긴 커튼 뒤 바닥. 핍 p1 채점 뒤 케이스 열기 → 현 네 줄 파손 확인 → 챙기기 | 닫힌 상태에서 검은색·노란 달 스티커, 열린 상태에서 현이 끊어진 바이올린을 살핀다. 바이올린을 담은 케이스 한 개로 소지한다. 타라에게 보여 주고 심문 뒤 돌려준다. |
-| 소지품 · gold-button | 민무늬 금색 단추 | 커튼 아래 바닥. 핍 p1 채점 뒤 관찰 → 챙기기 | 금색과 둥근 모양을 살핀다. 습득으로 소매 조사가 열리고, 심문 대질 2에서 실물을 제시한다(오웬 소매 사진을 내밀어도 정답, 2026-11-09 사용자 결정). 소유자는 이름표에 적지 않는다. |
+| 소지품 · gold-button | 민무늬 금색 단추 | 커튼 아래 바닥. 핍 p1 채점 뒤 관찰 → 챙기기 | 금색과 둥근 모양을 살핀다. 습득으로 소매 조사가 열리고, 심문 대질 2에서 실물을 제시한다(정답은 단추뿐, 2026-12-20 사용자 결정). 소유자는 이름표에 적지 않는다. |
 
 - **대화 기록**. 모모 5개·핍 2개 질문. 모모 m5는 니퍼 습득과 파손 관찰 뒤 재방문 질문이다. 현을 끊는 장면을 봤다는 진술은 없다.
 - **관찰할 소품**. 사다리·작업등, 커튼 조사 뒤 드러나는 공구함·전구. 이 관찰로 과거 알리바이를 자동 확정하지 않는다. 고친 그림의 게시판 **There are photos and a schedule on the board.** / 게시판에 사진과 일정표가 있어. · 문의 별 **There is a gold star on the door.** / 문에 금색 별이 있어. 옆 통로의 공연 사진 **There are concert photos on the wall.** / 벽에 공연 사진들이 걸려 있어.
