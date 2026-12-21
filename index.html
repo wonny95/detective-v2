@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>달튼 탐정사무소</title>
+<script>
+// Test tools (user pick B 2026-12-21): always there in the work folder; in the developer package (dist/:
+// scripts/build-dist.js turns DEV_GATE on) hidden until the address has ?dev=1, kept on for that tab (?dev=0 turns them
+// off again). Off, the html gets no-dev: the tools are not shown and the test-only addresses (?preview=, ?kites=,
+// ?short=, ?fit=) are ignored. Remove before the app is released.
+(() => { const DEV_GATE = false;
+  let on = !DEV_GATE;
+  if(DEV_GATE){ const q = new URLSearchParams(location.search).get('dev');
+    try { if(q === '1') sessionStorage.setItem('detective.dev', '1'); if(q === '0') sessionStorage.removeItem('detective.dev'); on = sessionStorage.getItem('detective.dev') === '1'; } catch(e){ on = q === '1'; } }
+  if(!on) document.documentElement.classList.add('no-dev'); })();
+</script>
 <link rel="preload" href="assets/fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/ui/complete-stamp.webp" as="image">
 <style>
@@ -1261,6 +1272,10 @@ button.chip:disabled{cursor:default;box-shadow:none}
 @keyframes nudge-hop{0%,62%,100%{transform:translateX(-50%)}70%{transform:translateX(-50%) translateY(-8px) rotate(-8deg)}78%{transform:translateX(-50%) rotate(6deg) scale(1.05,.95)}86%{transform:translateX(-50%) rotate(-3deg)}94%{transform:translateX(-50%)}}
 /* the person hops with the ! on the same beat (user pick A): crouch, jump, land with a squash */
 .scene-npc:has(.nudge) svg{transform-origin:50% 100%;animation:npc-hop 4s ease-in-out .5s infinite}
+/* the ending's wave (a round's cheer): each person hops twice, one after another */
+.scene-npc.cheer svg{transform-origin:50% 100%;animation:npc-cheer .5s ease-out var(--cheer-delay, 0ms) 2}
+@keyframes npc-cheer{0%,100%{translate:0 0;scale:1}25%{translate:0 0;scale:1.04 .95}55%{translate:0 -8%;scale:.97 1.04}80%{translate:0 0;scale:1.03 .97}}
+@media(prefers-reduced-motion:reduce){.scene-npc.cheer svg{animation:none}}
 @keyframes npc-hop{0%,58%,100%{translate:0 0;scale:1}63%{translate:0 0;scale:1.04 .95}71%{translate:0 -7%;scale:.97 1.04}80%{translate:0 0;scale:1.04 .96}87%{scale:.99 1.01}94%{scale:1}}
 @media(prefers-reduced-motion:reduce){.scene-npc .nudge,.scene-npc:has(.nudge) svg{animation:none}}
 .spot{position:absolute;padding:0;border:0;background:transparent;border-radius:16px;cursor:zoom-in}
@@ -2729,6 +2744,7 @@ mark.kx{font-weight:700;color:var(--ink);background:#F7D98A;padding:0 6px;border
 .devtoggle{display:none}
 @media (min-width:768px){ .devtoggle{display:block;position:fixed;z-index:201;left:16px;bottom:16px;font-size:13px;padding:8px 14px} }
 html.dev-hidden .devtools{display:none!important}
+html.no-dev .devtools,html.no-dev .devtoggle{display:none!important}   /* the developer package without ?dev=1 */
 html.fit-zoom .devtoggle{zoom:calc(1 / var(--fit-z, 1))}
 /* the frame filling the screen: the button sits small at the top middle, off the game's own buttons */
 html.fit-full .devtoggle{left:50%;bottom:auto;top:6px;transform:translateX(-50%);font-size:11px;padding:3px 10px;opacity:.75}
@@ -3044,7 +3060,7 @@ mark.kx{background:linear-gradient(transparent 55%, #F6D77A 55%, #F6D77A 92%, tr
   // reload) nor when going between cases (new pages in the same tab)
   // the test tools' 스테이지 리셋 reloads straight into the case, not the logo (user request 2026-12-09)
   let skip = false; try { skip = sessionStorage.getItem('detective.splashSkip') === '1'; sessionStorage.removeItem('detective.splashSkip'); } catch(e){}
-  if(seen || skip || new URLSearchParams(location.search).get('preview')) document.getElementById('splash').remove();
+  if(seen || skip || (!document.documentElement.classList.contains('no-dev') && new URLSearchParams(location.search).get('preview'))) document.getElementById('splash').remove();
   else window.SPLASH_AT = Date.now(); })();
 </script>
 
@@ -3456,7 +3472,7 @@ const FIT = (() => {
   const fit = { z:1 };
   // the test tools on both sides (each ~170px, shown from 768px wide) keep their room beside the frame
   const tools = () => [...document.querySelectorAll('.devtools')].some(d => getComputedStyle(d).display !== 'none');
-  const asked = +new URLSearchParams(location.search).get('fit');   // ?fit=1.3: that zoom (testing)
+  const asked = +(document.documentElement.classList.contains('no-dev') ? 0 : new URLSearchParams(location.search).get('fit'));   // ?fit=1.3: that zoom (testing)
   // (?fit=1 keeps zoom 1: the AI test browser's own clicks miss on a zoomed page)
   const measure = () => {
     const w = realW.call(window), h = realH.call(window), room = tools() ? 360 : 0;
@@ -3523,7 +3539,9 @@ const FIT = (() => {
 })();
 // 미리보기 (test tools): ?preview=<part> runs the page on a copy of this device's records kept in memory, so nothing is
 // written back (the parts and the rest are at the end, under 미리보기)
-const PREVIEW = new URLSearchParams(location.search).get('preview');
+const DEV_ON = !document.documentElement.classList.contains('no-dev');   // test tools on (always, but in dist/ only with ?dev=1)
+const devParam = name => DEV_ON ? new URLSearchParams(location.search).get(name) : null;   // a test-only address part
+const PREVIEW = devParam('preview');
 // the case this page plays (user decision: one engine, each case its own data): ?case=picnic is Case 01 바뀐 소풍 가방,
 // ?case=umbrella Case 02 주인 없는 우산, without it the library case. Each case keeps its own save; going back to the case
 // cards opens the main page.
@@ -3974,7 +3992,7 @@ const KITE_PLACES = [
 const KITE_ORDER_OLD = [4, 2, 1, 3, 6, 5];
 const KITE_ORDER = (() => {
   const ok = o => Array.isArray(o) && o.length === 6 && [...o].sort().join('') === '123456';
-  const asked = [...(new URLSearchParams(location.search).get('kites') || '')].map(Number);
+  const asked = [...(devParam('kites') || '')].map(Number);
   if(ok(asked)) return asked;
   if(KITE){
     let saved = null;
@@ -4731,7 +4749,7 @@ const FLOWERBED_CASE = {
 // picks one for testing. It sets what Suzy packed (PK.chocs), the slip's answer, the lines that say the number,
 // 소지품's pictures and the review's summary.
 const VAL_SHORT = (() => {
-  const asked = +new URLSearchParams(location.search).get('short');
+  const asked = +devParam('short');
   return VALENTINE && [1, 2, 3].includes(asked) ? asked : 2;
 })();
 const VAL_N = { en:['', 'one', 'two', 'three'][VAL_SHORT], ko:['', '한', '두', '세'][VAL_SHORT] };
@@ -5233,21 +5251,21 @@ const CAPSULE_CASE = {
     // their bubble (capmap: openCapTalk), they say what they remember and the player marks × there; no note blanks.
     // answers: the line said (and shown on the board's map), heard: flag once the map is closed
     max: { id:'max', name:'Max', ko:'하마 맥스', job:'동창', place:'gym', witness:true, pitch:.9, voice:1, bg:'#E9DCCB',
-      audio:Object.fromEntries(['hello', 'm1', 'end', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/max-${key}.mp3`])),   // Brooks (user pick 2026-12-09)
+      audio:Object.fromEntries(['hello', 'm1', 'end', 'end2', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/max-${key}.mp3`])),   // Brooks (user pick 2026-12-09)
       hello:[ { key:'hello', en:"Hey, Detective! It's good to be back at school.", ko:'안녕, 탐정! 학교에 다시 오니 좋다.' } ],   // was "Great party, right?" (user report 2026-12-09: no party on screen)
       questions:[], notes:{}, bank:{},
       answers:{ m1:'Let me think… It was on the gym side, not the soccer field side.' },
       actions:[ { id:'m1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:max', lines:[] } ]
     },
     lulu: { id:'lulu', name:'Lulu', ko:'레서판다 룰루', job:'동창', place:'field', witness:true, pitch:1.2, voice:3, bg:'#DCEBD6',
-      audio:Object.fromEntries(['hello', 'l1', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/lulu-${key}.mp3`])),   // Kaia (user pick 2026-12-09)
+      audio:Object.fromEntries(['hello', 'l1', 'end', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/lulu-${key}.mp3`])),   // Kaia (user pick 2026-12-09)
       hello:[ { key:'hello', en:"Oh! You're the detective?", ko:'어머! 네가 그 탐정이야?' } ],
       questions:[], notes:{}, bank:{},
       answers:{ l1:'Oh, I remember this! It was right by the front wall. We sat under it after school.' },
       actions:[ { id:'l1', en:'What do you remember about the big tree?', ko:'큰 나무에 대해 뭐가 기억나?', capmap:true, mark:'heard:lulu', lines:[] } ]
     },
     bo: { id:'bo', name:'Bo', ko:'알파카 보', job:'동창', place:'gate', witness:true, pitch:.8, voice:4, bg:'#E4E0EE',
-      audio:Object.fromEntries(['hello', 'b1', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/bo-${key}.mp3`])),   // Benji (user pick 2026-12-09; Landon at first, too close to the detective)
+      audio:Object.fromEntries(['hello', 'b1', 'end', 'yes1', 'yes2', 'no', 'done', 'more'].map(key => [key, `audio/capsule/bo-${key}.mp3`])),   // Benji (user pick 2026-12-09; Landon at first, too close to the detective)
       hello:[ { key:'hello', en:'Hmm? Can I help you?', ko:'응? 뭐 도와줄까?' } ],
       questions:[], notes:{}, bank:{},
       answers:{ b1:"Just one thing. It wasn't in a corner." },   // user decision 2026-12-09: was close to the main gate
@@ -5354,10 +5372,18 @@ const CAPSULE_CASE = {
       // another: user report 2026-12-21, Lulu stood over Penny; Lulu and Bo a step behind)
       { to:'penny', visit:{ lulu:{ place:'stumpyard', x:37.2, floor:86, height:27 }, penny:{ place:'stumpyard', x:46, floor:90, height:27.5 },
         max:{ place:'stumpyard', x:55, floor:90, height:26.5 }, bo:{ place:'stumpyard', x:63.8, floor:86, height:29.5 } },
+        // cheer: after the last line all four wave a moment before the case closes (user request 2026-12-21: the ending
+        // ended too fast)
+        cheer:true,
         open:{ who:'penny', key:'end2', en:'There was a big tree here. I remember now.', ko:'여기 큰 나무가 있었지. 이제 기억나.' },
         lines:[
-          // the camera pulls back to all four round the stump (user request 2026-12-10: everyone gathered there)
-          { key:'end3', wide:{ x:50.5, w:35.5 }, en:'Thank you, Detective!', ko:'고마워, 탐정!' }
+          // the classmates each say one line, the letters and the promise kept (user request 2026-12-21: only Penny spoke,
+          // and the title's promise was never closed); the camera pulls back to all four round the stump at the first
+          // (user request 2026-12-10: everyone gathered there)
+          { who:'lulu', key:'end', wide:{ x:50.5, w:35.5 }, en:'There were letters from all of us, too!', ko:'우리 모두의 편지도 있었어!' },
+          { who:'bo', key:'end', en:'We kept our promise.', ko:'우리 약속을 지켰네.' },
+          { who:'max', key:'end2', en:"Let's read them together!", ko:'같이 읽어 보자!' },
+          { key:'end3', en:'Thank you, Detective!', ko:'고마워, 탐정!' }
         ] }
     ]
   }
@@ -12187,8 +12213,12 @@ function aimTail(){
   if(!b) return;
   const p = ending?.wide && who && document.querySelector(`.scene-npc[data-talk="${who}"]`);
   if(!p){ b.style.removeProperty('--tail'); return; }
-  const r = p.getBoundingClientRect(), br = b.getBoundingClientRect();
-  b.style.setProperty('--tail', Math.max(40, Math.min(br.width - 40, r.left + r.width / 2 - br.left)) + 'px');
+  // measured from the bubble's middle and its laid-out width, so the pop-in (scale .3 → 1) does not throw it off (user
+  // report 2026-12-21: the tail sat at the left for a moment, then slid over to the speaker); the scene's own scale,
+  // if any, is taken out
+  const r = p.getBoundingClientRect(), br = b.getBoundingClientRect(), sc = $('.scene'), k = sc ? sc.getBoundingClientRect().width / sc.offsetWidth || 1 : 1;
+  const w = b.offsetWidth, x = (r.left + r.width / 2 - (br.left + br.width / 2)) / k + w / 2;
+  b.style.setProperty('--tail', Math.max(40, Math.min(w - 40, x)) + 'px');
 }
 function endingSay(line, mood, onDone){
   clearTimeout(endTimer);
@@ -12198,7 +12228,8 @@ function endingSay(line, mood, onDone){
   if(mood !== undefined){ if(mood) S.mood[line.who] = mood; else delete S.mood[line.who]; }
   if(!endingFocus(line.who) && mood !== undefined) renderScene(placeIdOf(S.cur));
   renderDock();
-  if(ending?.wide){ aimTail(); setTimeout(aimTail, 450); }
+  // aimed at once, then kept on them while the camera may still be moving (a few frames), so it never jumps
+  if(ending?.wide){ aimTail(); const t0 = performance.now(), follow = () => { if(ending?.line !== line) return; aimTail(); if(performance.now() - t0 < 900) requestAnimationFrame(follow); }; requestAnimationFrame(follow); }
   endTimer = setTimeout(() => { if(ending?.line === line) speak(line.en, line.key, line.who, ending.lineDone); }, 500);
 }
 // The same room, arrival and light for every suspect. Positions stay fixed while the camera follows the speaker.
@@ -12524,6 +12555,7 @@ function present(ref){
 }
 function endingNext(){
   const e = ending;
+  if(e.step === 'cheer') return;   // the wave runs to its end (a tap meanwhile does nothing)
   clearTimeout(endTimer); stopVoice();
   if(e.step === 'confession'){
     if(++e.i < ENDING.confession.length) return endingSay(fionaLine(ENDING.confession[e.i]));
@@ -12540,6 +12572,13 @@ function endingNext(){
   if(e.step === 'handoffTalk'){
     const round = ENDING.handoff[e.round];
     if(++e.i < round.lines.length) return handoffLine();
+    // a round's cheer (the time capsule): the bubble goes, everyone there hops and waves in turn, then on
+    if(round.cheer && !e.cheered){
+      e.cheered = true; e.step = 'cheer'; e.line = null; renderSay(null); renderAsk();
+      document.querySelectorAll('.scene-npc').forEach((n, k) => { n.style.setProperty('--cheer-delay', `${k * 120}ms`); n.classList.add('cheer'); });
+      endTimer = setTimeout(() => { if(ending !== e) return; e.step = 'handoffTalk'; endingNext(); }, 1900);
+      return;
+    }
     // this bag is back with its owner: the next one comes out of 소지품 next
     S.items = S.items.filter(id => id !== round.give);
     if(round.take) S.items.push(round.take);

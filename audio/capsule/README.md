@@ -76,3 +76,11 @@ Higgsfield `text2speech_v2` MiniMax, 감정 없음, 31줄 약 5.85크레딧. 목
 | `bo-no.mp3` | Hmm… I'm not sure about there. | `276a0340-9995-4bb8-a0ff-2ae526af78ec` |
 | `bo-done.mp3` | That's all I remember. | `c1fae595-8bc4-4e01-a779-0554a5806e08` |
 | `bo-more.mp3` | Wait! Look at the map again. | `7e117232-d07f-4e4a-9ca3-9f09c32f59ab` |
+
+### 엔딩 동창 세 줄 (2026-12-21, 사용자 요청 "엔딩이 너무 급하게 끝나는 느낌", 같은 목소리, MiniMax, 감정 없음, 약 0.6크레딧)
+
+| 파일 | 대사 | job |
+|---|---|---|
+| `lulu-end.mp3` | There were letters from all of us, too! | `6a485f98-cf5e-40af-bdb2-04f600ae0817` |
+| `bo-end.mp3` | We kept our promise. | `04838c35-7f73-4ac7-a323-725c3963d946` |
+| `max-end2.mp3` | Let's read them together! | `616f00bb-20c2-4480-ba54-16e5e55ad1df` |
