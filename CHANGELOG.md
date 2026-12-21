@@ -11,7 +11,22 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-21 11:55 · Claude · (이 커밋) — 아티팩트도 테스트 버튼을 숨기고 #dev로 켬
+## 2026-12-21 23:55 · Claude · (이 커밋) — 남은 무료(Kokoro) 녹음 86개 중 31개를 Gemini로
+
+- 사용자 요청("86개도 바꿔줘"): 복습 단어 목록에 없어 빠졌던 단어 76개와 레시피 복습 숫자 듣기 10개가 아직 Kokoro였음(git 기록으로 셈). 하루 100번 한도까지 31개를 Gemini Despina로 바꿈(약 ₩13, 길이로 추정): 숫자 `audio/recipe/num-*.mp3` 10개 모두(숫자를 영어 낱말로 `--words`에 넣어 만들고 이름을 바꿈), 단어 21개(book, dog, house, week, open, lend, look for, there is, there are, went, where, know, here, year, waiting, sister, son, daughter, couldn't, tell, number).
+- 확인: 31개 모두 소리 크기 정상(평균 -12.8 ~ -19.9dB), 5177에서 모두 디코딩됨. 소리는 귀로 듣지 않음. 5176 갱신.
+- **다음**: 2026-12-22 오후 5시 이후 남은 55개 녹음(사용자 승인됨, 약 ₩25). 끝나면 소리 크기를 재서 무음인 것은 다시 녹음하고, `audio/words/README.md`·HANDOFF의 Kokoro 설명을 고치기:
+  `node scripts/gemini-word-audio.js --words "owner,one,a few,a lot of,after that,all morning,any,back,bank,black toolbox,block,brought,busy,come back for,decorating,dotted,find out,finish,folder,for a week,fox,goal,goat,handcart,hers,i can't remember,i don't know.,i'm not sure where,last part,lent,let me look.,loading,lobby,look around,main gate,meeting,mole,office,on your left,opened,pablo,pen,picnic,practice,side curtain,stop at,that's strange.,toby,tree square,turn,volunteers,waited,who else,windmill hill,yellow moon"`
+
+## 2026-12-21 23:36 · Claude · (이 커밋) — 남은 단어 65개 Gemini 녹음(쌍둥이·크리스마스 별·타임캡슐·도서관)
+
+- 사용자 요청("녹음해서 넣어줘"): 아래 2026-12-20 17:40 목록의 남은 65개(쌍둥이 3, 크리스마스 별 19, 타임캡슐 8, 도서관 35)를 Gemini Despina(`--words`)로 녹음해 `audio/words/*.mp3`를 바꿈. 파일 이름이 같아 코드는 그대로. 약 ₩31(66번 요청). `music`은 처음 녹음이 거의 무음(평균 -44.7dB)이라 한 번 더 녹음함. 원본 wav는 저장소 밖.
+- 레시피 복습 단어 35개는 git 기록으로 보니 이미 모두 Gemini 녹음이었음.
+- 확인(5177): 65개 모두 불러와 디코딩되고 무음 없음, 크리스마스 복습의 발음 버튼 8개를 눌러 새 파일이 재생됨, 콘솔 오류 없음. 소리는 귀로 듣지 않음. 5176 갱신.
+- 찾은 것: 단어 녹음 전체의 소리 크기를 재니 3스테이지 `sign.mp3`도 거의 무음(평균 -36.8dB, 2026-12-18 녹음) → 사용자 요청("sign도 녹음해줘")으로 다시 녹음(평균 -19.2dB, 1.36초, 약 ₩1), 5177에서 재생됨.
+- **다음**: 사용자 지시 대기. 하루 마무리 때 HANDOFF의 단어 녹음 설명(581줄 근처·10절)을 "모두 끝남"으로 고치기.
+
+## 2026-12-21 11:55 · Claude · `f143fda` — 아티팩트도 테스트 버튼을 숨기고 #dev로 켬
 
 - 사용자 요청("아티팩트에도 개발 버튼 지워줘야하는거 아님?", 선택 "#dev로 켜기"): 공개 아티팩트에서도 테스트 도구를 숨김. 아티팩트 링크는 `?…`를 넘기지 않아 `#dev`로 켜게 함: `index.html` 머리의 켜기 장치가 `#dev`(그리고 `?dev=1`)로 켜고 `#dev-off`(그리고 `?dev=0`)로 끔, 그 탭에서 유지. `build.py`가 기본으로 `DEV_GATE`를 켬(`--show-dev` 늘 보임, `--hide-dev` 아예 숨김). `dist/`도 같은 장치라 `#dev`로 켜짐(README·주석 반영). 배포 절차(SKILL.md)·HANDOFF 9절·dist 표 반영.
 - 17일 아티팩트에 페이지만 다시 올림(버전 1797817927-0318).
