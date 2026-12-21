@@ -6,13 +6,15 @@
 <title>달튼 탐정사무소</title>
 <script>
 // Test tools (user pick B 2026-12-21): always there in the work folder; in the developer package (dist/:
-// scripts/build-dist.js turns DEV_GATE on) hidden until the address has ?dev=1, kept on for that tab (?dev=0 turns them
-// off again). Off, the html gets no-dev: the tools are not shown and the test-only addresses (?preview=, ?kites=,
-// ?short=, ?fit=) are ignored. Remove before the app is released.
+// scripts/build-dist.js) and the claude.ai artifact (.claude/skills/publish-artifact/build.py), which turn DEV_GATE on,
+// hidden until the address ends in #dev (the artifact link passes only #name on, user pick 2026-12-21) or has ?dev=1,
+// kept on for that tab (#dev-off or ?dev=0 turns them off again). Off, the html gets no-dev: the tools are not shown and
+// the test-only addresses (?preview=, ?kites=, ?short=, ?fit=) are ignored. Remove before the app is released.
 (() => { const DEV_GATE = false;
   let on = !DEV_GATE;
-  if(DEV_GATE){ const q = new URLSearchParams(location.search).get('dev');
-    try { if(q === '1') sessionStorage.setItem('detective.dev', '1'); if(q === '0') sessionStorage.removeItem('detective.dev'); on = sessionStorage.getItem('detective.dev') === '1'; } catch(e){ on = q === '1'; } }
+  if(DEV_GATE){ const q = new URLSearchParams(location.search).get('dev'), h = location.hash;
+    const yes = q === '1' || h === '#dev', no = q === '0' || h === '#dev-off';
+    try { if(yes) sessionStorage.setItem('detective.dev', '1'); if(no) sessionStorage.removeItem('detective.dev'); on = sessionStorage.getItem('detective.dev') === '1'; } catch(e){ on = yes; } }
   if(!on) document.documentElement.classList.add('no-dev'); })();
 </script>
 <link rel="preload" href="assets/fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>

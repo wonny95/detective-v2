@@ -1,10 +1,12 @@
 """Build the artifact copy of the game.
 
-usage: python -I build.py <project dir> <out dir> <title> [--hide-dev]
+usage: python -I build.py <project dir> <out dir> <title> [--show-dev | --hide-dev]
 
 - copies index.html with the given <title>, without the <!doctype>/<html>/<head>/<body> wrapper tags
   (the artifact host adds its own document skeleton)
-- keeps the test buttons outside the phone frame (user decision); --hide-dev hides them
+- the test buttons outside the phone frame are hidden until the link ends in #dev (user pick 2026-12-21: the artifact
+  is public; index.html's DEV_GATE turned on, #dev-off turns them off again); --show-dev keeps them always shown,
+  --hide-dev hides them for good
 - finds every assets/... and audio/... file the page references and writes files.json:
   {"<published path>": "<absolute source path>"} for the Artifact tool's `files`
 - prints the page path, the file count and the total size, and fails on a missing file or a size limit
@@ -12,7 +14,7 @@ usage: python -I build.py <project dir> <out dir> <title> [--hide-dev]
 import json, os, re, sys
 
 project, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
-keep_dev = '--hide-dev' not in sys.argv[4:]
+show_dev, hide_dev = '--show-dev' in sys.argv[4:], '--hide-dev' in sys.argv[4:]
 
 src = open(os.path.join(project, 'index.html'), encoding='utf-8').read()
 
@@ -20,7 +22,11 @@ html, n = re.subn(r'<title>.*?</title>', f'<title>{title}</title>', src, count=1
 assert n == 1, 'no <title> in index.html'
 for tag in (r'<!doctype html>\s*', r'<html[^>]*>\s*', r'</html>\s*', r'<head>\s*', r'</head>\s*', r'<body[^>]*>\s*', r'</body>\s*'):
     html = re.sub(tag, '', html, count=1, flags=re.I)
-if not keep_dev:
+if not show_dev:
+    # hidden until #dev (the gate in index.html's head, as dist/ has it)
+    assert html.count('const DEV_GATE = false;') == 1, 'index.html: DEV_GATE not found once, the test tools would stay on'
+    html = html.replace('const DEV_GATE = false;', 'const DEV_GATE = true;', 1)
+if hide_dev:
     # the handlers stay (their buttons still exist); the buttons are just not shown
     html = html.replace('</style>', '.devtools,.devtoggle{display:none!important}\n</style>', 1)
 
@@ -261,4 +267,4 @@ for n, c in enumerate(chunks, 1):
     json.dump(c, open(os.path.join(out, f'files-{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps({'page': page.replace(chr(92), '/'), 'files': len(files), 'audio_packed': len(packable), 'packs': len(packs),
                   'publishes': len(chunks), 'total_mb': round(total / 1048576, 1),
-                  'dev_buttons': 'shown' if keep_dev else 'hidden'}, ensure_ascii=False))
+                  'dev_buttons': 'shown' if show_dev else 'hidden' if hide_dev else 'hidden until #dev'}, ensure_ascii=False))

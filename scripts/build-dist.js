@@ -7,7 +7,7 @@
 //   node scripts/build-dist.js --why    → also which built path took how many files (to spot one that takes too much)
 //
 // In dist/ the test tools (both columns beside the phone, ?preview= and the other test addresses) are off; open
-// http://localhost:5180/?dev=1 to turn them on for that tab (?dev=0 off). The developer removes this before release.
+// http://localhost:5180/#dev (or ?dev=1) to turn them on for that tab (#dev-off or ?dev=0 off). The developer removes this before release.
 //
 // What the game loads is read from index.html: every quoted path or url(...) that starts with assets/ or audio/. A path
 // built in code (`audio/twins/badger-${key}.mp3`, `${XM}corner.jpg`) becomes a pattern, the constants it starts with
@@ -114,7 +114,7 @@ const missing = [...exact].filter(p => !all.some(f => f.rel === p));
 
 fs.rmSync(OUT, { recursive:true, force:true });
 fs.mkdirSync(OUT, { recursive:true });
-// the test tools hidden unless the address has ?dev=1 (user pick B 2026-12-21: DEV_GATE in index.html's head)
+// the test tools hidden unless the address ends in #dev or has ?dev=1 (user pick B 2026-12-21: DEV_GATE in index.html's head)
 const GATE = 'const DEV_GATE = false;';
 if (html.split(GATE).length !== 2) throw new Error(`index.html: "${GATE}" not found once, the test tools would stay on in dist/`);
 fs.writeFileSync(path.join(OUT, 'index.html'), html.replace(GATE, 'const DEV_GATE = true;'));
@@ -122,7 +122,7 @@ fs.writeFileSync(path.join(OUT, 'README.txt'), [
   '달튼 탐정사무소 — 개발자 전달 묶음',
   '',
   '- index.html 한 파일이 게임 전체이고, assets/·audio/는 게임이 불러오는 그림·소리·글꼴만 담았습니다.',
-  '- 테스트 도구: 평소에는 숨어 있습니다. 주소 끝에 ?dev=1 을 붙여 열면 그 탭에서 화면 양옆의 테스트 버튼·단계 미리보기가 켜지고(화면 너비 768px 이상), ?dev=0 으로 끕니다.',
+  '- 테스트 도구: 평소에는 숨어 있습니다. 주소 끝에 #dev (또는 ?dev=1) 를 붙여 열면 그 탭에서 화면 양옆의 테스트 버튼·단계 미리보기가 켜지고(화면 너비 768px 이상), #dev-off (또는 ?dev=0) 로 끕니다.',
   '- 출시 전에 지울 것: index.html <head>의 "Test tools" 스크립트(DEV_GATE)와 <!-- test tools --> 아래의 .devtools 버튼들, 그 버튼들의 코드(dev* id), 미리보기(PREVIEW_OF·PREVIEW_RUN). 앱에는 주소창이 없어 사용자가 켤 수는 없지만, 치즈 +10·사건 모두 열기 같은 기능이 코드에 남지 않게 합니다.',
   ''].join('\r\n'));
 for (const f of take) {
