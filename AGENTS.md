@@ -8,11 +8,13 @@
 2. **점검 — Claude Code**: 넘겨받은 설계서를 그대로 개발하면 생길 문제(엔진이 못 하는 것, 대사·해금·단서·추리의 앞뒤가 안 맞는 것, 빠진 대사·그림·음성, 규칙과 어긋나는 것)를 목록으로 만들어 **사용자에게 먼저 보여 준다.** 혼자 고치거나 줄이지 않는다.
 3. **2차 수정 — Claude Code + 사용자**: 문제가 있으면 함께 스토리를 고치고, 합의한 내용을 설계서에 반영한다.
 4. **개발 — Claude Code**: 문제가 없거나 2차 수정이 끝나면 설계서대로 사건 데이터를 만든다. 엔진에 없는 동작은 기존 화면 모양 그대로 엔진에 더한다.
-5. **이후 수정 — Claude Code + 사용자**: 그 사건의 대본·설계서 수정은 모두 Claude Code가 사용자와 한다.
+5. **이후 수정 — Claude Code + 사용자**: 그 사건의 대본 수정은 모두 Claude Code가 사용자와 한다. 개발을 마친 사건은 **게임(`index.html`의 사건 데이터)이 기준**이고 설계서는 고치지 않는다(아래 "게임에 들어간 사건의 설계서").
+
+- **게임에 들어간 사건의 설계서**(사용자 결정 2026-12-22): 지금 게임에 있는 1–13스테이지는 사건을 고쳐도 설계서를 고치지 않는다. 설계서는 개발 당시의 기획을 남긴 기록이고, 맨 위에 그렇다는 안내가 있다. 지금 대사·흐름·단서는 게임 데이터를 보고, 무엇을 왜 바꿨는지는 `CHANGELOG.md`에 적는다. 설계서는 지우지 않는다(듣기 유형·퍼즐 의도를 새 사건 기획에 참고). 14스테이지부터 새 사건은 위 1–4번대로 설계서로 기획·점검·개발하고, 개발을 마치면 같은 규칙을 따른다(설계서 맨 위에 같은 안내를 넣는다).
 
 - **인계된 사건의 설계서는 개발 쪽 파일이 된다.** 인계 뒤에는 Codex가 그 파일을 고치지 않는다(같은 파일을 두 브랜치에서 고치면 merge가 충돌한다). Codex는 다음 사건의 1차 기획과 커리큘럼·학습 기획을 맡는다.
-- **인계된 사건**: Case 01 A 바뀐 소풍 가방(`design/case-01-picnic-bag.md`, `design/case-01-picnic-bag.html`), L1-01 B 주인 없는 우산(`design/case-02-unclaimed-umbrella.md`, `design/case-02-unclaimed-umbrella.html`), L1-02 B 사라진 음악 대회 바이올린(`design/case-04-missing-violin.md`, `design/case-04-missing-violin.html`, `design/case-04-review.md`), L1-05 B 사라진 크리스마스트리의 별(`design/case-10-christmas-star.md`, `design/case-10-christmas-star.html`), 화단을 망친 범인 찾기 간략판(`design/case-flowerbed-ball.md`, `design/case-flowerbed-ball.html`; 사용자 결정 2026-11-19, Codex 11-18 간략판 기준. `design/backups/flowerbed-*`의 이전 기획은 Codex 쪽 백업으로 둔다), 쌍둥이 사건 간단판(`design/case-twins.md`, `design/case-twins.html`; 사용자 결정 2026-11-24. Codex의 상세판 `design/case-twins-study.*`·`case-twins-review.md`는 참고용으로 그대로 두고 더 고치지 않는다), 타임캡슐을 찾아라(`design/case-hidden-map.md`, `design/case-hidden-map.html`; Codex가 2026-11-27 예전 v1 기획 폴더 `E:\GPT\Detective\Detective-story`에서 쓰고 인계, 개발 폴더로 복사).
-- **개발 쪽에서 기획한 사건**(사용자 결정 2026-11-26: Codex를 거치지 않고 Claude Code가 사용자와 1차 기획부터 함): 발렌타인 초콜릿 주문 확인(`design/case-valentine-chocolate.md`, L1-04 수량·가격, 쉬운 사건), 시크릿 레시피 상자(`design/case-recipe-box.md`·`.html`, 숫자 -teen/-ty 듣기 + 레시피북 머리글자 + 사건 속 철자 자물쇠, 쉬운 사건, 2026-11-27), 10년 전의 약속(`design/case-time-capsule-promise.md`·`.html`, 큰 나무 옆에 묻은 타임캡슐 자리를 동창 기억으로 찾기, 지도에 × 표시, 쉬운 사건, 2026-12-08; 타임캡슐 예전 기획 `case-hidden-map.*`을 대신함). 처음부터 개발 쪽 파일이며 Codex는 고치지 않는다. 학습 지도 `design/learning-plan-app.html`도 개발 쪽 파일이다.
+- **인계된 사건**: Case 01 A 바뀐 소풍 가방(`design/case-01-picnic-bag.md`, `design/case-01-picnic-bag.html`), L1-01 B 주인 없는 우산(`design/case-02-unclaimed-umbrella.md`, `design/case-02-unclaimed-umbrella.html`), L1-02 B 사라진 음악 대회 바이올린(`design/case-04-missing-violin.md`, `design/case-04-missing-violin.html`, `design/case-04-review.md`), L1-05 B 사라진 크리스마스트리의 별(`design/case-10-christmas-star.md`, `design/case-10-christmas-star.html`), 화단을 망친 범인 찾기 간략판(`design/case-flowerbed-ball.md`, `design/case-flowerbed-ball.html`; 사용자 결정 2026-11-19, Codex 11-18 간략판 기준. 이전 기획 백업은 2026-12-22 사용자 결정으로 지움), 쌍둥이 사건 간단판(`design/case-twins.md`, `design/case-twins.html`; 사용자 결정 2026-11-24. Codex의 상세판은 2026-12-22 사용자 결정으로 지움).
+- **개발 쪽에서 기획한 사건**(사용자 결정 2026-11-26: Codex를 거치지 않고 Claude Code가 사용자와 1차 기획부터 함): 발렌타인 초콜릿 주문 확인(`design/case-valentine-chocolate.md`, L1-04 수량·가격, 쉬운 사건), 시크릿 레시피 상자(`design/case-recipe-box.md`·`.html`, 숫자 -teen/-ty 듣기 + 레시피북 머리글자 + 사건 속 철자 자물쇠, 쉬운 사건, 2026-11-27), 10년 전의 약속(`design/case-time-capsule-promise.md`·`.html`, 큰 나무 옆에 묻은 타임캡슐 자리를 동창 기억으로 찾기, 지도에 × 표시, 쉬운 사건, 2026-12-08; 타임캡슐 예전 기획 `case-hidden-map.*`을 대신함, 예전 기획은 2026-12-22 지움). 처음부터 개발 쪽 파일이며 Codex는 고치지 않는다. 학습 지도 `design/learning-plan-app.html`도 개발 쪽 파일이다.
 
 ## 분업 (사용자 결정)
 
@@ -34,7 +36,7 @@
   - Higgsfield 연결이 필요한 녹음·그림은 하지 않고 CHANGELOG에 남겨 Claude Code에 넘긴다.
   - 사용자가 끝내라고 하면 이 단락을 지우고 원래 분업으로 돌아간다(이 단락은 Claude Code가 지운다).
 - 사용자가 상대 역할의 일을 시키면 직접 하지 않는다(위 임시 예외로 사용자가 Codex에게 개발 일을 시킨 경우는 제외). 요청으로 적어 두고 "그 작업은 Claude Code(또는 Codex)에서 하면 된다"고 알린다. 분업을 바꾸려면 사용자가 이 문서를 고치라고 해야 한다.
-- 설계서는 게임에 무엇이 일어나는지(대사·노트 빈칸·단서·추리·결말·필요한 연출)를 정한다. 화면·코드 구현 방식은 정하지 않는다. 개발은 사용자와 합의하지 않은 채 설계서와 다르게 만들지 않는다.
+- 설계서는 게임에 무엇이 일어나는지(대사·노트 빈칸·단서·추리·결말·필요한 연출)를 정한다. 화면·코드 구현 방식은 정하지 않는다. 개발은 사용자와 합의하지 않은 채 설계서와 다르게 만들지 않는다. 개발을 마친 뒤의 수정은 사용자와 합의해 게임만 고친다(위 "게임에 들어간 사건의 설계서").
 
 ## 브랜치 주고받기
 
@@ -92,6 +94,17 @@
 3. `HANDOFF.md`를 **지금 상태에 맞게 고쳐 쓴다.** 이력·날짜 메모는 넣지 않는다. 예전 동작 설명이 남아 있으면 지운다.
 4. `main`에 한 번 커밋한다(그날의 `(미커밋)` 항목을 모두 `(이 커밋)`으로 바꾼다). 메시지 첫 줄에 그날 무엇을 바꿨는지 적는다. 푸시는 하지 않는다. 다른 컴퓨터로 옮기려면 커밋된 것만 올라가므로, "깃허브에 올려줘"를 받으면 먼저 이 단계를 한다.
 
+### 외부 개발자와 SVN (사용자 결정 2026-12-22)
+
+외부 개발자도 이 개발 폴더의 게임을 동시에 고친다. 주고받는 곳은 SVN 저장소 `svn://svnclius.kro.kr/mystery_section`이고, 개발 폴더가 그 작업 사본이다(`.svn/`). SVN에 들어 있는 것은 게임 부분과 개발자용 문서다: `index.html`, `assets/`, `audio/`, `scripts/`, `server.js`, `code-exact.json`, `docs/`(`GAME_SPEC.md` 게임 최종 정의, `DEVELOPER.md` 개발 안내; 2026-12-22 만듦, SVN에 넣는 것은 사용자). design·기록 문서(HANDOFF·CHANGELOG)·`dist/`·`.claude/`는 넣지 않는다.
+- **`docs/`는 개발자가 보는 문서라 지금 게임과 맞게 둔다.** 사건·화면·저장 키·데이터 형식·주요 함수 이름·규칙이 바뀌면 그날 마무리 때 `docs/GAME_SPEC.md`·`docs/DEVELOPER.md`의 해당 줄도 고친다(이력·날짜 메모 없이 지금 상태만).
+
+- **순서(개발자 요청): Git에 먼저 커밋 → SVN 받기(update)·올리기(commit)는 사용자가 한다.** SVN에서 받다가 개발자 변경과 겹쳐도 Git 커밋으로 되돌릴 수 있게 하려는 것이다. Claude·Codex는 SVN 명령을 쓰지 않는다.
+- 사용자가 SVN을 받거나 올리겠다고 하면 하루 마무리가 아니어도 위 3–4단계로 먼저 커밋한다.
+- SVN으로 받은 개발자 변경은 `git status`에 게임 파일 변경으로 보인다. 되돌리거나 지우지 않고 다음 커밋에 함께 넣으며, CHANGELOG에 "SVN으로 받은 개발자 변경"이라고 적는다.
+- 게임이 `index.html` 한 파일이라 두 쪽이 같은 줄을 고치면 SVN 충돌이 난다. 오래 묵히지 말고 자주 주고받는다.
+- `.svn/`은 Git에서 제외한다(`.gitignore`). 테스트·개발 서버도 `.svn` 바뀜으로는 새로고침하지 않는다(`server.js`).
+
 ### 스토리 기획 (Codex)
 
 1. 바꾼 설계서가 서로 맞는지 본다(사건 번호·인물·대사·노트 빈칸 표가 같은 내용인지). 게임 화면은 확인 대상이 아니다.
@@ -118,7 +131,7 @@ node scripts/update-review.js # 검증을 마친 게임을 사용자 확인용 �
 node server.js --review       # 사용자 확인: http://localhost:5176, 자동 새로고침 없음
 node server.js --test         # Claude·Codex 테스트: http://localhost:5177, 작업 파일 자동 새로고침
 node server.js --design       # 사용자 시안 보기: http://localhost:5179, 첫 화면이 시안 목록(design/*.html), 자동 새로고침
-node scripts/build-dist.js    # 개발자에게 넘길 묶음 dist/: index.html + 게임이 쓰는 그림·소리·글꼴만(design/·원본 그림·scripts·기록 제외), Git 제외
+node scripts/build-dist.js    # 게임이 쓰는 파일만 모은 dist/(index.html + 쓰는 그림·소리·글꼴): 아티팩트 올리기가 스스로 만들어 쓰고, 앱 출시 묶음에도 쓸 수 있다. 개발자는 SVN으로 원본을 받으므로 평소에는 만들어 두지 않는다. Git·SVN 제외
 node server.js --dist         # dist/만으로 게임 확인: http://localhost:5180
 ```
 
@@ -135,13 +148,14 @@ node server.js --dist         # dist/만으로 게임 확인: http://localhost:5
 
 ## 코드
 
+- 개발자용 정리는 `docs/DEVELOPER.md`(코드 구조·사건 데이터 형식·조건 문법·저장 키·출시 전 할 일)와 `docs/GAME_SPEC.md`(게임 정의·사건 13개·설계 규칙)에 있다.
 - 게임 전체가 `index.html` 한 파일이다(CSS → HTML → JS). 섹션은 `/* ---------- 이름 ---------- */` 주석으로 나뉜다.
 - 콘텐츠(인물, 대사, 노트 빈칸, 장소, 단서)는 JS 상단의 `PEOPLE`, `PLACES`, `CASES` 데이터와 사건별 묶음(`PICNIC_CASE`)에 있다. 엔딩 대사·정답 증거는 `ENDING`. 이 데이터도 개발이 설계서를 보고 넣는다.
-- 음성은 `audio/<인물id>-<키>.mp3`이고, 인물 데이터의 `audio`에 연결한다.
+- 음성은 `audio/<사건>/<인물id>-<키>.mp3`이고, 인물 데이터의 `audio`에 연결한다.
 
 ## 지켜야 할 규칙
 
-- **게임 방향(사용자 결정)**: 대상은 중1 정도, 영어듣기능력평가 대비가 메인이다. 새 사건은 **듣기평가 유형 하나와 그 유형의 "찾고 조립하기" 퍼즐 하나**를 먼저 정하고 스토리를 그에 맞춰 짠다(듣기 → 단서 조각 찾기 → 들은 대로 조립 → 단서 카드 → 추리, 답은 들은 내용으로만). 스토리만을 위한 일회성 풀이는 사용자와 먼저 상의한다. 기준표 `design/listening-puzzle-map.html`.
+- **게임 방향(사용자 결정)**: 영어 실력이 중1 정도인 사람이 **영어 듣기 연습을 하면서 사건을 푸는 추리 게임**이다(사용자 결정 2026-12-22: 듣기평가 대비처럼 시험용으로 정의하지 않는다, 정의는 `docs/GAME_SPEC.md` 1절). 새 사건은 **듣기 유형 하나와 그 유형의 "찾고 조립하기" 퍼즐 하나**를 먼저 정하고 스토리를 그에 맞춰 짠다(듣기 → 단서 조각 찾기 → 들은 대로 조립 → 단서 카드 → 추리, 답은 들은 내용으로만). 스토리만을 위한 일회성 풀이는 사용자와 먼저 상의한다. 기준표 `design/listening-puzzle-map.html`.
 - 새 사건은 누군가 탐정에게 구체적인 문제를 의뢰하면서 시작한다. 기획 단계에서 **의뢰인·해결할 의문·대화와 현장 단서·추리로 도달할 결말**을 먼저 정한다. 단순한 상황 설명이나 표현 연습만으로 사건을 만들지 않는다. 제작자용 기획서에는 해결을 적되 플레이 중에는 아래 공개 규칙을 따른다.
 - **모든 사건은 같은 엔진·같은 화면을 쓴다**(사용자 결정). 새 사건은 `PICNIC_CASE`처럼 사건 데이터 묶음만 더하고 `?case=<id>`로 고른다. 사건 전용 화면·CSS·스크립트를 따로 만들지 않는다. 엔진에 없는 동작(예: 소지품 건네주기)은 기존 화면 모양 그대로 엔진에 더한다(`HANDOFF.md` 3.0절).
 - 사건 정보(전말, 시각, 장소, 인물의 직업·알리바이)는 **대화와 증거로만** 알려 준다. 팝업, 결과창, 이름표, 알림 문구에 쓰지 않는다. 단, 사건을 해결한 뒤의 **복습 페이지**는 예외로 사건 요약(피해자·범인·자백 내용)과 범인 사진을 보여 준다(사용자 결정).

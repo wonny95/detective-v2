@@ -43,9 +43,10 @@ function stripComments(src) {
 // in the HTML part an <!-- --> comment
 const code = stripComments(html.replace(/<!--[\s\S]*?-->/g, ''));
 
-// the path constants: const XM = 'assets/places/christmas/'
+// the path constants: const XM = 'assets/places/christmas/', also the second of one line (const A = '…', P = '…':
+// before 2026-12-22 P was missed and the cat case's "enter" button picture left out of dist)
 const consts = {};
-for (const m of code.matchAll(/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(['"`])((?:assets|audio)\/[^'"`$]*)\2/g)) consts[m[1]] = m[3];
+for (const m of code.matchAll(/(?:\b(?:const|let|var)\s+|,\s*)([A-Za-z_$][\w$]*)\s*=\s*(['"`])((?:assets|audio)\/[^'"`$]*)\2/g)) consts[m[1]] = m[3];
 // a constant that picks one of several folders (const DEDUCE_DIR = KITE ? 'audio/kite/deduce/' : … : 'audio/deduce/')
 const choices = {};
 for (const m of code.matchAll(/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([^;\n]*\?[^;\n]*);/g)) {
@@ -62,7 +63,7 @@ for (const m of joined.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) pieces.add
 
 // bare file names in the data ({ src:'box-mittens.webp' }), for a folder the code joins them to at run time
 const bare = new Set([...pieces].filter(p => /^[\w.-]+\.\w{3,4}$/.test(p)));
-const exact = new Set(), patterns = [], folders = [];
+const exact = new Set(), patterns = [], folders = [], named = [];
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // a string using such a constant stands for one string per folder
 for (const piece of [...pieces]) for (const [name, dirs] of Object.entries(choices))
@@ -82,6 +83,11 @@ for (let s of pieces) {
     const re = parts.map((t, i) => esc(t) + (i < gaps.length ? fill(gaps[i]) : '')).join('');
     // the whole file name a ${...} (${XM}${src}): like a folder named alone, its files whose bare name the data holds
     if (gaps.length === 1 && parts[1] === '' && parts[0].endsWith('/') && fill(gaps[0]) === '.*') { folders.push(parts[0]); continue; }
+    // the name a ${...} but the ending written (assets/ui/${a}.webp, assets/places/kite/${name}.webp): that folder's own
+    // files (not its subfolders) whose name the code holds as a word ('crayon-x-thin-1', img:'tree6-left-front').
+    // Taking every .webp there put 30 pictures the game never shows into dist (the whole pictures the UI pieces are
+    // cut from, 2026-12-22)
+    if (gaps.length === 1 && parts[0].endsWith('/') && /^\.(webp|png|jpe?g|svg)$/.test(parts[1]) && fill(gaps[0]) === '.*') { named.push({ dir:parts[0], ext:parts[1] }); continue; }
     patterns.push(new RegExp('^' + re + (/\.\w+$/.test(p) ? '$' : '')));
   }
 }
@@ -108,7 +114,21 @@ const notes = /\.(md|txt|py|json)$/i;   // the folders' README notes and leftove
 // (a sound also when the data holds only its key: DEDUCE_DIR + key + '.mp3' with keys 'q1', 'r1'…)
 const inFolder = f => folders.some(d => { const name = f.rel.slice(d.length);
   return f.rel.startsWith(d) && !name.includes('/') && (bare.has(name) || (/\.(mp3|wav)$/i.test(name) && pieces.has(name.replace(/\.\w+$/, '')))); });
-const keep = f => exact.has(f.rel) || inFolder(f) || (!notes.test(f.rel) && !/-original\./i.test(f.rel) && patterns.some(re => re.test(f.rel)));
+// …a name the code holds as a whole word ('tent-wrapped', not capsule-open inside capsule-open-wide), or its start
+// followed by a ${...} (`tree6-${k.tree}-front` holds every tree6-…). After a / it counts only in that same folder
+// (audio/violin/detective-${…} is not assets/ui/detective-id-card). A folder below it is part of the name ('me/bar')
+const nameInCode = (dir, stem) => {
+  const here = at => joined[at - 1] !== '/' || joined.slice(0, at).endsWith(dir);
+  for (const m of joined.matchAll(new RegExp('(?<![\\w-])' + esc(stem) + '(?![\\w-])', 'g'))) if (here(m.index)) return true;
+  for (let i = 0; (i = stem.indexOf('-', i) + 1) > 0;)
+    for (const m of joined.matchAll(new RegExp('(?<![\\w-])' + esc(stem.slice(0, i)) + '\\$\\{', 'g'))) if (here(m.index)) return true;
+  return false; };
+const namedCache = new Map();
+const inNamed = f => named.some(({ dir, ext }) => { if (!f.rel.startsWith(dir) || !f.rel.endsWith(ext)) return false;
+  const stem = f.rel.slice(dir.length, -ext.length), k = dir + '|' + stem;
+  if (!namedCache.has(k)) namedCache.set(k, nameInCode(dir, stem));
+  return namedCache.get(k); });
+const keep = f => exact.has(f.rel) || inFolder(f) || (!notes.test(f.rel) && !/-original\./i.test(f.rel) && (inNamed(f) || patterns.some(re => re.test(f.rel))));
 const take = all.filter(keep), left = all.filter(f => !keep(f));
 const missing = [...exact].filter(p => !all.some(f => f.rel === p));
 

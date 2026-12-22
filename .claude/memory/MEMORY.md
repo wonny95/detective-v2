@@ -1,7 +1,7 @@
 - [v2 GitHub separate](v2-github-separate.md) — origin is wonny95/detective-v2; old wonny95/detective is a frozen backup
 - [Always Korean](wrapup-korean.md) — every reply, table, status line and wrap_up box in Korean (user repeated it 3 times)
 - [Wide place backgrounds](tall-place-backgrounds.md) — one 3:2 2K picture per place, wide, floor already drawn in; no script-made floor, no second picture
-- [Listening-test core loop](listening-test-core-loop.md) — 중1 듣기평가 is the main goal; loop = listen → find → assemble → clue → deduce
+- [Listening practice core loop](listening-test-core-loop.md) — detective game for ~중1-level English listening practice (not test prep); loop = listen → find → assemble → clue → deduce
 - [Infer, don't reveal](infer-not-reveal.md) — answers come from clues the player links; hints say where to look, never name the thing
 - [Use generated art as made](use-generated-art-as-made.md) — don't paint over an approved Higgsfield picture by script without asking
 - [Mockup server](design-server.md) — show UI mockups on detective-design (5179) in a new tab, never in the review/test tab
@@ -23,3 +23,4 @@
 - [Mark the recommended mockup](mockup-recommend.md) — every mockup set shows a plain 추천 label on one option, with why
 - [One voice take](voice-one-take.md) — remake a voice line once and put it in; no 3 takes to choose from
 - [Magenta for cutouts](magenta-bg-for-cutouts.md) — any picture to be cut out is generated on flat #FF00FF magenta; put it in every prompt
+- [Git first, SVN by user](svn-git-first.md) — outside developer edits via SVN at the same time; commit to Git first, the user runs SVN update/commit

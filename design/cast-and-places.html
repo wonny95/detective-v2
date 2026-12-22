@@ -50,78 +50,94 @@
 <body>
 <main>
   <h1>인물과 장소 한눈에</h1>
-  <p class="lead">지금 게임에 있는 스테이지 10개의 인물(그림·목소리·나온 스테이지)과 조사하는 장소. 목소리는 모두 Higgsfield MiniMax 프리셋이고, 감정을 넣은 줄은 그 스테이지 옆에 적었어요. 스테이지를 누르면 그 스테이지의 인물·장소만 보여요.</p>
-  <div class="filter" id="filter" role="toolbar" aria-label="스테이지 필터"></div>
+  <p class="lead">지금 게임에 있는 사건 13개의 인물(그림·목소리·나온 사건)과 조사하는 장소. 게임 데이터(<code>index.html</code>의 사건 묶음·<code>SPRITES</code>·장소 그림) 기준으로 2026-12-22에 다시 정리했어요. 목소리는 모두 Higgsfield MiniMax이고, 감정을 넣은 줄은 그 사건 옆에 적었어요. 사건을 누르면 그 사건의 인물·장소만 보여요.</p>
+  <div class="filter" id="filter" role="toolbar" aria-label="사건 필터"></div>
 
   <section class="block"><h2>인물 <small id="peopleCount"></small></h2><div class="people" id="people"></div></section>
   <section class="block"><h2>장소 <small id="placeCount"></small></h2><div class="places" id="places"></div></section>
   <section class="block">
     <h2>목소리별로 보기 <small id="voiceCount"></small></h2>
     <table><thead><tr><th>목소리</th><th>인물</th></tr></thead><tbody id="voiceRows"></tbody></table>
-    <p class="note">테리 경관은 2026-11-23부터 모든 스테이지에서 Nadine이에요(예전 Fraser 녹음은 audio/backup-terry-fraser/). 소풍 스테이지에서 미아와 함께 서 있는 올리는 화단 스테이지의 수달 올리와 같은 인물·같은 목소리예요.</p>
+    <p class="note">테리 경관(데이터 id <code>badger</code>)은 모든 사건에서 Nadine이에요. 바뀐 소풍 가방에서 미아와 함께 서 있는 올리는 화단 사건의 수달 올리와 같은 인물·같은 목소리예요. 쌍둥이 에반·마일로는 따로 선 그림 없이 경찰서 방 그림 안에 있어요.</p>
   </section>
 </main>
 <script>
 const C = '../assets/characters/', P = '../assets/places/';
 const STAGES = { '01':'사라진 연', '02':'주인 없는 우산', '03':'꿀 가게 강도', '04':'누가 화단을 망쳤을까?', '05':'달콤한 실수',
-  '06':'시크릿 레시피', '07':'바뀐 소풍 가방', '08':'같은 얼굴의 운전자', '09':'사라진 음악 대회 바이올린', '10':'도서관 살인사건', '11':'사라진 크리스마스트리의 별' };
+  '06':'시크릿 레시피', '07':'아기 고양이 포피를 찾아라', '08':'바뀐 소풍 가방', '09':'같은 얼굴의 운전자', '10':'사라진 음악 대회 바이올린',
+  '11':'도서관 살인사건', '12':'사라진 크리스마스트리의 별', '13':'10년 전의 약속' };
 const ALL = Object.keys(STAGES).sort();   // ('11' is an array-like key, so it would come first)
-// [영어 이름, 한국어 이름, 그림, 목소리, [[스테이지, 역할, 감정]…]]
+// [영어 이름, 한국어 이름, 그림, 목소리, [[사건, 역할, 감정]…]]  (그림은 게임의 SPRITES·사건 sprites와 같은 파일)
 const PEOPLE = [
-  ['Dalton', '생쥐 달튼', C + 'dalton.webp', 'Grady', ALL.map(n => [n, '탐정(플레이어)'])],
-  ['Officer Terry', '고양이 테리 경관', C + 'terry.webp', 'Nadine', [['03', '경찰'], ['08', '경찰(의뢰)'], ['10', '동료 경찰'], ['11', '경찰']]],
+  ['Dalton', '생쥐 달튼', C + 'dalton.webp', 'Grady', ALL.map(n => [n, '탐정'])],
+  ['Officer Terry', '고양이 테리 경관', C + 'terry.webp', 'Nadine', [['03', '경찰(의뢰)'], ['09', '경찰(의뢰)'], ['11', '동료 경찰'], ['12', '경찰']]],
   ['Toby Bear', '곰 토비', C + 'toby-higgsfield.webp', 'Bram', [['01', '의뢰인', '행복'], ['03', '아이(목격자)']]],
-  ['Ella Deer', '사슴 엘라', C + 'ella-higgsfield.webp', 'Petra', [['02', '의뢰인', '행복'], ['11', '의뢰인']]],
-  ['Tess Tortoise', '거북 테스', C + 'tess-higgsfield.webp', 'Callan', [['02', '토이 네스트 직원', '행복'], ['11', '자원봉사자']]],
+  ['Ella Deer', '사슴 엘라', C + 'ella-higgsfield.webp', 'Petra', [['02', '의뢰인', '행복'], ['12', '의뢰인']]],
+  ['Tess Tortoise', '거북 테스', C + 'tess-higgsfield.webp', 'Callan', [['02', '토이 네스트 직원', '행복'], ['07', '장난감 가게 주인'], ['12', '자원봉사자']]],
   ['Ruby Cat', '고양이 루비', C + 'ruby-higgsfield.webp', 'Gracie', [['02', '토이 네스트 직원', '행복']]],
   ['Finn Frog', '개구리 핀', C + 'finn-higgsfield.webp', 'Dylan', [['02', '우산을 잃어버린 친구', '행복']]],
   ['Bruno Bear', '곰 브루노', C + 'bruno-higgsfield.webp', 'Barrett', [['03', '꿀 가게 주인']]],
-  ['Betty Bear', '곰 베티', C + 'betty-higgsfield.webp', 'Vera', [['03', '사서(목격자)'], ['10', '이웃']]],
-  ['Ollie Otter', '수달 올리', C + 'ollie-higgsfield.webp', 'Emmett', [['04', '의뢰인'], ['07', '소풍 온 친구(미아와 함께)']]],
+  ['Betty Bear', '곰 베티', C + 'betty-higgsfield.webp', 'Vera', [['03', '사서(목격자)'], ['07', '서점 주인'], ['11', '이웃']]],
+  ['Ollie Otter', '수달 올리', C + 'ollie-front.webp', 'Emmett', [['04', '의뢰인'], ['08', '소풍 온 친구(미아와 함께)']]],
   ['Pablo Panda', '판다 파블로', C + 'pablo-higgsfield.webp', 'Juno', [['04', '이웃']]],
   ['Gus Raccoon', '너구리 거스', C + 'gus-higgsfield.webp', 'Dylan', [['04', '이웃']]],
-  ['Ms. Penny', '고슴도치 페니 선생님', C + 'penny-higgsfield.webp', 'Elena', [['05', '의뢰인', '"My class is over."만 기쁨']]],
-  ['Suzy', '다람쥐 수지', C + 'suzy-higgsfield.webp', 'Skye', [['05', '초콜릿 가게 주인', '사과 대사만 미안함'], ['06', '의뢰인 · 할머니의 손녀', '감정 없음']]],
-  ['Rosie Rabbit', '토끼 로지', C + 'rosie-higgsfield.webp', 'Evie', [['07', '의뢰인', '감사 인사만 행복'], ['10', '별 관측가', '두려움']]],
-  ['Mr. Duck', '오리 아저씨', C + 'duck-higgsfield.webp', 'Alden', [['07', '카페 주인'], ['10', '카페 주인']]],
-  ['Ben Beaver', '비버 벤', C + 'ben-higgsfield.webp', 'Benji', [['07', '목수', '인사만 행복']]],
-  ['Mia', '미아(올리와 함께)', C + 'mia-higgsfield.webp', 'Giselle', [['07', '소풍 온 친구']]],
-  ['Iris', '까치 아이리스', C + 'iris-higgsfield.webp', 'Maeve', [['08', '목격자']]],
-  ['Victor', '악어 빅터', C + 'victor-front.webp', 'Harrison', [['08', '피해자']]],
-  ['Ada', '스컹크 에이다', C + 'ada-talk-higgsfield.webp', 'Giselle', [['08', '수리점 직원']]],
-  ['Evan', '에반', C + 'evan-talk-higgsfield.webp', 'Reid', [['08', '쌍둥이(운전자)', '자백 3줄만 슬픔']]],
-  ['Milo', '마일로', C + 'milo-talk-higgsfield.webp', 'Reid', [['08', '쌍둥이']]],
-  ['Tara Ferret', '족제비 타라', C + 'tara-higgsfield.webp', 'Evie', [['09', '의뢰인', '첫 인사만 슬픔']]],
-  ['Owen Dog', '강아지 오웬', C + 'owen-higgsfield.webp', 'Miles', [['09', '출연자']]],
-  ['Ivo Goat', '염소 이보', C + 'ivo-higgsfield.webp', 'Jasper', [['09', '출연자']]],
-  ['Momo Mole', '두더지 모모', C + 'momo-higgsfield.webp', 'Barrett', [['09', '조명 담당']]],
-  ['Pip Sparrow', '참새 핍', C + 'pip-higgsfield.webp', 'Pixie', [['09', '자원봉사자']]],
-  ['Mrs. Mole', '두더지 부인', C + 'mole-higgsfield.webp', 'Delia', [['10', '사서', 'm1만 슬픔 요청']]],
-  ['Fiona Fox', '여우 피오나', C + 'fiona-higgsfield.webp', 'Petra', [['10', '빵집 주인(범인)', '결말 대사는 화남·두려움']]],
-  ['Ray Raccoon', '너구리 레이', C + 'ray-higgsfield.webp', 'Archie', [['10', '기타리스트']]],
-  ['Daisy Sheep', '양 데이지', C + 'holly-talk.webp', 'Mabel', [['11', '축제 준비']]],
-  ['Coco Koala', '코알라 코코', C + 'mae-talk.webp', 'Liza', [['11', '선물 포장']]],
-  ['Nico Penguin', '펭귄 니코', C + 'nico-higgsfield.webp', 'Ian', [['11', '선물 배송']]]
+  ['Ms. Penny', '고슴도치 페니 선생님', C + 'penny-higgsfield.webp', 'Elena', [['05', '의뢰인', '"My class is over."만 기쁨'], ['13', '의뢰인']]],
+  ['Suzy', '다람쥐 수지', C + 'suzy-higgsfield.webp', 'Skye', [['05', '초콜릿 가게 주인', '사과 대사만 미안함'], ['06', '의뢰인 · 할머니의 손녀']]],
+  ['Mrs. Pebble', '고양이 페블 아주머니', C + 'pebble-higgsfield.webp', 'Sloane', [['07', '의뢰인']]],
+  ['Mrs. Gray', '코끼리 그레이 아주머니', C + 'gray-higgsfield.webp', 'Opal', [['07', '카페 주인']]],
+  ['Flora Flamingo', '플라밍고 플로라', C + 'flora-higgsfield.webp', 'Romy', [['07', '꽃집 주인']]],
+  ['Poppy', '아기 고양이 포피', C + 'poppy-higgsfield.webp', 'Luna', [['07', '찾는 아이']]],
+  ['Nora Hedgehog', '고슴도치 노라', C + 'nora-higgsfield.webp', 'Quinn', [['07', '은행원']]],
+  ['Pip Sparrow', '참새 핍', C + 'pip-higgsfield.webp', 'Pixie', [['07', '우체국 직원'], ['10', '자원봉사자']]],
+  ['Rosie Rabbit', '토끼 로지', C + 'rosie-higgsfield.webp', 'Evie', [['08', '의뢰인', '감사 인사만 행복'], ['11', '별 관측가', '두려움']]],
+  ['Mr. Duck', '오리 아저씨', C + 'duck-higgsfield.webp', 'Alden', [['08', '카페 주인'], ['11', '카페 주인']]],
+  ['Ben Beaver', '비버 벤', C + 'ben-higgsfield.webp', 'Benji', [['08', '목수', '인사만 행복']]],
+  ['Mia', '미아(올리와 함께)', C + 'mia-higgsfield.webp', 'Giselle', [['08', '소풍 온 친구']]],
+  ['Iris', '까치 아이리스', C + 'iris-higgsfield.webp', 'Maeve', [['09', '목격자']]],
+  ['Victor', '악어 빅터', C + 'victor-front.webp', 'Harrison', [['09', '피해자']]],
+  ['Ada', '스컹크 에이다', C + 'ada-talk-clock.webp', 'Giselle', [['09', '수리점 직원']]],
+  ['Evan', '에반', P + 'twins/room-evan.webp', 'Reid', [['09', '쌍둥이(운전자)', '자백 3줄만 슬픔']]],
+  ['Milo', '마일로', P + 'twins/room-milo.webp', 'Reid', [['09', '쌍둥이']]],
+  ['Tara Ferret', '족제비 타라', C + 'tara-higgsfield.webp', 'Evie', [['10', '의뢰인', '첫 인사만 슬픔']]],
+  ['Owen Dog', '강아지 오웬', C + 'owen-higgsfield.webp', 'Miles', [['10', '출연자']]],
+  ['Ivo Goat', '염소 이보', C + 'ivo-higgsfield.webp', 'Jasper', [['10', '출연자']]],
+  ['Momo Mole', '두더지 모모', C + 'momo-higgsfield.webp', 'Barrett', [['10', '조명 담당']]],
+  ['Mrs. Mole', '두더지 부인', C + 'mole-higgsfield.webp', 'Delia', [['11', '사서', 'm1만 슬픔']]],
+  ['Fiona Fox', '여우 피오나', C + 'fiona-higgsfield.webp', 'Petra', [['11', '빵집 주인(범인)', '결말 대사는 화남·두려움']]],
+  ['Ray Raccoon', '너구리 레이', C + 'ray-higgsfield.webp', 'Archie', [['11', '기타리스트']]],
+  ['Daisy Sheep', '양 데이지', C + 'holly-talk.webp', 'Mabel', [['12', '축제 준비']]],
+  ['Coco Koala', '코알라 코코', C + 'mae-talk.webp', 'Liza', [['12', '선물 포장']]],
+  ['Nico Penguin', '펭귄 니코', C + 'nico-higgsfield.webp', 'Ian', [['12', '선물 배송']]],
+  ['Max Hippo', '하마 맥스', C + 'max-higgsfield.webp', 'Brooks', [['13', '동창']]],
+  ['Lulu Red Panda', '레서판다 룰루', C + 'lulu-higgsfield.webp', 'Kaia', [['13', '동창']]],
+  ['Bo Alpaca', '알파카 보', C + 'bo-higgsfield.webp', 'Benji', [['13', '동창']]]
 ];
-// [영어 이름, 한국어 이름, 그림, 스테이지]
+// [영어 이름, 한국어 이름, 그림, 사건]  (그림은 게임이 그 장소에 까는 배경)
 const PLACES = [
-  ['Park', '공원', P + 'kite/park-hi.webp', '01'],
+  ['Park', '공원', P + 'kite/park.webp', '01'],
   ['Village Hall', '마을 회관', P + 'umbrella/hall.webp', '02'],
   ['Honey Shop', '꿀 가게', P + 'montage/shop.webp', '03'],
   ['Garden', '정원(화단)', P + 'flowerbed/garden.webp', '04'], ['Yard', '옆집 마당', P + 'flowerbed/yard.webp', '04'],
-  ['Classroom', '교실', P + 'valentine/classroom.webp', '05'], ['Chocolate Shop', '초콜릿 가게', P + 'valentine/shop.webp', '05'], ['Kitchen', '초콜릿 가게 주방', P + 'recipe/kitchen.webp', '06'],
-  ['Picnic Table', '소풍 탁자', P + 'picnic-storyboard/picnic-wide.webp', '07'], ['Lake Cafe', '호수 카페(낮)', P + 'picnic-storyboard/cafe-day.webp', '07'],
-  ["Ben's House", '벤의 집', P + 'picnic-storyboard/ben-home.webp', '07'], ['Garden', '정원', P + 'picnic-storyboard/garden.webp', '07'],
-  ['Outside the Repair Shop', '수리점 앞', P + 'twins/outside.webp', '08'], ['Accident Scene', '사고 현장', P + 'twins/road.webp', '08'],
-  ['Hospital', '병원', P + 'twins/hospital.webp', '08'], ['Repair Shop', '수리점 안', P + 'twins/workshop.webp', '08'],
-  ['Police Station', '경찰서(에반의 방)', P + 'twins/room-evan.webp', '08'], ['Police Station', '경찰서(마일로의 방)', P + 'twins/room-milo.webp', '08'],
-  ['Lobby', '로비', P + 'violin/lobby.jpg', '09'], ['Waiting Room', '대기실', P + 'violin/waiting.jpg', '09'], ['Stage', '무대', P + 'violin/stage.jpg', '09'],
-  ['Backstage', '준비실', P + 'violin/backstage-open.jpg', '09'], ['Side Passage', '옆 통로', P + 'violin/passage.jpg', '09'],
-  ['Old Library', '옛 도서관', P + 'library-higgsfield-v2.webp', '10'], ["Fiona's Bakery", '피오나의 빵집', P + 'bakery-higgsfield.webp', '10'],
-  ['Lake Cafe', '호수 카페(밤)', P + 'cafe-higgsfield.webp', '10'], ['Moon Hill', '달 언덕', P + 'hill-higgsfield.webp', '10'],
-  ["Betty's House", '베티의 집', P + 'betty-home-higgsfield.webp', '10'], ['Interview Room', '조사실', P + 'station-interview-room.webp', '10'],
-  ['Tree Square', '트리 광장', P + 'christmas/tree.jpg', '11'], ['Storeroom', '창고', P + 'christmas/storeroom.jpg', '11'],
-  ['Gift Tent', '선물 텐트', P + 'christmas/tent.jpg', '11'], ['Delivery Sleigh', '배달 썰매', P + 'christmas/sleigh.jpg', '11']
+  ['Classroom', '교실', P + 'valentine/classroom.webp', '05'], ['Chocolate Shop', '초콜릿 가게', P + 'valentine/shop.webp', '05'],
+  ['Kitchen', '가게 주방', P + 'recipe/kitchen-wide.webp', '06'],
+  ['Town Map', '거리 지도(걷기)', P + 'lostchild/townmap-top.webp', '07'], ['Bookstore', '서점', P + 'lostchild/bookstore.webp', '07'],
+  ['Cafe', '카페', P + 'lostchild/cafe.webp', '07'], ['Flower Shop', '꽃집', P + 'lostchild/flowershop.webp', '07'],
+  ['Bank', '은행', P + 'lostchild/bank.webp', '07'], ['Toy Shop', '장난감 가게', P + 'lostchild/toyshop.webp', '07'], ['Post Office', '우체국', P + 'lostchild/postoffice.webp', '07'],
+  ['Picnic Table', '소풍 탁자', P + 'picnic-storyboard/picnic-table-wide.webp', '08'], ['Lake Cafe', '호수 카페(낮)', P + 'picnic-storyboard/daycafe-wide.webp', '08'],
+  ["Ben's House", '벤의 집', P + 'picnic-storyboard/benhome-wide.webp', '08'], ['Garden', '정원', P + 'picnic-storyboard/garden-wide.webp', '08'],
+  ['Outside the Repair Shop', '수리점 앞', P + 'twins/outside-wide.webp', '09'], ['Accident Scene', '사고 현장', P + 'twins/road-wide.webp', '09'],
+  ['Hospital', '병원', P + 'twins/hospital-wide.webp', '09'], ['Repair Shop', '수리점 안', P + 'twins/workshop-wide.webp', '09'],
+  ['Inside the Van', '밴 안', P + 'twins/van-inside-wide.webp', '09'],
+  ['Police Station', '경찰서(에반의 방)', P + 'twins/room-evan.webp', '09'], ['Police Station', '경찰서(마일로의 방)', P + 'twins/room-milo.webp', '09'],
+  ['Lobby', '로비', P + 'violin/lobby-wide.webp', '10'], ['Waiting Room', '대기실', P + 'violin/waiting-wide.webp', '10'], ['Stage', '무대', P + 'violin/stage-wide.webp', '10'],
+  ['Backstage', '준비실', P + 'violin/backstage-wide.webp', '10'], ['Side Passage', '옆 통로', P + 'violin/passage-wide.webp', '10'],
+  ['Old Library', '옛 도서관', P + 'library-wide.webp', '11'], ["Fiona's Bakery", '피오나의 빵집', P + 'bakery-wide.webp', '11'],
+  ['Lake Cafe', '호수 카페(밤)', P + 'cafe-wide.webp', '11'], ['Moon Hill', '달 언덕', P + 'hill-wide.webp', '11'],
+  ["Betty's House", '베티의 집', P + 'betty-home-wide.webp', '11'], ['Interview Room', '조사실', P + 'station-interview-room.webp', '11'],
+  ['Tree Square', '트리 광장', P + 'christmas/tree-wide.webp', '12'], ['Storeroom', '창고', P + 'christmas/storeroom-wide.webp', '12'],
+  ['Gift Tent', '선물 텐트', P + 'christmas/tent-wide.webp', '12'], ['Delivery Sleigh', '배달 썰매', P + 'christmas/sleigh-wide.webp', '12'],
+  ['Main Gate', '정문 앞마당', P + 'capsule/gate.webp', '13'], ['Playground', '운동장', P + 'capsule/field.webp', '13'],
+  ['By the Gym', '체육관 옆', P + 'capsule/gym.webp', '13'], ['Yard End', '앞마당 끝(그루터기)', P + 'capsule/stumpyard.webp', '13']
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 let pick = null;   // the stage shown, or null for all
@@ -133,13 +149,13 @@ function render(){
   document.getElementById('peopleCount').textContent = `${people.length}명`;
   document.getElementById('people').innerHTML = people.map(([en, ko, img, voice, st]) => `<div class="person"><div class="pic"><img src="${img}" alt="${esc(ko)}" loading="lazy"></div>
     <b>${esc(en)}</b><div class="ko">${esc(ko)}</div><span class="voice">🎙 ${esc(voice)}</span>
-    <ul class="stages">${st.length === ALL.length ? `<li class="on"><b>모든 스테이지</b> · ${esc(st[0][1])}</li>` :
+    <ul class="stages">${st.length === ALL.length ? `<li class="on"><b>모든 사건</b> · ${esc(st[0][1])}</li>` :
       st.map(([n, role, mood]) => `<li class="${pick === n ? 'on' : ''}"><b>${n}</b> ${esc(STAGES[n])} · ${esc(role)}${mood ? ` <i>(${esc(mood)})</i>` : ''}</li>`).join('')}</ul></div>`).join('');
   const places = PLACES.filter(p => !pick || p[3] === pick);
   document.getElementById('placeCount').textContent = `${places.length}곳`;
   document.getElementById('places').innerHTML = places.map(([en, ko, img, n]) => `<div class="place"><img src="${img}" alt="${esc(ko)}" loading="lazy"><div><b>${esc(en)}</b> <span>${esc(ko)}</span><span class="st">${n} ${esc(STAGES[n])}</span></div></div>`).join('') || '<p class="empty">장소 없음</p>';
   const byVoice = {};
-  people.forEach(([en, ko, , voice, st]) => (byVoice[voice] ||= []).push(`${esc(ko)} <span style="color:var(--sub)">(${st.length === ALL.length ? '모든 스테이지' : st.map(s => s[0]).join(', ')})</span>`));
+  people.forEach(([en, ko, , voice, st]) => (byVoice[voice] ||= []).push(`${esc(ko)} <span style="color:var(--sub)">(${st.length === ALL.length ? '모든 사건' : st.map(s => s[0]).join(', ')})</span>`));
   document.getElementById('voiceCount').textContent = `${Object.keys(byVoice).length}개`;
   document.getElementById('voiceRows').innerHTML = Object.keys(byVoice).sort().map(v => `<tr><td>${esc(v)}</td><td>${byVoice[v].join(' · ')}</td></tr>`).join('');
 }

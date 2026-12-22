@@ -1,5 +1,4 @@
-// Spoken clips made as WAV (Kokoro, Gemini: scripts/kokoro-word-audio.py, kokoro-recipe-numbers.py,
-// gemini-example-audio.js) are played as MP3, like every other recording: 32 kbps mono, 24 kHz (user request
+// Spoken clips made as WAV (Gemini: scripts/gemini-word-audio.js, gemini-example-audio.js) are played as MP3, like every other recording: 32 kbps mono, 24 kHz (user request
 // 2026-12-17, the app's size: 24 MB of WAV → about 3 MB). Run it after making new clips; the game asks for the .mp3.
 //
 //   node scripts/wav-to-mp3.js                       → audio/words, audio/examples, audio/recipe

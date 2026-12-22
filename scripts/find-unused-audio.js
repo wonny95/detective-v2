@@ -119,7 +119,19 @@ const literal = name => {
   return eval('(' + html.slice(j, k + 1) + ')');
 };
 const dataUsed = new Set();
-for (const w of Object.keys(literal('WORDS'))) dataUsed.add(`audio/words/${w.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.mp3`);
+const wordFile = w => `audio/words/${w.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.mp3`;
+for (const w of Object.keys(literal('WORDS'))) dataUsed.add(wordFile(w));
+// words the game adds to WORDS as it starts ([['went',['w','갔다']], ...].forEach(([k, v]) => { if(!WORDS[k]) ...),
+// and a case's own words (PACK.words: words:{ 'left':[...] }); missed before 2026-12-22, which called 76 used clips unused
+for (let p = 0; (p = html.indexOf('.forEach(([k, v]) => { if(!WORDS[k])', p + 1)) > 0;) {
+  const seg = html.slice(html.lastIndexOf('\n[[', p), p);
+  for (const m of seg.matchAll(/\[\s*(['"])((?:(?!\1).)+)\1\s*,\s*\[\s*'[a-z]'/g)) dataUsed.add(wordFile(m[2]));
+}
+for (const m of html.matchAll(/\bwords:\s*\{([^}]*)\}/g))
+  for (const k of m[1].matchAll(/(['"])((?:(?!\1).)+)\1\s*:/g)) dataUsed.add(wordFile(k[2]));
+// the picnic case's magnifier lines (hintFirst key:'bag-owner'): detectiveSay('hint-<key>') with no case folder, audio/detective-hint-<key>.mp3
+for (const m of html.matchAll(/hintFirst:\s*\[([\s\S]*?)\n\s*\]/g))
+  for (const k of m[1].matchAll(/\bkey:\s*'([^']+)'/g)) exact.add(`audio/detective-hint-${k[1]}.mp3`);
 const GRAMMAR = literal('GRAMMAR');
 for (const g in GRAMMAR) (GRAMMAR[g].examples || []).forEach((e, n) => {
   if (!e.lines?.length) return;
