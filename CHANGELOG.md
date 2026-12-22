@@ -11,14 +11,42 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-21 23:55 · Claude · (이 커밋) — 남은 무료(Kokoro) 녹음 86개 중 31개를 Gemini로
+## 2026-12-22 · Claude · (이 커밋) — 로고 DETECTIVE 테이프를 D 쪽으로
+
+- 사용자 요청("테이프 위치가 좀 애매… 앞부분으로 옮겨봐바", 이어서 "D쪽으로 더 가게"): 시작 화면 로고의 테이프(`lg-tape` 안쪽 `<g transform="translate(-62 4)">`)를 왼쪽으로 62, 아래로 4 옮겨 D보다 살짝 앞에서 시작해 D 윗부분에 걸치게 함(-44 → -58 → "너무 갔나..?" -50 → "D보다 살짝 더 앞으로" -62). 파일 `assets/ui/brand/logo-dalton-anim.svg`는 그대로.
+- 사용자 요청("이걸 웹에도 똑같이 넣게 링크줘봐"): `assets/ui/brand/logo-dalton-anim.svg` 파일에도 같은 수정(테이프 `translate(-62 4)`, 왼쪽으로 나온 테이프가 잘리지 않게 viewBox `-16 11 504 210`, 소리 막대는 `<animate>`로 길이를 바꿔 끝이 둥글게, 파일 안 CSS 애니메이션은 지움). 웹 폴더(`E:/GPT/Detective_web`)는 고치지 않음. 5177에서 파일만 열어 테이프가 잘리지 않는 것을 봄.
+- 확인(5177): 시작 화면을 찍어 테이프가 D 위에 걸친 것을 봄, 인라인 스크립트 구문 검사 통과. 5176 갱신.
+- **다음**: 아래 항목의 다음과 같음.
+
+## 2026-12-22 · Claude · (이 커밋) — 로고 말풍선 물결: 끝이 늘 둥글게, 말풍선과 함께 나옴
+
+- 사용자 지적("물결이 끝에가 라운드였다가 직각이었다가 하는데 일정하게 라운드로"): 소리 막대를 `scaleY`로 줄여 둥근 끝도 같이 눌렸던 것. 막대마다 SVG `<animate>`로 길이(`height`)와 위치(`y`)를 바꿔 가운데를 지키며 늘었다 줄게 함(길이 40%까지, 가장 짧을 때 7.2 > 폭 6.7이라 끝이 늘 반원). `.lg-bar`·`splash-bar` CSS는 지움.
+- 사용자 요청("물결이 좀 늦게 나오는데 바로 나오게"): 물결은 1.7초에 따로 나타났음(`splash-fade`) → 말풍선 o와 같은 때 함께 튀어나옴(`lg-d`, `--i:4`, 약 0.55초). `splash-fade`는 지움.
+- 확인(5177): 시간을 0–1.1초로 옮겨 가며 막대 길이·위치가 바뀌고 둥근 반지름은 그대로인 것을 확인, 인라인 스크립트 구문 검사 통과. 테스트 탭이 뒤에 있어 움직임을 눈으로 보지는 않음. 5176 갱신.
+- **다음**: 아래 항목의 다음과 같음.
+
+## 2026-12-22 · Claude · (이 커밋) — 시작 화면 로고를 새 Detective Dalton 로고로
+
+- 사용자 요청("메인화면의 로고 이걸로 바꿔봐줘", 파일 `E:/GPT/Detective_web/assets/ui/brand/logo-dalton-anim.svg`): 시작 화면(`#splash`)의 임시 로고(`logo-temp.svg`를 줄 단위로 넣은 것)를 그 SVG로 바꿈. 파일은 `assets/ui/brand/logo-dalton-anim.svg`로 복사. 화면에는 그대로 인라인으로 넣어 움직임을 맞춤: D·a·l·t·말풍선 o·n이 차례로 튀어나오고(`lg-d`), DETECTIVE 테이프가 아래에서 살짝 올라오며(`lg-tape`, 예전 `lg-e`·`lg-det` 대신), 말풍선 속 소리 막대가 움직임(`lg-bar`). 파일 안의 자체 애니메이션 스타일은 빼고 시작 화면의 것을 씀.
+- 색은 파일 그대로(보라 글자·보라 말풍선·주황 테이프에 크림 글씨). 사용자가 함께 보낸 그림은 테이프가 연한 살구색·글씨 보라, 말풍선이 주황이라 다름 → 사용자에게 알림.
+- 확인(5177): 시작 화면에 새 로고가 뜨고 시작하기 위에 자리함, 인라인 스크립트 구문 검사 통과. 로그인 화면(작아진 로고)과 휴대폰 크기는 보지 않음. 5176 갱신.
+- **다음**: 그림처럼 색을 바꿀지 사용자 결정. 그다음은 아래 항목의 다음과 같음.
+
+## 2026-12-22 · Claude · (이 커밋) — 왼쪽 테스트 도구에 `학습 모두 담기`
+
+- 사용자 요청("모든 스테이지의 학습표현을 다 담는 버튼도 만들어주고"): 왼쪽 테스트 도구 맨 아래 `학습 모두 담기`(`#devStudyAll`). 플레이할 수 있는 사건 13개를 사건 목록 순서로 `학습에 담기`와 똑같이 담음(`studyStage`가 사건 하나 또는 여럿을 받음, `devStudyShow`가 쉼표로 묶인 사건들을 받음). 토스트 "사건 13개: 단어 n개, 문법 n개를 학습에 담았어요."
+- 사용자 보고("학습에 담기 버튼을 눌러도 단어가 하나도 안담기거든"): 5177에서 13개 사건을 하나씩 골라 눌러 보니 모두 담김(단어 21–50, 문법 1–4, 캐릭터 고르기 화면에서도). 5176은 저장된 것이 하나도 없고 탐정 이름도 없어(읽기만 함) 누른 뒤 기록이 지워졌거나 저장이 막힌 곳에서 누른 것으로 보임. 원인을 못 찾아 고치지 않았고 사용자에게 어디서 눌렀는지 물음.
+- 확인(5177, 화단 복습 미리보기에서 누름): 학습으로 넘어가 단어장 432개, 문법·표현 노트 28개, 해결한 사건 13개, 토스트 맞음. 인라인 스크립트 구문 검사 통과. 콘솔 오류는 Claude가 시험하며 토스트 칸을 지워서 난 것뿐. 5176 갱신.
+- **다음**: 오후 5시 3분 예약된 남은 단어 55개 녹음이 끝나면 변환·소리 크기 확인·5176 갱신(아래 23:55 항목). 학습에 담기가 안 담기는 곳을 사용자가 알려 주면 그곳에서 다시 보기.
+
+## 2026-12-21 23:55 · Claude · `ecbd4c2` — 남은 무료(Kokoro) 녹음 86개 중 31개를 Gemini로
 
 - 사용자 요청("86개도 바꿔줘"): 복습 단어 목록에 없어 빠졌던 단어 76개와 레시피 복습 숫자 듣기 10개가 아직 Kokoro였음(git 기록으로 셈). 하루 100번 한도까지 31개를 Gemini Despina로 바꿈(약 ₩13, 길이로 추정): 숫자 `audio/recipe/num-*.mp3` 10개 모두(숫자를 영어 낱말로 `--words`에 넣어 만들고 이름을 바꿈), 단어 21개(book, dog, house, week, open, lend, look for, there is, there are, went, where, know, here, year, waiting, sister, son, daughter, couldn't, tell, number).
 - 확인: 31개 모두 소리 크기 정상(평균 -12.8 ~ -19.9dB), 5177에서 모두 디코딩됨. 소리는 귀로 듣지 않음. 5176 갱신.
 - **다음**: 2026-12-22 오후 5시 이후 남은 55개 녹음(사용자 승인됨, 약 ₩25). 끝나면 소리 크기를 재서 무음인 것은 다시 녹음하고, `audio/words/README.md`·HANDOFF의 Kokoro 설명을 고치기:
   `node scripts/gemini-word-audio.js --words "owner,one,a few,a lot of,after that,all morning,any,back,bank,black toolbox,block,brought,busy,come back for,decorating,dotted,find out,finish,folder,for a week,fox,goal,goat,handcart,hers,i can't remember,i don't know.,i'm not sure where,last part,lent,let me look.,loading,lobby,look around,main gate,meeting,mole,office,on your left,opened,pablo,pen,picnic,practice,side curtain,stop at,that's strange.,toby,tree square,turn,volunteers,waited,who else,windmill hill,yellow moon"`
 
-## 2026-12-21 23:36 · Claude · (이 커밋) — 남은 단어 65개 Gemini 녹음(쌍둥이·크리스마스 별·타임캡슐·도서관)
+## 2026-12-21 23:36 · Claude · `ecbd4c2` — 남은 단어 65개 Gemini 녹음(쌍둥이·크리스마스 별·타임캡슐·도서관)
 
 - 사용자 요청("녹음해서 넣어줘"): 아래 2026-12-20 17:40 목록의 남은 65개(쌍둥이 3, 크리스마스 별 19, 타임캡슐 8, 도서관 35)를 Gemini Despina(`--words`)로 녹음해 `audio/words/*.mp3`를 바꿈. 파일 이름이 같아 코드는 그대로. 약 ₩31(66번 요청). `music`은 처음 녹음이 거의 무음(평균 -44.7dB)이라 한 번 더 녹음함. 원본 wav는 저장소 밖.
 - 레시피 복습 단어 35개는 git 기록으로 보니 이미 모두 Gemini 녹음이었음.
