@@ -11,7 +11,14 @@ Codex와 Claude Code가 번갈아 작업한 기록이다. **새 항목은 맨 �
 - **다음**: 이어받는 쪽이 바로 할 일. 없으면 "사용자 지시 대기"
 ```
 
-## 2026-12-23 15:45 · Claude · (이 커밋) — 마이 계정에 로그아웃, 꾸미기 배경에서 나무결 삭제, 꾸미기 가방을 소품 8가지로
+## 2026-12-23 15:32 · Claude · (이 커밋) — 안 쓰는 파일 7개 휴지통으로, 플레이 방법 다시 보기 문구
+
+- 사용자 요청: 마이 `플레이 방법 다시 보기`를 누르면 나오는 문구에 Case 01을 플레이할 때 나온다는 내용을 넣음 → "플레이 방법 안내는 Case 01을 플레이할 때 다시 나와요."(일본어도). 거리 가이드는 Case 07에서도 다시 나오므로 "에만"은 쓰지 않음.
+- 사용자 승인: 예전 가죽 가방 `assets/characters/player/outfit/bag-satchel.webp`·`bag-satchel-vest.webp`·`bag-satchel-raincoat.webp`, 그 스크립트 `scripts/cut-player-satchel.py`·`fit-satchel-shoulders.py`, 나무결 배경 `assets/ui/idcard/bg-wood.webp`, 적용한 시안 `design/account-buttons-options.html`. 게임·다른 스크립트가 쓰지 않는 것을 확인한 뒤 휴지통으로 보냄(커밋 61bfabd에서 되살릴 수 있음). 메뉴 아이콘 `assets/ui/nav/bag-satchel.webp`는 쓰는 그림이라 그대로.
+- `assets/characters/README.md`, `assets/ui/README.md`, `scripts/cut-player-outfits.py` 주석 고침.
+- **다음**: 사용자 지시 대기.
+
+## 2026-12-23 15:31 · Claude · 61bfabd — 마이 계정에 로그아웃, 꾸미기 배경에서 나무결 삭제, 꾸미기 가방을 소품 8가지로
 
 - 사용자 요청 "여기에 로그아웃 버튼도 추가해야됨": 계정 카드에 `로그아웃` 버튼(배열은 아래 시안 A). 누르면 확인 팝업(`#acctOut`, 다른 계정 팝업과 같은 모양) "로그아웃할까요?" `취소`·`로그아웃`(처음 넣었던 기록 안내 한 줄은 사용자 요청으로 뺌), 바깥을 눌러도 닫힘.
   - 준비 중 문구가 아니라 실제로 된다(`acctLogout()`): `detective.account`만 지우고 첫 화면(시작하기)으로. 서버가 생기면 `ACCOUNT_API.logout()`을 먼저 부른다(없어도 됨). 일본어 문구 넣음.

@@ -206,7 +206,6 @@ Draw a NEW character in exactly the same art style, proportions, size and framin
   - 자르기: `scripts/cut-lostchild.py`(`<id>-higgsfield.webp` 정면, `<id>-work.webp` 평소 자세, 포피는 `poppy-flower`·`poppy-hush`도), 말하는 입·얼굴 아이콘 `scripts/make-lostchild-mouths.py`.
 - `player/player-accessories-v1-higgsfield-original.png`(3:2 2K 2496×1664, 마젠타 바탕, Nano Banana 3, 0.75크레딧, job `1d675181-3a11-4aa7-bfd8-32cfba294a74`, 2026-12-23, 프롬프트 `design/player-accessories-prompt.txt`): 소품 8개 — 가죽 가방·체크 가방·카메라·풍선 / 돋보기·바구니·랜턴·접은 우산. `scripts/cut-player-accessories.py` → `player/outfit/acc-<id>.webp`(캐릭터용), `acc-satchel|check|balloon-card.webp`(꾸미기 칸용).
 - `player/outfit/coat-trench-flat.webp`: 트렌치코트(사용자 누끼판). 깃 안쪽(옷깃 사이 빗금 친 삼각형, 뒷깃 안쪽)을 투명하게 해 목이 보이게 함(사용자 지적 2026-12-14). 깃의 갈색 테두리는 남김.
-- `player/outfit/bag-satchel.webp`·`bag-satchel-vest.webp`·`bag-satchel-raincoat.webp`(2026-12-23부터 안 씀, `acc-satchel.webp`로 바뀜): 가죽 어깨 가방 누끼를 다시 자름(`scripts/cut-player-satchel.py`, 외곽선·광택까지 남기고 다람쥐 꼬리·발 제외). 교복 조끼·노란 우비에서는 끈 윗부분을 같은 무늬로 늘려 어깨선에서 끝나게 함(`scripts/fit-satchel-shoulders.py`).
 
 - `dalton-turnaround-gemini-original.jpg`: 달튼 앞·옆·뒷모습 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-turnaround-prompt.txt`). `scripts/cut-dalton-turnaround.py`로 `dalton-map-front|side|back.webp`를 만든다. 시내 지도에서 걷는 달튼용, 왼쪽은 옆모습을 뒤집어 쓴다.
 - `dalton-walk-gemini-original.jpg`: 달튼 걷는 자세 시트(Gemini 2K, 2026-12-11, 프롬프트 `design/dalton-walk-prompt.txt`). `scripts/cut-dalton-walk.py`로 `dalton-map-side-walk1|side-walk2|front-walk|back-walk.webp`(400×520)를 자른다. 앞·뒷모습은 서 있는 그림의 머리를 얹는다.

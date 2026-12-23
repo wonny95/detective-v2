@@ -66,5 +66,5 @@ for pid, i, box, th, fill in PIECES:
     canvas.crop(bb).save(D + f'outfit/{pid}.png')
     print(pid, 'box on canvas', bb)
 
-# the satchel: cut by scripts/cut-player-satchel.py (user report 2026-12-11: this colour-only cut left holes and
+# the satchel: now cut by scripts/cut-player-accessories.py from its own sheet (user report 2026-12-11: this colour-only cut left holes and
 # took bits of the tail along)
