@@ -4930,7 +4930,7 @@ const VALENTINE_CASE = {
     { when:['@flowers-3'], line:{ key:'think-classroom', en:"Let's go back to the classroom.", ko:'교실로 돌아가자.' } },
     // the packing over: Suzy does not know her order is wrong, go and tell her (user request 2026-11-30; first: said before
     // anything else due with it; kept last in the list so older saves' S.thought numbers stay right)
-    { when:['!packed'], unless:['!slip-ok'], first:true, line:{ key:'think-packed', en:"Some boxes have no flower. Let's go to Suzy's shop.", ko:'꽃이 없는 상자가 있어. 수지의 가게에 가 보자.' } }   // what is seen and where to go, no conclusion (loop check B1, 2026-11-30)
+    { when:['!packed'], unless:['!slip-ok'], first:true, not:'chocshop', line:{ key:'think-packed', en:"Some boxes have no flower. Let's go to Suzy's shop.", ko:'꽃이 없는 상자가 있어. 수지의 가게에 가 보자.' } }   // what is seen and where to go, no conclusion (loop check B1, 2026-11-30)
   ],
   needed:[],
   // Ms. Penny beside the desk (in front of it she would hide the box), Suzy on the tiles beside her counter
@@ -5366,7 +5366,7 @@ const CAPSULE_CASE = {
         { who:'max', key:'end', en:'Look! Our class photo! There were twelve of us under the tree.', ko:'봐! 우리 반 사진이야! 나무 밑에 우리 열두 명이 있었어.' } ] }
   ],
   thoughts:[
-    { when:['!heard:max', '!heard:lulu', '!heard:bo'], line:{ key:'think-map', en:"Let's look at the map again.", ko:'지도를 다시 보자.' } },   // the map is Penny's now, in 소지품 (2026-12-09: was "Let's go back to the map by the main gate.")
+    { when:['!heard:max', '!heard:lulu', '!heard:bo'], unless:['!cap-solved'], line:{ key:'think-map', en:"Let's look at the map again.", ko:'지도를 다시 보자.' } },   // the map is Penny's now, in 소지품 (2026-12-09: was "Let's go back to the map by the main gate.")
     { when:['!cap-solved'], unless:['!cap-at-bush'], line:{ key:'think-penny', en:"Let's tell Penny.", ko:'페니에게 알리자.' } }
   ],
   needed:[],
@@ -6426,7 +6426,7 @@ const VIOLIN_CASE = {
     { when:['@tara-photo'], unlocks:{ people:['owen', 'ivo', 'momo'] }, line:{ key:'think-ask', en:"Let's ask everyone in the music hall.", ko:'연주회장 안의 모두에게 물어보자.' } },
     { when:['@gold-button'], line:{ key:'think-sleeves', en:"I should look at everyone's sleeves.", ko:'다들 소매를 살펴봐야겠어.' } },
     // Tara's question is due (her pick): back to the lobby (as the twins' "Let's talk to Officer Terry.")
-    { when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], line:{ key:'think-tara', en:"Let's go back to Tara.", ko:'타라에게 돌아가자.' } }
+    { when:[...VIOLIN_DONE, '@violin-case', '@gold-button'], not:'foyer', line:{ key:'think-tara', en:"Let's go back to Tara.", ko:'타라에게 돌아가자.' } }
   ],
   // no 비교하기 (user decision 2026-11-17: the detective said the piece matched, the player's to decide): the player looks
   // at the cutters and the open case in 소지품 and answers it on the deduction board
@@ -7003,9 +7003,10 @@ const CHRISTMAS_CASE = {
     'storeroom-8':{ en:'Something here could help us check the boxes.', ko:'여기 있는 게 상자를 확인하는 데 도움이 될지도 몰라.' }   // not naming the scale (user request 2026-12-07)
   },
   // said before the place's own hint while the questioning waits for the weighing (user request 2026-12-07: the hint
-  // said to talk to Nico): where the scale is, where it goes, then 소지품 (el: what wiggles; at / not: in that place or not)
+  // said to talk to Nico): where the scale is, where it goes, then 소지품 (el: what wiggles; at / not: in that place or not;
+  // need: what is looked for meanwhile, so the hint in that place finds it, stillNeeded)
   hintFirst:[
-    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', el:'#mapTab', go:'storeroom', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
+    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', need:'@scale', el:'#mapTab', go:'storeroom', key:'scale-room', en:'Maybe there is something useful in the storeroom.', ko:'창고에 쓸 만한 게 있을지도 몰라.' },   // where to look, never what (user request 2026-12-07: "정답을 알려주면 어떡해")
     { when:['!open-order', '!took:scale'], unless:['!box-open'], not:'sleigh', el:'#mapTab', go:'sleigh', key:'scale-sleigh', en:"Let's take the scale to the sleigh.", ko:'저울을 썰매로 가져가자.' },
     { when:['!open-order', '!took:scale'], unless:['!box-open'], at:'sleigh', el:'#art .spot[data-clue="5"]', glow:'#art .spot[data-clue="6"], #art .spot[data-clue="7"], #art .spot[data-clue="8"], #art .spot[data-clue="9"]', key:'scale-use', en:"Let's take out the scale.", ko:'저울을 꺼내 보자.' },
     // the star found and the questioning not gone on with (left, 2026-12-21): whom to talk to
@@ -7026,7 +7027,7 @@ const CHRISTMAS_CASE = {
     { off:true, when:['sleigh-10'], line:{ key:'box-contents', en:"Nico said this was a gift. There's a star inside.", ko:'니코는 선물이라고 했지. 안에는 별이 있어.' } },   // a thought: of Nico, not to him (review 2026-11-16)
     // last, so saved thought numbers keep their place; once the officer says to open a box and the scale is not yet taken (review 3: nothing led back to it; the scale
     // stays optional, design 상자 고르기): the storeroom line again, where to go only
-    { when:['!open-order'], unless:['!took:scale', '!box-open'], line:{ key:'storeroom-thought', en:'I should check the storeroom.', ko:'창고를 확인해야겠어.' } },
+    { when:['!open-order'], unless:['!took:scale', '!box-open'], not:'storeroom', line:{ key:'storeroom-thought', en:'I should check the storeroom.', ko:'창고를 확인해야겠어.' } },
     // everything found (Ella's pick waits for it, user decision 2026-12-07): who to go to only
     // who to tell only (user decision 2026-12-20: Officer Terry asks who did it, his pick; it was the detective asking the
     // player wherever they stood)
@@ -9559,7 +9560,7 @@ function talkTo(id){
   else if(!first) Object.entries(cur().after || {}).forEach(([qid, beat]) => {
     const heard = qid === 'done' ? per(id).phase === 'done' : per(id).questionChecks[qid] === 'ok';
     const missing = (beat.snap || []).some(ref => !S.evidence.some(item => evRef(item) === ref)) || beat.give && !S.items.includes(beat.give) && !S.handoffRound;
-    if(heard && missing && !beats.some(b => b.id === id)){ beats.push({ id, ...beat }); greetingTimer = setTimeout(playBeats, 700); }
+    if(heard && missing && !beats.some(b => b.id === id)){ beats.push({ id, ...beat }); beatSoon = Date.now() + 900; greetingTimer = setTimeout(playBeats, 700); }
   });
   // their close look to check (lookWhen), once they are on screen
   if(!first && !recordLocked() && lookDue(id)){
@@ -9944,7 +9945,7 @@ $('#heldItem').addEventListener('click', () => {
       setTimeout(() => { if(S.place === beat.hold.look && S.investigate) placeLines([beat.hold.said], () => { if(thoughts.length) playThought(); }); }, 700); }, 1500); }
   if(beat){ renderAsk(); beats.push({ id:who, lines:beat.hold.said ? [beat.hold.said] : [], thenThought:beat.thenThought }); return setTimeout(playBeats, 900); }
   // the close look once the umbrella has landed in 소지품
-  if(then && S.cur === who && !S.investigate){ inspectDue = true; setTimeout(() => { inspectDue = false; if(S.cur === who && !S.investigate && !greetingId){ openInspect(then); if(thoughts.length) setTimeout(playThought, 800); } }, 1500); }
+  if(then && S.cur === who && !S.investigate){ inspectDue = true; setTimeout(() => { inspectDue = false; if(S.cur === who && !S.investigate && !greetingId){ openInspect(then); if(thoughts.length) thoughtSoon(800); } }, 1500); }
   else renderAsk();
 });
 /* ---------- montage: a witness's lines matched on a pencil sketch (PACK.montage, the robbery case) ---------- */
@@ -10814,6 +10815,25 @@ function closeNotes(){
 let thoughts = [];
 // It comes over the place (where the scene and its bubble are hidden): a copy of the detective's bubble on the picture,
 // tapped on once said. What it leads to is known at once; the notice waits for the tap (or the next notebook put away).
+// a thought said a moment later (a thing just taken): not over someone talking, a line waiting for its tap, the notebook,
+// the map or another close look; it waits for those to be over (check 2026-12-23: after the gold button, Momo asked at
+// once: the thought took the place of Momo's answer and nothing came for ten seconds)
+function thoughtSoon(ms){
+  const from = S.place;
+  let calm = 0;
+  const busy = () => linesPlaying() || !!tapWait || !!propSay || !!mt || !!holdOut || !!capTalk || !!slip || inspectDue || !S.investigate && !!beats.length ||
+    !$('#sayBubble').hidden || !!$('.art-stage .think-place') || $('#app').classList.contains('notes-open') ||
+    !!document.querySelector('.sheet.open, #drawer.open') || [$('#stopTalk'), $('#leaveCase'), $('#caseList')].some(el => !el.hidden) ||
+    S.investigate && !!placeObj()?.inspect && S.place !== from;
+  const go = () => {
+    thoughts = thoughts.filter(t => !t.not || t.not !== S.place);   // where to go next (not: that place), and the player is there already
+    if(!thoughts.length) return;
+    if(!ending && busy()){ calm = 0; return setTimeout(go, 300); }
+    if(!ending && !S.investigate && ++calm < 3) return setTimeout(go, 300);   // in a talk: a little quiet first
+    playThought();
+  };
+  setTimeout(go, ms);
+}
 function playThought(){
   const t = thoughts.shift(); if(!t) return;
   const revealed = unlock(t.unlocks) || {};
@@ -10903,7 +10923,7 @@ function checkThoughts(){
 }
 // PEOPLE[].after, once the notebook with the checked question is put away: lines in turn (playLines), then a thing handed
 // to the detective (give: 소지품) or the photos the detective asked for (snap: taken right there, user decision)
-let beats = [], beatOn = null;   // beatOn: whose beat is being said
+let beats = [], beatOn = null, beatSoon = 0;   // beatOn: whose beat is being said; beatSoon: till when one is about to be (talkTo)
 function playBeats(){
   const beat = beats.shift(); if(!beat) return;
   let over = false, cut;
@@ -11048,6 +11068,10 @@ function useTalkHint(){
   // 2026-12-22), then someone still speaking (was silent)
   if(tapWait) return toast('말풍선을 눌러 넘긴 뒤에 써 보세요.');
   if(greetingId || linesPlaying()) return toast('말이 끝난 뒤에 써 보세요.');
+  // what comes on its own in a moment: their question who did it (askWhich), a line of theirs still to come (beats), a
+  // close look about to open (Rosie's bag); in that gap it said the talk was over and took the wait (check 2026-12-23)
+  if(inspectDue || Date.now() < beatSoon && beats.some(b => b.id === S.cur) || pickOn(S.cur) && !pickSaid && !S.handoffRound && per(S.cur).phase === 'done')
+    return toast('말이 끝난 뒤에 써 보세요.');
   // the robbery case (PACK.autoAsk): the detective's next question is asked on its own in a moment; in that gap it said
   // the talk was over and lit 뒤로 (hint check 2026-12-22). Not once the sketch was put away (autoHeld): then as below
   if(PACK?.autoAsk && S.cur && autoHeld !== S.cur && ['choose', 'done'].includes(per(S.cur).phase) &&
@@ -11072,7 +11096,10 @@ function useTalkHint(){
   const ownerPick = !!giveAct && PEOPLE_ORDER.filter(p => (spk(p)?.actions || []).some(x => x.id === 'give' && x.when?.[0] === giveAct.when?.[0])).length > 1;
   if(ownerPick) el = $('#itemsTab');
   // in a talk that cannot be left yet (talkLocked: the map and the back button wait), its own next step always
-  const mine = !!el && (talkLocked() || !go || (kind ? HINT_RANK[kind] <= go.rank : false));   // the deduction button only once nothing is left to go to
+  // a question (or a line to say) of theirs not asked yet is theirs first, whatever waits elsewhere (check 2026-12-23: the
+  // time capsule's Lulu with her question open, and it said the talk was over); who did it (guesses) is weighed as before
+  const unasked = !guesses.length && (kind === 'ask' || kind === 'act');
+  const mine = !!el && (talkLocked() || !go || unasked || (kind ? HINT_RANK[kind] <= go.rank : false));   // the deduction button only once nothing is left to go to
   const key = mine ? `talk-${id}:${kind || 'accuse'}` : go && go.rank <= local ? `go-${go.id}` : `back-${here}`;
   const any = mine || go || local < 9;
   if(!any) return toast(`${withJosa(cur().name)} 할 일은 끝났어요.`);
@@ -12408,7 +12435,7 @@ function pauseScript(i){
   clearTimeout(endTimer); stopVoice(); renderSay(null);
   ending = null; $('#app').classList.remove('ending'); renderInterrogationGauge();
   enterPlace(item.scene, true);
-  checkThoughts(); if(thoughts.length) setTimeout(playThought, 1500);   // a thought the questioning made due (open-order)
+  checkThoughts(); if(thoughts.length) thoughtSoon(1500);   // a thought the questioning made due (open-order)
 }
 function resumeScript(){
   const { si, round } = S.scriptPause;
@@ -12543,7 +12570,7 @@ function leaveEnding(){
     S.visit = visit; keepJoined(); saveGame();
     const next = S.flags.has('confessed') ? ENDING.handoff[S.handoffRound || 0]?.to : PACK.accused;
     enterPlace(next ? placeIdOf(next) : returnPlace, true);
-    checkThoughts(); if(thoughts.length) setTimeout(playThought, 1500);
+    checkThoughts(); if(thoughts.length) thoughtSoon(1500);
     return;
   }
   enterPlace(returnPlace, true);
@@ -12556,6 +12583,7 @@ function present(ref){
   clearTimeout(endTimer); stopVoice();
   setNotes(false); renderDock();
   renderSay(null);
+  ending.line = null; renderAsk();   // 증거 내밀기 away until the answer is over (check 2026-12-23: the drawer opened over it)
   const round = ENDING.confront[endingRound], right = round.accept.includes(ref);
   const shot = document.createElement('div');
   shot.className = `presented ${right ? 'hit' : 'miss'}`;
@@ -13452,7 +13480,7 @@ function packCheckDone(){
     if(P.flowers.length) return;
     // every box full: Ms. Penny is back from her class (loop check B2, 2026-11-30: she was back as soon as Suzy gave the flowers)
     S.flags.add('all-packed'); S.flags.delete('penny-out'); S.items = S.items.filter(id => id !== 'flowers-3'); saveGame();
-    packRedraw(); checkThoughts(); if(thoughts.length) setTimeout(playThought, 600);
+    packRedraw(); checkThoughts(); if(thoughts.length) thoughtSoon(600);
     return;
   }
   if(S.flags.has('packed')) return;
@@ -13464,7 +13492,7 @@ function packCheckDone(){
     if(!S.items.includes('pink-hearts-3')) S.items.push('pink-hearts-3');
     saveGame(); packRedraw();
     gotItem('pink-hearts-3', at);
-    checkThoughts(); if(thoughts.length) setTimeout(playThought, 2800);
+    checkThoughts(); if(thoughts.length) thoughtSoon(2800);
   }, 700);
 }
 // dragging (touch and mouse): the chocolate a little bigger, held over the finger, the box under it lit
@@ -14687,7 +14715,7 @@ function takeAfterClear(pl, i){
     saveGame(); renderScene(); renderSceneHead(); renderPlaces(); updateAccuse();
     // next: a close look opened at once (the star's box: its star's back, user request 2026-11-16)
     if(clue.next) return openInspect(clue.next, pl.id);
-    checkThoughts(); if(thoughts.length) setTimeout(playThought, 2600);
+    checkThoughts(); if(thoughts.length) thoughtSoon(2600);
   });
 }
 function examine(i, spot){
@@ -14722,8 +14750,7 @@ function examine(i, spot){
     if(pl.clues[i].seen && !S.found[pl.id].has(i)){
       S.found[pl.id].add(i); saveGame(); renderSceneHead(); updateAccuse(); checkThoughts();
       // a thought it brings waits for the line just said (the second twin's) to be over
-      const think = () => { if(propSay) return setTimeout(think, 300); if(thoughts.length) playThought(); };
-      setTimeout(() => { if(S.investigate && S.place === pl.id) renderScene(); think(); }, 2600);
+      setTimeout(() => { if(S.investigate && S.place === pl.id) renderScene(); if(thoughts.length) thoughtSoon(0); }, 2600);
     }
     return;
   }
@@ -14999,6 +15026,8 @@ function stillNeeded(){
   PEOPLE_ORDER.forEach(id => { const sp = spk(id); if(!sp) return;
     if(sp.pick && !pickOn(id)) sp.pick.when.forEach(key => { if(key !== 'all-talked' && !isSayRef(key) && !cond(key)) want.add(key); });
     if(lookDue(id)) want.add(sp.lookWhen.until); });
+  // what a place hint sends for (hintFirst need: the scale; check 2026-12-23: in the storeroom it said nothing was there)
+  (PACK?.hintFirst || []).forEach(h => { if(h.need && h.when.every(cond) && !(h.unless || []).some(cond)) want.add(h.need); });
   want.forEach(key => refsFor(key).forEach(r => refs.add(r)));
   // a needed spot not there yet because a tap has to come first (the violin's curtain before the gold button under it)
   [...refs].forEach(r => { const at = r.lastIndexOf('-'), pl = placeOf(r.slice(0, at)), i = +r.slice(at + 1);
