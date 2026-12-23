@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이 계정 버튼 배열 시안</title>
+</head>
+<body>
+<main class="opts">
+  <h1>마이 → 계정 버튼 배열</h1>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+// the game's own styles are read from index.html, so the cards look as they do in the game
+const rows = `<h2>계정</h2><div class="set-row"><span>로그인 방식</span><span class="acct-via"><span>이메일</span></span></div>
+  <div class="set-row"><span>이메일 주소</span><span class="acct-id">detective@icloud.com</span></div>`;
+const btn = (t, c = '') => `<button class="pill big ${c}" type="button">${t}</button>`;
+const OPTS = [
+  ['A', '추천', '둘은 버튼, 계정 삭제는 작은 글씨', '되돌릴 수 없는 계정 삭제가 로그아웃과 떨어져 있어 잘못 누를 일이 적고, 가장 덜 눈에 띕니다.',
+    `<div class="acct-btns">${btn('비밀번호 변경', 'cream')}${btn('로그아웃', 'cream')}</div><button class="del" type="button">계정 삭제</button>`],
+  ['B', '', '앱 정보처럼 줄 목록', '바로 아래 앱 정보 칸과 모양이 같습니다. 대신 셋이 똑같은 무게로 보입니다.',
+    ['비밀번호 변경', '로그아웃', '계정 삭제'].map(t => `<button class="set-row go" type="button"><span>${t}</span></button>`).join('')],
+  ['C', '', '한 줄에 셋', '칸 높이가 가장 낮습니다. 대신 좁은 폰에서 빡빡하고, 계정 삭제가 로그아웃 바로 옆입니다.',
+    `<div class="acct-btns three">${btn('비밀번호 변경', 'cream')}${btn('로그아웃', 'cream')}${btn('계정 삭제', 'cream')}</div>`],
+  ['지금', '', '둘 + 아래 한 줄', '비밀번호 변경만 노란색이라 가장 중요한 일처럼 보이고, 로그아웃은 필요 이상으로 넓습니다.',
+    `<div class="acct-btns">${btn('비밀번호 변경')}${btn('계정 삭제', 'cream')}${btn('로그아웃', 'cream wide')}</div>`]];
+document.getElementById('grid').innerHTML = OPTS.map(([k, rec, t, why, html]) =>
+  `<section><h3>${k}. ${t}${rec ? ` <em>${rec}</em>` : ''}</h3><div class="phone"><div class="me-card">${rows}${html}</div></div><p>${why}</p></section>`).join('');
+fetch('/index.html').then(r => r.text()).then(t => {
+  const doc = new DOMParser().parseFromString(t, 'text/html');
+  doc.querySelectorAll('style, link[rel="stylesheet"]').forEach(s => document.head.append(document.importNode(s, true)));
+  const own = document.createElement('style');
+  own.textContent = `html,body{height:auto!important;overflow:auto!important;position:static!important;background:#EFE4CF!important;display:block!important}
+  .opts{max-width:760px;margin:0 auto;padding:28px 16px 48px;color:#3A2A1F}
+  .opts h1{font-size:22px;margin:0 0 18px}
+  .opts .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px 24px}
+  .opts h3{font-size:16px;margin:0 0 8px}
+  .opts h3 em{font-style:normal;font-size:13px;background:#3A2A1F;color:#fff;border-radius:4px;padding:2px 8px;margin-left:4px}
+  .opts .phone{width:344px;max-width:100%;padding:12px 10px 0;background:#F6EBD3;box-sizing:border-box}
+  .opts section>p{font-size:14px;line-height:1.6;margin:8px 0 0;max-width:344px}
+  .opts .three .pill{padding:8px 2px;font-size:13px}
+  .opts .set-row:has(+ .set-row.go){border-bottom:1.5px dashed #DCC9A6}
+  .opts .del{display:block;margin:8px auto 2px;padding:8px 14px;border:0;background:none;font:inherit;font-size:13px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}`;
+  document.head.append(own);
+});
+</script>
+</body>
+</html>

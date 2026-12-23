@@ -64,7 +64,7 @@ node server.js              # http://localhost:5173  (파일을 저장하면 자
 | 엔진 | 아래 표 | 대화·노트·현장·지도·추리·심문·결말 |
 | 그림 | `ART`, `ART_FLOOR` | 장소별 배경 SVG 함수, 바닥 그림 |
 | 사건 밖 | `renderHome`, `renderCaseList`, `renderStudy`, `renderMe`, `openWardrobe`, `openSpellGame`, `openMatchGame` | 홈·사건·학습·마이·옷장·미니게임 |
-| 계정(마이) | `/* ---------- 계정 (마이) ---------- */`, `account()`, `ACCOUNT_API`, `openAcctPw`, `openAcctDel` | 로그인 방식 표시, 비밀번호 변경·계정 삭제 팝업 |
+| 계정(마이) | `/* ---------- 계정 (마이) ---------- */`, `account()`, `ACCOUNT_API`, `openAcctPw`, `openAcctDel`, `openAcctOut` | 로그인 방식 표시, 비밀번호 변경·계정 삭제·로그아웃 팝업 |
 | 앱 정보(마이) | `APP_VERSION`, `APP_LINKS`, `appCard()` | 버전과 이용약관·개인정보 처리방침·오픈소스 라이선스. 출시 때 버전을 빌드에 맞추고 세 문서의 웹 주소를 `APP_LINKS`에 넣는다(비면 "아직 준비 중이에요.") |
 | 테스트 도구 | `/* ---------- test tools ---------- */`, `PREVIEW_OF`, `PREVIEW_RUN` | 왼쪽 버튼들, 사건별 미리보기 파트 |
 | 일본어 | `LANG`, `JA`, `JA_RULES` | 설명 언어 사전(아래 7절) |
@@ -181,7 +181,7 @@ const FLOWERBED_CASE = {
 **출시 전에 할 일**
 1. 테스트 도구를 지웁니다. `DEV_GATE`, `/* test tools */` 절, `PREVIEW_OF`·`PREVIEW_RUN`, `devParam` 주소(`?preview`, `?kites`, `?short`, `?fit`), `detective.dev*` 키를 함께 지웁니다. 당장은 `DEV_GATE = true`로 바꾸면 숨겨집니다.
 2. 게임이 쓰는 파일만 묶습니다. `node scripts/build-dist.js` → `dist/`(약 112MB)에 `index.html`과 쓰는 그림·소리·글꼴만 모입니다. 코드가 부르는 경로를 읽어 고르는 스크립트라서, 새 경로 패턴을 쓰면 빠지지 않았는지 `node server.js --dist`(5180)로 확인하세요.
-3. **계정 서버를 연결합니다.** 지금 계정은 시제품입니다. 첫 화면은 `시작하기` → 로그인 창(`data-splash-form`, 로그인/회원가입 전환 `data-splash-mode`)이고, @가 든 이메일과 비밀번호면 들어가며, Google·Apple(`data-splash-social`)도 바로 들어갑니다. 모두 `detective.account`에 저장하는 것뿐이라 실제 로그인·회원가입·소셜 로그인(Google의 이메일 받아 오기 포함)을 서버에 연결해야 합니다. 마이의 계정 카드는 `detective.account`를 보여 주고, 비밀번호 변경·계정 삭제 팝업은 입력 확인(지금 비밀번호, 새 비밀번호 8자 이상·지금과 다름·두 번 같음)까지 한 뒤 `ACCOUNT_API`를 부릅니다. `ACCOUNT_API = { changePassword(now, next), deleteAccount() }`(둘 다 Promise, 실패하면 그 메시지를 보여 줌)를 실제 서버로 채우면 됩니다. 비어 있으면 "계정 기능은 아직 준비 중이에요."만 띄우고 아무것도 바꾸지 않습니다. 계정 삭제에 성공하면 이 기기의 `detective.*` 기록을 지우고 첫 화면으로 갑니다. 앱스토어는 앱 안에서 계정 삭제를 요구하므로 이 버튼은 남겨 둡니다.
+3. **계정 서버를 연결합니다.** 지금 계정은 시제품입니다. 첫 화면은 `시작하기` → 로그인 창(`data-splash-form`, 로그인/회원가입 전환 `data-splash-mode`)이고, @가 든 이메일과 비밀번호면 들어가며, Google·Apple(`data-splash-social`)도 바로 들어갑니다. 모두 `detective.account`에 저장하는 것뿐이라 실제 로그인·회원가입·소셜 로그인(Google의 이메일 받아 오기 포함)을 서버에 연결해야 합니다. 마이의 계정 카드는 `detective.account`를 보여 주고, 비밀번호 변경·계정 삭제 팝업은 입력 확인(지금 비밀번호, 새 비밀번호 8자 이상·지금과 다름·두 번 같음)까지 한 뒤 `ACCOUNT_API`를 부릅니다. `ACCOUNT_API = { changePassword(now, next), deleteAccount() }`(둘 다 Promise, 실패하면 그 메시지를 보여 줌)를 실제 서버로 채우면 됩니다. 비어 있으면 "계정 기능은 아직 준비 중이에요."만 띄우고 아무것도 바꾸지 않습니다. 계정 삭제에 성공하면 이 기기의 `detective.*` 기록을 지우고 첫 화면으로 갑니다. 로그아웃(`acctLogout`)은 `ACCOUNT_API.logout()`이 있으면 부르고(실패해도 진행), `detective.account`만 지운 뒤 첫 화면으로 갑니다. 게임 기록은 기기에 남으므로, 기록을 계정별로 나누려면 여기서 함께 처리해야 합니다. 앱스토어는 앱 안에서 계정 삭제를 요구하므로 이 버튼은 남겨 둡니다.
 4. 마이 → 앱 정보의 `APP_VERSION`과 `APP_LINKS`(이용약관, 개인정보 처리방침, 오픈소스 라이선스 웹 페이지)를 채웁니다. 계정을 받는 앱은 스토어 등록 때 개인정보 처리방침 주소가 필요합니다. 오픈소스 라이선스에는 6번에서 확인한 출처를 적습니다.
 5. 녹음이 없는 대사를 녹음으로 채웁니다(TTS에 기대지 않기).
 6. 라이선스를 확인합니다. 그림(Higgsfield 등), 녹음(MiniMax, Gemini TTS 등), 글꼴(Paperlogy), 효과음의 상업 앱 사용 조건을 봅니다. 출처는 `assets/**/README.md`, `audio/**/README.md`에 있습니다.
